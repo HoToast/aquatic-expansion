@@ -13,7 +13,7 @@ This is an unofficial mod for Minecraft and is not approved by or associated wit
 | [Forge](forge-1.20.1/) | 1.20.1 | Forge 47.4.29 | 17 |
 | [NeoForge](neoforge-1.21.1/) | 1.21.1 | NeoForge 21.1.267 | 21 |
 
-[v2.1.0 更新内容](CHANGELOG.md)
+[历代版本更新](CHANGELOG.md)
 
 ## 从源码构建
 
