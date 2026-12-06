@@ -1,0 +1,81 @@
+{
+  "anchor": "muzzle",
+  "muzzleFlash": {
+    "fromTick": 0,
+    "durationTicks": 4,
+    "frames": [
+      {
+        "texture": "aquatic_expansion:effect/flintlocks/flintlock_pistol_flash_1",
+        "startTick": 0,
+        "durationTicks": 1
+      },
+      {
+        "texture": "aquatic_expansion:effect/flintlocks/flintlock_pistol_flash_2",
+        "startTick": 1,
+        "durationTicks": 1
+      },
+      {
+        "texture": "aquatic_expansion:effect/flintlocks/flintlock_pistol_flash_3",
+        "startTick": 2,
+        "durationTicks": 1
+      },
+      {
+        "texture": "aquatic_expansion:effect/flintlocks/flintlock_pistol_flash_4",
+        "startTick": 3,
+        "durationTicks": 1
+      }
+    ],
+    "scaleItemUnits": 4.8,
+    "firstPersonScale": 0.7,
+    "aimScale": 0.52,
+    "adsScale": 0.62,
+    "followCurrentMuzzle": true
+  },
+  "smoke": {
+    "fromTick": 1,
+    "durationTicks": 8,
+    "billboards": 2,
+    "texture": "aquatic_expansion:effect/flintlock_rifles/rifle_smoke",
+    "visualSizeItemUnits": [
+      2.2,
+      3.8
+    ],
+    "alpha": [
+      0.62,
+      0
+    ],
+    "firstPersonAimAlpha": 0.7,
+    "detachFromWeapon": true,
+    "puffs": [
+      {
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "driftPerTick": [
+          0.11,
+          0.14,
+          0.2
+        ],
+        "sizeMultiplier": 1,
+        "alphaMultiplier": 1
+      },
+      {
+        "offset": [
+          -0.5,
+          0.18,
+          0.2
+        ],
+        "driftPerTick": [
+          -0.075,
+          0.09,
+          0.22
+        ],
+        "sizeMultiplier": 1.15,
+        "alphaMultiplier": 0.67
+      }
+    ]
+  },
+  "firstPersonNotes": "Preserve the center of the view during scoped shots. While the vanilla scope view is active, the first-person preview hides held geometry and muzzle effects."
+}

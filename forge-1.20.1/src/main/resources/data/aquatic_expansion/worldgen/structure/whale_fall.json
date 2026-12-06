@@ -1,0 +1,14 @@
+{
+  "type": "aquatic_expansion:whale_fall",
+  "biomes": "aquatic_expansion:midnight_zone",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "templates": [
+    "aquatic_expansion:whale_fall/arched",
+    "aquatic_expansion:whale_fall/side_rest",
+    "aquatic_expansion:whale_fall/broken_back",
+    "aquatic_expansion:whale_fall/silt_exposed",
+    "aquatic_expansion:whale_fall/scattered"
+  ]
+}

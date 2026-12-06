@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_mackerel"
+  },
+  "result": {
+    "id": "aquatic_expansion:cooked_mackerel"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

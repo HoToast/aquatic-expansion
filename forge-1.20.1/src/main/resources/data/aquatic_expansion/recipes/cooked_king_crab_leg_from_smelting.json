@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_king_crab_leg"
+  },
+  "result": "aquatic_expansion:cooked_king_crab_leg",
+  "experience": 0.35,
+  "cookingtime": 200
+}

@@ -1,0 +1,18 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "aquatic_expansion:item/bayonet_flintlock_rifle"
+  },
+  "base": {
+    "parent": "aquatic_expansion:item/flintlock_rifles/bayonet_flintlock_rifle_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "aquatic_expansion:item/flintlock_rifles/reload/bayonet_flintlock_rifle_load_2"
+      }
+    }
+  }
+}

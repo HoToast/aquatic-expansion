@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "aquatic_expansion:mackerel",
+    "aquatic_expansion:skipjack_tuna",
+    "aquatic_expansion:barracuda",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "aquatic_expansion:cuttlefish",
+    "aquatic_expansion:sailfish"
+  ]
+}

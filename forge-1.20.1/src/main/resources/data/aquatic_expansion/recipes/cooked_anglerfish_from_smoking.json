@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_anglerfish"
+  },
+  "result": "aquatic_expansion:cooked_anglerfish",
+  "experience": 0.35,
+  "cookingtime": 100
+}

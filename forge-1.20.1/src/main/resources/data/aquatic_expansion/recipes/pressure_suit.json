@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["L L", "PCP", "LPL"],
+  "key": {
+    "L": {"item": "minecraft:leather"},
+    "P": {"item": "aquatic_expansion:sea_platinum_ingot"},
+    "C": {"item": "minecraft:conduit"}
+  },
+  "result": {"item": "aquatic_expansion:pressure_suit", "count": 1}
+}

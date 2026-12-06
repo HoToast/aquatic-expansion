@@ -1,0 +1,18 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "aquatic_expansion:item/wooden_cutlass"
+  },
+  "base": {
+    "parent": "aquatic_expansion:item/cutlass/wooden_cutlass_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "aquatic_expansion:item/wooden_cutlass"
+      }
+    }
+  }
+}

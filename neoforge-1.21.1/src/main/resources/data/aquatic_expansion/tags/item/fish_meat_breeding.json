@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:foods/raw_fish",
+      "required": false
+    },
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "aquatic_expansion:raw_mackerel",
+    "aquatic_expansion:raw_hairtail",
+    "aquatic_expansion:raw_marine_angelfish",
+    "aquatic_expansion:raw_grouper",
+    "aquatic_expansion:raw_grouper_fillet"
+  ]
+}

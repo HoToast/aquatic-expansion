@@ -1,0 +1,75 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "aquatic_expansion:item/harpoon_crossbow/base"
+  },
+  "base": {
+    "parent": "aquatic_expansion:item/harpoon_crossbow/base_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "aquatic_expansion:item/harpoon_crossbow/base"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "aquatic_expansion:pulling": 1
+      },
+      "model": "aquatic_expansion:item/harpoon_crossbow/pulling_0"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:pulling": 1,
+        "aquatic_expansion:pull": 0.3333333333333333
+      },
+      "model": "aquatic_expansion:item/harpoon_crossbow/pulling_1"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:pulling": 1,
+        "aquatic_expansion:pull": 0.6666666666666666
+      },
+      "model": "aquatic_expansion:item/harpoon_crossbow/pulling_2"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:charged": 1,
+        "aquatic_expansion:harpoon_ammo": 1
+      },
+      "model": "aquatic_expansion:item/harpoon_crossbow/loaded_bamboo"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:charged": 1,
+        "aquatic_expansion:harpoon_ammo": 2
+      },
+      "model": "aquatic_expansion:item/harpoon_crossbow/loaded_flint"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:charged": 1,
+        "aquatic_expansion:harpoon_ammo": 3
+      },
+      "model": "aquatic_expansion:item/harpoon_crossbow/loaded_shark_tooth"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:charged": 1,
+        "aquatic_expansion:harpoon_ammo": 4
+      },
+      "model": "aquatic_expansion:item/harpoon_crossbow/loaded_iron"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:charged": 1,
+        "aquatic_expansion:harpoon_ammo": 5
+      },
+      "model": "aquatic_expansion:item/harpoon_crossbow/loaded_sea_platinum"
+    }
+  ]
+}

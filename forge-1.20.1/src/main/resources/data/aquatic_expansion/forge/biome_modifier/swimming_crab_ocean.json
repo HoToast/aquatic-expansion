@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "minecraft:ocean",
+    "minecraft:deep_ocean"
+  ],
+  "spawners": {
+    "type": "aquatic_expansion:swimming_crab",
+    "weight": 7,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

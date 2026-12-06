@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_sea_platinum"
+  },
+  "result": "aquatic_expansion:sea_platinum_ingot",
+  "experience": 4,
+  "cookingtime": 200
+}

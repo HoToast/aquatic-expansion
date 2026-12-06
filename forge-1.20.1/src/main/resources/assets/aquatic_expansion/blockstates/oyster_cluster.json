@@ -1,0 +1,92 @@
+{
+  "variants": {
+    "facing=up,oysters=1": {
+      "model": "aquatic_expansion:block/oyster_cluster_1"
+    },
+    "facing=north,oysters=1": {
+      "model": "aquatic_expansion:block/oyster_cluster_1",
+      "x": 90
+    },
+    "facing=east,oysters=1": {
+      "model": "aquatic_expansion:block/oyster_cluster_1",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south,oysters=1": {
+      "model": "aquatic_expansion:block/oyster_cluster_1",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,oysters=1": {
+      "model": "aquatic_expansion:block/oyster_cluster_1",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,oysters=2": {
+      "model": "aquatic_expansion:block/oyster_cluster_2"
+    },
+    "facing=north,oysters=2": {
+      "model": "aquatic_expansion:block/oyster_cluster_2",
+      "x": 90
+    },
+    "facing=east,oysters=2": {
+      "model": "aquatic_expansion:block/oyster_cluster_2",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south,oysters=2": {
+      "model": "aquatic_expansion:block/oyster_cluster_2",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,oysters=2": {
+      "model": "aquatic_expansion:block/oyster_cluster_2",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,oysters=3": {
+      "model": "aquatic_expansion:block/oyster_cluster_3"
+    },
+    "facing=north,oysters=3": {
+      "model": "aquatic_expansion:block/oyster_cluster_3",
+      "x": 90
+    },
+    "facing=east,oysters=3": {
+      "model": "aquatic_expansion:block/oyster_cluster_3",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south,oysters=3": {
+      "model": "aquatic_expansion:block/oyster_cluster_3",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,oysters=3": {
+      "model": "aquatic_expansion:block/oyster_cluster_3",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,oysters=4": {
+      "model": "aquatic_expansion:block/oyster_cluster_4"
+    },
+    "facing=north,oysters=4": {
+      "model": "aquatic_expansion:block/oyster_cluster_4",
+      "x": 90
+    },
+    "facing=east,oysters=4": {
+      "model": "aquatic_expansion:block/oyster_cluster_4",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south,oysters=4": {
+      "model": "aquatic_expansion:block/oyster_cluster_4",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,oysters=4": {
+      "model": "aquatic_expansion:block/oyster_cluster_4",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

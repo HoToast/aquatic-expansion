@@ -1,0 +1,9 @@
+allprojects { project ->
+    project.afterEvaluate {
+        project.sourceSets.main.java.srcDir(project.layout.projectDirectory.dir("src/gameTest/java"))
+        project.sourceSets.main.resources.srcDir(project.layout.projectDirectory.dir("src/gameTest/resources"))
+        project.extensions.getByName("minecraft").runs.named("gameTestServer").configure {
+            workingDir.set(project.layout.buildDirectory.dir("sea-urchin-contact-test"))
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "aquatic_expansion:raw_grouper"
+    }
+  ],
+  "result": {
+    "item": "aquatic_expansion:raw_grouper_fillet",
+    "count": 2
+  }
+}

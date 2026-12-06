@@ -1,0 +1,18 @@
+// Regenerate the ruin variants with gradlew -I tools/research_station/author.gradle authorStationVariants
+allprojects { p ->
+    p.afterEvaluate {
+        def author = p.tasks.register('compileStationTemplateAuthor', JavaCompile) {
+            source p.file('tools/research_station/BuildResearchStationVariants.java')
+            classpath = p.sourceSets.main.compileClasspath
+            destinationDirectory.set(p.layout.buildDirectory.dir('research-station-author'))
+            options.encoding = 'UTF-8'
+            options.compilerArgs.add('-proc:none')
+        }
+        p.tasks.register('authorStationVariants', JavaExec) {
+            dependsOn author
+            classpath = p.files(author.flatMap { it.destinationDirectory }) + p.sourceSets.main.compileClasspath
+            mainClass.set('BuildResearchStationVariants')
+            args p.file('src/main/resources/data/aquatic_expansion/structures/research_station').absolutePath
+        }
+    }
+}

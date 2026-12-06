@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_swimming_crab"
+  },
+  "result": {
+    "id": "aquatic_expansion:cooked_swimming_crab"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

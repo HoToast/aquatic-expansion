@@ -1,0 +1,109 @@
+{
+  "entity": "aquatic_expansion:tiger_shark",
+  "variant": "default",
+  "ticksPerSecond": 20,
+  "interpolation": "linear",
+  "coordinateSpace": "Java ModelPart parent-local additive rotation (degrees)",
+  "frameFormat": [
+    "tick",
+    "x",
+    "y",
+    "z"
+  ],
+  "clips": {
+    "bite": {
+      "durationTicks": 8,
+      "loop": false,
+      "rotationOffsetsDegrees": {
+        "upper_jaw": [
+          [
+            0.0,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            1.0,
+            -1.0,
+            -0.0,
+            0.0
+          ],
+          [
+            2.0,
+            -4.0,
+            -0.0,
+            0.0
+          ],
+          [
+            3.0,
+            -4.5,
+            -0.0,
+            0.0
+          ],
+          [
+            4.0,
+            -2.0,
+            -0.0,
+            0.0
+          ],
+          [
+            5.0,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            8.0,
+            0.0,
+            -0.0,
+            0.0
+          ]
+        ],
+        "lower_jaw": [
+          [
+            0.0,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            1.0,
+            5.0,
+            -0.0,
+            0.0
+          ],
+          [
+            2.0,
+            22.0,
+            -0.0,
+            0.0
+          ],
+          [
+            3.0,
+            34.0,
+            -0.0,
+            0.0
+          ],
+          [
+            4.0,
+            20.0,
+            -0.0,
+            0.0
+          ],
+          [
+            5.0,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            8.0,
+            0.0,
+            -0.0,
+            0.0
+          ]
+        ]
+      }
+    }
+  }
+}

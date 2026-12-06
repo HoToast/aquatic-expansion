@@ -1,0 +1,290 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "material": "aquatic_expansion:item/flintlock_rifles/flintlock_rifle_materials",
+    "particle": "aquatic_expansion:item/flintlock_rifles/flintlock_rifle_materials"
+  },
+  "elements": [
+    {
+      "from": [
+        1.082,
+        10.61,
+        5.894
+      ],
+      "to": [
+        1.73,
+        12.671,
+        6.551
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "origin": [
+          1.082,
+          10.61,
+          6.2
+        ],
+        "axis": "z"
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            8.5,
+            0.75
+          ],
+          "texture": "#material"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            8.5,
+            0.75
+          ],
+          "texture": "#material"
+        },
+        "east": {
+          "uv": [
+            8,
+            0.5,
+            8.5,
+            1.25
+          ],
+          "texture": "#material"
+        },
+        "west": {
+          "uv": [
+            8,
+            0.5,
+            8.5,
+            1.25
+          ],
+          "texture": "#material"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            8.5,
+            0.5
+          ],
+          "texture": "#material"
+        },
+        "down": {
+          "uv": [
+            8,
+            1.5,
+            8.5,
+            2
+          ],
+          "texture": "#material"
+        }
+      }
+    },
+    {
+      "from": [
+        1.46,
+        12.329,
+        5.84
+      ],
+      "to": [
+        2.846,
+        12.932,
+        6.56
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            8.75,
+            0.5
+          ],
+          "texture": "#material"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            8.75,
+            0.5
+          ],
+          "texture": "#material"
+        },
+        "east": {
+          "uv": [
+            8,
+            0.5,
+            8.5,
+            1
+          ],
+          "texture": "#material"
+        },
+        "west": {
+          "uv": [
+            8,
+            0.5,
+            8.5,
+            1
+          ],
+          "texture": "#material"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            8.75,
+            0.5
+          ],
+          "texture": "#material"
+        },
+        "down": {
+          "uv": [
+            8,
+            1.5,
+            8.75,
+            2
+          ],
+          "texture": "#material"
+        }
+      }
+    },
+    {
+      "from": [
+        1.586,
+        12.761,
+        5.858
+      ],
+      "to": [
+        2.747,
+        12.959,
+        6.371
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10,
+            0.5,
+            10.5
+          ],
+          "texture": "#material"
+        },
+        "south": {
+          "uv": [
+            0,
+            10,
+            0.5,
+            10.5
+          ],
+          "texture": "#material"
+        },
+        "east": {
+          "uv": [
+            0,
+            10.5,
+            0.5,
+            11
+          ],
+          "texture": "#material"
+        },
+        "west": {
+          "uv": [
+            0,
+            10.5,
+            0.5,
+            11
+          ],
+          "texture": "#material"
+        },
+        "up": {
+          "uv": [
+            0,
+            10,
+            0.5,
+            10.5
+          ],
+          "texture": "#material"
+        },
+        "down": {
+          "uv": [
+            0,
+            11.5,
+            0.5,
+            12
+          ],
+          "texture": "#material"
+        }
+      }
+    },
+    {
+      "from": [
+        2.522,
+        12.338,
+        5.822
+      ],
+      "to": [
+        3.026,
+        12.743,
+        6.506
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            4,
+            8.5,
+            4.5
+          ],
+          "texture": "#material"
+        },
+        "south": {
+          "uv": [
+            8,
+            4,
+            8.5,
+            4.5
+          ],
+          "texture": "#material"
+        },
+        "east": {
+          "uv": [
+            8,
+            4.5,
+            8.5,
+            5
+          ],
+          "texture": "#material"
+        },
+        "west": {
+          "uv": [
+            8,
+            4.5,
+            8.5,
+            5
+          ],
+          "texture": "#material"
+        },
+        "up": {
+          "uv": [
+            8,
+            4,
+            8.5,
+            4.5
+          ],
+          "texture": "#material"
+        },
+        "down": {
+          "uv": [
+            8,
+            5.5,
+            8.5,
+            6
+          ],
+          "texture": "#material"
+        }
+      }
+    }
+  ]
+}

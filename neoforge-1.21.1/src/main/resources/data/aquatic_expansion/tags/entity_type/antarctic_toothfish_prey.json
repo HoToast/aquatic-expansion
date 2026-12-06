@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cod",
+    "minecraft:salmon",
+    "aquatic_expansion:mackerel",
+    "aquatic_expansion:hairtail"
+  ]
+}

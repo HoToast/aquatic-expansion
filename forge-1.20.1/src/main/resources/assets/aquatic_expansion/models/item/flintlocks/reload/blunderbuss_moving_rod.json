@@ -1,0 +1,145 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "material": "aquatic_expansion:item/flintlocks/blunderbuss",
+    "particle": "aquatic_expansion:item/flintlocks/blunderbuss"
+  },
+  "elements": [
+    {
+      "from": [
+        13.299999999999999,
+        8.83,
+        7.82
+      ],
+      "to": [
+        19.2,
+        9.17,
+        8.18
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0.5,
+            8,
+            1.5
+          ],
+          "texture": "#material"
+        },
+        "south": {
+          "uv": [
+            6,
+            0.5,
+            8,
+            1.5
+          ],
+          "texture": "#material"
+        },
+        "east": {
+          "uv": [
+            6,
+            0.5,
+            6.75,
+            1.5
+          ],
+          "texture": "#material"
+        },
+        "west": {
+          "uv": [
+            6,
+            0.5,
+            6.75,
+            1.5
+          ],
+          "texture": "#material"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            10,
+            1
+          ],
+          "texture": "#material"
+        },
+        "down": {
+          "uv": [
+            10,
+            0,
+            12,
+            1
+          ],
+          "texture": "#material"
+        }
+      }
+    },
+    {
+      "from": [
+        18.68,
+        8.74,
+        7.72
+      ],
+      "to": [
+        19.33,
+        9.26,
+        8.28
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0.75,
+            6.5,
+            1.25
+          ],
+          "texture": "#material"
+        },
+        "south": {
+          "uv": [
+            6,
+            0.75,
+            6.5,
+            1.25
+          ],
+          "texture": "#material"
+        },
+        "east": {
+          "uv": [
+            6,
+            0.75,
+            6.5,
+            1.25
+          ],
+          "texture": "#material"
+        },
+        "west": {
+          "uv": [
+            6,
+            0.75,
+            6.5,
+            1.25
+          ],
+          "texture": "#material"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            8.5,
+            0.5
+          ],
+          "texture": "#material"
+        },
+        "down": {
+          "uv": [
+            10,
+            0,
+            10.5,
+            0.5
+          ],
+          "texture": "#material"
+        }
+      }
+    }
+  ]
+}

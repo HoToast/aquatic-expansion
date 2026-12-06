@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:player_attack",
+    "minecraft:mob_attack",
+    "minecraft:mob_attack_no_aggro",
+    "minecraft:sting",
+    "aquatic_expansion:tiger_shark_bite",
+    "aquatic_expansion:shortfin_mako_shark_bite",
+    "aquatic_expansion:barracuda_bite",
+    "aquatic_expansion:antarctic_toothfish_bite"
+  ]
+}

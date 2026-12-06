@@ -1,0 +1,21 @@
+{
+  "type": "aquatic_expansion:crafting_shaped_ordered",
+  "category": "equipment",
+  "pattern": [
+    " MM",
+    " SS",
+    "S  "
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:bamboo"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "aquatic_expansion:bamboo_harpoon",
+    "count": 8
+  }
+}

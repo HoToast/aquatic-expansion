@@ -1,0 +1,777 @@
+{
+  "textureWidth": 64,
+  "textureHeight": 64,
+  "variants": [
+    {
+      "id": "default",
+      "layer": "aquatic_expansion:drowned_fisherman/default#main",
+      "texture": "aquatic_expansion:textures/entity/drowned_fisherman/default.png",
+      "parts": [
+        {
+          "name": "drowned_fisherman_root",
+          "parent": null,
+          "javaPartPoseOffset": [
+            0,
+            24,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "body",
+          "parent": "drowned_fisherman_root",
+          "javaPartPoseOffset": [
+            0,
+            -12,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "canvas_torso",
+              "addBox": [
+                -4,
+                -12,
+                -2,
+                8,
+                12,
+                4
+              ],
+              "inflate": 0,
+              "texOffs": [
+                32,
+                0
+              ]
+            },
+            {
+              "name": "collar_plate",
+              "addBox": [
+                -3,
+                -12.15,
+                -2.9,
+                6,
+                2,
+                1
+              ],
+              "inflate": 0,
+              "texOffs": [
+                50,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0,
+            -12,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "right_arm",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -5,
+            -10,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "right_sleeve",
+              "addBox": [
+                -3,
+                -2,
+                -2,
+                4,
+                6,
+                4
+              ],
+              "inflate": 0,
+              "texOffs": [
+                18,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "name": "left_arm",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            5,
+            -10,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "left_sleeve",
+              "addBox": [
+                -1,
+                -2,
+                -2,
+                4,
+                6,
+                4
+              ],
+              "inflate": 0,
+              "texOffs": [
+                34,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "name": "right_forearm",
+          "parent": "right_arm",
+          "javaPartPoseOffset": [
+            0,
+            4,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "right_cuff",
+              "addBox": [
+                -3,
+                0,
+                -2,
+                4,
+                6,
+                4
+              ],
+              "inflate": 0,
+              "texOffs": [
+                0,
+                33
+              ]
+            }
+          ]
+        },
+        {
+          "name": "left_forearm",
+          "parent": "left_arm",
+          "javaPartPoseOffset": [
+            0,
+            4,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "left_cuff",
+              "addBox": [
+                -1,
+                0,
+                -2,
+                4,
+                6,
+                4
+              ],
+              "inflate": 0,
+              "texOffs": [
+                16,
+                42
+              ]
+            }
+          ]
+        },
+        {
+          "name": "right_hand",
+          "parent": "right_forearm",
+          "javaPartPoseOffset": [
+            -1,
+            5,
+            -1.45
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "left_hand",
+          "parent": "left_forearm",
+          "javaPartPoseOffset": [
+            1,
+            5,
+            -1.45
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "right_leg",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -1.9,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "right_trouser",
+              "addBox": [
+                -2,
+                0,
+                -2,
+                4,
+                12,
+                4
+              ],
+              "inflate": 0,
+              "texOffs": [
+                18,
+                16
+              ]
+            },
+            {
+              "name": "right_boot",
+              "addBox": [
+                -2,
+                9,
+                -2.65,
+                4,
+                3,
+                5
+              ],
+              "inflate": 0.08,
+              "texOffs": [
+                32,
+                49
+              ]
+            }
+          ]
+        },
+        {
+          "name": "left_leg",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            1.9,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "left_trouser",
+              "addBox": [
+                -2,
+                0,
+                -2,
+                4,
+                12,
+                4
+              ],
+              "inflate": 0,
+              "texOffs": [
+                34,
+                16
+              ]
+            },
+            {
+              "name": "left_boot",
+              "addBox": [
+                -2,
+                9,
+                -2.65,
+                4,
+                3,
+                5
+              ],
+              "inflate": 0.08,
+              "texOffs": [
+                0,
+                52
+              ]
+            }
+          ]
+        },
+        {
+          "name": "harpoon_bag",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            1,
+            -9,
+            2
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "canvas_quiver",
+              "addBox": [
+                -1,
+                1,
+                1,
+                5,
+                13,
+                4
+              ],
+              "inflate": 0,
+              "texOffs": [
+                0,
+                16
+              ]
+            },
+            {
+              "name": "rolled_rim",
+              "addBox": [
+                -1.5,
+                0.75,
+                0.75,
+                6,
+                2,
+                5
+              ],
+              "inflate": 0,
+              "texOffs": [
+                32,
+                42
+              ]
+            },
+            {
+              "name": "quiver_base",
+              "addBox": [
+                -1,
+                13.75,
+                1,
+                5,
+                2,
+                4
+              ],
+              "inflate": 0,
+              "texOffs": [
+                18,
+                57
+              ]
+            },
+            {
+              "name": "leather_flap",
+              "addBox": [
+                0,
+                3,
+                4.5,
+                3,
+                5,
+                1
+              ],
+              "inflate": 0,
+              "texOffs": [
+                56,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "stowed_shafts",
+          "parent": "harpoon_bag",
+          "javaPartPoseOffset": [
+            1.5,
+            3.5,
+            2.0
+          ],
+          "defaultRotationDegrees": [
+            -44,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "stowed_tail_1",
+              "addBox": [
+                -2.0,
+                -5.8,
+                0.0,
+                1,
+                6,
+                1
+              ],
+              "inflate": 0,
+              "texOffs": [
+                50,
+                19
+              ]
+            },
+            {
+              "name": "stowed_cap_1",
+              "addBox": [
+                -2.05,
+                -5.9,
+                -0.05,
+                1,
+                1,
+                1
+              ],
+              "inflate": 0.09,
+              "texOffs": [
+                56,
+                14
+              ]
+            },
+            {
+              "name": "stowed_tail_2",
+              "addBox": [
+                -0.3,
+                -7.7,
+                0.6,
+                1,
+                6,
+                1
+              ],
+              "inflate": 0,
+              "texOffs": [
+                54,
+                19
+              ]
+            },
+            {
+              "name": "stowed_cap_2",
+              "addBox": [
+                -0.35,
+                -7.8,
+                0.55,
+                1,
+                1,
+                1
+              ],
+              "inflate": 0.09,
+              "texOffs": [
+                60,
+                14
+              ]
+            },
+            {
+              "name": "stowed_tail_3",
+              "addBox": [
+                1.1,
+                -4.3,
+                1.15,
+                1,
+                6,
+                1
+              ],
+              "inflate": 0,
+              "texOffs": [
+                58,
+                19
+              ]
+            },
+            {
+              "name": "stowed_cap_3",
+              "addBox": [
+                1.05,
+                -4.4,
+                1.1,
+                1,
+                1,
+                1
+              ],
+              "inflate": 0.09,
+              "texOffs": [
+                50,
+                26
+              ]
+            }
+          ]
+        },
+        {
+          "name": "snorkel_mask",
+          "parent": "head",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "mask_front",
+              "addBox": [
+                -3.5,
+                -8.8,
+                -5.93,
+                7,
+                3,
+                2
+              ],
+              "inflate": 0,
+              "texOffs": [
+                0,
+                0
+              ]
+            },
+            {
+              "name": "mask_brow",
+              "addBox": [
+                -2.5,
+                -9.1,
+                -5.35,
+                5,
+                1,
+                1
+              ],
+              "inflate": 0,
+              "texOffs": [
+                16,
+                0
+              ]
+            },
+            {
+              "name": "mask_nose_bridge",
+              "addBox": [
+                -0.5,
+                -6.38,
+                -6.04,
+                1,
+                1,
+                1
+              ],
+              "inflate": 0,
+              "texOffs": [
+                28,
+                0
+              ]
+            },
+            {
+              "name": "mask_band_right",
+              "addBox": [
+                -4.56,
+                -7.75,
+                -4.69,
+                1,
+                1,
+                9
+              ],
+              "inflate": 0,
+              "texOffs": [
+                9,
+                2
+              ]
+            },
+            {
+              "name": "mask_band_left",
+              "addBox": [
+                3.56,
+                -7.75,
+                -4.69,
+                1,
+                1,
+                9
+              ],
+              "inflate": 0,
+              "texOffs": [
+                41,
+                49
+              ]
+            },
+            {
+              "name": "mask_band_back",
+              "addBox": [
+                -4.38,
+                -7.75,
+                3.31,
+                9,
+                1,
+                1
+              ],
+              "inflate": 0,
+              "texOffs": [
+                0,
+                12
+              ]
+            },
+            {
+              "name": "mask_buckle",
+              "addBox": [
+                3.9,
+                -8.1,
+                -2.1,
+                1,
+                2,
+                2
+              ],
+              "inflate": 0,
+              "texOffs": [
+                30,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "snorkel_tube",
+          "parent": "snorkel_mask",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "snorkel_shaft",
+              "addBox": [
+                5.06,
+                -11.51,
+                -2.52,
+                1,
+                8,
+                1
+              ],
+              "inflate": 0,
+              "texOffs": [
+                20,
+                2
+              ]
+            },
+            {
+              "name": "snorkel_open_top",
+              "addBox": [
+                4.56,
+                -12.35,
+                -3.02,
+                2,
+                1,
+                2
+              ],
+              "inflate": 0,
+              "texOffs": [
+                24,
+                2
+              ]
+            },
+            {
+              "name": "snorkel_strap_clip",
+              "addBox": [
+                4.15,
+                -7.92,
+                -2.8,
+                2,
+                1,
+                2
+              ],
+              "inflate": 0,
+              "texOffs": [
+                0,
+                5
+              ]
+            },
+            {
+              "name": "snorkel_elbow",
+              "addBox": [
+                5.06,
+                -4.06,
+                -3.36,
+                1,
+                1,
+                2
+              ],
+              "inflate": 0,
+              "texOffs": [
+                8,
+                5
+              ]
+            },
+            {
+              "name": "snorkel_mouth_stem",
+              "addBox": [
+                5.06,
+                -3.39,
+                -4.3,
+                1,
+                1,
+                2
+              ],
+              "inflate": 0,
+              "texOffs": [
+                24,
+                5
+              ]
+            },
+            {
+              "name": "snorkel_mouthpiece",
+              "addBox": [
+                4.19,
+                -3.47,
+                -5.13,
+                2,
+                1,
+                1
+              ],
+              "inflate": 0,
+              "texOffs": [
+                12,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

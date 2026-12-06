@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_shark_steak"
+  },
+  "result": "aquatic_expansion:cooked_shark_steak",
+  "experience": 0.35,
+  "cookingtime": 100
+}

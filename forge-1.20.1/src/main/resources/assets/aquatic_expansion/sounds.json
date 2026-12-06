@@ -1,0 +1,574 @@
+{
+  "item.flintlock.reload": {
+    "subtitle": "subtitles.aquatic_expansion.flintlock.reload",
+    "sounds": ["aquatic_expansion:flintlocks/reload"]
+  },
+  "item.flintlock.misfire": {
+    "subtitle": "subtitles.aquatic_expansion.flintlock.misfire",
+    "sounds": ["aquatic_expansion:flintlocks/misfire"]
+  },
+  "item.flintlock.fire": {
+    "subtitle": "subtitles.aquatic_expansion.flintlock.fire",
+    "sounds": ["aquatic_expansion:flintlocks/pistol"]
+  },
+  "item.flintlock_rifle.fire": {
+    "subtitle": "subtitles.aquatic_expansion.flintlock_rifle.fire",
+    "sounds": [{ "name": "aquatic_expansion:item.flintlock.fire", "type": "event" }]
+  },
+  "item.blunderbuss.fire": {
+    "subtitle": "subtitles.aquatic_expansion.flintlock.blunderbuss",
+    "sounds": ["aquatic_expansion:flintlocks/blunderbuss"]
+  },
+  "item.barnacle_flintlock.fire": {
+    "subtitle": "subtitles.aquatic_expansion.flintlock.barnacle",
+    "sounds": [{"name":"minecraft:entity.cod.hurt","type":"event"}]
+  },
+  "entity.flintlock_pellet.hit": {
+    "sounds": []
+  },
+  "item.harpoon.throw": {
+    "subtitle": "subtitles.item.aquatic_expansion.harpoon.throw",
+    "sounds": [
+      { "name": "minecraft:item.trident.throw", "type": "event" }
+    ]
+  },
+  "entity.harpoon.hit": {
+    "subtitle": "subtitles.entity.aquatic_expansion.harpoon.hit",
+    "sounds": [
+      { "name": "minecraft:entity.arrow.hit", "type": "event" }
+    ]
+  },
+  "entity.marine_angelfish.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.marine_angelfish.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.tropical_fish.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.marine_angelfish.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.marine_angelfish.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.tropical_fish.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.marine_angelfish.flop": {
+    "subtitle": "subtitles.entity.aquatic_expansion.marine_angelfish.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.tropical_fish.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.marine_angelfish.swim": {
+    "subtitle": "subtitles.entity.aquatic_expansion.marine_angelfish.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.antarctic_toothfish.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.antarctic_toothfish.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.antarctic_toothfish.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.antarctic_toothfish.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.antarctic_toothfish.flop": {
+    "subtitle": "subtitles.entity.aquatic_expansion.antarctic_toothfish.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.antarctic_toothfish.swim": {
+    "subtitle": "subtitles.entity.aquatic_expansion.antarctic_toothfish.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.grouper.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.grouper.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.grouper.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.grouper.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.grouper.flop": {
+    "subtitle": "subtitles.entity.aquatic_expansion.grouper.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.grouper.swim": {
+    "subtitle": "subtitles.entity.aquatic_expansion.grouper.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.blacktip_reef_shark.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.blacktip_reef_shark.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.blacktip_reef_shark.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.blacktip_reef_shark.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.blacktip_reef_shark.flop": {
+    "subtitle": "subtitles.entity.aquatic_expansion.blacktip_reef_shark.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.blacktip_reef_shark.swim": {
+    "subtitle": "subtitles.entity.aquatic_expansion.blacktip_reef_shark.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.lionfish.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.lionfish.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.tropical_fish.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.lionfish.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.lionfish.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.tropical_fish.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.lionfish.flop": {
+    "subtitle": "subtitles.entity.aquatic_expansion.lionfish.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.tropical_fish.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.lionfish.swim": {
+    "subtitle": "subtitles.entity.aquatic_expansion.lionfish.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.anglerfish.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.anglerfish.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.anglerfish.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.anglerfish.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.anglerfish.flop": {
+    "subtitle": "subtitles.entity.aquatic_expansion.anglerfish.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.anglerfish.swim": {
+    "subtitle": "subtitles.entity.aquatic_expansion.anglerfish.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.cuttlefish.ambient": {
+    "subtitle": "subtitles.entity.aquatic_expansion.cuttlefish.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.squid.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.cuttlefish.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.cuttlefish.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.squid.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.cuttlefish.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.cuttlefish.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.squid.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.cuttlefish.squirt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.cuttlefish.squirt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.squid.squirt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.barracuda.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.barracuda.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.barracuda.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.barracuda.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.barracuda.flop": {
+    "subtitle": "subtitles.entity.aquatic_expansion.barracuda.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.barracuda.swim": {
+    "subtitle": "subtitles.entity.aquatic_expansion.barracuda.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.tiger_shark.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.tiger_shark.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.tiger_shark.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.tiger_shark.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.tiger_shark.flop": {
+    "subtitle": "subtitles.entity.aquatic_expansion.tiger_shark.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.tiger_shark.swim": {
+    "subtitle": "subtitles.entity.aquatic_expansion.tiger_shark.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.shortfin_mako_shark.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.shortfin_mako_shark.hurt",
+    "sounds": [{"name": "minecraft:entity.salmon.hurt", "type": "event"}]
+  },
+  "entity.shortfin_mako_shark.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.shortfin_mako_shark.death",
+    "sounds": [{"name": "minecraft:entity.salmon.death", "type": "event"}]
+  },
+  "entity.shortfin_mako_shark.flop": {
+    "subtitle": "subtitles.entity.aquatic_expansion.shortfin_mako_shark.flop",
+    "sounds": [{"name": "minecraft:entity.salmon.flop", "type": "event"}]
+  },
+  "entity.shortfin_mako_shark.swim": {
+    "subtitle": "subtitles.entity.aquatic_expansion.shortfin_mako_shark.swim",
+    "sounds": [{"name": "minecraft:entity.fish.swim", "type": "event"}]
+  },
+  "entity.humphead_wrasse.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.humphead_wrasse.hurt",
+    "sounds": [{"name": "minecraft:entity.tropical_fish.hurt", "type": "event"}]
+  },
+  "entity.humphead_wrasse.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.humphead_wrasse.death",
+    "sounds": [{"name": "minecraft:entity.tropical_fish.death", "type": "event"}]
+  },
+  "entity.humphead_wrasse.flop": {
+    "subtitle": "subtitles.entity.aquatic_expansion.humphead_wrasse.flop",
+    "sounds": [{"name": "minecraft:entity.tropical_fish.flop", "type": "event"}]
+  },
+  "entity.humphead_wrasse.swim": {
+    "subtitle": "subtitles.entity.aquatic_expansion.humphead_wrasse.swim",
+    "sounds": [{"name": "minecraft:entity.fish.swim", "type": "event"}]
+  },
+  "entity.mackerel.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.mackerel.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.mackerel.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.mackerel.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.mackerel.flop": {
+    "subtitle": "subtitles.entity.aquatic_expansion.mackerel.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.mackerel.swim": {
+    "subtitle": "subtitles.entity.aquatic_expansion.mackerel.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.hairtail.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.hairtail.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.hairtail.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.hairtail.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.hairtail.flop": {
+    "subtitle": "subtitles.entity.aquatic_expansion.hairtail.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.king_crab.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.king_crab.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block.bone_block.break",
+        "type": "event",
+        "volume": 0.65,
+        "pitch": 1.25
+      }
+    ]
+  },
+  "entity.king_crab.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.king_crab.death",
+    "sounds": [
+      {
+        "name": "minecraft:block.bone_block.break",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.sea_urchin.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.sea_urchin.hurt",
+    "sounds": [
+      { "name": "minecraft:entity.turtle.egg_crack", "type": "event" }
+    ]
+  },
+  "entity.sea_urchin.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.sea_urchin.death",
+    "sounds": [
+      { "name": "minecraft:entity.turtle.egg_break", "type": "event" }
+    ]
+  },
+  "entity.hairtail.swim": {
+    "subtitle": "subtitles.entity.aquatic_expansion.hairtail.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.skipjack_tuna.hurt": {
+    "subtitle": "subtitles.entity.skipjack_tuna.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.skipjack_tuna.death": {
+    "subtitle": "subtitles.entity.skipjack_tuna.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.skipjack_tuna.flop": {
+    "subtitle": "subtitles.entity.skipjack_tuna.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.skipjack_tuna.swim": {
+    "subtitle": "subtitles.entity.skipjack_tuna.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.sailfish.hurt": {
+    "subtitle": "subtitles.entity.sailfish.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.sailfish.death": {
+    "subtitle": "subtitles.entity.sailfish.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.sailfish.flop": {
+    "subtitle": "subtitles.entity.sailfish.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.sailfish.swim": {
+    "subtitle": "subtitles.entity.sailfish.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  }
+}

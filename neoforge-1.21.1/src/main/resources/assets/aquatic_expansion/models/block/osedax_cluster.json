@@ -1,0 +1,341 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "detail": "aquatic_expansion:block/osedax_cluster",
+    "particle": "#detail"
+  },
+  "elements": [
+    {
+      "name": "rose_tall_front",
+      "from": [
+        5.175,
+        0,
+        10.5
+      ],
+      "to": [
+        10.024999999999999,
+        7.8,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0,
+            0.0,
+            0.0,
+            8.0
+          ],
+          "texture": "#detail"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            8.0
+          ],
+          "texture": "#detail"
+        }
+      }
+    },
+    {
+      "name": "rose_tall_side",
+      "from": [
+        7.6,
+        0,
+        8.754
+      ],
+      "to": [
+        7.6,
+        7.8,
+        12.246
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            5.0,
+            0.0,
+            0.0,
+            8.0
+          ],
+          "texture": "#detail"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            8.0
+          ],
+          "texture": "#detail"
+        }
+      }
+    },
+    {
+      "name": "coral_back_front",
+      "from": [
+        9.75,
+        0,
+        10.8
+      ],
+      "to": [
+        13.850000000000001,
+        6.2,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.0,
+            0.0,
+            5.0,
+            8.0
+          ],
+          "texture": "#detail"
+        },
+        "south": {
+          "uv": [
+            5.0,
+            0.0,
+            10.0,
+            8.0
+          ],
+          "texture": "#detail"
+        }
+      }
+    },
+    {
+      "name": "coral_back_side",
+      "from": [
+        11.8,
+        0,
+        9.324000000000002
+      ],
+      "to": [
+        11.8,
+        6.2,
+        12.276
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            10.0,
+            0.0,
+            5.0,
+            8.0
+          ],
+          "texture": "#detail"
+        },
+        "east": {
+          "uv": [
+            5.0,
+            0.0,
+            10.0,
+            8.0
+          ],
+          "texture": "#detail"
+        }
+      }
+    },
+    {
+      "name": "salmon_front_front",
+      "from": [
+        9.174999999999999,
+        0,
+        5.55
+      ],
+      "to": [
+        13.025,
+        5.35,
+        5.55
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0,
+            0.0,
+            10.0,
+            8.0
+          ],
+          "texture": "#detail"
+        },
+        "south": {
+          "uv": [
+            10.0,
+            0.0,
+            15.0,
+            8.0
+          ],
+          "texture": "#detail"
+        }
+      }
+    },
+    {
+      "name": "salmon_front_side",
+      "from": [
+        11.1,
+        0,
+        4.164
+      ],
+      "to": [
+        11.1,
+        5.35,
+        6.936
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            15.0,
+            0.0,
+            10.0,
+            8.0
+          ],
+          "texture": "#detail"
+        },
+        "east": {
+          "uv": [
+            10.0,
+            0.0,
+            15.0,
+            8.0
+          ],
+          "texture": "#detail"
+        }
+      }
+    },
+    {
+      "name": "rose_side_front",
+      "from": [
+        1.75,
+        0,
+        6.0
+      ],
+      "to": [
+        6.25,
+        6.0,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0,
+            0.0,
+            0.0,
+            8.0
+          ],
+          "texture": "#detail"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            8.0
+          ],
+          "texture": "#detail"
+        }
+      }
+    },
+    {
+      "name": "rose_side_side",
+      "from": [
+        4.0,
+        0,
+        4.38
+      ],
+      "to": [
+        4.0,
+        6.0,
+        7.62
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            5.0,
+            0.0,
+            0.0,
+            8.0
+          ],
+          "texture": "#detail"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            8.0
+          ],
+          "texture": "#detail"
+        }
+      }
+    },
+    {
+      "name": "coral_small_front",
+      "from": [
+        5.35,
+        0,
+        3.7
+      ],
+      "to": [
+        8.85,
+        4.45,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.0,
+            0.0,
+            5.0,
+            8.0
+          ],
+          "texture": "#detail"
+        },
+        "south": {
+          "uv": [
+            5.0,
+            0.0,
+            10.0,
+            8.0
+          ],
+          "texture": "#detail"
+        }
+      }
+    },
+    {
+      "name": "coral_small_side",
+      "from": [
+        7.1,
+        0,
+        2.4400000000000004
+      ],
+      "to": [
+        7.1,
+        4.45,
+        4.96
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            10.0,
+            0.0,
+            5.0,
+            8.0
+          ],
+          "texture": "#detail"
+        },
+        "east": {
+          "uv": [
+            5.0,
+            0.0,
+            10.0,
+            8.0
+          ],
+          "texture": "#detail"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

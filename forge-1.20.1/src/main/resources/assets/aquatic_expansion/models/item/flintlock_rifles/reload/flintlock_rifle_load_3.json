@@ -1,0 +1,18 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "aquatic_expansion:item/flintlock_rifle"
+  },
+  "base": {
+    "parent": "aquatic_expansion:item/flintlock_rifles/flintlock_rifle_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "aquatic_expansion:item/flintlock_rifles/reload/flintlock_rifle_load_3"
+      }
+    }
+  }
+}

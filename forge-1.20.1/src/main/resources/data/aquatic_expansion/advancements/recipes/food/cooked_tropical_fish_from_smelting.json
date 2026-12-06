@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tropical_fish": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:tropical_fish"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "aquatic_expansion:cooked_tropical_fish_from_smelting"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_tropical_fish",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "aquatic_expansion:cooked_tropical_fish_from_smelting"
+    ]
+  },
+  "sends_telemetry_event": false
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "aquatic_expansion:sea_platinum_ore",
+    "aquatic_expansion:deepslate_sea_platinum_ore",
+    "aquatic_expansion:sea_platinum_block"
+  ]
+}

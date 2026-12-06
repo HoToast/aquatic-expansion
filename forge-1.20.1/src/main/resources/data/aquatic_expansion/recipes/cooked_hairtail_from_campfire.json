@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_hairtail"
+  },
+  "result": "aquatic_expansion:cooked_hairtail",
+  "experience": 0.35,
+  "cookingtime": 600
+}

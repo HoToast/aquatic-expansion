@@ -1,0 +1,819 @@
+{
+  "textureWidth": 128,
+  "textureHeight": 128,
+  "variants": [
+    {
+      "id": "default",
+      "layer": "aquatic_expansion:glyde/default#main",
+      "texture": "aquatic_expansion:textures/entity/glyde/default.png",
+      "parts": [
+        {
+          "name": "glyde_root",
+          "parent": null,
+          "javaPartPoseOffset": [
+            0,
+            24,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "waterline",
+          "parent": "glyde_root",
+          "javaPartPoseOffset": [
+            0,
+            -14,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "body",
+          "parent": "glyde_root",
+          "javaPartPoseOffset": [
+            0,
+            -28,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "upper_torso",
+              "texOffs": [
+                68,
+                31
+              ],
+              "addBox": [
+                -2.5,
+                -9,
+                -1.5,
+                5,
+                5,
+                3
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "long_gel_core",
+              "texOffs": [
+                86,
+                31
+              ],
+              "addBox": [
+                -2,
+                -4,
+                -1.5,
+                4,
+                8,
+                3
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0,
+            -12,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "head_bell",
+          "parent": "head",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "skirt",
+              "texOffs": [
+                1,
+                1
+              ],
+              "addBox": [
+                -7,
+                2.4,
+                -4.5,
+                14,
+                2,
+                9
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "main_bell",
+              "texOffs": [
+                49,
+                1
+              ],
+              "addBox": [
+                -8,
+                -1.6,
+                -5.5,
+                16,
+                4,
+                11
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "shoulder_of_float",
+              "texOffs": [
+                1,
+                18
+              ],
+              "addBox": [
+                -7,
+                -3.6,
+                -4.5,
+                14,
+                2,
+                9
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "float_base",
+              "texOffs": [
+                49,
+                18
+              ],
+              "addBox": [
+                -5.5,
+                -4.6,
+                -3.5,
+                11,
+                1,
+                7
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "float_crown",
+          "parent": "head_bell",
+          "javaPartPoseOffset": [
+            0,
+            -4.6,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "sail_1",
+              "texOffs": [
+                87,
+                18
+              ],
+              "addBox": [
+                -5.5,
+                -2,
+                -2.2,
+                2,
+                2,
+                3
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "sail_2",
+              "texOffs": [
+                99,
+                18
+              ],
+              "addBox": [
+                -3.5,
+                -3,
+                -2.8,
+                2,
+                3,
+                4
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "sail_3",
+              "texOffs": [
+                113,
+                18
+              ],
+              "addBox": [
+                -1.5,
+                -4,
+                -2.4,
+                2,
+                4,
+                4
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "sail_4",
+              "texOffs": [
+                1,
+                31
+              ],
+              "addBox": [
+                0.5,
+                -6,
+                -2.9,
+                2,
+                6,
+                5
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "sail_5",
+              "texOffs": [
+                17,
+                31
+              ],
+              "addBox": [
+                2.5,
+                -5,
+                -2.5,
+                2,
+                5,
+                4
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "sail_6",
+              "texOffs": [
+                31,
+                31
+              ],
+              "addBox": [
+                4.5,
+                -3,
+                -2.1,
+                2,
+                3,
+                3
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "right_head_fronds",
+          "parent": "head",
+          "javaPartPoseOffset": [
+            -4.4,
+            3.7,
+            0.85
+          ],
+          "defaultRotationDegrees": [
+            5,
+            0,
+            13
+          ],
+          "cubes": []
+        },
+        {
+          "name": "left_head_fronds",
+          "parent": "head",
+          "javaPartPoseOffset": [
+            4.4,
+            3.7,
+            0.85
+          ],
+          "defaultRotationDegrees": [
+            5,
+            0,
+            -13
+          ],
+          "cubes": []
+        },
+        {
+          "name": "hips",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0,
+            4,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "hip_join",
+              "texOffs": [
+                102,
+                31
+              ],
+              "addBox": [
+                -2.5,
+                0,
+                -1.5,
+                5,
+                3,
+                3
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "right_arm",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -2.2,
+            -7,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            20
+          ],
+          "cubes": [
+            {
+              "name": "right_upper_gel",
+              "texOffs": [
+                26,
+                49
+              ],
+              "addBox": [
+                -1,
+                -0.4,
+                -1,
+                2,
+                8,
+                2
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "right_forearm",
+          "parent": "right_arm",
+          "javaPartPoseOffset": [
+            0,
+            7.5,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            6
+          ],
+          "cubes": [
+            {
+              "name": "right_lower_gel",
+              "texOffs": [
+                36,
+                49
+              ],
+              "addBox": [
+                -1,
+                0,
+                -1,
+                2,
+                8,
+                2
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "right_hand",
+          "parent": "right_forearm",
+          "javaPartPoseOffset": [
+            0,
+            7.8,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            -26
+          ],
+          "cubes": []
+        },
+        {
+          "name": "right_hand_bell",
+          "parent": "right_hand",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "right_dome",
+              "texOffs": [
+                46,
+                49
+              ],
+              "addBox": [
+                -2.5,
+                -0.75,
+                -2,
+                5,
+                2,
+                4
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "right_bell",
+              "texOffs": [
+                66,
+                49
+              ],
+              "addBox": [
+                -3.5,
+                1.25,
+                -2.5,
+                7,
+                2,
+                5
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "right_lip",
+              "texOffs": [
+                92,
+                49
+              ],
+              "addBox": [
+                -2.5,
+                3.25,
+                -2,
+                5,
+                1,
+                4
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "right_hand_fronds",
+          "parent": "right_hand_bell",
+          "javaPartPoseOffset": [
+            0,
+            4.2,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "throw_origin",
+          "parent": "right_hand_bell",
+          "javaPartPoseOffset": [
+            0,
+            2.5,
+            -7.4
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "right_leg",
+          "parent": "hips",
+          "javaPartPoseOffset": [
+            -1.24,
+            2.5,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            2
+          ],
+          "cubes": [
+            {
+              "name": "right_upper_leg",
+              "texOffs": [
+                112,
+                49
+              ],
+              "addBox": [
+                -1.17,
+                0,
+                -1,
+                2,
+                9,
+                2
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "right_leg_end",
+          "parent": "right_leg",
+          "javaPartPoseOffset": [
+            0,
+            9,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "right_lower_leg",
+              "texOffs": [
+                1,
+                68
+              ],
+              "addBox": [
+                -0.92,
+                0,
+                -0.86,
+                2,
+                10,
+                2
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "left_arm",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            2.2,
+            -7,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            -20
+          ],
+          "cubes": [
+            {
+              "name": "left_upper_gel",
+              "texOffs": [
+                11,
+                68
+              ],
+              "addBox": [
+                -1,
+                -0.4,
+                -1,
+                2,
+                8,
+                2
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "left_forearm",
+          "parent": "left_arm",
+          "javaPartPoseOffset": [
+            0,
+            7.5,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            -6
+          ],
+          "cubes": [
+            {
+              "name": "left_lower_gel",
+              "texOffs": [
+                21,
+                68
+              ],
+              "addBox": [
+                -1,
+                0,
+                -1,
+                2,
+                8,
+                2
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "left_hand",
+          "parent": "left_forearm",
+          "javaPartPoseOffset": [
+            0,
+            7.8,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            26
+          ],
+          "cubes": []
+        },
+        {
+          "name": "left_hand_bell",
+          "parent": "left_hand",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "left_dome",
+              "texOffs": [
+                31,
+                68
+              ],
+              "addBox": [
+                -2.5,
+                -0.75,
+                -2,
+                5,
+                2,
+                4
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "left_bell",
+              "texOffs": [
+                51,
+                68
+              ],
+              "addBox": [
+                -3.5,
+                1.25,
+                -2.5,
+                7,
+                2,
+                5
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "left_lip",
+              "texOffs": [
+                77,
+                68
+              ],
+              "addBox": [
+                -2.5,
+                3.25,
+                -2,
+                5,
+                1,
+                4
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "left_hand_fronds",
+          "parent": "left_hand_bell",
+          "javaPartPoseOffset": [
+            0,
+            4.2,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "left_leg",
+          "parent": "hips",
+          "javaPartPoseOffset": [
+            1.24,
+            2.5,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            -2
+          ],
+          "cubes": [
+            {
+              "name": "left_upper_leg",
+              "texOffs": [
+                97,
+                68
+              ],
+              "addBox": [
+                -1.17,
+                0,
+                -1,
+                2,
+                9,
+                2
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "left_leg_end",
+          "parent": "left_leg",
+          "javaPartPoseOffset": [
+            0,
+            9,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "left_lower_leg",
+              "texOffs": [
+                107,
+                68
+              ],
+              "addBox": [
+                -0.92,
+                0,
+                -0.86,
+                2,
+                12,
+                2
+              ],
+              "inflate": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "aquatic_expansion:item/blunderbuss"
+  },
+  "base": {
+    "parent": "aquatic_expansion:item/flintlocks/reload/blunderbuss_load_3_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "aquatic_expansion:item/flintlocks/reload/blunderbuss_load_3"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "aquatic_expansion:block/net_fence_post",
+    "net": "aquatic_expansion:block/net_fence"
+  },
+  "elements": [
+    {
+      "from": [0, 1, 7.5],
+      "to": [8, 15, 8.5],
+      "faces": {
+        "north": {
+          "uv": [8, 1, 0, 15],
+          "texture": "#net"
+        },
+        "south": {
+          "uv": [0, 1, 8, 15],
+          "texture": "#net"
+        },
+        "up": {
+          "uv": [0, 1, 8, 2],
+          "texture": "#net"
+        },
+        "down": {
+          "uv": [0, 14, 8, 15],
+          "texture": "#net"
+        }
+      }
+    }
+  ]
+}

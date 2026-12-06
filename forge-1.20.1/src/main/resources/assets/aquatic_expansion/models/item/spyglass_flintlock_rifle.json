@@ -1,0 +1,44 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "aquatic_expansion:item/spyglass_flintlock_rifle"
+  },
+  "base": {
+    "parent": "aquatic_expansion:item/flintlock_rifles/spyglass_flintlock_rifle_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "aquatic_expansion:item/spyglass_flintlock_rifle"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "aquatic_expansion:reload_progress": 0.0125
+      },
+      "model": "aquatic_expansion:item/flintlock_rifles/reload/spyglass_flintlock_rifle_load_1"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:reload_progress": 0.4
+      },
+      "model": "aquatic_expansion:item/flintlock_rifles/reload/spyglass_flintlock_rifle_load_2"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:reload_progress": 0.7
+      },
+      "model": "aquatic_expansion:item/flintlock_rifles/reload/spyglass_flintlock_rifle_load_3"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:loaded": 1
+      },
+      "model": "aquatic_expansion:item/flintlock_rifles/reload/spyglass_flintlock_rifle_ready"
+    }
+  ]
+}

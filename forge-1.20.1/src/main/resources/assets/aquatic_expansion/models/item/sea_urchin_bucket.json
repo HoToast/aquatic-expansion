@@ -1,0 +1,56 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aquatic_expansion:item/sea_urchin_bucket_1"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "aquatic_expansion:urchin_fill": 0.125
+      },
+      "model": "aquatic_expansion:item/sea_urchin_bucket_1"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:urchin_fill": 0.25
+      },
+      "model": "aquatic_expansion:item/sea_urchin_bucket_2"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:urchin_fill": 0.375
+      },
+      "model": "aquatic_expansion:item/sea_urchin_bucket_3"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:urchin_fill": 0.5
+      },
+      "model": "aquatic_expansion:item/sea_urchin_bucket_4"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:urchin_fill": 0.625
+      },
+      "model": "aquatic_expansion:item/sea_urchin_bucket_5"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:urchin_fill": 0.75
+      },
+      "model": "aquatic_expansion:item/sea_urchin_bucket_6"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:urchin_fill": 0.875
+      },
+      "model": "aquatic_expansion:item/sea_urchin_bucket_7"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:urchin_fill": 1
+      },
+      "model": "aquatic_expansion:item/sea_urchin_bucket_8"
+    }
+  ]
+}

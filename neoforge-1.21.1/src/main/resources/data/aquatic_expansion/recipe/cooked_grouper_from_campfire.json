@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_grouper"
+  },
+  "result": {
+    "id": "aquatic_expansion:cooked_grouper"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "aquatic_expansion:swimming_crab",
+    "minecraft:tropical_fish",
+    "minecraft:cod",
+    "minecraft:glow_squid",
+    "aquatic_expansion:mackerel",
+    "aquatic_expansion:flashlight_fish",
+    {
+      "id": "aquatic_expansion:cuttlefish",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "aquatic_expansion:sea_platinum_ingot"
+    }
+  ],
+  "result": {
+    "id": "aquatic_expansion:sea_platinum_nugget",
+    "count": 9
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_grouper_fillet"
+  },
+  "result": "aquatic_expansion:cooked_grouper_fillet",
+  "experience": 0.35,
+  "cookingtime": 200
+}

@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "detail": "aquatic_expansion:block/deep_sea_fan_cluster_orange",
+    "particle": "#detail"
+  },
+  "elements": [
+    {
+      "name": "primary_fan",
+      "from": [
+        -2.0,
+        0,
+        8
+      ],
+      "to": [
+        18.0,
+        16,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.0,
+            0.0,
+            0.0,
+            8.0
+          ],
+          "texture": "#detail"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            8.0
+          ],
+          "texture": "#detail"
+        }
+      }
+    },
+    {
+      "name": "secondary_spray",
+      "from": [
+        7.0,
+        0,
+        3.0
+      ],
+      "to": [
+        7.0,
+        11,
+        13.0
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            10.0,
+            2.5,
+            15.0,
+            8.0
+          ],
+          "texture": "#detail"
+        },
+        "east": {
+          "uv": [
+            15.0,
+            2.5,
+            10.0,
+            8.0
+          ],
+          "texture": "#detail"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

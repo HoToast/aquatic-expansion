@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_skipjack_tuna"
+  },
+  "result": "aquatic_expansion:cooked_skipjack_tuna",
+  "experience": 0.35,
+  "cookingtime": 600
+}

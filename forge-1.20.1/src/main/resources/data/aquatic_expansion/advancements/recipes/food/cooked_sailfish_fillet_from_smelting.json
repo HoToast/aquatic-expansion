@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tropical_fish": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "aquatic_expansion:sailfish_fillet"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "aquatic_expansion:cooked_sailfish_fillet_from_smelting"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_tropical_fish",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "aquatic_expansion:cooked_sailfish_fillet_from_smelting"
+    ]
+  },
+  "sends_telemetry_event": false
+}

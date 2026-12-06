@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "minecraft:deep_frozen_ocean",
+  "spawners": {
+    "type": "aquatic_expansion:skipjack_tuna",
+    "weight": 4,
+    "minCount": 4,
+    "maxCount": 6
+  }
+}

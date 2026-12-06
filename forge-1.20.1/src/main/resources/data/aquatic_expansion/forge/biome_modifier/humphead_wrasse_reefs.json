@@ -1,0 +1,14 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "minecraft:warm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean"
+  ],
+  "spawners": {
+    "type": "aquatic_expansion:humphead_wrasse",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

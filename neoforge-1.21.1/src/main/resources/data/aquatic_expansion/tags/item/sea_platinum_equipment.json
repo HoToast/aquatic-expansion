@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "aquatic_expansion:sea_platinum_helmet",
+      "required": false
+    },
+    {
+      "id": "aquatic_expansion:sea_platinum_chestplate",
+      "required": false
+    },
+    {
+      "id": "aquatic_expansion:sea_platinum_leggings",
+      "required": false
+    },
+    {
+      "id": "aquatic_expansion:sea_platinum_boots",
+      "required": false
+    },
+    {
+      "id": "aquatic_expansion:sea_platinum_sword",
+      "required": false
+    },
+    {
+      "id": "aquatic_expansion:sea_platinum_pickaxe",
+      "required": false
+    },
+    {
+      "id": "aquatic_expansion:sea_platinum_axe",
+      "required": false
+    },
+    {
+      "id": "aquatic_expansion:sea_platinum_shovel",
+      "required": false
+    },
+    {
+      "id": "aquatic_expansion:sea_platinum_hoe",
+      "required": false
+    }
+  ]
+}

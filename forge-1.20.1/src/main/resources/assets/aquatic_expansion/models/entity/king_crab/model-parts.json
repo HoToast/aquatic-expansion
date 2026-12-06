@@ -1,0 +1,2289 @@
+{
+  "entity": "aquatic_expansion:king_crab",
+  "textureWidth": 64,
+  "textureHeight": 64,
+  "rasterTextureSize": [
+    2048,
+    2048
+  ],
+  "dimensionsOrder": [
+    "lengthZ",
+    "widthX",
+    "heightY"
+  ],
+  "variants": [
+    {
+      "id": "default",
+      "layer": "aquatic_expansion:king_crab/default#main",
+      "texture": "aquatic_expansion:textures/entity/king_crab/default.png",
+      "bounds": {
+        "minimum": [
+          -11.8837516,
+          -0.0,
+          -7.0851042
+        ],
+        "maximum": [
+          11.8837516,
+          6.5735625,
+          7.0851042
+        ],
+        "size": [
+          14.1702084,
+          23.7675032,
+          6.5735625
+        ]
+      },
+      "parts": [
+        {
+          "name": "king_crab_root",
+          "parent": null,
+          "javaPartPoseOffset": [
+            0.0,
+            24.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "body",
+          "parent": "king_crab_root",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0067456,
+            2.2528958
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "carapace",
+              "texOffs": [
+                0,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -3.504,
+                -5.168,
+                -1.6,
+                7.008,
+                2.4352,
+                2.56
+              ]
+            },
+            {
+              "name": "abdominal_plate",
+              "texOffs": [
+                13,
+                16
+              ],
+              "inflate": 0,
+              "addBox": [
+                -1.92,
+                -2.896,
+                -2.72,
+                3.84,
+                0.44,
+                3.36
+              ]
+            },
+            {
+              "name": "front_shoulders",
+              "texOffs": [
+                24,
+                23
+              ],
+              "inflate": 0,
+              "addBox": [
+                -2.992,
+                -5.248,
+                -2.72,
+                5.984,
+                2.2144,
+                1.12
+              ]
+            },
+            {
+              "name": "rear_shoulders",
+              "texOffs": [
+                40,
+                23
+              ],
+              "inflate": 0,
+              "addBox": [
+                -2.928,
+                -5.248,
+                0.96,
+                5.856,
+                2.4736,
+                0.96
+              ]
+            },
+            {
+              "name": "crown",
+              "texOffs": [
+                0,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -2.48,
+                -5.792,
+                -1.6,
+                4.96,
+                0.696,
+                2.24
+              ]
+            },
+            {
+              "name": "rear_shell",
+              "texOffs": [
+                16,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -2.144,
+                -4.824,
+                1.92,
+                4.288,
+                1.864,
+                0.96
+              ]
+            },
+            {
+              "name": "front_shell",
+              "texOffs": [
+                28,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -2.128,
+                -4.736,
+                -3.68,
+                4.256,
+                1.424,
+                0.96
+              ]
+            },
+            {
+              "name": "crown_rear",
+              "texOffs": [
+                40,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -2.192,
+                -5.568,
+                0.64,
+                4.384,
+                0.496,
+                0.96
+              ]
+            },
+            {
+              "name": "crown_front",
+              "texOffs": [
+                52,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -1.792,
+                -5.56,
+                -2.56,
+                3.584,
+                0.52,
+                0.96
+              ]
+            },
+            {
+              "name": "rostrum",
+              "texOffs": [
+                42,
+                35
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.704,
+                -4.552,
+                -4.272,
+                1.408,
+                0.432,
+                0.976
+              ]
+            },
+            {
+              "name": "mouthparts",
+              "texOffs": [
+                14,
+                6
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.64,
+                -3.72,
+                -3.848,
+                1.28,
+                0.416,
+                0.44
+              ]
+            },
+            {
+              "name": "eye_stalk_left",
+              "texOffs": [
+                24,
+                21
+              ],
+              "inflate": 0,
+              "addBox": [
+                -1.312,
+                -4.76,
+                -3.984,
+                0.352,
+                0.408,
+                0.56
+              ]
+            },
+            {
+              "name": "eye_stalk_right",
+              "texOffs": [
+                61,
+                31
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.96,
+                -4.76,
+                -3.984,
+                0.352,
+                0.408,
+                0.56
+              ]
+            },
+            {
+              "name": "eye_left",
+              "texOffs": [
+                61,
+                33
+              ],
+              "inflate": 0,
+              "addBox": [
+                -1.36,
+                -4.928,
+                -4.224,
+                0.328,
+                0.432,
+                0.32
+              ]
+            },
+            {
+              "name": "eye_right",
+              "texOffs": [
+                46,
+                38
+              ],
+              "inflate": 0,
+              "addBox": [
+                1.032,
+                -4.928,
+                -4.224,
+                0.328,
+                0.432,
+                0.32
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_left_1",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -2.64,
+            -3.448,
+            -2.4
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "leg_left_1_shin",
+          "parent": "leg_left_1",
+          "javaPartPoseOffset": [
+            -3.7296965,
+            -1.3226195,
+            -1.2828256
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "leg_left_1_knuckle",
+              "texOffs": [
+                58,
+                35
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.448,
+                -0.37,
+                -0.45,
+                0.896,
+                0.72,
+                0.9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_left_1_shin_column_mount",
+          "parent": "leg_left_1_shin",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            77.444809,
+            9.8162849,
+            37.4354382
+          ],
+          "cubes": [
+            {
+              "name": "leg_left_1_shin_column",
+              "texOffs": [
+                28,
+                8
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.326,
+                -0.326,
+                -5.31744,
+                0.652,
+                0.652,
+                5.34944
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_left_1_shin_foot_mount",
+          "parent": "leg_left_1_shin",
+          "javaPartPoseOffset": [
+            -3.311484,
+            4.001495,
+            -1.1389817
+          ],
+          "defaultRotationDegrees": [
+            77.444809,
+            9.8162849,
+            37.4354382
+          ],
+          "cubes": [
+            {
+              "name": "leg_left_1_shin_foot",
+              "texOffs": [
+                38,
+                38
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.182,
+                -0.182,
+                -0.79456,
+                0.364,
+                0.364,
+                0.82656
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_left_1_column_mount",
+          "parent": "leg_left_1",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            -66.751992,
+            38.624171,
+            -55.4635086
+          ],
+          "cubes": [
+            {
+              "name": "leg_left_1_column",
+              "texOffs": [
+                0,
+                21
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.424,
+                -0.424,
+                -4.16,
+                0.848,
+                0.848,
+                4.192
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_left_2",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -3.184,
+            -3.496,
+            -0.32
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "leg_left_2_shin",
+          "parent": "leg_left_2",
+          "javaPartPoseOffset": [
+            -4.2653452,
+            -1.8209437,
+            -0.1435069
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "leg_left_2_knuckle",
+              "texOffs": [
+                15,
+                36
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.448,
+                -0.37,
+                -0.45,
+                0.896,
+                0.72,
+                0.9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_left_2_shin_column_mount",
+          "parent": "leg_left_2_shin",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            88.7647938,
+            1.0303101,
+            39.8262735
+          ],
+          "cubes": [
+            {
+              "name": "leg_left_2_shin_column",
+              "texOffs": [
+                21,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.326,
+                -0.326,
+                -5.83248,
+                0.652,
+                0.652,
+                5.86448
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_left_2_shin_foot_mount",
+          "parent": "leg_left_2_shin",
+          "javaPartPoseOffset": [
+            -3.7363497,
+            4.476797,
+            -0.125709
+          ],
+          "defaultRotationDegrees": [
+            88.7647938,
+            1.0303101,
+            39.8262735
+          ],
+          "cubes": [
+            {
+              "name": "leg_left_2_shin_foot",
+              "texOffs": [
+                60,
+                25
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.182,
+                -0.182,
+                -0.87152,
+                0.364,
+                0.364,
+                0.90352
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_left_2_column_mount",
+          "parent": "leg_left_2",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            -88.223019,
+            4.1416081,
+            -66.7532159
+          ],
+          "cubes": [
+            {
+              "name": "leg_left_2_column",
+              "texOffs": [
+                51,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.424,
+                -0.424,
+                -4.64,
+                0.848,
+                0.848,
+                4.672
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_left_3",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -2.4,
+            -3.336,
+            1.76
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "leg_left_3_shin",
+          "parent": "leg_left_3",
+          "javaPartPoseOffset": [
+            -3.6641533,
+            -1.5020555,
+            1.3750177
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "leg_left_3_knuckle",
+              "texOffs": [
+                5,
+                36
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.448,
+                -0.37,
+                -0.45,
+                0.896,
+                0.72,
+                0.9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_left_3_shin_column_mount",
+          "parent": "leg_left_3_shin",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            103.9244042,
+            -11.0296455,
+            37.6561482
+          ],
+          "cubes": [
+            {
+              "name": "leg_left_3_shin_column",
+              "texOffs": [
+                0,
+                6
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.326,
+                -0.326,
+                -5.48448,
+                0.652,
+                0.652,
+                5.51648
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_left_3_shin_foot_mount",
+          "parent": "leg_left_3_shin",
+          "javaPartPoseOffset": [
+            -3.4520266,
+            4.0601643,
+            1.2954146
+          ],
+          "defaultRotationDegrees": [
+            103.9244042,
+            -11.0296455,
+            37.6561482
+          ],
+          "cubes": [
+            {
+              "name": "leg_left_3_shin_foot",
+              "texOffs": [
+                30,
+                36
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.182,
+                -0.182,
+                -0.81952,
+                0.364,
+                0.364,
+                0.85152
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_left_3_column_mount",
+          "parent": "leg_left_3",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            -113.9743609,
+            -36.1714504,
+            -53.0035689
+          ],
+          "cubes": [
+            {
+              "name": "leg_left_3_column",
+              "texOffs": [
+                29,
+                16
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.424,
+                -0.424,
+                -4.192,
+                0.848,
+                0.848,
+                4.224
+              ]
+            }
+          ]
+        },
+        {
+          "name": "claw_left",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -1.792,
+            -3.264,
+            -2.832
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "claw_left_palm",
+              "texOffs": [
+                56,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -2.328,
+                -0.2016,
+                -4.312,
+                1.552,
+                1.1712,
+                1.704
+              ]
+            },
+            {
+              "name": "claw_left_arm_1",
+              "texOffs": [
+                56,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -1.172,
+                -0.436,
+                -1.044,
+                1.608,
+                0.92,
+                1.48
+              ]
+            },
+            {
+              "name": "claw_left_arm_2",
+              "texOffs": [
+                40,
+                31
+              ],
+              "inflate": 0,
+              "addBox": [
+                -1.8776,
+                -0.3576,
+                -1.6216,
+                1.5472,
+                0.8592,
+                1.4192
+              ]
+            },
+            {
+              "name": "claw_left_wrist_1",
+              "texOffs": [
+                0,
+                32
+              ],
+              "inflate": 0,
+              "addBox": [
+                -1.9336,
+                -0.2496,
+                -2.2496,
+                0.8552,
+                0.9152,
+                1.4752
+              ]
+            },
+            {
+              "name": "claw_left_wrist_2",
+              "texOffs": [
+                12,
+                32
+              ],
+              "inflate": 0,
+              "addBox": [
+                -1.9664,
+                -0.0864,
+                -2.9024,
+                0.7848,
+                0.8448,
+                1.4048
+              ]
+            },
+            {
+              "name": "claw_left_fixed_1",
+              "texOffs": [
+                30,
+                32
+              ],
+              "inflate": 0,
+              "addBox": [
+                -2.31,
+                0.0076,
+                -5.1644,
+                0.7448,
+                0.6448,
+                1.4328
+              ]
+            },
+            {
+              "name": "claw_left_fixed_2",
+              "texOffs": [
+                48,
+                35
+              ],
+              "inflate": 0,
+              "addBox": [
+                -2.066,
+                0.0316,
+                -5.9284,
+                0.5768,
+                0.4768,
+                1.2648
+              ]
+            }
+          ]
+        },
+        {
+          "name": "claw_left_finger",
+          "parent": "claw_left",
+          "javaPartPoseOffset": [
+            -1.152,
+            0.288,
+            -3.688
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "claw_left_finger_1",
+              "texOffs": [
+                55,
+                25
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.3044,
+                -0.2732,
+                -1.2252,
+                0.6192,
+                0.5144,
+                1.3704
+              ]
+            },
+            {
+              "name": "claw_left_finger_2",
+              "texOffs": [
+                25,
+                36
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.354,
+                -0.218,
+                -2.026,
+                0.4768,
+                0.372,
+                1.228
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_right_1",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            2.64,
+            -3.448,
+            -2.4
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "leg_right_1_shin",
+          "parent": "leg_right_1",
+          "javaPartPoseOffset": [
+            3.7296965,
+            -1.3226195,
+            -1.2828256
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "leg_right_1_knuckle",
+              "texOffs": [
+                0,
+                36
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.448,
+                -0.37,
+                -0.45,
+                0.896,
+                0.72,
+                0.9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_right_1_shin_column_mount",
+          "parent": "leg_right_1_shin",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            77.444809,
+            -9.8162849,
+            -37.4354382
+          ],
+          "cubes": [
+            {
+              "name": "leg_right_1_shin_column",
+              "texOffs": [
+                42,
+                8
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.326,
+                -0.326,
+                -5.31744,
+                0.652,
+                0.652,
+                5.34944
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_right_1_shin_foot_mount",
+          "parent": "leg_right_1_shin",
+          "javaPartPoseOffset": [
+            3.311484,
+            4.001495,
+            -1.1389817
+          ],
+          "defaultRotationDegrees": [
+            77.444809,
+            -9.8162849,
+            -37.4354382
+          ],
+          "cubes": [
+            {
+              "name": "leg_right_1_shin_foot",
+              "texOffs": [
+                42,
+                38
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.182,
+                -0.182,
+                -0.79456,
+                0.364,
+                0.364,
+                0.82656
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_right_1_column_mount",
+          "parent": "leg_right_1",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            -66.751992,
+            -38.624171,
+            55.4635086
+          ],
+          "cubes": [
+            {
+              "name": "leg_right_1_column",
+              "texOffs": [
+                12,
+                21
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.424,
+                -0.424,
+                -4.16,
+                0.848,
+                0.848,
+                4.192
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_right_2",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            3.184,
+            -3.496,
+            -0.32
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "leg_right_2_shin",
+          "parent": "leg_right_2",
+          "javaPartPoseOffset": [
+            4.2653452,
+            -1.8209437,
+            -0.1435069
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "leg_right_2_knuckle",
+              "texOffs": [
+                20,
+                36
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.448,
+                -0.37,
+                -0.45,
+                0.896,
+                0.72,
+                0.9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_right_2_shin_column_mount",
+          "parent": "leg_right_2_shin",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            88.7647938,
+            -1.0303101,
+            -39.8262735
+          ],
+          "cubes": [
+            {
+              "name": "leg_right_2_shin_column",
+              "texOffs": [
+                36,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.326,
+                -0.326,
+                -5.83248,
+                0.652,
+                0.652,
+                5.86448
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_right_2_shin_foot_mount",
+          "parent": "leg_right_2_shin",
+          "javaPartPoseOffset": [
+            3.7363497,
+            4.476797,
+            -0.125709
+          ],
+          "defaultRotationDegrees": [
+            88.7647938,
+            -1.0303101,
+            -39.8262735
+          ],
+          "cubes": [
+            {
+              "name": "leg_right_2_shin_foot",
+              "texOffs": [
+                36,
+                32
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.182,
+                -0.182,
+                -0.87152,
+                0.364,
+                0.364,
+                0.90352
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_right_2_column_mount",
+          "parent": "leg_right_2",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            -88.223019,
+            -4.1416081,
+            66.7532159
+          ],
+          "cubes": [
+            {
+              "name": "leg_right_2_column",
+              "texOffs": [
+                0,
+                14
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.424,
+                -0.424,
+                -4.64,
+                0.848,
+                0.848,
+                4.672
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_right_3",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            2.4,
+            -3.336,
+            1.76
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "leg_right_3_shin",
+          "parent": "leg_right_3",
+          "javaPartPoseOffset": [
+            3.6641533,
+            -1.5020555,
+            1.3750177
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "leg_right_3_knuckle",
+              "texOffs": [
+                10,
+                36
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.448,
+                -0.37,
+                -0.45,
+                0.896,
+                0.72,
+                0.9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_right_3_shin_column_mount",
+          "parent": "leg_right_3_shin",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            103.9244042,
+            11.0296455,
+            -37.6561482
+          ],
+          "cubes": [
+            {
+              "name": "leg_right_3_shin_column",
+              "texOffs": [
+                14,
+                8
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.326,
+                -0.326,
+                -5.48448,
+                0.652,
+                0.652,
+                5.51648
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_right_3_shin_foot_mount",
+          "parent": "leg_right_3_shin",
+          "javaPartPoseOffset": [
+            3.4520266,
+            4.0601643,
+            1.2954146
+          ],
+          "defaultRotationDegrees": [
+            103.9244042,
+            11.0296455,
+            -37.6561482
+          ],
+          "cubes": [
+            {
+              "name": "leg_right_3_shin_foot",
+              "texOffs": [
+                34,
+                38
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.182,
+                -0.182,
+                -0.81952,
+                0.364,
+                0.364,
+                0.85152
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_right_3_column_mount",
+          "parent": "leg_right_3",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            -113.9743609,
+            36.1714504,
+            53.0035689
+          ],
+          "cubes": [
+            {
+              "name": "leg_right_3_column",
+              "texOffs": [
+                41,
+                16
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.424,
+                -0.424,
+                -4.192,
+                0.848,
+                0.848,
+                4.224
+              ]
+            }
+          ]
+        },
+        {
+          "name": "claw_right",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            1.792,
+            -3.264,
+            -2.832
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "claw_right_palm",
+              "texOffs": [
+                53,
+                16
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.752,
+                -0.3712,
+                -4.864,
+                1.952,
+                1.5104,
+                2.256
+              ]
+            },
+            {
+              "name": "claw_right_arm_1",
+              "texOffs": [
+                55,
+                21
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.436,
+                -0.436,
+                -1.044,
+                1.608,
+                0.92,
+                1.48
+              ]
+            },
+            {
+              "name": "claw_right_arm_2",
+              "texOffs": [
+                47,
+                31
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.3304,
+                -0.3576,
+                -1.6216,
+                1.5472,
+                0.8592,
+                1.4192
+              ]
+            },
+            {
+              "name": "claw_right_fixed_1",
+              "texOffs": [
+                54,
+                31
+              ],
+              "inflate": 0,
+              "addBox": [
+                1.7244,
+                -0.0692,
+                -5.7932,
+                0.9584,
+                0.7984,
+                1.5864
+              ]
+            },
+            {
+              "name": "claw_right_wrist_1",
+              "texOffs": [
+                6,
+                32
+              ],
+              "inflate": 0,
+              "addBox": [
+                1.0784,
+                -0.2496,
+                -2.2496,
+                0.8552,
+                0.9152,
+                1.4752
+              ]
+            },
+            {
+              "name": "claw_right_wrist_2",
+              "texOffs": [
+                18,
+                32
+              ],
+              "inflate": 0,
+              "addBox": [
+                1.1816,
+                -0.0864,
+                -2.9024,
+                0.7848,
+                0.8448,
+                1.4048
+              ]
+            },
+            {
+              "name": "claw_right_fixed_2",
+              "texOffs": [
+                36,
+                35
+              ],
+              "inflate": 0,
+              "addBox": [
+                1.6396,
+                0.006,
+                -6.506,
+                0.688,
+                0.528,
+                1.316
+              ]
+            }
+          ]
+        },
+        {
+          "name": "claw_right_finger",
+          "parent": "claw_right",
+          "javaPartPoseOffset": [
+            1.328,
+            0.288,
+            -4.24
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "claw_right_finger_1",
+              "texOffs": [
+                24,
+                32
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.4948,
+                -0.3332,
+                -1.2852,
+                0.7992,
+                0.6344,
+                1.4904
+              ]
+            },
+            {
+              "name": "claw_right_finger_2",
+              "texOffs": [
+                53,
+                35
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.2028,
+                -0.238,
+                -2.046,
+                0.5768,
+                0.412,
+                1.268
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_left_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -1.728,
+            -5.264,
+            1.6
+          ],
+          "defaultRotationDegrees": [
+            -27.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_left_1",
+              "texOffs": [
+                61,
+                38
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.40256,
+                -0.1968,
+                0.0,
+                0.43776,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_left_1_tip",
+              "texOffs": [
+                30,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.592,
+                -0.0976,
+                0.0,
+                0.21312,
+                0.1952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_left_2_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -2.096,
+            -5.504,
+            0.512
+          ],
+          "defaultRotationDegrees": [
+            -20.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_left_2",
+              "texOffs": [
+                53,
+                21
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.53312,
+                -0.1968,
+                0.0,
+                0.56832,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_left_2_tip",
+              "texOffs": [
+                14,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.784,
+                -0.0976,
+                0.0,
+                0.28224,
+                0.1952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_left_3_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -1.456,
+            -5.744,
+            -0.64
+          ],
+          "defaultRotationDegrees": [
+            -10.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_left_3",
+              "texOffs": [
+                19,
+                6
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.56576,
+                -0.1968,
+                0.0,
+                0.60096,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_left_3_tip",
+              "texOffs": [
+                10,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.832,
+                -0.0976,
+                0.0,
+                0.29952,
+                0.1952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_left_4_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.88,
+            -5.728,
+            -1.512
+          ],
+          "defaultRotationDegrees": [
+            -3.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_left_4",
+              "texOffs": [
+                53,
+                38
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.450432,
+                -0.1968,
+                0.0,
+                0.485632,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_left_4_tip",
+              "texOffs": [
+                22,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.6624,
+                -0.0976,
+                0.0,
+                0.238464,
+                0.1952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_left_5_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -1.872,
+            -5.296,
+            -2.368
+          ],
+          "defaultRotationDegrees": [
+            14.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_left_5",
+              "texOffs": [
+                49,
+                38
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.517888,
+                -0.1968,
+                0.0,
+                0.553088,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_left_5_tip",
+              "texOffs": [
+                18,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.7616,
+                -0.0976,
+                0.0,
+                0.274176,
+                0.1952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_left_6_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -3.008,
+            -4.928,
+            0.72
+          ],
+          "defaultRotationDegrees": [
+            -18.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_left_6",
+              "texOffs": [
+                2,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.37536,
+                -0.1968,
+                0.0,
+                0.41056,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_left_6_tip",
+              "texOffs": [
+                46,
+                40
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.552,
+                -0.0976,
+                0.0,
+                0.19872,
+                0.1952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_left_7_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -3.152,
+            -5.072,
+            -1.136
+          ],
+          "defaultRotationDegrees": [
+            -19.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_left_7",
+              "texOffs": [
+                57,
+                38
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.42976,
+                -0.1968,
+                0.0,
+                0.46496,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_left_7_tip",
+              "texOffs": [
+                26,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.632,
+                -0.0976,
+                0.0,
+                0.22752,
+                0.1952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_left_8_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.6896,
+            -4.416,
+            -3.608
+          ],
+          "defaultRotationDegrees": [
+            42.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_left_8",
+              "texOffs": [
+                6,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.345984,
+                -0.1968,
+                0.0,
+                0.381184,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_left_8_tip",
+              "texOffs": [
+                50,
+                40
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.5088,
+                -0.0976,
+                0.0,
+                0.183168,
+                0.1952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_right_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            1.728,
+            -5.264,
+            1.6
+          ],
+          "defaultRotationDegrees": [
+            -27.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_right_1",
+              "texOffs": [
+                0,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.40256,
+                -0.1968,
+                0.0,
+                0.43776,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_right_1_tip",
+              "texOffs": [
+                32,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.592,
+                -0.0976,
+                0.0,
+                0.21312,
+                0.1952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_right_2_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            2.096,
+            -5.504,
+            0.512
+          ],
+          "defaultRotationDegrees": [
+            -20.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_right_2",
+              "texOffs": [
+                34,
+                36
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.53312,
+                -0.1968,
+                0.0,
+                0.56832,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_right_2_tip",
+              "texOffs": [
+                16,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.784,
+                -0.0976,
+                0.0,
+                0.28224,
+                0.1952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_right_3_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            1.456,
+            -5.744,
+            -0.64
+          ],
+          "defaultRotationDegrees": [
+            -10.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_right_3",
+              "texOffs": [
+                27,
+                21
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.56576,
+                -0.1968,
+                0.0,
+                0.60096,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_right_3_tip",
+              "texOffs": [
+                12,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.832,
+                -0.0976,
+                0.0,
+                0.29952,
+                0.1952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_right_4_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.88,
+            -5.728,
+            -1.512
+          ],
+          "defaultRotationDegrees": [
+            -3.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_right_4",
+              "texOffs": [
+                55,
+                38
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.450432,
+                -0.1968,
+                0.0,
+                0.485632,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_right_4_tip",
+              "texOffs": [
+                24,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.6624,
+                -0.0976,
+                0.0,
+                0.238464,
+                0.1952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_right_5_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            1.872,
+            -5.296,
+            -2.368
+          ],
+          "defaultRotationDegrees": [
+            14.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_right_5",
+              "texOffs": [
+                51,
+                38
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.517888,
+                -0.1968,
+                0.0,
+                0.553088,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_right_5_tip",
+              "texOffs": [
+                20,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.7616,
+                -0.0976,
+                0.0,
+                0.274176,
+                0.1952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_right_6_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            3.008,
+            -4.928,
+            0.72
+          ],
+          "defaultRotationDegrees": [
+            -18.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_right_6",
+              "texOffs": [
+                4,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.37536,
+                -0.1968,
+                0.0,
+                0.41056,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_right_6_tip",
+              "texOffs": [
+                48,
+                40
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.552,
+                -0.0976,
+                0.0,
+                0.19872,
+                0.1952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_right_7_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            3.152,
+            -5.072,
+            -1.136
+          ],
+          "defaultRotationDegrees": [
+            -19.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_right_7",
+              "texOffs": [
+                59,
+                38
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.42976,
+                -0.1968,
+                0.0,
+                0.46496,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_right_7_tip",
+              "texOffs": [
+                28,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.632,
+                -0.0976,
+                0.0,
+                0.22752,
+                0.1952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "carapace_spike_right_8_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.6896,
+            -4.416,
+            -3.608
+          ],
+          "defaultRotationDegrees": [
+            42.0,
+            -0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "name": "carapace_spike_right_8",
+              "texOffs": [
+                8,
+                39
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.345984,
+                -0.1968,
+                0.0,
+                0.381184,
+                0.3936
+              ]
+            },
+            {
+              "name": "carapace_spike_right_8_tip",
+              "texOffs": [
+                52,
+                40
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.5088,
+                -0.0976,
+                0.0,
+                0.183168,
+                0.1952
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

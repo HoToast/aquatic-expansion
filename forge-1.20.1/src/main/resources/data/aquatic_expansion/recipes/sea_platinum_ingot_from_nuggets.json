@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "aquatic_expansion:sea_platinum_nugget"
+    }
+  },
+  "result": {
+    "item": "aquatic_expansion:sea_platinum_ingot"
+  }
+}

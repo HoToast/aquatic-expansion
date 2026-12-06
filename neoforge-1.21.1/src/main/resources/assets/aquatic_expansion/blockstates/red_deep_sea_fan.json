@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "aquatic_expansion:block/deep_sea_fan_cluster_lower"
+    },
+    "half=upper": {
+      "model": "aquatic_expansion:block/deep_sea_fan_cluster_upper"
+    }
+  }
+}

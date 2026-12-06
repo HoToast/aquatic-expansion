@@ -1,0 +1,1799 @@
+{
+  "entity": "aquatic_expansion:cuttlefish",
+  "textureWidth": 64,
+  "textureHeight": 32,
+  "dimensionsOrder": [
+    "lengthZ",
+    "widthX",
+    "heightY"
+  ],
+  "rasterTextureSize": [
+    2048,
+    1024
+  ],
+  "variants": [
+    {
+      "id": "default",
+      "layer": "aquatic_expansion:cuttlefish/default#main",
+      "texture": "aquatic_expansion:textures/entity/cuttlefish/default.png",
+      "bounds": {
+        "minimum": [
+          -2.1456,
+          -0.0,
+          -4.70304
+        ],
+        "maximum": [
+          2.1456,
+          1.83456,
+          4.70304
+        ],
+        "size": [
+          9.40608,
+          4.2912,
+          1.83456
+        ]
+      },
+      "parts": [
+        {
+          "name": "cuttlefish_root",
+          "parent": null,
+          "javaPartPoseOffset": [
+            0.0,
+            24.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "body",
+          "parent": "cuttlefish_root",
+          "javaPartPoseOffset": [
+            0.0,
+            -0.7488,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "body_segment_4",
+              "texOffs": [
+                0,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -1.50048,
+                -0.84816,
+                0.95904,
+                3.00096,
+                1.59696,
+                1.152
+              ]
+            },
+            {
+              "name": "body_segment_5",
+              "texOffs": [
+                10,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -1.39968,
+                -0.74304,
+                0.09504,
+                2.79936,
+                1.40256,
+                0.864
+              ]
+            },
+            {
+              "name": "body_segment_3",
+              "texOffs": [
+                19,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -1.3536,
+                -0.73872,
+                2.11104,
+                2.7072,
+                1.3968,
+                0.8856
+              ]
+            },
+            {
+              "name": "mantle_crown_front",
+              "texOffs": [
+                28,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -1.10016,
+                -1.08576,
+                0.77184,
+                2.20032,
+                0.29664,
+                1.3392
+              ]
+            },
+            {
+              "name": "body_segment_2",
+              "texOffs": [
+                44,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -1.0944,
+                -0.60336,
+                2.99664,
+                2.1888,
+                1.14048,
+                0.756
+              ]
+            },
+            {
+              "name": "body_segment_6",
+              "texOffs": [
+                57,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -1.21248,
+                -0.60336,
+                -0.33696,
+                2.42496,
+                1.12752,
+                0.432
+              ]
+            },
+            {
+              "name": "mantle_crown_mid",
+              "texOffs": [
+                50,
+                3
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.9864,
+                -0.94464,
+                2.11104,
+                1.9728,
+                0.2448,
+                0.8496
+              ]
+            },
+            {
+              "name": "mantle_crown_shoulder",
+              "texOffs": [
+                57,
+                3
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.936,
+                -0.9288,
+                -0.06336,
+                1.872,
+                0.2232,
+                0.8352
+              ]
+            },
+            {
+              "name": "body_segment_1",
+              "texOffs": [
+                0,
+                4
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.81648,
+                -0.41472,
+                3.75264,
+                1.63296,
+                0.7848,
+                0.5184
+              ]
+            },
+            {
+              "name": "mantle_crown_rear",
+              "texOffs": [
+                16,
+                4
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.72,
+                -0.79344,
+                2.96064,
+                1.44,
+                0.28368,
+                0.7344
+              ]
+            },
+            {
+              "name": "body_segment_0",
+              "texOffs": [
+                36,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.4968,
+                -0.22464,
+                4.27104,
+                0.9936,
+                0.40608,
+                0.432
+              ]
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            -0.09216
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "neck_collar",
+              "texOffs": [
+                37,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.99072,
+                -0.67536,
+                -0.6192,
+                1.98144,
+                1.24992,
+                0.8208
+              ]
+            },
+            {
+              "name": "head_core",
+              "texOffs": [
+                51,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.81648,
+                -0.6192,
+                -1.2816,
+                1.63296,
+                1.16928,
+                0.8064
+              ]
+            },
+            {
+              "name": "oral_crown",
+              "texOffs": [
+                55,
+                6
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.66816,
+                -0.4536,
+                -1.4328,
+                1.33632,
+                0.8784,
+                0.3528
+              ]
+            },
+            {
+              "name": "eye_left",
+              "texOffs": [
+                20,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.90432,
+                -0.57024,
+                -1.18368,
+                0.13392,
+                0.61056,
+                0.7488
+              ]
+            },
+            {
+              "name": "eye_right",
+              "texOffs": [
+                23,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.7704,
+                -0.57024,
+                -1.18368,
+                0.13392,
+                0.61056,
+                0.7488
+              ]
+            },
+            {
+              "name": "oral_opening",
+              "texOffs": [
+                29,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.27648,
+                -0.2088,
+                -1.55232,
+                0.55296,
+                0.41472,
+                0.18432
+              ]
+            },
+            {
+              "name": "beak",
+              "texOffs": [
+                53,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.11952,
+                -0.11952,
+                -1.63728,
+                0.23904,
+                0.23184,
+                0.08928
+              ]
+            }
+          ]
+        },
+        {
+          "name": "siphon",
+          "parent": "head",
+          "javaPartPoseOffset": [
+            0.0,
+            0.52416,
+            -0.1584
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "siphon_base",
+              "texOffs": [
+                42,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.2376,
+                -0.12816,
+                -0.432,
+                0.4752,
+                0.324,
+                0.5472
+              ]
+            },
+            {
+              "name": "siphon_nozzle",
+              "texOffs": [
+                32,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.17424,
+                -0.07488,
+                -0.7776,
+                0.34848,
+                0.29376,
+                0.3456
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_left_1",
+          "parent": "head",
+          "javaPartPoseOffset": [
+            -0.3024,
+            -0.3096,
+            -1.2528
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_left_1",
+              "texOffs": [
+                6,
+                4
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.12384,
+                -0.12384,
+                -1.3093056,
+                0.24768,
+                0.24768,
+                1.3928256
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_left_1_tip",
+          "parent": "arm_left_1",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            -1.2488256
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_left_1_tip",
+              "texOffs": [
+                46,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                -0.09216,
+                -0.7254144,
+                0.18432,
+                0.18432,
+                0.7628544
+              ]
+            },
+            {
+              "name": "arm_left_1_tip_end",
+              "texOffs": [
+                48,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.06192,
+                -0.06192,
+                -1.0638144,
+                0.12384,
+                0.12384,
+                0.34992
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_left_2",
+          "parent": "head",
+          "javaPartPoseOffset": [
+            -0.53568,
+            -0.1224,
+            -1.2528
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_left_2",
+              "texOffs": [
+                60,
+                6
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.12384,
+                -0.12384,
+                -1.1339568,
+                0.24768,
+                0.24768,
+                1.2174768
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_left_2_tip",
+          "parent": "arm_left_2",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            -1.0734768
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_left_2_tip",
+              "texOffs": [
+                10,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                -0.09216,
+                -0.5760432,
+                0.18432,
+                0.18432,
+                0.6134832
+              ]
+            },
+            {
+              "name": "arm_left_2_tip_end",
+              "texOffs": [
+                49,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.06192,
+                -0.06192,
+                -0.9144432,
+                0.12384,
+                0.12384,
+                0.34992
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_left_3",
+          "parent": "head",
+          "javaPartPoseOffset": [
+            -0.50544,
+            0.11664,
+            -1.2528
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_left_3",
+              "texOffs": [
+                39,
+                4
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.12384,
+                -0.12384,
+                -1.2109392,
+                0.24768,
+                0.24768,
+                1.2944592
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_left_3_tip",
+          "parent": "arm_left_3",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            -1.1504592
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_left_3_tip",
+              "texOffs": [
+                4,
+                10
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                -0.09216,
+                -0.6416208,
+                0.18432,
+                0.18432,
+                0.6790608
+              ]
+            },
+            {
+              "name": "arm_left_3_tip_end",
+              "texOffs": [
+                62,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.06192,
+                -0.06192,
+                -0.9800208,
+                0.12384,
+                0.12384,
+                0.34992
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_left_4",
+          "parent": "head",
+          "javaPartPoseOffset": [
+            -0.28656,
+            0.31536,
+            -1.2528
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_left_4",
+              "texOffs": [
+                22,
+                4
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.12384,
+                -0.12384,
+                -1.2451536,
+                0.24768,
+                0.24768,
+                1.3286736
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_left_4_tip",
+          "parent": "arm_left_4",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            -1.1846736
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_left_4_tip",
+              "texOffs": [
+                52,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                -0.09216,
+                -0.6707664,
+                0.18432,
+                0.18432,
+                0.7082064
+              ]
+            },
+            {
+              "name": "arm_left_4_tip_end",
+              "texOffs": [
+                41,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.06192,
+                -0.06192,
+                -1.0091664,
+                0.12384,
+                0.12384,
+                0.34992
+              ]
+            }
+          ]
+        },
+        {
+          "name": "feeding_tentacle_left",
+          "parent": "head",
+          "javaPartPoseOffset": [
+            -0.14976,
+            0.144,
+            -1.2528
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "feeding_tentacle_left",
+              "texOffs": [
+                28,
+                3
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.07776,
+                -0.07776,
+                -1.8738432,
+                0.15552,
+                0.15552,
+                1.9573632
+              ]
+            }
+          ]
+        },
+        {
+          "name": "feeding_tentacle_left_tip",
+          "parent": "feeding_tentacle_left",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            -1.8133632
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "feeding_tentacle_left_tip",
+              "texOffs": [
+                4,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.06336,
+                -0.06336,
+                -1.1487168,
+                0.12672,
+                0.12672,
+                1.1861568
+              ]
+            },
+            {
+              "name": "feeding_tentacle_left_tip_end",
+              "texOffs": [
+                35,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.11232,
+                -0.11232,
+                -1.5447168,
+                0.22464,
+                0.22464,
+                0.40608
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_right_1",
+          "parent": "head",
+          "javaPartPoseOffset": [
+            0.3024,
+            -0.3096,
+            -1.2528
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_right_1",
+              "texOffs": [
+                11,
+                4
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.12384,
+                -0.12384,
+                -1.3093056,
+                0.24768,
+                0.24768,
+                1.3928256
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_right_1_tip",
+          "parent": "arm_right_1",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            -1.2488256
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_right_1_tip",
+              "texOffs": [
+                49,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                -0.09216,
+                -0.7254144,
+                0.18432,
+                0.18432,
+                0.7628544
+              ]
+            },
+            {
+              "name": "arm_right_1_tip_end",
+              "texOffs": [
+                43,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.06192,
+                -0.06192,
+                -1.0638144,
+                0.12384,
+                0.12384,
+                0.34992
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_right_2",
+          "parent": "head",
+          "javaPartPoseOffset": [
+            0.53568,
+            -0.1224,
+            -1.2528
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_right_2",
+              "texOffs": [
+                0,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.12384,
+                -0.12384,
+                -1.1339568,
+                0.24768,
+                0.24768,
+                1.2174768
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_right_2_tip",
+          "parent": "arm_right_2",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            -1.0734768
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_right_2_tip",
+              "texOffs": [
+                13,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                -0.09216,
+                -0.5760432,
+                0.18432,
+                0.18432,
+                0.6134832
+              ]
+            },
+            {
+              "name": "arm_right_2_tip_end",
+              "texOffs": [
+                51,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.06192,
+                -0.06192,
+                -0.9144432,
+                0.12384,
+                0.12384,
+                0.34992
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_right_3",
+          "parent": "head",
+          "javaPartPoseOffset": [
+            0.50544,
+            0.11664,
+            -1.2528
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_right_3",
+              "texOffs": [
+                50,
+                6
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.12384,
+                -0.12384,
+                -1.2109392,
+                0.24768,
+                0.24768,
+                1.2944592
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_right_3_tip",
+          "parent": "arm_right_3",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            -1.1504592
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_right_3_tip",
+              "texOffs": [
+                7,
+                10
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                -0.09216,
+                -0.6416208,
+                0.18432,
+                0.18432,
+                0.6790608
+              ]
+            },
+            {
+              "name": "arm_right_3_tip_end",
+              "texOffs": [
+                45,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.06192,
+                -0.06192,
+                -0.9800208,
+                0.12384,
+                0.12384,
+                0.34992
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_right_4",
+          "parent": "head",
+          "javaPartPoseOffset": [
+            0.28656,
+            0.31536,
+            -1.2528
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_right_4",
+              "texOffs": [
+                34,
+                4
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.12384,
+                -0.12384,
+                -1.2451536,
+                0.24768,
+                0.24768,
+                1.3286736
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_right_4_tip",
+          "parent": "arm_right_4",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            -1.1846736
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "arm_right_4_tip",
+              "texOffs": [
+                55,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                -0.09216,
+                -0.6707664,
+                0.18432,
+                0.18432,
+                0.7082064
+              ]
+            },
+            {
+              "name": "arm_right_4_tip_end",
+              "texOffs": [
+                47,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.06192,
+                -0.06192,
+                -1.0091664,
+                0.12384,
+                0.12384,
+                0.34992
+              ]
+            }
+          ]
+        },
+        {
+          "name": "feeding_tentacle_right",
+          "parent": "head",
+          "javaPartPoseOffset": [
+            0.14976,
+            0.144,
+            -1.2528
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "feeding_tentacle_right",
+              "texOffs": [
+                44,
+                3
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.07776,
+                -0.07776,
+                -1.8738432,
+                0.15552,
+                0.15552,
+                1.9573632
+              ]
+            }
+          ]
+        },
+        {
+          "name": "feeding_tentacle_right_tip",
+          "parent": "feeding_tentacle_right",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            -1.8133632
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "feeding_tentacle_right_tip",
+              "texOffs": [
+                8,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.06336,
+                -0.06336,
+                -1.1487168,
+                0.12672,
+                0.12672,
+                1.1861568
+              ]
+            },
+            {
+              "name": "feeding_tentacle_right_tip_end",
+              "texOffs": [
+                38,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.11232,
+                -0.11232,
+                -1.5447168,
+                0.22464,
+                0.22464,
+                0.40608
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_left_1",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.4464,
+            -0.0072,
+            4.44384
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_left_1",
+              "texOffs": [
+                58,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.3672,
+                -0.0864,
+                -0.50976,
+                0.45648,
+                0.19584,
+                0.54432
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_left_2",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.7776,
+            -0.0072,
+            3.96864
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_left_2",
+              "texOffs": [
+                26,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.4896,
+                -0.0864,
+                -0.59616,
+                0.57888,
+                0.19584,
+                0.63072
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_left_3",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -1.01808,
+            -0.0072,
+            3.40704
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_left_3",
+              "texOffs": [
+                40,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.63072,
+                -0.0864,
+                -0.59616,
+                0.72,
+                0.19584,
+                0.63072
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_left_4",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -1.2312,
+            -0.0072,
+            2.84544
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_left_4",
+              "texOffs": [
+                20,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.6624,
+                -0.0864,
+                -0.65376,
+                0.75168,
+                0.19584,
+                0.68832
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_left_5",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -1.368,
+            -0.0072,
+            2.22624
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_left_5",
+              "texOffs": [
+                28,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.69552,
+                -0.0864,
+                -0.63216,
+                0.7848,
+                0.19584,
+                0.66672
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_left_6",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -1.43712,
+            -0.0072,
+            1.62864
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_left_6",
+              "texOffs": [
+                12,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.70848,
+                -0.0864,
+                -0.63936,
+                0.79776,
+                0.19584,
+                0.67392
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_left_7",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -1.40688,
+            -0.0072,
+            1.02384
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_left_7",
+              "texOffs": [
+                12,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.62352,
+                -0.0864,
+                -0.59616,
+                0.7128,
+                0.19584,
+                0.63072
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_left_8",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -1.31328,
+            -0.0072,
+            0.46224
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_left_8",
+              "texOffs": [
+                34,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.53856,
+                -0.0864,
+                -0.49536,
+                0.62784,
+                0.19584,
+                0.52992
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_left_9",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -1.17792,
+            -0.0072,
+            0.00144
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_left_9",
+              "texOffs": [
+                16,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.39168,
+                -0.0864,
+                -0.37296,
+                0.48096,
+                0.19584,
+                0.40752
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_right_1",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.4464,
+            -0.0072,
+            4.44384
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_right_1",
+              "texOffs": [
+                0,
+                10
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.08928,
+                -0.0864,
+                -0.50976,
+                0.45648,
+                0.19584,
+                0.54432
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_right_2",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.7776,
+            -0.0072,
+            3.96864
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_right_2",
+              "texOffs": [
+                30,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.08928,
+                -0.0864,
+                -0.59616,
+                0.57888,
+                0.19584,
+                0.63072
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_right_3",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            1.01808,
+            -0.0072,
+            3.40704
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_right_3",
+              "texOffs": [
+                44,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.08928,
+                -0.0864,
+                -0.59616,
+                0.72,
+                0.19584,
+                0.63072
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_right_4",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            1.2312,
+            -0.0072,
+            2.84544
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_right_4",
+              "texOffs": [
+                24,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.08928,
+                -0.0864,
+                -0.65376,
+                0.75168,
+                0.19584,
+                0.68832
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_right_5",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            1.368,
+            -0.0072,
+            2.22624
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_right_5",
+              "texOffs": [
+                32,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.08928,
+                -0.0864,
+                -0.63216,
+                0.7848,
+                0.19584,
+                0.66672
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_right_6",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            1.43712,
+            -0.0072,
+            1.62864
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_right_6",
+              "texOffs": [
+                16,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.08928,
+                -0.0864,
+                -0.63936,
+                0.79776,
+                0.19584,
+                0.67392
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_right_7",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            1.40688,
+            -0.0072,
+            1.02384
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_right_7",
+              "texOffs": [
+                16,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.08928,
+                -0.0864,
+                -0.59616,
+                0.7128,
+                0.19584,
+                0.63072
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_right_8",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            1.31328,
+            -0.0072,
+            0.46224
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_right_8",
+              "texOffs": [
+                38,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.08928,
+                -0.0864,
+                -0.49536,
+                0.62784,
+                0.19584,
+                0.52992
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fin_right_9",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            1.17792,
+            -0.0072,
+            0.00144
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "fin_right_9",
+              "texOffs": [
+                26,
+                11
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.08928,
+                -0.0864,
+                -0.37296,
+                0.48096,
+                0.19584,
+                0.40752
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

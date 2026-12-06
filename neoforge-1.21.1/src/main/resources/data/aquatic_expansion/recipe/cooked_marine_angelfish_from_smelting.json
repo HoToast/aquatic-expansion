@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_marine_angelfish"
+  },
+  "result": {
+    "id": "aquatic_expansion:cooked_marine_angelfish"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

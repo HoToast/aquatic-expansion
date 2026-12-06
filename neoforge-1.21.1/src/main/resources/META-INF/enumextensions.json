@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "AQUATIC_EXPANSION_FLINTLOCK",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "aquaticexpansion/client/FlintlockArmPoses",
+        "field": "SINGLE_HAND"
+      }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "AQUATIC_EXPANSION_FLINTLOCK_BOTH",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "aquaticexpansion/client/FlintlockArmPoses",
+        "field": "BOTH_HANDS"
+      }
+    },
+    {
+      "enum": "net/minecraft/world/entity/MobCategory",
+      "name": "AQUATIC_EXPANSION_WATER_BENTHIC",
+      "constructor": "(Ljava/lang/String;IZZI)V",
+      "parameters": [
+        "aquatic_expansion:water_benthic",
+        15,
+        true,
+        false,
+        64
+      ]
+    }
+  ]
+}

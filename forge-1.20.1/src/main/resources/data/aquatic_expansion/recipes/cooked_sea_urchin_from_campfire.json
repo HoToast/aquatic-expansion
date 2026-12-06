@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_sea_urchin"
+  },
+  "result": "aquatic_expansion:cooked_sea_urchin",
+  "experience": 0.35,
+  "cookingtime": 600
+}

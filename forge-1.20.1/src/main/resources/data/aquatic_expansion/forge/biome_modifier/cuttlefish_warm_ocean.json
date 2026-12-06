@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "minecraft:warm_ocean",
+  "spawners": {
+    "type": "aquatic_expansion:cuttlefish",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

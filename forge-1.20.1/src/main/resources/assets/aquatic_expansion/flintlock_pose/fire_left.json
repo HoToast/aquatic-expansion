@@ -1,0 +1,3662 @@
+{
+  "format": "aquatic_expansion_art_fire_pose_v1",
+  "ticksPerSecond": 20,
+  "interpolation": "linear between integer samples, clamp at both ends",
+  "characterSpace": {
+    "origin": "midpoint of shoulder joints",
+    "x": "character right",
+    "y": "up",
+    "z": "forward"
+  },
+  "rotationConvention": "R_yaw @ R_z_elevation @ R_x_bank (column vectors, model +X toward muzzle, positive yaw advances +X toward +Z)",
+  "itemAnchor": [
+    8,
+    8,
+    8
+  ],
+  "itemScale": 0.68,
+  "shoulders": {
+    "right": [
+      5,
+      0,
+      0
+    ],
+    "left": [
+      -5,
+      0,
+      0
+    ]
+  },
+  "armLengths": [
+    5.7,
+    6
+  ],
+  "weaponTrackNotes": "Character-space root deltas relative to charged grip; item-local part scales are multiplicative and do not include itemScale.",
+  "weapons": {
+    "flintlock_pistol": {
+      "name": "flintlock_fire_offhand",
+      "durationTicks": 10,
+      "loop": false,
+      "muzzleAnchorItem": [
+        21.9,
+        12.07,
+        8
+      ],
+      "supportPointItem": [
+        11.75,
+        9.15,
+        6.95
+      ],
+      "events": [
+        {
+          "name": "release_cue",
+          "tick": 0
+        },
+        {
+          "name": "effect_cue",
+          "tick": 0,
+          "style": "warm_flash"
+        },
+        {
+          "name": "sound_cue",
+          "tick": 0
+        },
+        {
+          "name": "recovered",
+          "tick": 10
+        }
+      ],
+      "immediateFireStartTick": 0,
+      "holding": {
+        "uncharged": {
+          "grip": [
+            -4.8,
+            -4.5,
+            5.7
+          ],
+          "elevationYawBank": [
+            -13.0,
+            72.0,
+            -8.0
+          ],
+          "right": {
+            "elbow": [
+              9.48112,
+              -3.48426,
+              0.51912
+            ],
+            "wrist": [
+              5.78,
+              -8.12,
+              1.42
+            ],
+            "palm": [
+              5.5,
+              -8.0,
+              2.0
+            ]
+          },
+          "left": {
+            "elbow": [
+              -8.64943,
+              -4.35993,
+              0.40329
+            ],
+            "wrist": [
+              -5.03606,
+              -4.81432,
+              5.17163
+            ],
+            "palm": [
+              -4.8,
+              -4.5,
+              5.7
+            ]
+          }
+        },
+        "charged": {
+          "grip": [
+            -1.1,
+            -2.8,
+            8.0
+          ],
+          "elevationYawBank": [
+            0.0,
+            90.0,
+            0
+          ],
+          "right": {
+            "elbow": [
+              3.30406,
+              -2.06764,
+              5.03375
+            ],
+            "wrist": [
+              -0.106,
+              -2.138,
+              9.97
+            ],
+            "palm": [
+              -0.386,
+              -2.018,
+              10.55
+            ]
+          },
+          "left": {
+            "elbow": [
+              -5.60074,
+              -4.30464,
+              3.68771
+            ],
+            "wrist": [
+              -1.1,
+              -3.24,
+              7.51
+            ],
+            "palm": [
+              -1.1,
+              -2.8,
+              8.0
+            ]
+          }
+        }
+      },
+      "frames": [
+        {
+          "tick": 0,
+          "actor": {
+            "grip": [
+              -1.1,
+              -2.8,
+              8.0
+            ],
+            "elevationYawBank": [
+              0.0,
+              90.0,
+              0
+            ],
+            "right": {
+              "elbow": [
+                3.30406,
+                -2.06764,
+                5.03375
+              ],
+              "wrist": [
+                -0.106,
+                -2.138,
+                9.97
+              ],
+              "palm": [
+                -0.386,
+                -2.018,
+                10.55
+              ]
+            },
+            "left": {
+              "elbow": [
+                -5.60074,
+                -4.30464,
+                3.68771
+              ],
+              "wrist": [
+                -1.1,
+                -3.24,
+                7.51
+              ],
+              "palm": [
+                -1.1,
+                -2.8,
+                8.0
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              0,
+              0.0,
+              0.0
+            ],
+            "angleDeltaFromCharged": [
+              0.0,
+              0,
+              0
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 1,
+          "actor": {
+            "grip": [
+              -1.3,
+              -2.17,
+              6.63
+            ],
+            "elevationYawBank": [
+              11.0,
+              91.6,
+              -3.7
+            ],
+            "right": {
+              "elbow": [
+                4.06806,
+                -2.94211,
+                4.79223
+              ],
+              "wrist": [
+                -0.3233,
+                -1.08263,
+                8.43342
+              ],
+              "palm": [
+                -0.6033,
+                -0.96263,
+                9.01342
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.12967,
+                -4.58718,
+                3.1893
+              ],
+              "wrist": [
+                -1.31729,
+                -2.69451,
+                6.23215
+              ],
+              "palm": [
+                -1.3,
+                -2.17,
+                6.63
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.2,
+              0.63,
+              -1.37
+            ],
+            "angleDeltaFromCharged": [
+              11.0,
+              1.6,
+              -3.7
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 2,
+          "actor": {
+            "grip": [
+              -1.36,
+              -2.06,
+              6.46
+            ],
+            "elevationYawBank": [
+              13.5,
+              92.5,
+              -4.9
+            ],
+            "right": {
+              "elbow": [
+                4.05494,
+                -2.95468,
+                4.78192
+              ],
+              "wrist": [
+                -0.4034,
+                -0.8864,
+                8.22364
+              ],
+              "palm": [
+                -0.6834,
+                -0.7664,
+                8.80364
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.20512,
+                -4.60625,
+                3.13371
+              ],
+              "wrist": [
+                -1.38123,
+                -2.60067,
+                6.0846
+              ],
+              "palm": [
+                -1.36,
+                -2.06,
+                6.46
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.26,
+              0.74,
+              -1.54
+            ],
+            "angleDeltaFromCharged": [
+              13.5,
+              2.5,
+              -4.9
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 3,
+          "actor": {
+            "grip": [
+              -1.295,
+              -2.255,
+              6.89
+            ],
+            "elevationYawBank": [
+              8.75,
+              91.6,
+              -3.65
+            ],
+            "right": {
+              "elbow": [
+                3.96389,
+                -2.82584,
+                4.84057
+              ],
+              "wrist": [
+                -0.32021,
+                -1.26068,
+                8.73886
+              ],
+              "palm": [
+                -0.60021,
+                -1.14068,
+                9.31886
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.06909,
+                -4.5398,
+                3.27678
+              ],
+              "wrist": [
+                -1.31134,
+                -2.76354,
+                6.47188
+              ],
+              "palm": [
+                -1.295,
+                -2.255,
+                6.89
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.195,
+              0.545,
+              -1.11
+            ],
+            "angleDeltaFromCharged": [
+              8.75,
+              1.6,
+              -3.65
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 4,
+          "actor": {
+            "grip": [
+              -1.23,
+              -2.45,
+              7.32
+            ],
+            "elevationYawBank": [
+              4.0,
+              90.7,
+              -2.4
+            ],
+            "right": {
+              "elbow": [
+                3.79794,
+                -2.63476,
+                4.90949
+              ],
+              "wrist": [
+                -0.23437,
+                -1.64254,
+                9.2403
+              ],
+              "palm": [
+                -0.51437,
+                -1.52254,
+                9.8203
+              ]
+            },
+            "left": {
+              "elbow": [
+                -5.91666,
+                -4.46074,
+                3.42805
+              ],
+              "wrist": [
+                -1.24283,
+                -2.92272,
+                6.86167
+              ],
+              "palm": [
+                -1.23,
+                -2.45,
+                7.32
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.13,
+              0.35,
+              -0.68
+            ],
+            "angleDeltaFromCharged": [
+              4.0,
+              0.7,
+              -2.4
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 5,
+          "actor": {
+            "grip": [
+              -1.19,
+              -2.7,
+              7.78
+            ],
+            "elevationYawBank": [
+              -1.6,
+              89.0,
+              1.2
+            ],
+            "right": {
+              "elbow": [
+                3.46006,
+                -2.29749,
+                4.98399
+              ],
+              "wrist": [
+                -0.16777,
+                -2.09473,
+                9.75869
+              ],
+              "palm": [
+                -0.44777,
+                -1.97473,
+                10.33869
+              ]
+            },
+            "left": {
+              "elbow": [
+                -5.75,
+                -4.36962,
+                3.58244
+              ],
+              "wrist": [
+                -1.18955,
+                -3.12605,
+                7.27782
+              ],
+              "palm": [
+                -1.19,
+                -2.7,
+                7.78
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.09,
+              0.1,
+              -0.22
+            ],
+            "angleDeltaFromCharged": [
+              -1.6,
+              -1.0,
+              1.2
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 6,
+          "actor": {
+            "grip": [
+              -1.56544,
+              -2.8872,
+              7.56368
+            ],
+            "elevationYawBank": [
+              -2.7856,
+              87.232,
+              0.2432
+            ],
+            "right": {
+              "elbow": [
+                4.2621,
+                -3.45686,
+                4.47164
+              ],
+              "wrist": [
+                0.06346,
+                -2.94742,
+                8.72745
+              ],
+              "palm": [
+                -0.21654,
+                -2.82742,
+                9.30745
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.12659,
+                -4.49793,
+                3.31503
+              ],
+              "wrist": [
+                -1.58824,
+                -3.30286,
+                7.05338
+              ],
+              "palm": [
+                -1.56544,
+                -2.8872,
+                7.56368
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.46544,
+              -0.0872,
+              -0.43632
+            ],
+            "angleDeltaFromCharged": [
+              -2.7856,
+              -2.768,
+              0.2432
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 7,
+          "actor": {
+            "grip": [
+              -2.46072,
+              -3.3336,
+              7.04784
+            ],
+            "elevationYawBank": [
+              -5.6128,
+              83.016,
+              -2.0384
+            ],
+            "right": {
+              "elbow": [
+                5.8419,
+                -4.83011,
+                2.90711
+              ],
+              "wrist": [
+                0.97421,
+                -4.77018,
+                6.41453
+              ],
+              "palm": [
+                0.69421,
+                -4.65018,
+                6.99453
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.97523,
+                -4.67492,
+                2.59491
+              ],
+              "wrist": [
+                -2.54078,
+                -3.72329,
+                6.52302
+              ],
+              "palm": [
+                -2.46072,
+                -3.3336,
+                7.04784
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -1.36072,
+              -0.5336,
+              -0.95216
+            ],
+            "angleDeltaFromCharged": [
+              -5.6128,
+              -6.984,
+              -2.0384
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 8,
+          "actor": {
+            "grip": [
+              -3.52928,
+              -3.8664,
+              6.43216
+            ],
+            "elevationYawBank": [
+              -8.9872,
+              77.984,
+              -4.7616
+            ],
+            "right": {
+              "elbow": [
+                7.77126,
+                -4.84205,
+                1.16819
+              ],
+              "wrist": [
+                2.73143,
+                -6.55485,
+                3.93702
+              ],
+              "palm": [
+                2.45143,
+                -6.43485,
+                4.51702
+              ]
+            },
+            "left": {
+              "elbow": [
+                -7.86119,
+                -4.65676,
+                1.61808
+              ],
+              "wrist": [
+                -3.68002,
+                -4.22295,
+                5.89939
+              ],
+              "palm": [
+                -3.52928,
+                -3.8664,
+                6.43216
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -2.42928,
+              -1.0664,
+              -1.56784
+            ],
+            "angleDeltaFromCharged": [
+              -8.9872,
+              -12.016,
+              -4.7616
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 9,
+          "actor": {
+            "grip": [
+              -4.42456,
+              -4.3128,
+              5.91632
+            ],
+            "elevationYawBank": [
+              -11.8144,
+              73.768,
+              -7.0432
+            ],
+            "right": {
+              "elbow": [
+                9.11316,
+                -3.91705,
+                0.47819
+              ],
+              "wrist": [
+                4.77047,
+                -7.72074,
+                2.11313
+              ],
+              "palm": [
+                4.49047,
+                -7.60074,
+                2.69313
+              ]
+            },
+            "left": {
+              "elbow": [
+                -8.45172,
+                -4.47222,
+                0.75821
+              ],
+              "wrist": [
+                -4.63542,
+                -4.63991,
+                5.38506
+              ],
+              "palm": [
+                -4.42456,
+                -4.3128,
+                5.91632
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -3.32456,
+              -1.5128,
+              -2.08368
+            ],
+            "angleDeltaFromCharged": [
+              -11.8144,
+              -16.232,
+              -7.0432
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 10,
+          "actor": {
+            "grip": [
+              -4.8,
+              -4.5,
+              5.7
+            ],
+            "elevationYawBank": [
+              -13.0,
+              72.0,
+              -8.0
+            ],
+            "right": {
+              "elbow": [
+                9.48112,
+                -3.48426,
+                0.51912
+              ],
+              "wrist": [
+                5.78,
+                -8.12,
+                1.42
+              ],
+              "palm": [
+                5.5,
+                -8.0,
+                2.0
+              ]
+            },
+            "left": {
+              "elbow": [
+                -8.64943,
+                -4.35993,
+                0.40329
+              ],
+              "wrist": [
+                -5.03606,
+                -4.81432,
+                5.17163
+              ],
+              "palm": [
+                -4.8,
+                -4.5,
+                5.7
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -3.7,
+              -1.7,
+              -2.3
+            ],
+            "angleDeltaFromCharged": [
+              -13.0,
+              -18.0,
+              -8.0
+            ],
+            "localPartScale": {}
+          }
+        }
+      ],
+      "parts": {
+        "weapon_root": {
+          "pivot": [
+            8,
+            8,
+            8
+          ],
+          "elementUuids": [
+            "12cf7888-7e99-53ff-bf65-0087cdd25993",
+            "bc8b90cc-1978-556d-88fd-8dc7260e9c2d",
+            "fdff0e6a-41d1-5c72-aeeb-8678787fa0fd",
+            "6741125e-96da-5099-b137-9b3ebd8c4629",
+            "2e3d5ded-c1de-54f4-a24a-124c900ebf17",
+            "560435df-1a3a-54f7-8079-416dcf563b35",
+            "e98ed34b-be43-55cd-ad11-0adbdf4676d0",
+            "e22f64fc-4f5d-56e2-966b-3d62caf22918",
+            "91825c17-44b6-5cbd-88cf-31b7c5995c27",
+            "1685e793-34ae-5ec9-b1df-b4e1e2694f50",
+            "a9c94d7d-6f05-5d2a-b27c-340614a1ce73",
+            "b9920ca5-f3c6-576f-bb6f-53ec4daa1622",
+            "8f3403cf-e7ec-555c-ae7d-438452be3ba0",
+            "66e059f0-8c6a-5514-9e5a-2f1e7d2a9250",
+            "8547df68-24ed-5ca8-93a6-2f76abaf6edd",
+            "81ea7a8d-aca0-59cb-add0-7204eb696bd8",
+            "6c4ae397-71cc-59df-bc65-2deb12134648",
+            "e084c416-3006-5a6a-bc1a-976d74458c00",
+            "36f621f9-0ac5-50ea-8292-4e2b6f7e7b9b",
+            "392efb59-0707-5e6e-bcd0-3621e0a8c2a0",
+            "3afa1730-fb4f-5bdf-ac56-860c09059604",
+            "ab4b881a-8c0f-5608-bd67-c78b0d133de8",
+            "e3f2bfed-9253-54ac-95a1-39ff9c1996cb",
+            "b8354714-88f0-51d2-9882-b2b36484b5b8"
+          ],
+          "elementIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      },
+      "muzzleFlash": {
+        "style": "billboard_sprite",
+        "anchor": "muzzleAnchorItem",
+        "originOffsetAlongModelX": 0.7,
+        "sizeItemUnits": 3.8,
+        "frames": [
+          {
+            "startTick": 0,
+            "durationTicks": 0.65,
+            "texture": "aquatic_expansion:effect/flintlocks/flintlock_pistol_flash_1"
+          },
+          {
+            "startTick": 0.65,
+            "durationTicks": 0.7,
+            "texture": "aquatic_expansion:effect/flintlocks/flintlock_pistol_flash_2"
+          },
+          {
+            "startTick": 1.35,
+            "durationTicks": 0.8,
+            "texture": "aquatic_expansion:effect/flintlocks/flintlock_pistol_flash_3"
+          },
+          {
+            "startTick": 2.15,
+            "durationTicks": 0.85,
+            "texture": "aquatic_expansion:effect/flintlocks/flintlock_pistol_flash_4"
+          }
+        ]
+      }
+    },
+    "blunderbuss": {
+      "name": "blunderbuss_fire_offhand",
+      "durationTicks": 14,
+      "loop": false,
+      "muzzleAnchorItem": [
+        20.15,
+        12.34,
+        8
+      ],
+      "supportPointItem": [
+        11.7,
+        8.95,
+        6.7
+      ],
+      "events": [
+        {
+          "name": "release_cue",
+          "tick": 0
+        },
+        {
+          "name": "effect_cue",
+          "tick": 0,
+          "style": "broad_warm_flash"
+        },
+        {
+          "name": "sound_cue",
+          "tick": 0
+        },
+        {
+          "name": "recovered",
+          "tick": 14
+        }
+      ],
+      "immediateFireStartTick": 0,
+      "holding": {
+        "uncharged": {
+          "grip": [
+            -4.8,
+            -4.5,
+            5.7
+          ],
+          "elevationYawBank": [
+            -13.0,
+            72.0,
+            -8.0
+          ],
+          "right": {
+            "elbow": [
+              9.48112,
+              -3.48426,
+              0.51912
+            ],
+            "wrist": [
+              5.78,
+              -8.12,
+              1.42
+            ],
+            "palm": [
+              5.5,
+              -8.0,
+              2.0
+            ]
+          },
+          "left": {
+            "elbow": [
+              -8.64943,
+              -4.35993,
+              0.40329
+            ],
+            "wrist": [
+              -5.03606,
+              -4.81432,
+              5.17163
+            ],
+            "palm": [
+              -4.8,
+              -4.5,
+              5.7
+            ]
+          }
+        },
+        "charged": {
+          "grip": [
+            -1.1,
+            -2.8,
+            8.0
+          ],
+          "elevationYawBank": [
+            0.0,
+            90.0,
+            0
+          ],
+          "right": {
+            "elbow": [
+              3.49615,
+              -2.25433,
+              5.01462
+            ],
+            "wrist": [
+              0.064,
+              -2.274,
+              9.936
+            ],
+            "palm": [
+              -0.216,
+              -2.154,
+              10.516
+            ]
+          },
+          "left": {
+            "elbow": [
+              -5.60074,
+              -4.30464,
+              3.68771
+            ],
+            "wrist": [
+              -1.1,
+              -3.24,
+              7.51
+            ],
+            "palm": [
+              -1.1,
+              -2.8,
+              8.0
+            ]
+          }
+        }
+      },
+      "frames": [
+        {
+          "tick": 0,
+          "actor": {
+            "grip": [
+              -1.1,
+              -2.8,
+              8.0
+            ],
+            "elevationYawBank": [
+              0.0,
+              90.0,
+              0
+            ],
+            "right": {
+              "elbow": [
+                3.49615,
+                -2.25433,
+                5.01462
+              ],
+              "wrist": [
+                0.064,
+                -2.274,
+                9.936
+              ],
+              "palm": [
+                -0.216,
+                -2.154,
+                10.516
+              ]
+            },
+            "left": {
+              "elbow": [
+                -5.60074,
+                -4.30464,
+                3.68771
+              ],
+              "wrist": [
+                -1.1,
+                -3.24,
+                7.51
+              ],
+              "palm": [
+                -1.1,
+                -2.8,
+                8.0
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              0,
+              0.0,
+              0.0
+            ],
+            "angleDeltaFromCharged": [
+              0.0,
+              0,
+              0
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 1,
+          "actor": {
+            "grip": [
+              -1.29,
+              -2.18,
+              6.48
+            ],
+            "elevationYawBank": [
+              12.0,
+              91.2,
+              5.0
+            ],
+            "right": {
+              "elbow": [
+                4.2087,
+                -3.07954,
+                4.73078
+              ],
+              "wrist": [
+                -0.23425,
+                -1.07205,
+                8.22796
+              ],
+              "palm": [
+                -0.51425,
+                -0.95205,
+                8.80796
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.10826,
+                -4.62195,
+                3.14633
+              ],
+              "wrist": [
+                -1.24353,
+                -2.71062,
+                6.09273
+              ],
+              "palm": [
+                -1.29,
+                -2.18,
+                6.48
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.19,
+              0.62,
+              -1.52
+            ],
+            "angleDeltaFromCharged": [
+              12.0,
+              1.2,
+              5.0
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 2,
+          "actor": {
+            "grip": [
+              -1.58,
+              -1.69,
+              5.51
+            ],
+            "elevationYawBank": [
+              22.0,
+              94.5,
+              8.5
+            ],
+            "right": {
+              "elbow": [
+                3.97185,
+                -3.10935,
+                4.66528
+              ],
+              "wrist": [
+                -0.68401,
+                -0.15396,
+                7.02931
+              ],
+              "palm": [
+                -0.96401,
+                -0.03396,
+                7.60931
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.42238,
+                -4.73111,
+                2.84313
+              ],
+              "wrist": [
+                -1.49231,
+                -2.27704,
+                5.2247
+              ],
+              "palm": [
+                -1.58,
+                -1.69,
+                5.51
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.48,
+              1.11,
+              -2.49
+            ],
+            "angleDeltaFromCharged": [
+              22.0,
+              4.5,
+              8.5
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 3,
+          "actor": {
+            "grip": [
+              -1.64,
+              -1.56,
+              5.36
+            ],
+            "elevationYawBank": [
+              24.0,
+              96.4,
+              9.0
+            ],
+            "right": {
+              "elbow": [
+                3.846,
+                -3.04879,
+                4.67581
+              ],
+              "wrist": [
+                -0.81376,
+                0.05257,
+                6.83642
+              ],
+              "palm": [
+                -1.09376,
+                0.17257,
+                7.41642
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.45868,
+                -4.73273,
+                2.82197
+              ],
+              "wrist": [
+                -1.5414,
+                -2.15631,
+                5.09848
+              ],
+              "palm": [
+                -1.64,
+                -1.56,
+                5.36
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.54,
+              1.24,
+              -2.64
+            ],
+            "angleDeltaFromCharged": [
+              24.0,
+              6.4,
+              9.0
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 4,
+          "actor": {
+            "grip": [
+              -1.59,
+              -1.7,
+              5.675
+            ],
+            "elevationYawBank": [
+              20.5,
+              96.3,
+              7.65
+            ],
+            "right": {
+              "elbow": [
+                3.89661,
+                -3.02669,
+                4.70231
+              ],
+              "wrist": [
+                -0.75412,
+                -0.22895,
+                7.26031
+              ],
+              "palm": [
+                -1.03412,
+                -0.10895,
+                7.84031
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.39964,
+                -4.70081,
+                2.90404
+              ],
+              "wrist": [
+                -1.49817,
+                -2.28007,
+                5.37703
+              ],
+              "palm": [
+                -1.59,
+                -1.7,
+                5.675
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.49,
+              1.1,
+              -2.325
+            ],
+            "angleDeltaFromCharged": [
+              20.5,
+              6.3,
+              7.65
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 5,
+          "actor": {
+            "grip": [
+              -1.54,
+              -1.84,
+              5.99
+            ],
+            "elevationYawBank": [
+              17.0,
+              96.2,
+              6.3
+            ],
+            "right": {
+              "elbow": [
+                3.91468,
+                -2.98793,
+                4.73121
+              ],
+              "wrist": [
+                -0.69347,
+                -0.51758,
+                7.6744
+              ],
+              "palm": [
+                -0.97347,
+                -0.39758,
+                8.2544
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.33126,
+                -4.66532,
+                2.99207
+              ],
+              "wrist": [
+                -1.4552,
+                -2.4015,
+                5.65648
+              ],
+              "palm": [
+                -1.54,
+                -1.84,
+                5.99
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.44,
+              0.96,
+              -2.01
+            ],
+            "angleDeltaFromCharged": [
+              17.0,
+              6.2,
+              6.3
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 6,
+          "actor": {
+            "grip": [
+              -1.42,
+              -2.065,
+              6.49
+            ],
+            "elevationYawBank": [
+              12.0,
+              94.7,
+              4.65
+            ],
+            "right": {
+              "elbow": [
+                3.95871,
+                -2.9213,
+                4.78244
+              ],
+              "wrist": [
+                -0.50353,
+                -0.96199,
+                8.28238
+              ],
+              "palm": [
+                -0.78353,
+                -0.84199,
+                8.86238
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.17691,
+                -4.59939,
+                3.15445
+              ],
+              "wrist": [
+                -1.35265,
+                -2.59585,
+                6.10612
+              ],
+              "palm": [
+                -1.42,
+                -2.065,
+                6.49
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.32,
+              0.735,
+              -1.51
+            ],
+            "angleDeltaFromCharged": [
+              12.0,
+              4.7,
+              4.65
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 7,
+          "actor": {
+            "grip": [
+              -1.3,
+              -2.29,
+              6.99
+            ],
+            "elevationYawBank": [
+              7.0,
+              93.2,
+              3.0
+            ],
+            "right": {
+              "elbow": [
+                3.92407,
+                -2.80367,
+                4.84477
+              ],
+              "wrist": [
+                -0.30704,
+                -1.41715,
+                8.86662
+              ],
+              "palm": [
+                -0.58704,
+                -1.29715,
+                9.44662
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.00204,
+                -4.5182,
+                3.32743
+              ],
+              "wrist": [
+                -1.25285,
+                -2.78584,
+                6.55916
+              ],
+              "palm": [
+                -1.3,
+                -2.29,
+                6.99
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.2,
+              0.51,
+              -1.01
+            ],
+            "angleDeltaFromCharged": [
+              7.0,
+              3.2,
+              3.0
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 8,
+          "actor": {
+            "grip": [
+              -1.22,
+              -2.52,
+              7.42
+            ],
+            "elevationYawBank": [
+              3.0,
+              91.8,
+              1.6
+            ],
+            "right": {
+              "elbow": [
+                3.80245,
+                -2.64632,
+                4.90437
+              ],
+              "wrist": [
+                -0.15263,
+                -1.83881,
+                9.34343
+              ],
+              "palm": [
+                -0.43263,
+                -1.71881,
+                9.92343
+              ]
+            },
+            "left": {
+              "elbow": [
+                -5.85352,
+                -4.44249,
+                3.46783
+              ],
+              "wrist": [
+                -1.19307,
+                -2.98487,
+                6.95431
+              ],
+              "palm": [
+                -1.22,
+                -2.52,
+                7.42
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.12,
+              0.28,
+              -0.58
+            ],
+            "angleDeltaFromCharged": [
+              3.0,
+              1.8,
+              1.6
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 9,
+          "actor": {
+            "grip": [
+              -1.48519,
+              -2.66667,
+              7.29259
+            ],
+            "elevationYawBank": [
+              1.81481,
+              90.33333,
+              0.88889
+            ],
+            "right": {
+              "elbow": [
+                4.27672,
+                -3.37352,
+                4.53721
+              ],
+              "wrist": [
+                0.01155,
+                -2.49748,
+                8.66526
+              ],
+              "palm": [
+                -0.26845,
+                -2.37748,
+                9.24526
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.11629,
+                -4.52475,
+                3.28185
+              ],
+              "wrist": [
+                -1.4756,
+                -3.12191,
+                6.81682
+              ],
+              "palm": [
+                -1.48519,
+                -2.66667,
+                7.29259
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.38519,
+              0.13333,
+              -0.70741
+            ],
+            "angleDeltaFromCharged": [
+              1.81481,
+              0.33333,
+              0.88889
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 10,
+          "actor": {
+            "grip": [
+              -2.14815,
+              -3.03333,
+              6.97407
+            ],
+            "elevationYawBank": [
+              -1.14815,
+              86.66666,
+              -0.88889
+            ],
+            "right": {
+              "elbow": [
+                5.37643,
+                -4.54485,
+                3.41946
+              ],
+              "wrist": [
+                0.61237,
+                -4.01012,
+                7.02748
+              ],
+              "palm": [
+                0.33237,
+                -3.89012,
+                7.60748
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.74918,
+                -4.66296,
+                2.77258
+              ],
+              "wrist": [
+                -2.18396,
+                -3.46337,
+                6.47659
+              ],
+              "palm": [
+                -2.14815,
+                -3.03333,
+                6.97407
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -1.04815,
+              -0.23333,
+              -1.02593
+            ],
+            "angleDeltaFromCharged": [
+              -1.14815,
+              -3.33334,
+              -0.88889
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 11,
+          "actor": {
+            "grip": [
+              -3.01,
+              -3.51,
+              6.56
+            ],
+            "elevationYawBank": [
+              -5.0,
+              81.9,
+              -3.2
+            ],
+            "right": {
+              "elbow": [
+                6.88423,
+                -5.03062,
+                1.90593
+              ],
+              "wrist": [
+                1.80417,
+                -5.68795,
+                5.03016
+              ],
+              "palm": [
+                1.52417,
+                -5.56795,
+                5.61016
+              ]
+            },
+            "left": {
+              "elbow": [
+                -7.50037,
+                -4.70172,
+                2.03273
+              ],
+              "wrist": [
+                -3.10849,
+                -3.90494,
+                6.04229
+              ],
+              "palm": [
+                -3.01,
+                -3.51,
+                6.56
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -1.91,
+              -0.71,
+              -1.44
+            ],
+            "angleDeltaFromCharged": [
+              -5.0,
+              -8.1,
+              -3.2
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 12,
+          "actor": {
+            "grip": [
+              -3.87185,
+              -3.98667,
+              6.14593
+            ],
+            "elevationYawBank": [
+              -8.85185,
+              77.13334,
+              -5.51111
+            ],
+            "right": {
+              "elbow": [
+                8.35692,
+                -4.54,
+                0.7807
+              ],
+              "wrist": [
+                3.46475,
+                -7.03691,
+                3.19569
+              ],
+              "palm": [
+                3.18475,
+                -6.91691,
+                3.77569
+              ]
+            },
+            "left": {
+              "elbow": [
+                -8.13498,
+                -4.59521,
+                1.24337
+              ],
+              "wrist": [
+                -4.03587,
+                -4.34402,
+                5.61763
+              ],
+              "palm": [
+                -3.87185,
+                -3.98667,
+                6.14593
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -2.77185,
+              -1.18667,
+              -1.85407
+            ],
+            "angleDeltaFromCharged": [
+              -8.85185,
+              -12.86666,
+              -5.51111
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 13,
+          "actor": {
+            "grip": [
+              -4.53481,
+              -4.35333,
+              5.82741
+            ],
+            "elevationYawBank": [
+              -11.81481,
+              73.46667,
+              -7.28889
+            ],
+            "right": {
+              "elbow": [
+                9.23588,
+                -3.78525,
+                0.46817
+              ],
+              "wrist": [
+                5.06271,
+                -7.84971,
+                1.90509
+              ],
+              "palm": [
+                4.78271,
+                -7.72971,
+                2.48509
+              ]
+            },
+            "left": {
+              "elbow": [
+                -8.52187,
+                -4.43617,
+                0.63787
+              ],
+              "wrist": [
+                -4.75024,
+                -4.6802,
+                5.29784
+              ],
+              "palm": [
+                -4.53481,
+                -4.35333,
+                5.82741
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -3.43481,
+              -1.55333,
+              -2.17259
+            ],
+            "angleDeltaFromCharged": [
+              -11.81481,
+              -16.53333,
+              -7.28889
+            ],
+            "localPartScale": {}
+          }
+        },
+        {
+          "tick": 14,
+          "actor": {
+            "grip": [
+              -4.8,
+              -4.5,
+              5.7
+            ],
+            "elevationYawBank": [
+              -13.0,
+              72.0,
+              -8.0
+            ],
+            "right": {
+              "elbow": [
+                9.48112,
+                -3.48426,
+                0.51912
+              ],
+              "wrist": [
+                5.78,
+                -8.12,
+                1.42
+              ],
+              "palm": [
+                5.5,
+                -8.0,
+                2.0
+              ]
+            },
+            "left": {
+              "elbow": [
+                -8.64943,
+                -4.35993,
+                0.40329
+              ],
+              "wrist": [
+                -5.03606,
+                -4.81432,
+                5.17163
+              ],
+              "palm": [
+                -4.8,
+                -4.5,
+                5.7
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -3.7,
+              -1.7,
+              -2.3
+            ],
+            "angleDeltaFromCharged": [
+              -13.0,
+              -18.0,
+              -8.0
+            ],
+            "localPartScale": {}
+          }
+        }
+      ],
+      "parts": {
+        "weapon_root": {
+          "pivot": [
+            8,
+            8,
+            8
+          ],
+          "elementUuids": [
+            "f3cccc60-ff9f-59c5-9d20-50f5b14c4b93",
+            "355157d2-b5cf-5c2d-9e00-812e6633ca1e",
+            "0b5d9b39-258d-5dda-8f69-ac1499de3768",
+            "ace66643-1e55-5282-adb8-e7cef53980e8",
+            "5c3d990d-2204-5f06-8b5d-afb3ecb4eeb5",
+            "36b3c729-a6ba-5422-888d-0a9323ade011",
+            "a88b9745-0f6b-5d45-b47b-2d6a2f2bc188",
+            "b9868617-c275-5072-b903-b79f44d09f04",
+            "bdefe8a3-7696-53b9-b3b1-6f73b4fcd166",
+            "df0994ed-d6d2-5625-a391-ca06c1ae7aae",
+            "30e2f9cd-0878-581e-b790-e79fb8beb671",
+            "a0d68c3a-45e1-5bd6-b964-0b444e358cf4",
+            "0ddfa852-21a5-5ffe-a3f8-a9f477ef0151",
+            "a1cd1f17-d668-5a9d-837f-a8439d74297a",
+            "55fbd5d1-3ad7-5ed0-b02e-8d8dc18b09d0",
+            "294d22e8-6b66-57aa-846e-a60e758b9a3a",
+            "7969e8a6-91e4-51e6-8b77-9949288fbe0e",
+            "7e38740f-e320-54d5-bb8c-d253785a02e2",
+            "8e3e9299-8738-547b-b0d8-06d7178c780b",
+            "f3689de7-b441-5f47-9c83-e54518b5404f",
+            "30d7022f-0d81-5583-a0e2-ac98c20c6580",
+            "4feb4e5f-cef2-5714-a5d4-c44c64bc97dc",
+            "0a9d19db-5937-5524-bc88-382ea64c2ef5",
+            "437516b7-2ca8-5fb1-bc90-c821e99d6ae6",
+            "74d1efd6-455b-5ff1-8e86-45ba8a306610",
+            "9c932ba2-8582-5bec-9728-8537bdc10657",
+            "8ee23228-43b5-5451-a91a-e89c59f88da1",
+            "60dc6097-6a66-5dba-b3ed-ae5de5a97646",
+            "1d2586d2-1d72-5219-b340-3d2201d42d80",
+            "bdc32b2a-6586-576b-9872-5624e4262e5a",
+            "554f0980-cb31-5c57-bfaf-3a3e5b87bf07",
+            "5bbdbcf7-507b-5be9-9dc9-e16c9ff81dd8",
+            "ef2a64fe-2220-5c7b-82b5-762f98384e54"
+          ],
+          "elementIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        }
+      },
+      "muzzleFlash": {
+        "style": "billboard_sprite",
+        "anchor": "muzzleAnchorItem",
+        "originOffsetAlongModelX": 0.7,
+        "sizeItemUnits": 6.0,
+        "frames": [
+          {
+            "startTick": 0,
+            "durationTicks": 1,
+            "texture": "aquatic_expansion:effect/flintlocks/blunderbuss_flash_1"
+          },
+          {
+            "startTick": 1,
+            "durationTicks": 1,
+            "texture": "aquatic_expansion:effect/flintlocks/blunderbuss_flash_2"
+          },
+          {
+            "startTick": 2,
+            "durationTicks": 1,
+            "texture": "aquatic_expansion:effect/flintlocks/blunderbuss_flash_3"
+          },
+          {
+            "startTick": 3,
+            "durationTicks": 1,
+            "texture": "aquatic_expansion:effect/flintlocks/blunderbuss_flash_4"
+          }
+        ]
+      }
+    },
+    "barnacle_flintlock": {
+      "name": "barnacle_fire_offhand",
+      "durationTicks": 13,
+      "loop": false,
+      "muzzleAnchorItem": [
+        21.63,
+        12.04,
+        8.03
+      ],
+      "supportPointItem": [
+        11.73,
+        9.07,
+        6.88
+      ],
+      "events": [
+        {
+          "name": "release_cue",
+          "tick": 2
+        },
+        {
+          "name": "effect_cue",
+          "tick": 2,
+          "style": "marine_pulse"
+        },
+        {
+          "name": "sound_cue",
+          "tick": 2
+        },
+        {
+          "name": "recovered",
+          "tick": 13
+        }
+      ],
+      "immediateFireStartTick": 2,
+      "holding": {
+        "uncharged": {
+          "grip": [
+            -4.9,
+            -4.75,
+            5.85
+          ],
+          "elevationYawBank": [
+            -17.0,
+            73.0,
+            -13.0
+          ],
+          "right": {
+            "elbow": [
+              9.33227,
+              -3.66386,
+              0.54548
+            ],
+            "wrist": [
+              5.48,
+              -8.17,
+              1.47
+            ],
+            "palm": [
+              5.2,
+              -8.05,
+              2.05
+            ]
+          },
+          "left": {
+            "elbow": [
+              -8.62378,
+              -4.37695,
+              0.44779
+            ],
+            "wrist": [
+              -5.1683,
+              -5.01673,
+              5.31095
+            ],
+            "palm": [
+              -4.9,
+              -4.75,
+              5.85
+            ]
+          }
+        },
+        "charged": {
+          "grip": [
+            -1.18,
+            -2.95,
+            7.85
+          ],
+          "elevationYawBank": [
+            0.0,
+            90.0,
+            0
+          ],
+          "right": {
+            "elbow": [
+              3.40326,
+              -2.30338,
+              4.96335
+            ],
+            "wrist": [
+              -0.1384,
+              -2.3424,
+              9.8064
+            ],
+            "palm": [
+              -0.4184,
+              -2.2224,
+              10.3864
+            ]
+          },
+          "left": {
+            "elbow": [
+              -5.71525,
+              -4.39232,
+              3.56173
+            ],
+            "wrist": [
+              -1.18,
+              -3.39,
+              7.36
+            ],
+            "palm": [
+              -1.18,
+              -2.95,
+              7.85
+            ]
+          }
+        }
+      },
+      "frames": [
+        {
+          "tick": 0,
+          "actor": {
+            "grip": [
+              -1.18,
+              -2.95,
+              7.85
+            ],
+            "elevationYawBank": [
+              0.0,
+              90.0,
+              0
+            ],
+            "right": {
+              "elbow": [
+                3.40326,
+                -2.30338,
+                4.96335
+              ],
+              "wrist": [
+                -0.1384,
+                -2.3424,
+                9.8064
+              ],
+              "palm": [
+                -0.4184,
+                -2.2224,
+                10.3864
+              ]
+            },
+            "left": {
+              "elbow": [
+                -5.71525,
+                -4.39232,
+                3.56173
+              ],
+              "wrist": [
+                -1.18,
+                -3.39,
+                7.36
+              ],
+              "palm": [
+                -1.18,
+                -2.95,
+                7.85
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              0,
+              0.0,
+              0.0
+            ],
+            "angleDeltaFromCharged": [
+              0.0,
+              0,
+              0
+            ],
+            "localPartScale": {
+              "reef_crown": [
+                1,
+                1,
+                1
+              ],
+              "reef_forward": [
+                1,
+                1,
+                1
+              ],
+              "reef_rear": [
+                1,
+                1,
+                1
+              ],
+              "reef_muzzle": [
+                1,
+                1,
+                1
+              ],
+              "reef_side": [
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "actor": {
+            "grip": [
+              -1.23,
+              -3.04,
+              7.69
+            ],
+            "elevationYawBank": [
+              -1.6,
+              91.2,
+              -3.0
+            ],
+            "right": {
+              "elbow": [
+                3.41622,
+                -2.44823,
+                4.89773
+              ],
+              "wrist": [
+                -0.20504,
+                -2.54434,
+                9.68075
+              ],
+              "palm": [
+                -0.48504,
+                -2.42434,
+                10.26075
+              ]
+            },
+            "left": {
+              "elbow": [
+                -5.82412,
+                -4.46589,
+                3.4448
+              ],
+              "wrist": [
+                -1.24251,
+                -3.46554,
+                7.18755
+              ],
+              "palm": [
+                -1.23,
+                -3.04,
+                7.69
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.05,
+              -0.09,
+              -0.16
+            ],
+            "angleDeltaFromCharged": [
+              -1.6,
+              1.2,
+              -3.0
+            ],
+            "localPartScale": {
+              "reef_crown": [
+                0.9568,
+                0.82,
+                0.937
+              ],
+              "reef_forward": [
+                0.976,
+                0.9,
+                0.965
+              ],
+              "reef_rear": [
+                0.9424,
+                0.76,
+                0.916
+              ],
+              "reef_muzzle": [
+                1.0,
+                0.92,
+                0.9256
+              ],
+              "reef_side": [
+                0.9616,
+                0.84,
+                0.944
+              ]
+            }
+          }
+        },
+        {
+          "tick": 2,
+          "actor": {
+            "grip": [
+              -1.41,
+              -3.22,
+              7.39
+            ],
+            "elevationYawBank": [
+              -3.3,
+              88.0,
+              5.8
+            ],
+            "right": {
+              "elbow": [
+                3.51146,
+                -2.73195,
+                4.77606
+              ],
+              "wrist": [
+                -0.35626,
+                -2.68649,
+                9.36285
+              ],
+              "palm": [
+                -0.63626,
+                -2.56649,
+                9.94285
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.03997,
+                -4.59059,
+                3.21481
+              ],
+              "wrist": [
+                -1.38351,
+                -3.62882,
+                6.87438
+              ],
+              "palm": [
+                -1.41,
+                -3.22,
+                7.39
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.23,
+              -0.27,
+              -0.46
+            ],
+            "angleDeltaFromCharged": [
+              -3.3,
+              -2.0,
+              5.8
+            ],
+            "localPartScale": {
+              "reef_crown": [
+                0.88,
+                0.5,
+                0.825
+              ],
+              "reef_forward": [
+                0.8968,
+                0.57,
+                0.8495
+              ],
+              "reef_rear": [
+                0.9112,
+                0.63,
+                0.8705
+              ],
+              "reef_muzzle": [
+                1.0,
+                0.64,
+                0.6652
+              ],
+              "reef_side": [
+                0.9256,
+                0.69,
+                0.8915
+              ]
+            }
+          }
+        },
+        {
+          "tick": 3,
+          "actor": {
+            "grip": [
+              -1.62,
+              -2.48,
+              6.3
+            ],
+            "elevationYawBank": [
+              8.0,
+              85.2,
+              13.0
+            ],
+            "right": {
+              "elbow": [
+                4.00877,
+                -3.19097,
+                4.61792
+              ],
+              "wrist": [
+                -0.5637,
+                -1.37529,
+                8.05243
+              ],
+              "palm": [
+                -0.8437,
+                -1.25529,
+                8.63243
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.44097,
+                -4.72007,
+                2.85211
+              ],
+              "wrist": [
+                -1.55698,
+                -2.97275,
+                5.86765
+              ],
+              "palm": [
+                -1.62,
+                -2.48,
+                6.3
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.44,
+              0.47,
+              -1.55
+            ],
+            "angleDeltaFromCharged": [
+              8.0,
+              -4.8,
+              13.0
+            ],
+            "localPartScale": {
+              "reef_crown": [
+                0.9016,
+                0.59,
+                0.8565
+              ],
+              "reef_forward": [
+                0.9064,
+                0.61,
+                0.8635
+              ],
+              "reef_rear": [
+                0.9568,
+                0.82,
+                0.937
+              ],
+              "reef_muzzle": [
+                1.0,
+                0.67,
+                0.6931
+              ],
+              "reef_side": [
+                0.9352,
+                0.73,
+                0.9055
+              ]
+            }
+          }
+        },
+        {
+          "tick": 4,
+          "actor": {
+            "grip": [
+              -1.68,
+              -2.37,
+              6.17
+            ],
+            "elevationYawBank": [
+              10.0,
+              83.1,
+              14.0
+            ],
+            "right": {
+              "elbow": [
+                4.05491,
+                -3.22113,
+                4.60664
+              ],
+              "wrist": [
+                -0.55961,
+                -1.17285,
+                7.84868
+              ],
+              "palm": [
+                -0.83961,
+                -1.05285,
+                8.42868
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.51111,
+                -4.72646,
+                2.80484
+              ],
+              "wrist": [
+                -1.62339,
+                -2.87553,
+                5.75175
+              ],
+              "palm": [
+                -1.68,
+                -2.37,
+                6.17
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.5,
+              0.58,
+              -1.68
+            ],
+            "angleDeltaFromCharged": [
+              10.0,
+              -6.9,
+              14.0
+            ],
+            "localPartScale": {
+              "reef_crown": [
+                0.9364,
+                0.735,
+                0.90725
+              ],
+              "reef_forward": [
+                0.9232,
+                0.68,
+                0.888
+              ],
+              "reef_rear": [
+                0.96116,
+                0.83815,
+                0.94335
+              ],
+              "reef_muzzle": [
+                1.0,
+                0.81,
+                0.8233
+              ],
+              "reef_side": [
+                0.9616,
+                0.84,
+                0.944
+              ]
+            }
+          }
+        },
+        {
+          "tick": 5,
+          "actor": {
+            "grip": [
+              -1.545,
+              -2.56,
+              6.645
+            ],
+            "elevationYawBank": [
+              7.0,
+              87.8,
+              5.5
+            ],
+            "right": {
+              "elbow": [
+                3.94664,
+                -3.06014,
+                4.69212
+              ],
+              "wrist": [
+                -0.48424,
+                -1.57959,
+                8.45713
+              ],
+              "palm": [
+                -0.76424,
+                -1.45959,
+                9.03713
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.32651,
+                -4.66164,
+                2.99991
+              ],
+              "wrist": [
+                -1.51948,
+                -3.05443,
+                6.21073
+              ],
+              "palm": [
+                -1.545,
+                -2.56,
+                6.645
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.365,
+              0.39,
+              -1.205
+            ],
+            "angleDeltaFromCharged": [
+              7.0,
+              -2.2,
+              5.5
+            ],
+            "localPartScale": {
+              "reef_crown": [
+                0.9712,
+                0.88,
+                0.958
+              ],
+              "reef_forward": [
+                0.9544,
+                0.81,
+                0.9335
+              ],
+              "reef_rear": [
+                0.96924,
+                0.87185,
+                0.95515
+              ],
+              "reef_muzzle": [
+                1.0,
+                0.95,
+                0.9535
+              ],
+              "reef_side": [
+                0.988,
+                0.95,
+                0.9825
+              ]
+            }
+          }
+        },
+        {
+          "tick": 6,
+          "actor": {
+            "grip": [
+              -1.41,
+              -2.75,
+              7.12
+            ],
+            "elevationYawBank": [
+              4.0,
+              92.5,
+              -3.0
+            ],
+            "right": {
+              "elbow": [
+                3.70439,
+                -2.80445,
+                4.79024
+              ],
+              "wrist": [
+                -0.4404,
+                -2.008,
+                9.05479
+              ],
+              "palm": [
+                -0.7204,
+                -1.888,
+                9.63479
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.12285,
+                -4.58064,
+                3.20108
+              ],
+              "wrist": [
+                -1.41302,
+                -3.22251,
+                6.66128
+              ],
+              "palm": [
+                -1.41,
+                -2.75,
+                7.12
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.23,
+              0.2,
+              -0.73
+            ],
+            "angleDeltaFromCharged": [
+              4.0,
+              2.5,
+              -3.0
+            ],
+            "localPartScale": {
+              "reef_crown": [
+                0.96684,
+                0.86185,
+                0.95165
+              ],
+              "reef_forward": [
+                0.9712,
+                0.88,
+                0.958
+              ],
+              "reef_rear": [
+                0.9736,
+                0.89,
+                0.9615
+              ],
+              "reef_muzzle": [
+                1.0,
+                0.93704,
+                0.94144
+              ],
+              "reef_side": [
+                0.98613,
+                0.94219,
+                0.97977
+              ]
+            }
+          }
+        },
+        {
+          "tick": 7,
+          "actor": {
+            "grip": [
+              -1.36,
+              -2.845,
+              7.335
+            ],
+            "elevationYawBank": [
+              2.25,
+              91.75,
+              -0.7
+            ],
+            "right": {
+              "elbow": [
+                3.60574,
+                -2.67606,
+                4.83578
+              ],
+              "wrist": [
+                -0.38646,
+                -2.14773,
+                9.28361
+              ],
+              "palm": [
+                -0.66646,
+                -2.02773,
+                9.86361
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.01468,
+                -4.53871,
+                3.29553
+              ],
+              "wrist": [
+                -1.35095,
+                -3.30387,
+                6.86271
+              ],
+              "palm": [
+                -1.36,
+                -2.845,
+                7.335
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.18,
+              0.105,
+              -0.515
+            ],
+            "angleDeltaFromCharged": [
+              2.25,
+              1.75,
+              -0.7
+            ],
+            "localPartScale": {
+              "reef_crown": [
+                0.95876,
+                0.82815,
+                0.93985
+              ],
+              "reef_forward": [
+                0.96747,
+                0.86444,
+                0.95256
+              ],
+              "reef_rear": [
+                0.97023,
+                0.87594,
+                0.95658
+              ],
+              "reef_muzzle": [
+                1.0,
+                0.91296,
+                0.91906
+              ],
+              "reef_side": [
+                0.982,
+                0.925,
+                0.97375
+              ]
+            }
+          }
+        },
+        {
+          "tick": 8,
+          "actor": {
+            "grip": [
+              -1.57593,
+              -3.07407,
+              7.42407
+            ],
+            "elevationYawBank": [
+              -0.7963,
+              89.66667,
+              0.51852
+            ],
+            "right": {
+              "elbow": [
+                3.9896,
+                -3.29512,
+                4.53996
+              ],
+              "wrist": [
+                -0.18843,
+                -2.91531,
+                8.82946
+              ],
+              "palm": [
+                -0.46843,
+                -2.79531,
+                9.40946
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.1627,
+                -4.56525,
+                3.20884
+              ],
+              "wrist": [
+                -1.57483,
+                -3.5072,
+                6.92799
+              ],
+              "palm": [
+                -1.57593,
+                -3.07407,
+                7.42407
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -0.39593,
+              -0.12407,
+              -0.42593
+            ],
+            "angleDeltaFromCharged": [
+              -0.7963,
+              -0.33333,
+              0.51852
+            ],
+            "localPartScale": {
+              "reef_crown": [
+                0.9544,
+                0.81,
+                0.9335
+              ],
+              "reef_forward": [
+                0.96053,
+                0.83556,
+                0.94244
+              ],
+              "reef_rear": [
+                0.9628,
+                0.845,
+                0.94575
+              ],
+              "reef_muzzle": [
+                1.0,
+                0.9,
+                0.907
+              ],
+              "reef_side": [
+                0.97788,
+                0.90781,
+                0.96773
+              ]
+            }
+          }
+        },
+        {
+          "tick": 9,
+          "actor": {
+            "grip": [
+              -2.24074,
+              -3.40926,
+              7.10926
+            ],
+            "elevationYawBank": [
+              -4.03704,
+              86.33334,
+              -2.18519
+            ],
+            "right": {
+              "elbow": [
+                5.09778,
+                -4.51029,
+                3.48392
+              ],
+              "wrist": [
+                0.36998,
+                -4.34891,
+                7.17471
+              ],
+              "palm": [
+                0.08998,
+                -4.22891,
+                7.75471
+              ]
+            },
+            "left": {
+              "elbow": [
+                -6.78604,
+                -4.68333,
+                2.71412
+              ],
+              "wrist": [
+                -2.29072,
+                -3.81335,
+                6.59166
+              ],
+              "palm": [
+                -2.24074,
+                -3.40926,
+                7.10926
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -1.06074,
+              -0.45926,
+              -0.74074
+            ],
+            "angleDeltaFromCharged": [
+              -4.03704,
+              -3.66666,
+              -2.18519
+            ],
+            "localPartScale": {
+              "reef_crown": [
+                0.95265,
+                0.80272,
+                0.93095
+              ],
+              "reef_forward": [
+                0.9568,
+                0.82,
+                0.937
+              ],
+              "reef_rear": [
+                0.95537,
+                0.81406,
+                0.93492
+              ],
+              "reef_muzzle": [
+                1.0,
+                0.89584,
+                0.90313
+              ],
+              "reef_side": [
+                0.976,
+                0.9,
+                0.965
+              ]
+            }
+          }
+        },
+        {
+          "tick": 10,
+          "actor": {
+            "grip": [
+              -3.105,
+              -3.845,
+              6.7
+            ],
+            "elevationYawBank": [
+              -8.25,
+              82.0,
+              -5.7
+            ],
+            "right": {
+              "elbow": [
+                6.58622,
+                -5.07911,
+                2.04365
+              ],
+              "wrist": [
+                1.52203,
+                -5.92865,
+                5.14725
+              ],
+              "palm": [
+                1.24203,
+                -5.80865,
+                5.72725
+              ]
+            },
+            "left": {
+              "elbow": [
+                -7.51854,
+                -4.70495,
+                2.00261
+              ],
+              "wrist": [
+                -3.22451,
+                -4.20798,
+                6.16366
+              ],
+              "palm": [
+                -3.105,
+                -3.845,
+                6.7
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -1.925,
+              -0.895,
+              -1.15
+            ],
+            "angleDeltaFromCharged": [
+              -8.25,
+              -8.0,
+              -5.7
+            ],
+            "localPartScale": {
+              "reef_crown": [
+                0.94849,
+                0.78536,
+                0.92488
+              ],
+              "reef_forward": [
+                0.95567,
+                0.81531,
+                0.93536
+              ],
+              "reef_rear": [
+                0.952,
+                0.8,
+                0.93
+              ],
+              "reef_muzzle": [
+                1.0,
+                0.88592,
+                0.89391
+              ],
+              "reef_side": [
+                0.97525,
+                0.89688,
+                0.96391
+              ]
+            }
+          }
+        },
+        {
+          "tick": 11,
+          "actor": {
+            "grip": [
+              -3.96926,
+              -4.28074,
+              6.29074
+            ],
+            "elevationYawBank": [
+              -12.46296,
+              77.66666,
+              -9.21481
+            ],
+            "right": {
+              "elbow": [
+                8.08883,
+                -4.70177,
+                0.91787
+              ],
+              "wrist": [
+                3.16285,
+                -7.18376,
+                3.27889
+              ],
+              "palm": [
+                2.88285,
+                -7.06376,
+                3.85889
+              ]
+            },
+            "left": {
+              "elbow": [
+                -8.13134,
+                -4.59619,
+                1.24893
+              ],
+              "wrist": [
+                -4.16031,
+                -4.59908,
+                5.74681
+              ],
+              "palm": [
+                -3.96926,
+                -4.28074,
+                6.29074
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -2.78926,
+              -1.33074,
+              -1.55926
+            ],
+            "angleDeltaFromCharged": [
+              -12.46296,
+              -12.33334,
+              -9.21481
+            ],
+            "localPartScale": {
+              "reef_crown": [
+                0.94351,
+                0.76464,
+                0.91762
+              ],
+              "reef_forward": [
+                0.9532,
+                0.805,
+                0.93175
+              ],
+              "reef_rear": [
+                0.95013,
+                0.79222,
+                0.92728
+              ],
+              "reef_muzzle": [
+                1.0,
+                0.87408,
+                0.88289
+              ],
+              "reef_side": [
+                0.9736,
+                0.89,
+                0.9615
+              ]
+            }
+          }
+        },
+        {
+          "tick": 12,
+          "actor": {
+            "grip": [
+              -4.63407,
+              -4.61593,
+              5.97593
+            ],
+            "elevationYawBank": [
+              -15.7037,
+              74.33333,
+              -11.91852
+            ],
+            "right": {
+              "elbow": [
+                9.04608,
+                -3.97913,
+                0.53463
+              ],
+              "wrist": [
+                4.75977,
+                -7.92693,
+                1.96377
+              ],
+              "palm": [
+                4.47977,
+                -7.80693,
+                2.54377
+              ]
+            },
+            "left": {
+              "elbow": [
+                -8.50213,
+                -4.44677,
+                0.67176
+              ],
+              "wrist": [
+                -4.88041,
+                -4.89775,
+                5.43409
+              ],
+              "palm": [
+                -4.63407,
+                -4.61593,
+                5.97593
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -3.45407,
+              -1.66593,
+              -1.87407
+            ],
+            "angleDeltaFromCharged": [
+              -15.7037,
+              -15.66667,
+              -11.91852
+            ],
+            "localPartScale": {
+              "reef_crown": [
+                0.93935,
+                0.74728,
+                0.91155
+              ],
+              "reef_forward": [
+                0.95073,
+                0.79469,
+                0.92814
+              ],
+              "reef_rear": [
+                0.94667,
+                0.77778,
+                0.92222
+              ],
+              "reef_muzzle": [
+                1.0,
+                0.86416,
+                0.87367
+              ],
+              "reef_side": [
+                0.97195,
+                0.88313,
+                0.95909
+              ]
+            }
+          }
+        },
+        {
+          "tick": 13,
+          "actor": {
+            "grip": [
+              -4.9,
+              -4.75,
+              5.85
+            ],
+            "elevationYawBank": [
+              -17.0,
+              73.0,
+              -13.0
+            ],
+            "right": {
+              "elbow": [
+                9.33227,
+                -3.66386,
+                0.54548
+              ],
+              "wrist": [
+                5.48,
+                -8.17,
+                1.47
+              ],
+              "palm": [
+                5.2,
+                -8.05,
+                2.05
+              ]
+            },
+            "left": {
+              "elbow": [
+                -8.62378,
+                -4.37695,
+                0.44779
+              ],
+              "wrist": [
+                -5.1683,
+                -5.01673,
+                5.31095
+              ],
+              "palm": [
+                -4.9,
+                -4.75,
+                5.85
+              ]
+            }
+          },
+          "weapon": {
+            "gripOffsetFromCharged": [
+              -3.72,
+              -1.8,
+              -2.0
+            ],
+            "angleDeltaFromCharged": [
+              -17.0,
+              -17.0,
+              -13.0
+            ],
+            "localPartScale": {
+              "reef_crown": [
+                0.97,
+                0.74,
+                0.97
+              ],
+              "reef_forward": [
+                0.98,
+                0.79,
+                0.98
+              ],
+              "reef_rear": [
+                0.97,
+                0.77,
+                0.97
+              ],
+              "reef_muzzle": [
+                1,
+                0.86,
+                0.88
+              ],
+              "reef_side": [
+                0.98,
+                0.88,
+                0.94
+              ]
+            }
+          }
+        }
+      ],
+      "parts": {
+        "weapon_root": {
+          "pivot": [
+            8,
+            8,
+            8
+          ],
+          "elementUuids": [
+            "9c727d6e-2d58-597b-9e4c-c2d72306fd6d",
+            "4eaffada-71ce-520b-8e1d-0a23e6e6a211",
+            "595369e8-3396-5feb-9db5-969fd74bf35e",
+            "48f8e537-9cea-5dbc-bfad-298bb6118d04",
+            "9764e44a-2e69-51f1-8bfb-4a8b4995284d",
+            "7c343f64-97ce-5426-95c2-f97f4fdd96b8",
+            "cb63ec7b-4595-5d02-93d9-37c76329f2b1",
+            "219ff085-9f8a-5c18-a0e0-604036137796",
+            "6ea7c702-50d4-5d7c-aa2c-03e6a7ee4908",
+            "30f7d05b-223f-51ce-9c93-880f3c3e4410",
+            "21a51737-ed36-546b-883e-dc46801d97bc",
+            "a904bb92-38d3-546e-b02d-5099311300d7",
+            "16e9c8c7-af46-5e24-8dd7-87c70ce4f1a6",
+            "667cfecc-1b0b-58fe-8a7a-c6523fc61036",
+            "2a5ef52f-5cae-585e-8442-a5139bb4687a",
+            "cda51e6f-73a6-5da8-8cf8-26cecd9f6d57",
+            "eeef0c0d-09f4-5314-ae44-dc78d336a522",
+            "82ff145b-0c91-5d23-9b18-40cfe1ea47d0",
+            "6b115936-d0e7-58c3-9d90-459900ac28b5",
+            "a188ca98-0a5c-5378-908d-c5a9dbbd4698",
+            "f0a9af63-be92-5acf-ac28-9856b2b71564",
+            "e05fdf87-46ed-5b36-bdcc-a4b909c19803",
+            "bc90e5eb-c7d9-53f5-8967-730605981001",
+            "abcb0144-cf26-5ac1-bc00-301b9ba169af",
+            "d173ac28-8d44-5502-8ebb-764b81241a90"
+          ],
+          "elementIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57
+          ]
+        },
+        "reef_muzzle": {
+          "parent": "weapon_root",
+          "pivot": [
+            19.6534,
+            12.63,
+            8.29585
+          ],
+          "elementUuids": [
+            "770cd1ab-cb6a-5621-8875-cdad37f59a29",
+            "04d26424-4b32-54a0-a6e0-b7f8deadb4ff",
+            "7ae5754e-446d-5d66-85a5-cd815d3aef19",
+            "40451d5f-0536-5d2a-a69c-29fa643ec1c3",
+            "fbc81174-61cf-53f1-bb42-3e1f57572175",
+            "80f5d3a0-54cd-5e49-92e0-faf73fb871ce",
+            "6415a16c-5db1-5839-a5a5-5c3400081976",
+            "de5bc2aa-72e1-5a20-ae01-e9c77cad625b",
+            "ea348180-6e17-51fe-985d-fa21d5d94762",
+            "6328c348-1a15-5e1d-92e1-50c04deb15a3"
+          ],
+          "elementIndices": [
+            9,
+            10,
+            11,
+            12,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ]
+        },
+        "reef_crown": {
+          "parent": "weapon_root",
+          "pivot": [
+            13.06,
+            12.78,
+            8.48
+          ],
+          "elementUuids": [
+            "ce115dbb-680e-598f-a349-7b47177af637",
+            "701e2e2f-3a26-5ebe-87e3-0f034946063b",
+            "a8d136db-1b76-50fd-b1e2-ad93de91ee86",
+            "83abf0e3-496f-5faf-a695-ffd7b6a84cbb",
+            "9b986183-e8b3-5c67-bcae-4707bb1f13eb",
+            "d7ea0be7-078a-5b66-a0eb-9089b475be32"
+          ],
+          "elementIndices": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ]
+        },
+        "reef_forward": {
+          "parent": "weapon_root",
+          "pivot": [
+            16.23,
+            12.16,
+            7.53
+          ],
+          "elementUuids": [
+            "db79422e-5dd2-5dda-bd89-3cc568c689eb",
+            "4f987785-354a-5dda-8b1f-8ea9b28762a5",
+            "3a2024b7-7c1c-5b45-9773-26b02603174e",
+            "d544ee61-f3f5-5827-937e-a969524495d8",
+            "af706585-73b2-572e-b01f-356f3da6c5fc",
+            "7a43139e-7578-5ee6-94f6-7c75a6f725f3"
+          ],
+          "elementIndices": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ]
+        },
+        "reef_rear": {
+          "parent": "weapon_root",
+          "pivot": [
+            10.36,
+            12.14,
+            8.87
+          ],
+          "elementUuids": [
+            "87b479fc-29a7-57eb-b264-145edd3eb64c",
+            "3c931355-93fb-5159-b7cf-b39a4233d7dc",
+            "6b9975ee-2d45-5791-96b8-8a869744ec52",
+            "80f8d031-e28a-5431-b7f6-13d2ff7acdee",
+            "cb710945-e2c3-56e5-b49b-4c71cd513d9e",
+            "be3d4a87-2291-5d62-91ab-89bb78631f7b"
+          ],
+          "elementIndices": [
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ]
+        },
+        "reef_side": {
+          "parent": "weapon_root",
+          "pivot": [
+            13.905,
+            10.76,
+            10.025
+          ],
+          "elementUuids": [
+            "cb3f027c-df1d-5c30-b87c-9962e28d4357",
+            "8e510630-26cc-5f29-95e7-65a5df489183",
+            "41199a83-6836-5c8d-b5e1-3d1c7e47d14d",
+            "b2fc2ba0-3be2-5784-a8bc-ea9d3f535f89",
+            "38b1025b-4aee-5cfc-890f-15245c266acb"
+          ],
+          "elementIndices": [
+            44,
+            45,
+            46,
+            47,
+            48
+          ]
+        }
+      }
+    }
+  },
+  "weaponArm": "left",
+  "supportArm": "right",
+  "geometryMirrored": false
+}

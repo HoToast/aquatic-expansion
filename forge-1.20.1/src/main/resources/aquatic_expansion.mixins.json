@@ -1,0 +1,47 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "aquaticexpansion.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "aquatic_expansion.refmap.json",
+  "mixins": [
+    "CutlassSweepMixin",
+    "FlintlockReloadDamageMixin",
+    "HarpoonCrossbowMixin",
+    "MobCategoryMixin",
+    "MultiNoiseBiomeSourceMixin",
+    "PelagicBiomeManagerMixin",
+    "DolphinTreasureGoalMixin",
+    "PelagicNoiseGeneratorMixin",
+    "PelagicNoiseChunkMixin",
+    "PelagicSurfaceRulesMixin",
+    "PelagicStructurePlacementMixin",
+    "MidnightSedimentMixin",
+    "OceanVegetationGenerationMixin",
+    "OceanPressureDamageMixin",
+    "MerfolkSwimmingMixin",
+    "NaturalSpawnerMixin",
+    "StructureStartMixin",
+    "TemplateStructurePieceAccess",
+    "StructureTemplateAccess",
+    "NaturalSpawnStateAccess",
+    "ForgeLootTableMixin",
+    "FishingLootTablesMixin",
+    "ParalysisEffectInstanceMixin",
+    "ParalysisLivingMixin",
+    "ParalysisMobMixin",
+    "ParalysisMiningMixin",
+    "ParalysisProjectileAccess",
+    "ParalysisServerMovementMixin"
+  ],
+  "client": [
+    "FlintlockItemInHandLayerMixin",
+    "HarpoonCrossbowHandMixin",
+    "RifleClientInputMixin",
+    "RifleScopeMixin",
+    "TropicalFishRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

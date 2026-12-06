@@ -1,0 +1,6194 @@
+{
+  "entity": "aquatic_expansion:sea_urchin",
+  "textureWidth": 64,
+  "textureHeight": 64,
+  "rasterTextureSize": [
+    2048,
+    2048
+  ],
+  "dimensionsOrder": [
+    "lengthZ",
+    "widthX",
+    "heightY"
+  ],
+  "variants": [
+    {
+      "id": "default",
+      "layer": "aquatic_expansion:sea_urchin/default#main",
+      "texture": "aquatic_expansion:textures/entity/sea_urchin/default.png",
+      "bounds": {
+        "minimum": [
+          -2.9539163,
+          -0.0,
+          -3.0491222
+        ],
+        "maximum": [
+          2.9539163,
+          3.0712844,
+          3.0491222
+        ],
+        "size": [
+          6.0982445,
+          5.9078325,
+          3.0712844
+        ]
+      },
+      "parts": [
+        {
+          "name": "sea_urchin_root",
+          "parent": null,
+          "javaPartPoseOffset": [
+            0.0,
+            24.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "body",
+          "parent": "sea_urchin_root",
+          "javaPartPoseOffset": [
+            -0.1600333,
+            0.0984655,
+            -0.1388212
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "test_2_2",
+              "texOffs": [
+                0,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.77184,
+                -1.656,
+                -1.152,
+                1.54368,
+                0.696,
+                2.304
+              ]
+            },
+            {
+              "name": "test_3_2",
+              "texOffs": [
+                9,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.59898,
+                -2.088,
+                -0.894,
+                1.19796,
+                0.432,
+                1.788
+              ]
+            },
+            {
+              "name": "test_1_2",
+              "texOffs": [
+                16,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.55476,
+                -0.96,
+                -0.828,
+                1.10952,
+                0.516,
+                1.656
+              ]
+            },
+            {
+              "name": "test_2_1",
+              "texOffs": [
+                23,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.77184,
+                -1.656,
+                -0.78336,
+                0.38016,
+                0.696,
+                1.56672
+              ]
+            },
+            {
+              "name": "test_2_3",
+              "texOffs": [
+                28,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -1.152,
+                -1.656,
+                -0.78336,
+                0.38016,
+                0.696,
+                1.56672
+              ]
+            },
+            {
+              "name": "test_3_1",
+              "texOffs": [
+                52,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.59898,
+                -2.088,
+                -0.60792,
+                0.29502,
+                0.432,
+                1.21584
+              ]
+            },
+            {
+              "name": "test_3_3",
+              "texOffs": [
+                57,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.894,
+                -2.088,
+                -0.60792,
+                0.29502,
+                0.432,
+                1.21584
+              ]
+            },
+            {
+              "name": "test_1_1",
+              "texOffs": [
+                59,
+                3
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.55476,
+                -0.96,
+                -0.56304,
+                0.27324,
+                0.516,
+                1.12608
+              ]
+            },
+            {
+              "name": "test_1_3",
+              "texOffs": [
+                0,
+                4
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.828,
+                -0.96,
+                -0.56304,
+                0.27324,
+                0.516,
+                1.12608
+              ]
+            },
+            {
+              "name": "anal_cone",
+              "texOffs": [
+                13,
+                16
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.2304,
+                -2.1876,
+                -0.2304,
+                0.4608,
+                0.1044,
+                0.4608
+              ]
+            },
+            {
+              "name": "orange_ring_1",
+              "texOffs": [
+                27,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.1044,
+                -2.1996,
+                -0.2016,
+                0.0972,
+                0.0204,
+                0.4032
+              ]
+            },
+            {
+              "name": "orange_ring_2",
+              "texOffs": [
+                30,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.2016,
+                -2.1996,
+                -0.2016,
+                0.0972,
+                0.0204,
+                0.4032
+              ]
+            },
+            {
+              "name": "white_apical_spot_3",
+              "texOffs": [
+                26,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.2578128,
+                -2.1048,
+                0.4483075,
+                0.1656,
+                0.0192,
+                0.1656
+              ]
+            },
+            {
+              "name": "white_apical_spot_4",
+              "texOffs": [
+                28,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.3682313,
+                -2.1048,
+                0.2477683,
+                0.1656,
+                0.0192,
+                0.1656
+              ]
+            },
+            {
+              "name": "white_apical_spot_1",
+              "texOffs": [
+                30,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.2533888,
+                -2.1048,
+                -0.6153449,
+                0.1656,
+                0.0192,
+                0.1656
+              ]
+            },
+            {
+              "name": "white_apical_spot_2",
+              "texOffs": [
+                32,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.6419952,
+                -2.1048,
+                -0.0851259,
+                0.1656,
+                0.0192,
+                0.1656
+              ]
+            },
+            {
+              "name": "white_apical_spot_5",
+              "texOffs": [
+                34,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.3709655,
+                -2.1048,
+                -0.409605,
+                0.1656,
+                0.0192,
+                0.1656
+              ]
+            },
+            {
+              "name": "orange_ring_3",
+              "texOffs": [
+                12,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.1044,
+                -2.1996,
+                0.1044,
+                0.2088,
+                0.0204,
+                0.0972
+              ]
+            },
+            {
+              "name": "orange_ring_4",
+              "texOffs": [
+                14,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.1044,
+                -2.1996,
+                -0.2016,
+                0.2088,
+                0.0204,
+                0.0972
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_1_1",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.1374947,
+            -1.908,
+            -0.755592
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_1_1_ribbon_1_mount",
+          "parent": "spine_1_1",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            -52.9354221,
+            3.7963914,
+            -5.0097024
+          ],
+          "cubes": [
+            {
+              "name": "spine_1_1_cross_1",
+              "texOffs": [
+                32,
+                15
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.0111104,
+                0.18432,
+                0.0,
+                1.0111104
+              ]
+            },
+            {
+              "name": "spine_1_1_ribbon_1",
+              "texOffs": [
+                36,
+                15
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.0111104,
+                0.0,
+                0.18432,
+                1.0111104
+              ]
+            },
+            {
+              "name": "spine_1_1_cross_2",
+              "texOffs": [
+                62,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.3732992,
+                0.11232,
+                0.0,
+                0.37728
+              ]
+            },
+            {
+              "name": "spine_1_1_ribbon_2",
+              "texOffs": [
+                48,
+                23
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.3732992,
+                0.0,
+                0.11232,
+                0.37728
+              ]
+            },
+            {
+              "name": "spine_1_1_cross_3",
+              "texOffs": [
+                52,
+                29
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.50912,
+                0.053568,
+                0.0,
+                0.150912
+              ]
+            },
+            {
+              "name": "spine_1_1_ribbon_3",
+              "texOffs": [
+                26,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.50912,
+                0.0,
+                0.053568,
+                0.150912
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_1_5",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.4705461,
+            -1.9392148,
+            0.6069682
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_1_5_ribbon_1_mount",
+          "parent": "spine_1_5",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            -135.1290298,
+            -22.634353,
+            -20.9628017
+          ],
+          "cubes": [
+            {
+              "name": "spine_1_5_cross_1",
+              "texOffs": [
+                28,
+                10
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.151266,
+                0.18432,
+                0.0,
+                1.151266
+              ]
+            },
+            {
+              "name": "spine_1_5_ribbon_1",
+              "texOffs": [
+                44,
+                12
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.151266,
+                0.0,
+                0.18432,
+                1.151266
+              ]
+            },
+            {
+              "name": "spine_1_5_cross_2",
+              "texOffs": [
+                51,
+                21
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.5636598,
+                0.11232,
+                0.0,
+                0.4295769
+              ]
+            },
+            {
+              "name": "spine_1_5_ribbon_2",
+              "texOffs": [
+                22,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.5636598,
+                0.0,
+                0.11232,
+                0.4295769
+              ]
+            },
+            {
+              "name": "spine_1_5_cross_3",
+              "texOffs": [
+                22,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.7183075,
+                0.053568,
+                0.0,
+                0.1718308
+              ]
+            },
+            {
+              "name": "spine_1_5_ribbon_3",
+              "texOffs": [
+                40,
+                29
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.7183075,
+                0.0,
+                0.053568,
+                0.1718308
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_1_9",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.7679944,
+            -1.8695838,
+            -0.0029346
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_1_9_ribbon_1_mount",
+          "parent": "spine_1_9",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            -89.8582121,
+            -0.1205139,
+            40.3631123
+          ],
+          "cubes": [
+            {
+              "name": "spine_1_9_ribbon_1",
+              "texOffs": [
+                48,
+                12
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.1372398,
+                0.0,
+                0.18432,
+                1.1372398
+              ]
+            },
+            {
+              "name": "spine_1_9_ribbon_2",
+              "texOffs": [
+                33,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.5446093,
+                0.0,
+                0.11232,
+                0.4243432
+              ]
+            },
+            {
+              "name": "spine_1_9_ribbon_3",
+              "texOffs": [
+                42,
+                29
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.6973728,
+                0.0,
+                0.053568,
+                0.1697372
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_2",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.4189304,
+            -1.4010185,
+            -0.9497059
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_2_2_ribbon_1_mount",
+          "parent": "spine_2_2",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            -13.6406681,
+            22.70473,
+            -5.351223
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_2_cross_1",
+              "texOffs": [
+                56,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.1877103,
+                0.18432,
+                0.0,
+                1.1877103
+              ]
+            },
+            {
+              "name": "spine_2_2_ribbon_1",
+              "texOffs": [
+                12,
+                10
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.1877103,
+                0.0,
+                0.18432,
+                1.1877103
+              ]
+            },
+            {
+              "name": "spine_2_2_cross_2",
+              "texOffs": [
+                60,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.6131588,
+                0.11232,
+                0.0,
+                0.4431755
+              ]
+            },
+            {
+              "name": "spine_2_2_ribbon_2",
+              "texOffs": [
+                6,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.6131588,
+                0.0,
+                0.11232,
+                0.4431755
+              ]
+            },
+            {
+              "name": "spine_2_2_cross_3",
+              "texOffs": [
+                6,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.7727019,
+                0.053568,
+                0.0,
+                0.1772702
+              ]
+            },
+            {
+              "name": "spine_2_2_ribbon_3",
+              "texOffs": [
+                44,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.7727019,
+                0.0,
+                0.053568,
+                0.1772702
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_6",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -1.0224436,
+            -1.4084378,
+            0.1790339
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_2_6_ribbon_1_mount",
+          "parent": "spine_2_6",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            -99.8216293,
+            -20.689502,
+            -63.8951333
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_6_ribbon_1",
+              "texOffs": [
+                8,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.3023184,
+                0.0,
+                0.18432,
+                1.3023184
+              ]
+            },
+            {
+              "name": "spine_2_6_ribbon_2",
+              "texOffs": [
+                26,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.7688205,
+                0.0,
+                0.11232,
+                0.4859397
+              ]
+            },
+            {
+              "name": "spine_2_6_ribbon_3",
+              "texOffs": [
+                48,
+                27
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.9437588,
+                0.0,
+                0.053568,
+                0.1943759
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_10",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.0963092,
+            -1.4596726,
+            1.0335224
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_2_10_ribbon_1_mount",
+          "parent": "spine_2_10",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            -173.8544097,
+            5.2633393,
+            0.5659098
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_10_cross_1",
+              "texOffs": [
+                41,
+                3
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.4560206,
+                0.18432,
+                0.0,
+                1.4560206
+              ]
+            },
+            {
+              "name": "spine_2_10_ribbon_1",
+              "texOffs": [
+                51,
+                3
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.4560206,
+                0.0,
+                0.18432,
+                1.4560206
+              ]
+            },
+            {
+              "name": "spine_2_10_cross_2",
+              "texOffs": [
+                9,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.9775802,
+                0.11232,
+                0.0,
+                0.5432913
+              ]
+            },
+            {
+              "name": "spine_2_10_ribbon_2",
+              "texOffs": [
+                30,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.9775802,
+                0.0,
+                0.11232,
+                0.5432913
+              ]
+            },
+            {
+              "name": "spine_2_10_cross_3",
+              "texOffs": [
+                38,
+                25
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -2.173165,
+                0.053568,
+                0.0,
+                0.2173165
+              ]
+            },
+            {
+              "name": "spine_2_10_ribbon_3",
+              "texOffs": [
+                0,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -2.173165,
+                0.0,
+                0.053568,
+                0.2173165
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_14",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            1.0182826,
+            -1.3891984,
+            0.2013567
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_2_14_ribbon_1_mount",
+          "parent": "spine_2_14",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            -102.8206607,
+            32.6436703,
+            67.1255307
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_14_cross_1",
+              "texOffs": [
+                43,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.4797327,
+                0.18432,
+                0.0,
+                1.4797327
+              ]
+            },
+            {
+              "name": "spine_2_14_ribbon_1",
+              "texOffs": [
+                37,
+                3
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.4797327,
+                0.0,
+                0.18432,
+                1.4797327
+              ]
+            },
+            {
+              "name": "spine_2_14_cross_2",
+              "texOffs": [
+                3,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -2.0097862,
+                0.11232,
+                0.0,
+                0.552139
+              ]
+            },
+            {
+              "name": "spine_2_14_ribbon_2",
+              "texOffs": [
+                21,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -2.0097862,
+                0.0,
+                0.11232,
+                0.552139
+              ]
+            },
+            {
+              "name": "spine_2_14_cross_3",
+              "texOffs": [
+                58,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -2.2085563,
+                0.053568,
+                0.0,
+                0.2208556
+              ]
+            },
+            {
+              "name": "spine_2_14_ribbon_3",
+              "texOffs": [
+                52,
+                25
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -2.2085563,
+                0.0,
+                0.053568,
+                0.2208556
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_18",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.2519161,
+            -1.4246965,
+            -1.0069669
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_2_18_ribbon_1_mount",
+          "parent": "spine_2_18",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            -20.9896383,
+            -12.3421703,
+            4.6881287
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_18_ribbon_1",
+              "texOffs": [
+                49,
+                6
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.3473697,
+                0.0,
+                0.18432,
+                1.3473697
+              ]
+            },
+            {
+              "name": "spine_2_18_ribbon_2",
+              "texOffs": [
+                9,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.8300096,
+                0.0,
+                0.11232,
+                0.5027499
+              ]
+            },
+            {
+              "name": "spine_2_18_ribbon_3",
+              "texOffs": [
+                46,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -2.0109996,
+                0.0,
+                0.053568,
+                0.2011
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_3_3",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.6994309,
+            -1.1035888,
+            -0.5274206
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_3_3_ribbon_1_mount",
+          "parent": "spine_3_3",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            25.6930473,
+            48.8774646,
+            19.9219612
+          ],
+          "cubes": [
+            {
+              "name": "spine_3_3_ribbon_1",
+              "texOffs": [
+                40,
+                12
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.1515838,
+                0.0,
+                0.18432,
+                1.1515838
+              ]
+            },
+            {
+              "name": "spine_3_3_ribbon_2",
+              "texOffs": [
+                20,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.5640915,
+                0.0,
+                0.11232,
+                0.4296955
+              ]
+            },
+            {
+              "name": "spine_3_3_ribbon_3",
+              "texOffs": [
+                38,
+                29
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.7187819,
+                0.0,
+                0.053568,
+                0.1718782
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_3_7",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.3696353,
+            -1.0597895,
+            0.794195
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_3_7_ribbon_1_mount",
+          "parent": "spine_3_7",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            164.4412696,
+            -23.489195,
+            6.3324906
+          ],
+          "cubes": [
+            {
+              "name": "spine_3_7_cross_1",
+              "texOffs": [
+                8,
+                13
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.0754307,
+                0.18432,
+                0.0,
+                1.0754307
+              ]
+            },
+            {
+              "name": "spine_3_7_ribbon_1",
+              "texOffs": [
+                20,
+                13
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.0754307,
+                0.0,
+                0.18432,
+                1.0754307
+              ]
+            },
+            {
+              "name": "spine_3_7_cross_2",
+              "texOffs": [
+                35,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.4606596,
+                0.11232,
+                0.0,
+                0.4012801
+              ]
+            },
+            {
+              "name": "spine_3_7_ribbon_2",
+              "texOffs": [
+                60,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.4606596,
+                0.0,
+                0.11232,
+                0.4012801
+              ]
+            },
+            {
+              "name": "spine_3_7_cross_3",
+              "texOffs": [
+                56,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.6051205,
+                0.053568,
+                0.0,
+                0.1605121
+              ]
+            },
+            {
+              "name": "spine_3_7_ribbon_3",
+              "texOffs": [
+                18,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.6051205,
+                0.0,
+                0.053568,
+                0.1605121
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_3_11",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.7881626,
+            -1.0425159,
+            0.3823293
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_3_11_ribbon_1_mount",
+          "parent": "spine_3_11",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            -169.7346994,
+            63.6864123,
+            9.220919
+          ],
+          "cubes": [
+            {
+              "name": "spine_3_11_cross_1",
+              "texOffs": [
+                24,
+                10
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.152112,
+                0.18432,
+                0.0,
+                1.152112
+              ]
+            },
+            {
+              "name": "spine_3_11_ribbon_1",
+              "texOffs": [
+                36,
+                12
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.152112,
+                0.0,
+                0.18432,
+                1.152112
+              ]
+            },
+            {
+              "name": "spine_3_11_cross_2",
+              "texOffs": [
+                48,
+                21
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.5648089,
+                0.11232,
+                0.0,
+                0.4298926
+              ]
+            },
+            {
+              "name": "spine_3_11_ribbon_2",
+              "texOffs": [
+                18,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.5648089,
+                0.0,
+                0.11232,
+                0.4298926
+              ]
+            },
+            {
+              "name": "spine_3_11_cross_3",
+              "texOffs": [
+                20,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.7195702,
+                0.053568,
+                0.0,
+                0.171957
+              ]
+            },
+            {
+              "name": "spine_3_11_ribbon_3",
+              "texOffs": [
+                62,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.7195702,
+                0.0,
+                0.053568,
+                0.171957
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_3_15",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.1913488,
+            -1.1075739,
+            -0.854846
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_3_15_ribbon_1_mount",
+          "parent": "spine_3_15",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            14.5468426,
+            -11.8606948,
+            -3.052905
+          ],
+          "cubes": [
+            {
+              "name": "spine_3_15_ribbon_1",
+              "texOffs": [
+                12,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.2972726,
+                0.0,
+                0.18432,
+                1.2972726
+              ]
+            },
+            {
+              "name": "spine_3_15_ribbon_2",
+              "texOffs": [
+                28,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.7619673,
+                0.0,
+                0.11232,
+                0.484057
+              ]
+            },
+            {
+              "name": "spine_3_15_ribbon_3",
+              "texOffs": [
+                50,
+                27
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.9362278,
+                0.0,
+                0.053568,
+                0.1936228
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_4_1",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.1733116,
+            -0.714,
+            -0.5869473
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_4_1_ribbon_1_mount",
+          "parent": "spine_4_1",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            30.0600165,
+            12.567781,
+            7.1776045
+          ],
+          "cubes": [
+            {
+              "name": "spine_4_1_cross_1",
+              "texOffs": [
+                19,
+                16
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -0.6103378,
+                0.18432,
+                0.0,
+                0.6103378
+              ]
+            },
+            {
+              "name": "spine_4_1_ribbon_1",
+              "texOffs": [
+                25,
+                16
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -0.6103378,
+                0.0,
+                0.18432,
+                0.6103378
+              ]
+            },
+            {
+              "name": "spine_4_1_cross_2",
+              "texOffs": [
+                18,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -0.8289663,
+                0.11232,
+                0.0,
+                0.227738
+              ]
+            },
+            {
+              "name": "spine_4_1_ribbon_2",
+              "texOffs": [
+                36,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -0.8289663,
+                0.0,
+                0.11232,
+                0.227738
+              ]
+            },
+            {
+              "name": "spine_4_1_cross_3",
+              "texOffs": [
+                60,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -0.910952,
+                0.053568,
+                0.0,
+                0.0910952
+              ]
+            },
+            {
+              "name": "spine_4_1_ribbon_3",
+              "texOffs": [
+                50,
+                31
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -0.910952,
+                0.0,
+                0.053568,
+                0.0910952
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_4_2",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.524674,
+            -0.6930185,
+            -0.3150574
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_4_2_ribbon_1_mount",
+          "parent": "spine_4_2",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            60.9117474,
+            26.8997949,
+            39.1197798
+          ],
+          "cubes": [
+            {
+              "name": "spine_4_2_cross_1",
+              "texOffs": [
+                24,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -0.4900655,
+                0.18432,
+                0.0,
+                0.4900655
+              ]
+            },
+            {
+              "name": "spine_4_2_ribbon_1",
+              "texOffs": [
+                62,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -0.4900655,
+                0.0,
+                0.18432,
+                0.4900655
+              ]
+            },
+            {
+              "name": "spine_4_2_cross_2",
+              "texOffs": [
+                60,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -0.6656113,
+                0.11232,
+                0.0,
+                0.1828602
+              ]
+            },
+            {
+              "name": "spine_4_2_ribbon_2",
+              "texOffs": [
+                32,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -0.6656113,
+                0.0,
+                0.11232,
+                0.1828602
+              ]
+            },
+            {
+              "name": "spine_4_2_cross_3",
+              "texOffs": [
+                52,
+                31
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -0.731441,
+                0.053568,
+                0.0,
+                0.0731441
+              ]
+            },
+            {
+              "name": "spine_4_2_ribbon_3",
+              "texOffs": [
+                8,
+                32
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -0.731441,
+                0.0,
+                0.053568,
+                0.0731441
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_4_3",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.6011139,
+            -0.7495888,
+            0.1149178
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_4_3_ribbon_1_mount",
+          "parent": "spine_4_3",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            99.3556551,
+            -13.449267,
+            54.6876949
+          ],
+          "cubes": [
+            {
+              "name": "spine_4_3_ribbon_1",
+              "texOffs": [
+                22,
+                16
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -0.6416662,
+                0.0,
+                0.18432,
+                0.6416662
+              ]
+            },
+            {
+              "name": "spine_4_3_ribbon_2",
+              "texOffs": [
+                24,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -0.8715168,
+                0.0,
+                0.11232,
+                0.2394277
+              ]
+            },
+            {
+              "name": "spine_4_3_ribbon_3",
+              "texOffs": [
+                42,
+                31
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -0.9577108,
+                0.0,
+                0.053568,
+                0.0957711
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_4_4",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.385292,
+            -0.6746157,
+            0.4754935
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_4_4_ribbon_1_mount",
+          "parent": "spine_4_4",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            140.2756914,
+            -27.140578,
+            20.7592657
+          ],
+          "cubes": [
+            {
+              "name": "spine_4_4_cross_1",
+              "texOffs": [
+                7,
+                16
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -0.679308,
+                0.18432,
+                0.0,
+                0.679308
+              ]
+            },
+            {
+              "name": "spine_4_4_ribbon_1",
+              "texOffs": [
+                16,
+                16
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -0.679308,
+                0.0,
+                0.18432,
+                0.679308
+              ]
+            },
+            {
+              "name": "spine_4_4_cross_2",
+              "texOffs": [
+                14,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -0.9226423,
+                0.11232,
+                0.0,
+                0.2534732
+              ]
+            },
+            {
+              "name": "spine_4_4_ribbon_2",
+              "texOffs": [
+                20,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -0.9226423,
+                0.0,
+                0.11232,
+                0.2534732
+              ]
+            },
+            {
+              "name": "spine_4_4_cross_3",
+              "texOffs": [
+                58,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.0138926,
+                0.053568,
+                0.0,
+                0.1013893
+              ]
+            },
+            {
+              "name": "spine_4_4_ribbon_3",
+              "texOffs": [
+                38,
+                31
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.0138926,
+                0.0,
+                0.053568,
+                0.1013893
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_4_5",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.0062451,
+            -0.7452148,
+            0.6119681
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_4_5_ribbon_1_mount",
+          "parent": "spine_4_5",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            144.2320882,
+            -0.3849383,
+            0.2772944
+          ],
+          "cubes": [
+            {
+              "name": "spine_4_5_cross_1",
+              "texOffs": [
+                6,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -0.5071904,
+                0.18432,
+                0.0,
+                0.5071904
+              ]
+            },
+            {
+              "name": "spine_4_5_ribbon_1",
+              "texOffs": [
+                36,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -0.5071904,
+                0.0,
+                0.18432,
+                0.5071904
+              ]
+            },
+            {
+              "name": "spine_4_5_cross_2",
+              "texOffs": [
+                44,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -0.6888706,
+                0.11232,
+                0.0,
+                0.1892502
+              ]
+            },
+            {
+              "name": "spine_4_5_ribbon_2",
+              "texOffs": [
+                24,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -0.6888706,
+                0.0,
+                0.11232,
+                0.1892502
+              ]
+            },
+            {
+              "name": "spine_4_5_cross_3",
+              "texOffs": [
+                48,
+                31
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -0.7570007,
+                0.053568,
+                0.0,
+                0.0757001
+              ]
+            },
+            {
+              "name": "spine_4_5_ribbon_3",
+              "texOffs": [
+                4,
+                32
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -0.7570007,
+                0.0,
+                0.053568,
+                0.0757001
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_4_6",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.3674021,
+            -0.7004378,
+            0.4894483
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_4_6_ribbon_1_mount",
+          "parent": "spine_4_6",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            142.4287014,
+            26.4993748,
+            -18.9450461
+          ],
+          "cubes": [
+            {
+              "name": "spine_4_6_ribbon_1",
+              "texOffs": [
+                43,
+                17
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -0.563362,
+                0.0,
+                0.18432,
+                0.563362
+              ]
+            },
+            {
+              "name": "spine_4_6_ribbon_2",
+              "texOffs": [
+                62,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -0.7651633,
+                0.0,
+                0.11232,
+                0.2102097
+              ]
+            },
+            {
+              "name": "spine_4_6_ribbon_3",
+              "texOffs": [
+                2,
+                32
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -0.8408388,
+                0.0,
+                0.053568,
+                0.0840839
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_4_7",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.5901908,
+            -0.7057895,
+            0.1619222
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_4_7_ribbon_1_mount",
+          "parent": "spine_4_7",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            103.2708661,
+            17.0210335,
+            -51.1408435
+          ],
+          "cubes": [
+            {
+              "name": "spine_4_7_cross_1",
+              "texOffs": [
+                4,
+                16
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -0.7048631,
+                0.18432,
+                0.0,
+                0.7048631
+              ]
+            },
+            {
+              "name": "spine_4_7_ribbon_1",
+              "texOffs": [
+                10,
+                16
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -0.7048631,
+                0.0,
+                0.18432,
+                0.7048631
+              ]
+            },
+            {
+              "name": "spine_4_7_cross_2",
+              "texOffs": [
+                12,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -0.9573513,
+                0.11232,
+                0.0,
+                0.2630086
+              ]
+            },
+            {
+              "name": "spine_4_7_ribbon_2",
+              "texOffs": [
+                16,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -0.9573513,
+                0.0,
+                0.11232,
+                0.2630086
+              ]
+            },
+            {
+              "name": "spine_4_7_cross_3",
+              "texOffs": [
+                56,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.0520344,
+                0.053568,
+                0.0,
+                0.1052034
+              ]
+            },
+            {
+              "name": "spine_4_7_ribbon_3",
+              "texOffs": [
+                62,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.0520344,
+                0.0,
+                0.053568,
+                0.1052034
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_4_8",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.5599157,
+            -0.7414889,
+            -0.2470594
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_4_8_ribbon_1_mount",
+          "parent": "spine_4_8",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            67.4716335,
+            -25.7035189,
+            -46.2774153
+          ],
+          "cubes": [
+            {
+              "name": "spine_4_8_cross_1",
+              "texOffs": [
+                28,
+                16
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -0.5715659,
+                0.18432,
+                0.0,
+                0.5715659
+              ]
+            },
+            {
+              "name": "spine_4_8_ribbon_1",
+              "texOffs": [
+                40,
+                17
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -0.5715659,
+                0.0,
+                0.18432,
+                0.5715659
+              ]
+            },
+            {
+              "name": "spine_4_8_cross_2",
+              "texOffs": [
+                22,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -0.7763059,
+                0.11232,
+                0.0,
+                0.2132709
+              ]
+            },
+            {
+              "name": "spine_4_8_ribbon_2",
+              "texOffs": [
+                56,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -0.7763059,
+                0.0,
+                0.11232,
+                0.2132709
+              ]
+            },
+            {
+              "name": "spine_4_8_cross_3",
+              "texOffs": [
+                40,
+                31
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -0.8530834,
+                0.053568,
+                0.0,
+                0.0853083
+              ]
+            },
+            {
+              "name": "spine_4_8_ribbon_3",
+              "texOffs": [
+                0,
+                32
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -0.8530834,
+                0.0,
+                0.053568,
+                0.0853083
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_4_9",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.2609182,
+            -0.6755838,
+            -0.5535935
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "spine_4_9_ribbon_1_mount",
+          "parent": "spine_4_9",
+          "javaPartPoseOffset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "defaultRotationDegrees": [
+            33.7978022,
+            -18.4004357,
+            -11.9308745
+          ],
+          "cubes": [
+            {
+              "name": "spine_4_9_ribbon_1",
+              "texOffs": [
+                46,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -0.5027189,
+                0.0,
+                0.18432,
+                0.5027189
+              ]
+            },
+            {
+              "name": "spine_4_9_ribbon_2",
+              "texOffs": [
+                28,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -0.6827973,
+                0.0,
+                0.11232,
+                0.1875817
+              ]
+            },
+            {
+              "name": "spine_4_9_ribbon_3",
+              "texOffs": [
+                6,
+                32
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -0.7503267,
+                0.0,
+                0.053568,
+                0.0750326
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tube_foot_1",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.1408901,
+            -0.6276,
+            -0.6017258
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "tube_foot_1",
+              "texOffs": [
+                20,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0228,
+                -0.024,
+                -0.0228,
+                0.0456,
+                0.4728,
+                0.0456
+              ]
+            },
+            {
+              "name": "tube_foot_1_tip",
+              "texOffs": [
+                0,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0456,
+                0.4212,
+                -0.0492,
+                0.0912,
+                0.0684,
+                0.0984
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tube_foot_2",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.4588329,
+            -0.6276,
+            -0.2847321
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "tube_foot_2",
+              "texOffs": [
+                62,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0228,
+                -0.024,
+                -0.0228,
+                0.0456,
+                0.438,
+                0.0456
+              ]
+            },
+            {
+              "name": "tube_foot_2_tip",
+              "texOffs": [
+                10,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0456,
+                0.3864,
+                -0.0492,
+                0.0912,
+                0.0684,
+                0.0984
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tube_foot_3",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.6017258,
+            -0.6276,
+            0.1408901
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "tube_foot_3",
+              "texOffs": [
+                8,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0228,
+                -0.024,
+                -0.0228,
+                0.0456,
+                0.4032,
+                0.0456
+              ]
+            },
+            {
+              "name": "tube_foot_3_tip",
+              "texOffs": [
+                2,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0456,
+                0.3516,
+                -0.0492,
+                0.0912,
+                0.0684,
+                0.0984
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tube_foot_4",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.2847321,
+            -0.6276,
+            0.4588329
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "tube_foot_4",
+              "texOffs": [
+                22,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0228,
+                -0.024,
+                -0.0228,
+                0.0456,
+                0.4728,
+                0.0456
+              ]
+            },
+            {
+              "name": "tube_foot_4_tip",
+              "texOffs": [
+                4,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0456,
+                0.4212,
+                -0.0492,
+                0.0912,
+                0.0684,
+                0.0984
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tube_foot_5",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.1408901,
+            -0.6276,
+            0.6017258
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "tube_foot_5",
+              "texOffs": [
+                60,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0228,
+                -0.024,
+                -0.0228,
+                0.0456,
+                0.438,
+                0.0456
+              ]
+            },
+            {
+              "name": "tube_foot_5_tip",
+              "texOffs": [
+                12,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0456,
+                0.3864,
+                -0.0492,
+                0.0912,
+                0.0684,
+                0.0984
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tube_foot_6",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.4588329,
+            -0.6276,
+            0.2847321
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "tube_foot_6",
+              "texOffs": [
+                10,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0228,
+                -0.024,
+                -0.0228,
+                0.0456,
+                0.4032,
+                0.0456
+              ]
+            },
+            {
+              "name": "tube_foot_6_tip",
+              "texOffs": [
+                6,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0456,
+                0.3516,
+                -0.0492,
+                0.0912,
+                0.0684,
+                0.0984
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tube_foot_7",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.6017258,
+            -0.6276,
+            -0.1408901
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "tube_foot_7",
+              "texOffs": [
+                18,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0228,
+                -0.024,
+                -0.0228,
+                0.0456,
+                0.4728,
+                0.0456
+              ]
+            },
+            {
+              "name": "tube_foot_7_tip",
+              "texOffs": [
+                8,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0456,
+                0.4212,
+                -0.0492,
+                0.0912,
+                0.0684,
+                0.0984
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tube_foot_8",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.2847321,
+            -0.6276,
+            -0.4588329
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "tube_foot_8",
+              "texOffs": [
+                38,
+                27
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0228,
+                -0.024,
+                -0.0228,
+                0.0456,
+                0.438,
+                0.0456
+              ]
+            },
+            {
+              "name": "tube_foot_8_tip",
+              "texOffs": [
+                14,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.0456,
+                0.3864,
+                -0.0492,
+                0.0912,
+                0.0684,
+                0.0984
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_1_2_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.547303,
+            -1.8870185,
+            -0.5387796
+          ],
+          "defaultRotationDegrees": [
+            -56.243845,
+            19.2817006,
+            -26.2932259
+          ],
+          "cubes": [
+            {
+              "name": "spine_1_2_cross_1",
+              "texOffs": [
+                20,
+                10
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.1621107,
+                0.18432,
+                0.0,
+                1.1621107
+              ]
+            },
+            {
+              "name": "spine_1_2_ribbon_1",
+              "texOffs": [
+                32,
+                12
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.1621107,
+                0.0,
+                0.18432,
+                1.1621107
+              ]
+            },
+            {
+              "name": "spine_1_2_cross_2",
+              "texOffs": [
+                40,
+                21
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.5783892,
+                0.11232,
+                0.0,
+                0.4336234
+              ]
+            },
+            {
+              "name": "spine_1_2_ribbon_2",
+              "texOffs": [
+                16,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.5783892,
+                0.0,
+                0.11232,
+                0.4336234
+              ]
+            },
+            {
+              "name": "spine_1_2_cross_3",
+              "texOffs": [
+                12,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.7344936,
+                0.053568,
+                0.0,
+                0.1734494
+              ]
+            },
+            {
+              "name": "spine_1_2_ribbon_3",
+              "texOffs": [
+                58,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.7344936,
+                0.0,
+                0.053568,
+                0.1734494
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_1_3_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.754895,
+            -1.9435888,
+            -0.141271
+          ],
+          "defaultRotationDegrees": [
+            -81.9991022,
+            8.5904116,
+            -46.7411149
+          ],
+          "cubes": [
+            {
+              "name": "spine_1_3_ribbon_1",
+              "texOffs": [
+                48,
+                15
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -0.9288071,
+                0.0,
+                0.18432,
+                0.9288071
+              ]
+            },
+            {
+              "name": "spine_1_3_ribbon_2",
+              "texOffs": [
+                2,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.2615142,
+                0.0,
+                0.11232,
+                0.3465698
+              ]
+            },
+            {
+              "name": "spine_1_3_ribbon_3",
+              "texOffs": [
+                36,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.3862793,
+                0.0,
+                0.053568,
+                0.1386279
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_1_4_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.7142507,
+            -1.8686157,
+            0.2822587
+          ],
+          "defaultRotationDegrees": [
+            -103.1340852,
+            -8.913853,
+            -33.5867421
+          ],
+          "cubes": [
+            {
+              "name": "spine_1_4_cross_1",
+              "texOffs": [
+                44,
+                15
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -0.9049698,
+                0.18432,
+                0.0,
+                0.9049698
+              ]
+            },
+            {
+              "name": "spine_1_4_ribbon_1",
+              "texOffs": [
+                55,
+                15
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -0.9049698,
+                0.0,
+                0.18432,
+                0.9049698
+              ]
+            },
+            {
+              "name": "spine_1_4_cross_2",
+              "texOffs": [
+                50,
+                23
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.2291381,
+                0.11232,
+                0.0,
+                0.3376753
+              ]
+            },
+            {
+              "name": "spine_1_4_ribbon_2",
+              "texOffs": [
+                6,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.2291381,
+                0.0,
+                0.11232,
+                0.3376753
+              ]
+            },
+            {
+              "name": "spine_1_4_cross_3",
+              "texOffs": [
+                28,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.3507012,
+                0.053568,
+                0.0,
+                0.1350701
+              ]
+            },
+            {
+              "name": "spine_1_4_ribbon_3",
+              "texOffs": [
+                44,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.3507012,
+                0.0,
+                0.053568,
+                0.1350701
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_1_6_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.1018454,
+            -1.8944378,
+            0.7612171
+          ],
+          "defaultRotationDegrees": [
+            -125.4946128,
+            -2.5877503,
+            -3.6225455
+          ],
+          "cubes": [
+            {
+              "name": "spine_1_6_ribbon_1",
+              "texOffs": [
+                28,
+                13
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.0408586,
+                0.0,
+                0.18432,
+                1.0408586
+              ]
+            },
+            {
+              "name": "spine_1_6_ribbon_2",
+              "texOffs": [
+                40,
+                23
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.4137035,
+                0.0,
+                0.11232,
+                0.3883801
+              ]
+            },
+            {
+              "name": "spine_1_6_ribbon_3",
+              "texOffs": [
+                24,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.5535203,
+                0.0,
+                0.053568,
+                0.155352
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_1_7_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.3039766,
+            -1.8997895,
+            0.7052817
+          ],
+          "defaultRotationDegrees": [
+            -137.6991511,
+            13.5540105,
+            12.038515
+          ],
+          "cubes": [
+            {
+              "name": "spine_1_7_cross_1",
+              "texOffs": [
+                0,
+                16
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -0.8547404,
+                0.18432,
+                0.0,
+                0.8547404
+              ]
+            },
+            {
+              "name": "spine_1_7_ribbon_1",
+              "texOffs": [
+                61,
+                15
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -0.8547404,
+                0.0,
+                0.18432,
+                0.8547404
+              ]
+            },
+            {
+              "name": "spine_1_7_cross_2",
+              "texOffs": [
+                4,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.1609161,
+                0.11232,
+                0.0,
+                0.318933
+              ]
+            },
+            {
+              "name": "spine_1_7_ribbon_2",
+              "texOffs": [
+                10,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.1609161,
+                0.0,
+                0.11232,
+                0.318933
+              ]
+            },
+            {
+              "name": "spine_1_7_cross_3",
+              "texOffs": [
+                32,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.275732,
+                0.053568,
+                0.0,
+                0.1275732
+              ]
+            },
+            {
+              "name": "spine_1_7_ribbon_3",
+              "texOffs": [
+                54,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.275732,
+                0.0,
+                0.053568,
+                0.1275732
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_1_8_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.6360015,
+            -1.9354889,
+            0.4304952
+          ],
+          "defaultRotationDegrees": [
+            -114.4199396,
+            16.6158124,
+            32.2025938
+          ],
+          "cubes": [
+            {
+              "name": "spine_1_8_cross_1",
+              "texOffs": [
+                12,
+                13
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.0665922,
+                0.18432,
+                0.0,
+                1.0665922
+              ]
+            },
+            {
+              "name": "spine_1_8_ribbon_1",
+              "texOffs": [
+                24,
+                13
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.0665922,
+                0.0,
+                0.18432,
+                1.0665922
+              ]
+            },
+            {
+              "name": "spine_1_8_cross_2",
+              "texOffs": [
+                45,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.4486551,
+                0.11232,
+                0.0,
+                0.3979822
+              ]
+            },
+            {
+              "name": "spine_1_8_ribbon_2",
+              "texOffs": [
+                38,
+                23
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.4486551,
+                0.0,
+                0.11232,
+                0.3979822
+              ]
+            },
+            {
+              "name": "spine_1_8_cross_3",
+              "texOffs": [
+                60,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.5919287,
+                0.053568,
+                0.0,
+                0.1591929
+              ]
+            },
+            {
+              "name": "spine_1_8_ribbon_3",
+              "texOffs": [
+                20,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.5919287,
+                0.0,
+                0.053568,
+                0.1591929
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_1_10_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.6254557,
+            -1.9456726,
+            -0.4456784
+          ],
+          "defaultRotationDegrees": [
+            -58.5012841,
+            -24.94061,
+            34.5338649
+          ],
+          "cubes": [
+            {
+              "name": "spine_1_10_cross_1",
+              "texOffs": [
+                51,
+                15
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -0.8868812,
+                0.18432,
+                0.0,
+                0.8868812
+              ]
+            },
+            {
+              "name": "spine_1_10_ribbon_1",
+              "texOffs": [
+                58,
+                15
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -0.8868812,
+                0.0,
+                0.18432,
+                0.8868812
+              ]
+            },
+            {
+              "name": "spine_1_10_cross_2",
+              "texOffs": [
+                0,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.20457,
+                0.11232,
+                0.0,
+                0.3309258
+              ]
+            },
+            {
+              "name": "spine_1_10_ribbon_2",
+              "texOffs": [
+                8,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.20457,
+                0.0,
+                0.11232,
+                0.3309258
+              ]
+            },
+            {
+              "name": "spine_1_10_cross_3",
+              "texOffs": [
+                30,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.3237033,
+                0.053568,
+                0.0,
+                0.1323703
+              ]
+            },
+            {
+              "name": "spine_1_10_ribbon_3",
+              "texOffs": [
+                46,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.3237033,
+                0.0,
+                0.053568,
+                0.1323703
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_1_11_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.2573266,
+            -1.8825159,
+            -0.7236069
+          ],
+          "defaultRotationDegrees": [
+            -57.0595195,
+            -6.0817063,
+            9.2865396
+          ],
+          "cubes": [
+            {
+              "name": "spine_1_11_cross_1",
+              "texOffs": [
+                40,
+                15
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -0.9526926,
+                0.18432,
+                0.0,
+                0.9526926
+              ]
+            },
+            {
+              "name": "spine_1_11_ribbon_1",
+              "texOffs": [
+                61,
+                6
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -0.9526926,
+                0.0,
+                0.18432,
+                0.9526926
+              ]
+            },
+            {
+              "name": "spine_1_11_cross_2",
+              "texOffs": [
+                42,
+                23
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.2939556,
+                0.11232,
+                0.0,
+                0.3554823
+              ]
+            },
+            {
+              "name": "spine_1_11_ribbon_2",
+              "texOffs": [
+                52,
+                23
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.2939556,
+                0.0,
+                0.11232,
+                0.3554823
+              ]
+            },
+            {
+              "name": "spine_1_11_cross_3",
+              "texOffs": [
+                22,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.4219292,
+                0.053568,
+                0.0,
+                0.1421929
+              ]
+            },
+            {
+              "name": "spine_1_11_ribbon_3",
+              "texOffs": [
+                34,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.4219292,
+                0.0,
+                0.053568,
+                0.1421929
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_1_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.1017627,
+            -1.422,
+            -1.0329997
+          ],
+          "defaultRotationDegrees": [
+            -20.8738708,
+            4.9182395,
+            -1.8725541
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_1_cross_1",
+              "texOffs": [
+                27,
+                4
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.3442747,
+                0.18432,
+                0.0,
+                1.3442747
+              ]
+            },
+            {
+              "name": "spine_2_1_ribbon_1",
+              "texOffs": [
+                53,
+                6
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.3442747,
+                0.0,
+                0.18432,
+                1.3442747
+              ]
+            },
+            {
+              "name": "spine_2_1_cross_2",
+              "texOffs": [
+                39,
+                19
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.825806,
+                0.11232,
+                0.0,
+                0.5015951
+              ]
+            },
+            {
+              "name": "spine_2_1_ribbon_2",
+              "texOffs": [
+                15,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.825806,
+                0.0,
+                0.11232,
+                0.5015951
+              ]
+            },
+            {
+              "name": "spine_2_1_cross_3",
+              "texOffs": [
+                8,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -2.0063802,
+                0.053568,
+                0.0,
+                0.200638
+              ]
+            },
+            {
+              "name": "spine_2_1_ribbon_3",
+              "texOffs": [
+                56,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -2.0063802,
+                0.0,
+                0.053568,
+                0.200638
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_3_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.6842117,
+            -1.4575888,
+            -0.7805756
+          ],
+          "defaultRotationDegrees": [
+            -19.4912996,
+            38.5796999,
+            -12.4469097
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_3_ribbon_1",
+              "texOffs": [
+                9,
+                4
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.4132748,
+                0.0,
+                0.18432,
+                1.4132748
+              ]
+            },
+            {
+              "name": "spine_2_3_ribbon_2",
+              "texOffs": [
+                57,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.9195225,
+                0.0,
+                0.11232,
+                0.5273414
+              ]
+            },
+            {
+              "name": "spine_2_3_ribbon_3",
+              "texOffs": [
+                16,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -2.1093653,
+                0.0,
+                0.053568,
+                0.2109365
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_4_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.8914965,
+            -1.3826157,
+            -0.5316748
+          ],
+          "defaultRotationDegrees": [
+            -51.1274738,
+            40.2427367,
+            -38.7092559
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_4_cross_1",
+              "texOffs": [
+                46,
+                3
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.4468944,
+                0.18432,
+                0.0,
+                1.4468944
+              ]
+            },
+            {
+              "name": "spine_2_4_ribbon_1",
+              "texOffs": [
+                55,
+                3
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.4468944,
+                0.0,
+                0.18432,
+                1.4468944
+              ]
+            },
+            {
+              "name": "spine_2_4_cross_2",
+              "texOffs": [
+                12,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.9651849,
+                0.11232,
+                0.0,
+                0.5398859
+              ]
+            },
+            {
+              "name": "spine_2_4_ribbon_2",
+              "texOffs": [
+                33,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.9651849,
+                0.0,
+                0.11232,
+                0.5398859
+              ]
+            },
+            {
+              "name": "spine_2_4_cross_3",
+              "texOffs": [
+                40,
+                25
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -2.1595439,
+                0.053568,
+                0.0,
+                0.2159544
+              ]
+            },
+            {
+              "name": "spine_2_4_ribbon_3",
+              "texOffs": [
+                4,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -2.1595439,
+                0.0,
+                0.053568,
+                0.2159544
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_5_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -1.0177671,
+            -1.4532148,
+            -0.2039466
+          ],
+          "defaultRotationDegrees": [
+            -64.7540182,
+            62.6879895,
+            -62.0447676
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_5_cross_1",
+              "texOffs": [
+                44,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.2030054,
+                0.18432,
+                0.0,
+                1.2030054
+              ]
+            },
+            {
+              "name": "spine_2_5_ribbon_1",
+              "texOffs": [
+                0,
+                10
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.2030054,
+                0.0,
+                0.18432,
+                1.2030054
+              ]
+            },
+            {
+              "name": "spine_2_5_cross_2",
+              "texOffs": [
+                32,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.6339327,
+                0.11232,
+                0.0,
+                0.4488826
+              ]
+            },
+            {
+              "name": "spine_2_5_ribbon_2",
+              "texOffs": [
+                0,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.6339327,
+                0.0,
+                0.11232,
+                0.4488826
+              ]
+            },
+            {
+              "name": "spine_2_5_cross_3",
+              "texOffs": [
+                52,
+                27
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.7955304,
+                0.053568,
+                0.0,
+                0.179553
+              ]
+            },
+            {
+              "name": "spine_2_5_ribbon_3",
+              "texOffs": [
+                32,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.7955304,
+                0.0,
+                0.053568,
+                0.179553
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_7_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.876832,
+            -1.4137895,
+            0.5555264
+          ],
+          "defaultRotationDegrees": [
+            -152.2083536,
+            -53.2871618,
+            -22.9044649
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_7_cross_1",
+              "texOffs": [
+                33,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.4920765,
+                0.18432,
+                0.0,
+                1.4920765
+              ]
+            },
+            {
+              "name": "spine_2_7_ribbon_1",
+              "texOffs": [
+                48,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.4920765,
+                0.0,
+                0.18432,
+                1.4920765
+              ]
+            },
+            {
+              "name": "spine_2_7_cross_2",
+              "texOffs": [
+                51,
+                17
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -2.0265517,
+                0.11232,
+                0.0,
+                0.556745
+              ]
+            },
+            {
+              "name": "spine_2_7_ribbon_2",
+              "texOffs": [
+                15,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -2.0265517,
+                0.0,
+                0.11232,
+                0.556745
+              ]
+            },
+            {
+              "name": "spine_2_7_cross_3",
+              "texOffs": [
+                46,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -2.2269798,
+                0.053568,
+                0.0,
+                0.2226979
+              ]
+            },
+            {
+              "name": "spine_2_7_ribbon_3",
+              "texOffs": [
+                42,
+                25
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -2.2269798,
+                0.0,
+                0.053568,
+                0.2226979
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_8_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.5990839,
+            -1.4494889,
+            0.8476689
+          ],
+          "defaultRotationDegrees": [
+            -159.161827,
+            -32.2061273,
+            -11.4674919
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_8_cross_1",
+              "texOffs": [
+                4,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.2893352,
+                0.18432,
+                0.0,
+                1.2893352
+              ]
+            },
+            {
+              "name": "spine_2_8_ribbon_1",
+              "texOffs": [
+                16,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.2893352,
+                0.0,
+                0.18432,
+                1.2893352
+              ]
+            },
+            {
+              "name": "spine_2_8_cross_2",
+              "texOffs": [
+                12,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.7511866,
+                0.11232,
+                0.0,
+                0.4810952
+              ]
+            },
+            {
+              "name": "spine_2_8_ribbon_2",
+              "texOffs": [
+                30,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.7511866,
+                0.0,
+                0.11232,
+                0.4810952
+              ]
+            },
+            {
+              "name": "spine_2_8_cross_3",
+              "texOffs": [
+                30,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.9243809,
+                0.053568,
+                0.0,
+                0.1924381
+              ]
+            },
+            {
+              "name": "spine_2_8_ribbon_3",
+              "texOffs": [
+                4,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.9243809,
+                0.0,
+                0.053568,
+                0.1924381
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_9_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.2522991,
+            -1.3835838,
+            1.006871
+          ],
+          "defaultRotationDegrees": [
+            -160.5826738,
+            -12.6008174,
+            -4.3973581
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_9_ribbon_1",
+              "texOffs": [
+                60,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.210082,
+                0.0,
+                0.18432,
+                1.210082
+              ]
+            },
+            {
+              "name": "spine_2_9_ribbon_2",
+              "texOffs": [
+                43,
+                21
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.6435442,
+                0.0,
+                0.11232,
+                0.4515231
+              ]
+            },
+            {
+              "name": "spine_2_9_ribbon_3",
+              "texOffs": [
+                26,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.8060925,
+                0.0,
+                0.053568,
+                0.1806092
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_11_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.4092877,
+            -1.3965159,
+            0.9539012
+          ],
+          "defaultRotationDegrees": [
+            -153.6519159,
+            19.2446347,
+            9.2714067
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_11_cross_1",
+              "texOffs": [
+                4,
+                4
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.4012239,
+                0.18432,
+                0.0,
+                1.4012239
+              ]
+            },
+            {
+              "name": "spine_2_11_ribbon_1",
+              "texOffs": [
+                13,
+                4
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.4012239,
+                0.0,
+                0.18432,
+                1.4012239
+              ]
+            },
+            {
+              "name": "spine_2_11_cross_2",
+              "texOffs": [
+                27,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.9031549,
+                0.11232,
+                0.0,
+                0.5228448
+              ]
+            },
+            {
+              "name": "spine_2_11_ribbon_2",
+              "texOffs": [
+                42,
+                19
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.9031549,
+                0.0,
+                0.11232,
+                0.5228448
+              ]
+            },
+            {
+              "name": "spine_2_11_cross_3",
+              "texOffs": [
+                48,
+                25
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -2.091379,
+                0.053568,
+                0.0,
+                0.2091379
+              ]
+            },
+            {
+              "name": "spine_2_11_ribbon_3",
+              "texOffs": [
+                26,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -2.091379,
+                0.0,
+                0.053568,
+                0.2091379
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_12_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.676374,
+            -1.4275535,
+            0.7873768
+          ],
+          "defaultRotationDegrees": [
+            -168.5137736,
+            39.7569124,
+            7.4043265
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_12_ribbon_1",
+              "texOffs": [
+                16,
+                10
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.1851525,
+                0.0,
+                0.18432,
+                1.1851525
+              ]
+            },
+            {
+              "name": "spine_2_12_ribbon_2",
+              "texOffs": [
+                8,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.6096847,
+                0.0,
+                0.11232,
+                0.4422211
+              ]
+            },
+            {
+              "name": "spine_2_12_ribbon_3",
+              "texOffs": [
+                46,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.7688843,
+                0.0,
+                0.053568,
+                0.1768884
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_13_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.8888574,
+            -1.4380642,
+            0.5360751
+          ],
+          "defaultRotationDegrees": [
+            -133.5705724,
+            44.3472789,
+            36.3078329
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_13_cross_1",
+              "texOffs": [
+                17,
+                4
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.3577196,
+                0.18432,
+                0.0,
+                1.3577196
+              ]
+            },
+            {
+              "name": "spine_2_13_ribbon_1",
+              "texOffs": [
+                32,
+                6
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.3577196,
+                0.0,
+                0.18432,
+                1.3577196
+              ]
+            },
+            {
+              "name": "spine_2_13_cross_2",
+              "texOffs": [
+                54,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.844067,
+                0.11232,
+                0.0,
+                0.5066118
+              ]
+            },
+            {
+              "name": "spine_2_13_ribbon_2",
+              "texOffs": [
+                0,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.844067,
+                0.0,
+                0.11232,
+                0.5066118
+              ]
+            },
+            {
+              "name": "spine_2_13_cross_3",
+              "texOffs": [
+                2,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -2.0264472,
+                0.053568,
+                0.0,
+                0.2026447
+              ]
+            },
+            {
+              "name": "spine_2_13_ribbon_3",
+              "texOffs": [
+                34,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -2.0264472,
+                0.0,
+                0.053568,
+                0.2026447
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_15_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            1.0208325,
+            -1.4615739,
+            -0.1880029
+          ],
+          "defaultRotationDegrees": [
+            -73.6125301,
+            -50.5191128,
+            69.1426023
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_15_ribbon_1",
+              "texOffs": [
+                40,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.2406619,
+                0.0,
+                0.18432,
+                1.2406619
+              ]
+            },
+            {
+              "name": "spine_2_15_ribbon_2",
+              "texOffs": [
+                38,
+                21
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.6850781,
+                0.0,
+                0.11232,
+                0.4629335
+              ]
+            },
+            {
+              "name": "spine_2_15_ribbon_3",
+              "texOffs": [
+                24,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.8517342,
+                0.0,
+                0.053568,
+                0.1851734
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_16_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.8708417,
+            -1.3876763,
+            -0.5648705
+          ],
+          "defaultRotationDegrees": [
+            -50.4910471,
+            -37.8825373,
+            36.6735314
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_16_cross_1",
+              "texOffs": [
+                24,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.2489553,
+                0.18432,
+                0.0,
+                1.2489553
+              ]
+            },
+            {
+              "name": "spine_2_16_ribbon_1",
+              "texOffs": [
+                36,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.2489553,
+                0.0,
+                0.18432,
+                1.2489553
+              ]
+            },
+            {
+              "name": "spine_2_16_cross_2",
+              "texOffs": [
+                23,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.6963422,
+                0.11232,
+                0.0,
+                0.466028
+              ]
+            },
+            {
+              "name": "spine_2_16_ribbon_2",
+              "texOffs": [
+                58,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.6963422,
+                0.0,
+                0.11232,
+                0.466028
+              ]
+            },
+            {
+              "name": "spine_2_16_cross_3",
+              "texOffs": [
+                58,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.8641124,
+                0.053568,
+                0.0,
+                0.1864113
+              ]
+            },
+            {
+              "name": "spine_2_16_ribbon_3",
+              "texOffs": [
+                18,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.8641124,
+                0.0,
+                0.053568,
+                0.1864113
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_2_17_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.5928424,
+            -1.4406459,
+            -0.8520457
+          ],
+          "defaultRotationDegrees": [
+            -7.9394374,
+            -34.3966052,
+            4.5047561
+          ],
+          "cubes": [
+            {
+              "name": "spine_2_17_cross_1",
+              "texOffs": [
+                38,
+                0
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.4835058,
+                0.18432,
+                0.0,
+                1.4835058
+              ]
+            },
+            {
+              "name": "spine_2_17_ribbon_1",
+              "texOffs": [
+                33,
+                3
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.4835058,
+                0.0,
+                0.18432,
+                1.4835058
+              ]
+            },
+            {
+              "name": "spine_2_17_cross_2",
+              "texOffs": [
+                0,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -2.0149108,
+                0.11232,
+                0.0,
+                0.5535469
+              ]
+            },
+            {
+              "name": "spine_2_17_ribbon_2",
+              "texOffs": [
+                18,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -2.0149108,
+                0.0,
+                0.11232,
+                0.5535469
+              ]
+            },
+            {
+              "name": "spine_2_17_cross_3",
+              "texOffs": [
+                54,
+                24
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -2.2141877,
+                0.053568,
+                0.0,
+                0.2214187
+              ]
+            },
+            {
+              "name": "spine_2_17_ribbon_3",
+              "texOffs": [
+                50,
+                25
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -2.2141877,
+                0.0,
+                0.053568,
+                0.2214187
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_3_1_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.075736,
+            -1.068,
+            -0.8727199
+          ],
+          "defaultRotationDegrees": [
+            0.4290975,
+            4.9595128,
+            0.0370969
+          ],
+          "cubes": [
+            {
+              "name": "spine_3_1_cross_1",
+              "texOffs": [
+                48,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.2028179,
+                0.18432,
+                0.0,
+                1.2028179
+              ]
+            },
+            {
+              "name": "spine_3_1_ribbon_1",
+              "texOffs": [
+                4,
+                10
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.2028179,
+                0.0,
+                0.18432,
+                1.2028179
+              ]
+            },
+            {
+              "name": "spine_3_1_cross_2",
+              "texOffs": [
+                35,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.6336781,
+                0.11232,
+                0.0,
+                0.4488127
+              ]
+            },
+            {
+              "name": "spine_3_1_ribbon_2",
+              "texOffs": [
+                2,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.6336781,
+                0.0,
+                0.11232,
+                0.4488127
+              ]
+            },
+            {
+              "name": "spine_3_1_cross_3",
+              "texOffs": [
+                0,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.7952506,
+                0.053568,
+                0.0,
+                0.1795251
+              ]
+            },
+            {
+              "name": "spine_3_1_ribbon_3",
+              "texOffs": [
+                34,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.7952506,
+                0.0,
+                0.053568,
+                0.1795251
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_3_2_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.4121753,
+            -1.0470185,
+            -0.7729732
+          ],
+          "defaultRotationDegrees": [
+            12.8454677,
+            27.0027865,
+            5.9109398
+          ],
+          "cubes": [
+            {
+              "name": "spine_3_2_cross_1",
+              "texOffs": [
+                22,
+                4
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.3507177,
+                0.18432,
+                0.0,
+                1.3507177
+              ]
+            },
+            {
+              "name": "spine_3_2_ribbon_1",
+              "texOffs": [
+                45,
+                6
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.3507177,
+                0.0,
+                0.18432,
+                1.3507177
+              ]
+            },
+            {
+              "name": "spine_3_2_cross_2",
+              "texOffs": [
+                60,
+                18
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.8345569,
+                0.11232,
+                0.0,
+                0.5039991
+              ]
+            },
+            {
+              "name": "spine_3_2_ribbon_2",
+              "texOffs": [
+                6,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.8345569,
+                0.0,
+                0.11232,
+                0.5039991
+              ]
+            },
+            {
+              "name": "spine_3_2_cross_3",
+              "texOffs": [
+                6,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -2.0159966,
+                0.053568,
+                0.0,
+                0.2015996
+              ]
+            },
+            {
+              "name": "spine_3_2_ribbon_3",
+              "texOffs": [
+                44,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -2.0159966,
+                0.0,
+                0.053568,
+                0.2015996
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_3_4_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.8606254,
+            -1.0286157,
+            -0.163401
+          ],
+          "defaultRotationDegrees": [
+            11.2190554,
+            79.0378656,
+            11.0193976
+          ],
+          "cubes": [
+            {
+              "name": "spine_3_4_cross_1",
+              "texOffs": [
+                52,
+                12
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.1122227,
+                0.18432,
+                0.0,
+                1.1122227
+              ]
+            },
+            {
+              "name": "spine_3_4_ribbon_1",
+              "texOffs": [
+                60,
+                12
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.1122227,
+                0.0,
+                0.18432,
+                1.1122227
+              ]
+            },
+            {
+              "name": "spine_3_4_cross_2",
+              "texOffs": [
+                10,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.5106308,
+                0.11232,
+                0.0,
+                0.4150085
+              ]
+            },
+            {
+              "name": "spine_3_4_ribbon_2",
+              "texOffs": [
+                54,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.5106308,
+                0.0,
+                0.11232,
+                0.4150085
+              ]
+            },
+            {
+              "name": "spine_3_4_cross_3",
+              "texOffs": [
+                28,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.6600338,
+                0.053568,
+                0.0,
+                0.1660033
+              ]
+            },
+            {
+              "name": "spine_3_4_ribbon_3",
+              "texOffs": [
+                48,
+                29
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.6600338,
+                0.0,
+                0.053568,
+                0.1660033
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_3_5_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.8430818,
+            -1.0992148,
+            0.2378844
+          ],
+          "defaultRotationDegrees": [
+            109.2295812,
+            -37.9055006,
+            60.4133803
+          ],
+          "cubes": [
+            {
+              "name": "spine_3_5_cross_1",
+              "texOffs": [
+                36,
+                6
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.3328105,
+                0.18432,
+                0.0,
+                1.3328105
+              ]
+            },
+            {
+              "name": "spine_3_5_ribbon_1",
+              "texOffs": [
+                57,
+                6
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.3328105,
+                0.0,
+                0.18432,
+                1.3328105
+              ]
+            },
+            {
+              "name": "spine_3_5_cross_2",
+              "texOffs": [
+                49,
+                19
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.8102351,
+                0.11232,
+                0.0,
+                0.4973173
+              ]
+            },
+            {
+              "name": "spine_3_5_ribbon_2",
+              "texOffs": [
+                52,
+                19
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.8102351,
+                0.0,
+                0.11232,
+                0.4973173
+              ]
+            },
+            {
+              "name": "spine_3_5_cross_3",
+              "texOffs": [
+                10,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.9892694,
+                0.053568,
+                0.0,
+                0.198927
+              ]
+            },
+            {
+              "name": "spine_3_5_ribbon_3",
+              "texOffs": [
+                40,
+                27
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.9892694,
+                0.0,
+                0.053568,
+                0.198927
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_3_6_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.6584191,
+            -1.0544378,
+            0.5778065
+          ],
+          "defaultRotationDegrees": [
+            -177.1055973,
+            -48.6788368,
+            -2.1745615
+          ],
+          "cubes": [
+            {
+              "name": "spine_3_6_ribbon_1",
+              "texOffs": [
+                32,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.2519395,
+                0.0,
+                0.18432,
+                1.2519395
+              ]
+            },
+            {
+              "name": "spine_3_6_ribbon_2",
+              "texOffs": [
+                56,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.7003954,
+                0.0,
+                0.11232,
+                0.4671415
+              ]
+            },
+            {
+              "name": "spine_3_6_ribbon_3",
+              "texOffs": [
+                16,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.8685664,
+                0.0,
+                0.053568,
+                0.1868566
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_3_8_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            -0.0429946,
+            -1.0954889,
+            0.8749443
+          ],
+          "defaultRotationDegrees": [
+            172.9623573,
+            -2.7711247,
+            0.3419621
+          ],
+          "cubes": [
+            {
+              "name": "spine_3_8_cross_1",
+              "texOffs": [
+                20,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.2525086,
+                0.18432,
+                0.0,
+                1.2525086
+              ]
+            },
+            {
+              "name": "spine_3_8_ribbon_1",
+              "texOffs": [
+                28,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.2525086,
+                0.0,
+                0.18432,
+                1.2525086
+              ]
+            },
+            {
+              "name": "spine_3_8_cross_2",
+              "texOffs": [
+                20,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.7011683,
+                0.11232,
+                0.0,
+                0.4673539
+              ]
+            },
+            {
+              "name": "spine_3_8_ribbon_2",
+              "texOffs": [
+                54,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.7011683,
+                0.0,
+                0.11232,
+                0.4673539
+              ]
+            },
+            {
+              "name": "spine_3_8_cross_3",
+              "texOffs": [
+                54,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.8694158,
+                0.053568,
+                0.0,
+                0.1869416
+              ]
+            },
+            {
+              "name": "spine_3_8_ribbon_3",
+              "texOffs": [
+                14,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.8694158,
+                0.0,
+                0.053568,
+                0.1869416
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_3_9_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.2796577,
+            -1.0295838,
+            0.8301612
+          ],
+          "defaultRotationDegrees": [
+            176.8245357,
+            18.5667024,
+            -1.0120259
+          ],
+          "cubes": [
+            {
+              "name": "spine_3_9_ribbon_1",
+              "texOffs": [
+                0,
+                7
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.3325004,
+                0.0,
+                0.18432,
+                1.3325004
+              ]
+            },
+            {
+              "name": "spine_3_9_ribbon_2",
+              "texOffs": [
+                18,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.809814,
+                0.0,
+                0.11232,
+                0.4972017
+              ]
+            },
+            {
+              "name": "spine_3_9_ribbon_3",
+              "texOffs": [
+                42,
+                27
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.9888065,
+                0.0,
+                0.053568,
+                0.1988806
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_3_10_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.5700527,
+            -1.1056726,
+            0.6651436
+          ],
+          "defaultRotationDegrees": [
+            154.3884725,
+            35.9009387,
+            -15.7003541
+          ],
+          "cubes": [
+            {
+              "name": "spine_3_10_cross_1",
+              "texOffs": [
+                56,
+                12
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.1118227,
+                0.18432,
+                0.0,
+                1.1118227
+              ]
+            },
+            {
+              "name": "spine_3_10_ribbon_1",
+              "texOffs": [
+                0,
+                13
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.1118227,
+                0.0,
+                0.18432,
+                1.1118227
+              ]
+            },
+            {
+              "name": "spine_3_10_cross_2",
+              "texOffs": [
+                13,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.5100876,
+                0.11232,
+                0.0,
+                0.4148592
+              ]
+            },
+            {
+              "name": "spine_3_10_ribbon_2",
+              "texOffs": [
+                56,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.5100876,
+                0.0,
+                0.11232,
+                0.4148592
+              ]
+            },
+            {
+              "name": "spine_3_10_cross_3",
+              "texOffs": [
+                30,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.6594369,
+                0.053568,
+                0.0,
+                0.1659437
+              ]
+            },
+            {
+              "name": "spine_3_10_ribbon_3",
+              "texOffs": [
+                50,
+                29
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.6594369,
+                0.0,
+                0.053568,
+                0.1659437
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_3_12_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.8759559,
+            -1.0735535,
+            0.0087884
+          ],
+          "defaultRotationDegrees": [
+            90.5550577,
+            2.0400813,
+            -74.7760845
+          ],
+          "cubes": [
+            {
+              "name": "spine_3_12_ribbon_1",
+              "texOffs": [
+                41,
+                6
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.3508299,
+                0.0,
+                0.18432,
+                1.3508299
+              ]
+            },
+            {
+              "name": "spine_3_12_ribbon_2",
+              "texOffs": [
+                3,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.8347092,
+                0.0,
+                0.11232,
+                0.504041
+              ]
+            },
+            {
+              "name": "spine_3_12_ribbon_3",
+              "texOffs": [
+                36,
+                26
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -2.016164,
+                0.0,
+                0.053568,
+                0.2016164
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_3_13_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.788248,
+            -1.0840642,
+            -0.3821533
+          ],
+          "defaultRotationDegrees": [
+            19.7152941,
+            -62.4632412,
+            -17.6280077
+          ],
+          "cubes": [
+            {
+              "name": "spine_3_13_cross_1",
+              "texOffs": [
+                52,
+                9
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.2022286,
+                0.18432,
+                0.0,
+                1.2022286
+              ]
+            },
+            {
+              "name": "spine_3_13_ribbon_1",
+              "texOffs": [
+                8,
+                10
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.2022286,
+                0.0,
+                0.18432,
+                1.2022286
+              ]
+            },
+            {
+              "name": "spine_3_13_cross_2",
+              "texOffs": [
+                45,
+                20
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.6328776,
+                0.11232,
+                0.0,
+                0.4485928
+              ]
+            },
+            {
+              "name": "spine_3_13_ribbon_2",
+              "texOffs": [
+                4,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.6328776,
+                0.0,
+                0.11232,
+                0.4485928
+              ]
+            },
+            {
+              "name": "spine_3_13_cross_3",
+              "texOffs": [
+                2,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.794371,
+                0.053568,
+                0.0,
+                0.1794371
+              ]
+            },
+            {
+              "name": "spine_3_13_ribbon_3",
+              "texOffs": [
+                36,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.794371,
+                0.0,
+                0.053568,
+                0.1794371
+              ]
+            }
+          ]
+        },
+        {
+          "name": "spine_3_14_ribbon_1_mount",
+          "parent": "body",
+          "javaPartPoseOffset": [
+            0.5364183,
+            -1.0351984,
+            -0.6925542
+          ],
+          "defaultRotationDegrees": [
+            9.2380258,
+            -37.170266,
+            -5.612338
+          ],
+          "cubes": [
+            {
+              "name": "spine_3_14_cross_1",
+              "texOffs": [
+                4,
+                13
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.09216,
+                0.0,
+                -1.0845065,
+                0.18432,
+                0.0,
+                1.0845065
+              ]
+            },
+            {
+              "name": "spine_3_14_ribbon_1",
+              "texOffs": [
+                16,
+                13
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.09216,
+                -1.0845065,
+                0.0,
+                0.18432,
+                1.0845065
+              ]
+            },
+            {
+              "name": "spine_3_14_cross_2",
+              "texOffs": [
+                24,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.05616,
+                0.0,
+                -1.4729865,
+                0.11232,
+                0.0,
+                0.4046666
+              ]
+            },
+            {
+              "name": "spine_3_14_ribbon_2",
+              "texOffs": [
+                58,
+                22
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.05616,
+                -1.4729865,
+                0.0,
+                0.11232,
+                0.4046666
+              ]
+            },
+            {
+              "name": "spine_3_14_cross_3",
+              "texOffs": [
+                54,
+                28
+              ],
+              "inflate": 0,
+              "addBox": [
+                -0.026784,
+                0.0,
+                -1.6186664,
+                0.053568,
+                0.0,
+                0.1618666
+              ]
+            },
+            {
+              "name": "spine_3_14_ribbon_3",
+              "texOffs": [
+                16,
+                30
+              ],
+              "inflate": 0,
+              "addBox": [
+                0.0,
+                -0.026784,
+                -1.6186664,
+                0.0,
+                0.053568,
+                0.1618666
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

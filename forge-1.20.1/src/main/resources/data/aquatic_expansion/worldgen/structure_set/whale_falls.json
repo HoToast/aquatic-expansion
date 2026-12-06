@@ -1,0 +1,16 @@
+{
+  "structures": [
+    { "structure": "aquatic_expansion:whale_fall", "weight": 1 }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 20,
+    "salt": 73149236,
+    "frequency": 0.75,
+    "exclusion_zone": {
+      "other_set": "aquatic_expansion:deep_sea_research_stations",
+      "chunk_count": 2
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "aquatic_expansion:item/harpoon_crossbow/pulling_0"
+  },
+  "base": {
+    "parent": "aquatic_expansion:item/harpoon_crossbow/pulling_0_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "aquatic_expansion:item/harpoon_crossbow/pulling_0"
+      }
+    }
+  }
+}

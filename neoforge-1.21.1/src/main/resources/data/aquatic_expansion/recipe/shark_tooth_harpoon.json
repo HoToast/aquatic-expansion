@@ -1,0 +1,21 @@
+{
+  "type": "aquatic_expansion:crafting_shaped_ordered",
+  "category": "equipment",
+  "pattern": [
+    " MM",
+    " SS",
+    "S  "
+  ],
+  "key": {
+    "M": {
+      "item": "aquatic_expansion:shark_tooth"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "aquatic_expansion:shark_tooth_harpoon",
+    "count": 8
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "minecraft:frozen_ocean",
+  "spawners": {
+    "type": "aquatic_expansion:antarctic_toothfish",
+    "weight": 4,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

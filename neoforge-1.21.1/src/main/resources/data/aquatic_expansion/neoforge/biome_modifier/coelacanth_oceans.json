@@ -1,0 +1,22 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": {
+    "type": "neoforge:and",
+    "values": [
+      {
+        "type": "neoforge:or",
+        "values": ["#minecraft:is_ocean", "aquatic_expansion:pelagic_ocean"]
+      },
+      {
+        "type": "neoforge:not",
+        "value": "aquatic_expansion:midnight_zone"
+      }
+    ]
+  },
+  "spawners": {
+    "type": "aquatic_expansion:coelacanth",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

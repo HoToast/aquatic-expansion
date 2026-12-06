@@ -1,0 +1,21 @@
+{
+  "type": "aquatic_expansion:crafting_shaped_ordered",
+  "category": "equipment",
+  "pattern": [
+    " MM",
+    " SS",
+    "S  "
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "aquatic_expansion:iron_harpoon",
+    "count": 8
+  }
+}

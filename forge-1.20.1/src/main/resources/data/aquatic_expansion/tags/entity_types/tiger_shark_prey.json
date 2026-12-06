@@ -1,0 +1,39 @@
+{
+  "replace": false,
+  "values": [
+    "aquatic_expansion:brown_crab",
+    "aquatic_expansion:swimming_crab",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "minecraft:turtle",
+    "minecraft:dolphin",
+    "minecraft:squid",
+    "minecraft:glow_squid",
+    "aquatic_expansion:marine_angelfish",
+    "aquatic_expansion:grouper",
+    "aquatic_expansion:mackerel",
+    "aquatic_expansion:hairtail",
+    "aquatic_expansion:blacktip_reef_shark",
+    "aquatic_expansion:giant_grouper",
+    "aquatic_expansion:skipjack_tuna",
+    "aquatic_expansion:sailfish",
+    "aquatic_expansion:humphead_wrasse",
+    {
+      "id": "aquatic_expansion:lionfish",
+      "required": false
+    },
+    {
+      "id": "aquatic_expansion:cuttlefish",
+      "required": false
+    },
+    {
+      "id": "aquatic_expansion:anglerfish",
+      "required": false
+    },
+    {
+      "id": "aquatic_expansion:barracuda",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_lionfish"
+  },
+  "result": {
+    "id": "aquatic_expansion:cooked_lionfish"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

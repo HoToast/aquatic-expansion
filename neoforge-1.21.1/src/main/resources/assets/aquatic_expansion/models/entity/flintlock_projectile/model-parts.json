@@ -1,0 +1,443 @@
+{
+  "textureWidth": 64,
+  "textureHeight": 64,
+  "variants": [
+    {
+      "id": "grapeshot",
+      "layer": "aquatic_expansion:flintlock_projectile/grapeshot#main",
+      "texture": "aquatic_expansion:textures/entity/flintlock_projectile/grapeshot.png",
+      "parts": [
+        {
+          "name": "projectile_root",
+          "parent": null,
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "equator",
+              "addBox": [
+                -5,
+                -3,
+                -3,
+                10,
+                6,
+                6
+              ],
+              "texOffs": [
+                0,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "front_facet",
+              "addBox": [
+                -3,
+                -3,
+                -5,
+                6,
+                6,
+                2
+              ],
+              "texOffs": [
+                0,
+                13
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "rear_facet",
+              "addBox": [
+                -3,
+                -3,
+                3,
+                6,
+                6,
+                2
+              ],
+              "texOffs": [
+                17,
+                18
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "upper_facet",
+              "addBox": [
+                -3,
+                -5,
+                -3,
+                6,
+                2,
+                6
+              ],
+              "texOffs": [
+                33,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "lower_facet",
+              "addBox": [
+                -3,
+                3,
+                -3,
+                6,
+                2,
+                6
+              ],
+              "texOffs": [
+                33,
+                9
+              ],
+              "inflate": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barnacle_shot",
+      "layer": "aquatic_expansion:flintlock_projectile/barnacle_shot#main",
+      "texture": "aquatic_expansion:textures/entity/flintlock_projectile/barnacle_shot.png",
+      "parts": [
+        {
+          "name": "projectile_root",
+          "parent": null,
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "mantle",
+              "addBox": [
+                -4,
+                -4,
+                0,
+                8,
+                8,
+                4
+              ],
+              "texOffs": [
+                0,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "heel",
+              "addBox": [
+                -3,
+                -3,
+                4,
+                6,
+                6,
+                2
+              ],
+              "texOffs": [
+                0,
+                13
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "crown_ridge",
+              "addBox": [
+                -3,
+                -6,
+                -5,
+                6,
+                3,
+                5
+              ],
+              "texOffs": [
+                40,
+                11
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "broken_crown_lip",
+              "addBox": [
+                -2,
+                -6,
+                -6,
+                4,
+                3,
+                1
+              ],
+              "texOffs": [
+                47,
+                20
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "lower_ridge",
+              "addBox": [
+                -3,
+                3,
+                -4,
+                6,
+                2,
+                4
+              ],
+              "texOffs": [
+                26,
+                20
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "left_wall",
+              "addBox": [
+                -5,
+                -3,
+                -4,
+                2,
+                6,
+                4
+              ],
+              "texOffs": [
+                40,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "right_wall",
+              "addBox": [
+                3,
+                -3,
+                -5,
+                2,
+                6,
+                5
+              ],
+              "texOffs": [
+                25,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "right_chip",
+              "addBox": [
+                5,
+                -2,
+                -3,
+                1,
+                4,
+                3
+              ],
+              "texOffs": [
+                17,
+                20
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "left_heel_flake",
+              "addBox": [
+                -6,
+                0,
+                -2,
+                1,
+                3,
+                4
+              ],
+              "texOffs": [
+                53,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "recessed_mantle",
+              "addBox": [
+                -3,
+                -3,
+                -1,
+                6,
+                6,
+                1
+              ],
+              "texOffs": [
+                25,
+                12
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "raised_tissue",
+              "addBox": [
+                -1,
+                -2,
+                -2,
+                3,
+                3,
+                1
+              ],
+              "texOffs": [
+                0,
+                22
+              ],
+              "inflate": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slug",
+      "layer": "aquatic_expansion:flintlock_projectile/slug#main",
+      "texture": "aquatic_expansion:textures/entity/flintlock_projectile/slug.png",
+      "parts": [
+        {
+          "name": "projectile_root",
+          "parent": null,
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "core",
+              "addBox": [
+                -5,
+                -5,
+                -5,
+                10,
+                10,
+                10
+              ],
+              "texOffs": [
+                0,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "front",
+              "addBox": [
+                -4,
+                -4,
+                -7,
+                8,
+                8,
+                2
+              ],
+              "texOffs": [
+                41,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "back",
+              "addBox": [
+                -4,
+                -4,
+                5,
+                8,
+                8,
+                2
+              ],
+              "texOffs": [
+                41,
+                11
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "left",
+              "addBox": [
+                -7,
+                -4,
+                -4,
+                2,
+                8,
+                8
+              ],
+              "texOffs": [
+                0,
+                22
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "right",
+              "addBox": [
+                5,
+                -4,
+                -4,
+                2,
+                8,
+                8
+              ],
+              "texOffs": [
+                21,
+                22
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "top",
+              "addBox": [
+                -4,
+                -7,
+                -4,
+                8,
+                2,
+                8
+              ],
+              "texOffs": [
+                0,
+                39
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "bottom",
+              "addBox": [
+                -4,
+                5,
+                -4,
+                8,
+                2,
+                8
+              ],
+              "texOffs": [
+                32,
+                39
+              ],
+              "inflate": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

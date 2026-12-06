@@ -1,0 +1,13 @@
+{
+  "structures": [
+    { "structure": "aquatic_expansion:deep_sea_research_station", "weight": 2 },
+    { "structure": "aquatic_expansion:abandoned_research_station", "weight": 3 }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 24,
+    "separation": 8,
+    "salt": 17321607,
+    "frequency": 0.5
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#aquatic_expansion:sea_platinum_oceans",
+  "features": "aquatic_expansion:sea_platinum_ore",
+  "step": "underground_ores"
+}

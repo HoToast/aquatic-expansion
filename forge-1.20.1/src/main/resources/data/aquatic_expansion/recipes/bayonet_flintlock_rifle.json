@@ -1,0 +1,20 @@
+{
+  "type": "aquatic_expansion:rifle_upgrade",
+  "pattern": [
+    "RTI"
+  ],
+  "key": {
+    "R": {
+      "item": "aquatic_expansion:flintlock_rifle"
+    },
+    "T": {
+      "item": "minecraft:stick"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "aquatic_expansion:bayonet_flintlock_rifle"
+  }
+}

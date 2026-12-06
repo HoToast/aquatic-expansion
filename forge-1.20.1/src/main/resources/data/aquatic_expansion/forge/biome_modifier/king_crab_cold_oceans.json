@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "minecraft:cold_ocean",
+    "minecraft:deep_cold_ocean"
+  ],
+  "spawners": {
+    "type": "aquatic_expansion:king_crab",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

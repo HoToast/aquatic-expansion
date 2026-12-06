@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "aquatic_expansion:sea_platinum_sword",
+    "aquatic_expansion:wooden_cutlass",
+    "aquatic_expansion:stone_cutlass",
+    "aquatic_expansion:iron_cutlass",
+    "aquatic_expansion:golden_cutlass",
+    "aquatic_expansion:diamond_cutlass",
+    "aquatic_expansion:sea_platinum_cutlass",
+    "aquatic_expansion:netherite_cutlass",
+    "aquatic_expansion:rusted_cutlass"
+  ]
+}

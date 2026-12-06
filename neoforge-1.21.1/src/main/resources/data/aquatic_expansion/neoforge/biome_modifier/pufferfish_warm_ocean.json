@@ -1,0 +1,5 @@
+{
+  "type": "aquatic_expansion:pufferfish_spawn_weight",
+  "biomes": "minecraft:warm_ocean",
+  "weight": 7
+}

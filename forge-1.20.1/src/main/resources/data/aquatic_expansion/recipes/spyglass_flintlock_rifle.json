@@ -1,0 +1,17 @@
+{
+  "type": "aquatic_expansion:rifle_upgrade",
+  "pattern": [
+    "RS"
+  ],
+  "key": {
+    "R": {
+      "item": "aquatic_expansion:flintlock_rifle"
+    },
+    "S": {
+      "item": "minecraft:spyglass"
+    }
+  },
+  "result": {
+    "item": "aquatic_expansion:spyglass_flintlock_rifle"
+  }
+}

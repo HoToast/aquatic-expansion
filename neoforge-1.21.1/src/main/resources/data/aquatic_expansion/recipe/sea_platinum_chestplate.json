@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "aquatic_expansion:sea_platinum_ingot"
+    }
+  },
+  "result": {
+    "id": "aquatic_expansion:sea_platinum_chestplate"
+  }
+}

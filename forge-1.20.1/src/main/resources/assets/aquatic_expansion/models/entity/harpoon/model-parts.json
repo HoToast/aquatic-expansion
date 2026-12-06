@@ -1,0 +1,1556 @@
+{
+  "textureWidth": 64,
+  "textureHeight": 64,
+  "variants": [
+    {
+      "id": "bamboo",
+      "layer": "aquatic_expansion:harpoon/bamboo#main",
+      "texture": "aquatic_expansion:textures/entity/harpoon/bamboo.png",
+      "parts": [
+        {
+          "name": "harpoon_root",
+          "parent": null,
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "shaft",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "shaft",
+              "addBox": [
+                -0.5,
+                -0.5,
+                -5,
+                1,
+                1,
+                20.728
+              ],
+              "texOffs": [
+                0,
+                32
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "grip",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "central_node",
+              "addBox": [
+                -1,
+                -1,
+                5.938,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                39,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "grip_node_0",
+              "addBox": [
+                -1,
+                -1,
+                10.728,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                45,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "grip_node_1",
+              "addBox": [
+                -1,
+                -1,
+                12.728,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                51,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "grip_node_2",
+              "addBox": [
+                -1,
+                -1,
+                13.728,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                57,
+                0
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "binding",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "head_lashing",
+              "addBox": [
+                -1,
+                -1,
+                -5,
+                2,
+                2,
+                2
+              ],
+              "texOffs": [
+                39,
+                3
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "tip",
+              "addBox": [
+                -0.5,
+                -0.5,
+                -12.5,
+                1,
+                1,
+                1.5
+              ],
+              "texOffs": [
+                41,
+                21
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "tip_step",
+              "addBox": [
+                -1,
+                -0.5,
+                -11,
+                2,
+                1,
+                1.5
+              ],
+              "texOffs": [
+                48,
+                21
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "wedge",
+              "addBox": [
+                -1.5,
+                -0.5,
+                -9.5,
+                3,
+                1,
+                3
+              ],
+              "texOffs": [
+                1,
+                22
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "tang",
+              "addBox": [
+                -1,
+                -0.5,
+                -6.5,
+                2,
+                1,
+                1.5
+              ],
+              "texOffs": [
+                15,
+                22
+              ],
+              "inflate": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flint",
+      "layer": "aquatic_expansion:harpoon/flint#main",
+      "texture": "aquatic_expansion:textures/entity/harpoon/flint.png",
+      "parts": [
+        {
+          "name": "harpoon_root",
+          "parent": null,
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "shaft",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "shaft",
+              "addBox": [
+                -0.5,
+                -0.5,
+                -5,
+                1,
+                1,
+                20.012
+              ],
+              "texOffs": [
+                0,
+                32
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "grip",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "grip_wrap_0",
+              "addBox": [
+                -1,
+                -1,
+                10.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                39,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "grip_wrap_1",
+              "addBox": [
+                -1,
+                -1,
+                11.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                45,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "grip_wrap_2",
+              "addBox": [
+                -1,
+                -1,
+                12.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                51,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "grip_wrap_3",
+              "addBox": [
+                -1,
+                -1,
+                13.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                57,
+                0
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "binding",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "front_lashing",
+              "addBox": [
+                -1,
+                -1,
+                -5,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                39,
+                3
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "rear_lashing",
+              "addBox": [
+                -1,
+                -1,
+                -3,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                45,
+                3
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "point",
+              "addBox": [
+                -0.5,
+                -0.5,
+                -13.5,
+                1,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                41,
+                21
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "upper_facet",
+              "addBox": [
+                -0.75,
+                -0.5,
+                -11.8,
+                2,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                49,
+                21
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "mid_facet",
+              "addBox": [
+                -1,
+                -0.5,
+                -10.1,
+                3,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                1,
+                22
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "shoulder",
+              "addBox": [
+                -2,
+                -0.5,
+                -8.4,
+                5,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                13,
+                22
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "heel",
+              "addBox": [
+                -2.5,
+                -0.5,
+                -6.7,
+                5,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                29,
+                26
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "short_hook",
+              "addBox": [
+                -2.5,
+                -0.5,
+                -5,
+                1,
+                1,
+                1
+              ],
+              "texOffs": [
+                59,
+                21
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "long_hook",
+              "addBox": [
+                1.5,
+                -0.5,
+                -5,
+                1,
+                1,
+                2
+              ],
+              "texOffs": [
+                45,
+                26
+              ],
+              "inflate": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shark_tooth",
+      "layer": "aquatic_expansion:harpoon/shark_tooth#main",
+      "texture": "aquatic_expansion:textures/entity/harpoon/shark_tooth.png",
+      "parts": [
+        {
+          "name": "harpoon_root",
+          "parent": null,
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "shaft",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "shaft",
+              "addBox": [
+                -0.5,
+                -0.5,
+                -5,
+                1,
+                1,
+                20.012
+              ],
+              "texOffs": [
+                0,
+                32
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "grip",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "grip_wrap_0",
+              "addBox": [
+                -1,
+                -1,
+                10.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                39,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "grip_wrap_1",
+              "addBox": [
+                -1,
+                -1,
+                11.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                45,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "grip_wrap_2",
+              "addBox": [
+                -1,
+                -1,
+                12.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                51,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "grip_wrap_3",
+              "addBox": [
+                -1,
+                -1,
+                13.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                57,
+                0
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "binding",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "front_lashing",
+              "addBox": [
+                -1,
+                -1,
+                -5,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                39,
+                3
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "rear_lashing",
+              "addBox": [
+                -1,
+                -1,
+                -3,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                45,
+                3
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "tooth_point",
+              "addBox": [
+                -0.5,
+                -0.5,
+                -13.5,
+                1,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                41,
+                21
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "enamel_tip",
+              "addBox": [
+                -1.25,
+                -0.5,
+                -11.8,
+                2,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                49,
+                21
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "upper_edge",
+              "addBox": [
+                -2.25,
+                -0.5,
+                -10.1,
+                4,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                1,
+                22
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "enamel_shoulder",
+              "addBox": [
+                -3,
+                -0.5,
+                -8.4,
+                5,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                15,
+                22
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "tooth_root",
+              "addBox": [
+                -3.5,
+                -0.5,
+                -6.7,
+                6,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                31,
+                26
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "left_root_hook",
+              "addBox": [
+                -3.5,
+                -0.5,
+                -5,
+                2,
+                1,
+                1
+              ],
+              "texOffs": [
+                31,
+                22
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "left_root_tip",
+              "addBox": [
+                -3.5,
+                -0.5,
+                -4,
+                1,
+                1,
+                1
+              ],
+              "texOffs": [
+                59,
+                21
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "right_root_hook",
+              "addBox": [
+                1.5,
+                -0.5,
+                -5,
+                1,
+                1,
+                1
+              ],
+              "texOffs": [
+                59,
+                25
+              ],
+              "inflate": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iron",
+      "layer": "aquatic_expansion:harpoon/iron#main",
+      "texture": "aquatic_expansion:textures/entity/harpoon/iron.png",
+      "parts": [
+        {
+          "name": "harpoon_root",
+          "parent": null,
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "shaft",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "shaft",
+              "addBox": [
+                -0.5,
+                -0.5,
+                -5,
+                1,
+                1,
+                20.012
+              ],
+              "texOffs": [
+                0,
+                32
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "grip",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "grip_wrap_0",
+              "addBox": [
+                -1,
+                -1,
+                10.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                39,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "grip_wrap_1",
+              "addBox": [
+                -1,
+                -1,
+                11.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                45,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "grip_wrap_2",
+              "addBox": [
+                -1,
+                -1,
+                12.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                51,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "grip_wrap_3",
+              "addBox": [
+                -1,
+                -1,
+                13.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                57,
+                0
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "binding",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "front_lashing",
+              "addBox": [
+                -1,
+                -1,
+                -5,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                39,
+                3
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "rear_lashing",
+              "addBox": [
+                -1,
+                -1,
+                -3,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                45,
+                3
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "spear_point",
+              "addBox": [
+                -0.5,
+                -0.5,
+                -13.5,
+                1,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                41,
+                21
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "edge_tip",
+              "addBox": [
+                -1.5,
+                -0.5,
+                -11.8,
+                3,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                49,
+                21
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "edge_middle",
+              "addBox": [
+                -2,
+                -0.5,
+                -10.1,
+                4,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                1,
+                22
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "edge_shoulder",
+              "addBox": [
+                -3,
+                -0.5,
+                -8.4,
+                6,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                15,
+                22
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "heel",
+              "addBox": [
+                -3,
+                -1,
+                -6.7,
+                6,
+                2,
+                1.7
+              ],
+              "texOffs": [
+                33,
+                26
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "left_barb",
+              "addBox": [
+                -3,
+                -0.5,
+                -5,
+                1,
+                1,
+                2
+              ],
+              "texOffs": [
+                51,
+                26
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "right_barb",
+              "addBox": [
+                2,
+                -0.5,
+                -5,
+                1,
+                1,
+                2
+              ],
+              "texOffs": [
+                1,
+                27
+              ],
+              "inflate": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sea_platinum",
+      "layer": "aquatic_expansion:harpoon/sea_platinum#main",
+      "texture": "aquatic_expansion:textures/entity/harpoon/sea_platinum.png",
+      "parts": [
+        {
+          "name": "harpoon_root",
+          "parent": null,
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "shaft",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "shaft",
+              "addBox": [
+                -0.5,
+                -0.5,
+                -5,
+                1,
+                1,
+                20.012
+              ],
+              "texOffs": [
+                0,
+                32
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "grip",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "grip_wrap_0",
+              "addBox": [
+                -1,
+                -1,
+                10.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                39,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "grip_wrap_1",
+              "addBox": [
+                -1,
+                -1,
+                11.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                45,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "grip_wrap_2",
+              "addBox": [
+                -1,
+                -1,
+                12.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                51,
+                0
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "grip_wrap_3",
+              "addBox": [
+                -1,
+                -1,
+                13.012,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                57,
+                0
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "binding",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "front_lashing",
+              "addBox": [
+                -1,
+                -1,
+                -5,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                39,
+                3
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "rear_lashing",
+              "addBox": [
+                -1,
+                -1,
+                -3,
+                2,
+                2,
+                1
+              ],
+              "texOffs": [
+                45,
+                3
+              ],
+              "inflate": 0
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "harpoon_root",
+          "javaPartPoseOffset": [
+            0,
+            0,
+            0
+          ],
+          "defaultRotationDegrees": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "left_prong",
+              "addBox": [
+                -1.75,
+                -0.5,
+                -13.5,
+                1,
+                1,
+                3.4
+              ],
+              "texOffs": [
+                41,
+                21
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "right_prong",
+              "addBox": [
+                0.75,
+                -0.5,
+                -13.5,
+                1,
+                1,
+                3.4
+              ],
+              "texOffs": [
+                52,
+                21
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "left_prong_root",
+              "addBox": [
+                -2.25,
+                -0.5,
+                -10.1,
+                2,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                1,
+                22
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "right_prong_root",
+              "addBox": [
+                0.25,
+                -0.5,
+                -10.1,
+                2,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                11,
+                22
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "silver_bridge",
+              "addBox": [
+                -2.5,
+                -0.5,
+                -8.4,
+                5,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                21,
+                22
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "metal_heel",
+              "addBox": [
+                -3,
+                -1,
+                -6.7,
+                6,
+                2,
+                1.7
+              ],
+              "texOffs": [
+                1,
+                27
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "left_cold_shoulder",
+              "addBox": [
+                -4,
+                -0.5,
+                -6.7,
+                1,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                19,
+                27
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "right_cold_shoulder",
+              "addBox": [
+                3,
+                -0.5,
+                -6.7,
+                1,
+                1,
+                1.7
+              ],
+              "texOffs": [
+                27,
+                27
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "left_cold_barb",
+              "addBox": [
+                -4,
+                -0.5,
+                -5,
+                1,
+                1,
+                2
+              ],
+              "texOffs": [
+                35,
+                28
+              ],
+              "inflate": 0
+            },
+            {
+              "name": "right_cold_barb",
+              "addBox": [
+                3,
+                -0.5,
+                -5,
+                1,
+                1,
+                2
+              ],
+              "texOffs": [
+                43,
+                28
+              ],
+              "inflate": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

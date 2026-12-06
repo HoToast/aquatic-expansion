@@ -1,0 +1,44 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "aquatic_expansion:item/blunderbuss"
+  },
+  "base": {
+    "parent": "aquatic_expansion:item/flintlocks/reload/blunderbuss_empty_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "aquatic_expansion:item/blunderbuss"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "aquatic_expansion:reload_progress": 0.1
+      },
+      "model": "aquatic_expansion:item/flintlocks/reload/blunderbuss_load_1"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:reload_progress": 0.3333333333333333
+      },
+      "model": "aquatic_expansion:item/flintlocks/reload/blunderbuss_load_2"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:reload_progress": 0.6666666666666666
+      },
+      "model": "aquatic_expansion:item/flintlocks/reload/blunderbuss_load_3"
+    },
+    {
+      "predicate": {
+        "aquatic_expansion:loaded": 1
+      },
+      "model": "aquatic_expansion:item/flintlocks/reload/blunderbuss_ready"
+    }
+  ]
+}

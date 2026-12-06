@@ -1,0 +1,3478 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "shell": "aquatic_expansion:block/oyster_cluster",
+    "particle": "#shell"
+  },
+  "elements": [
+    {
+      "name": "oyster_1_layer_1_1",
+      "from": [
+        5.0,
+        0,
+        6.6
+      ],
+      "to": [
+        6.0,
+        1,
+        7.25
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            1.0,
+            7.0,
+            1.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            1.0,
+            7.5,
+            1.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            1.0,
+            7.5,
+            1.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            7.5,
+            0.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            0.0,
+            7.5,
+            0.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_1_2",
+      "from": [
+        5.0,
+        2,
+        6.6
+      ],
+      "to": [
+        6.0,
+        6,
+        7.25
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            1.0,
+            7.0,
+            1.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            1.0,
+            7.5,
+            1.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            1.0,
+            7.5,
+            1.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            7.5,
+            3.0,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            1.0,
+            7.5,
+            3.0,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_1_3",
+      "from": [
+        6.0,
+        3,
+        6.6
+      ],
+      "to": [
+        7.0,
+        7,
+        7.25
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            1.5,
+            7.0,
+            2.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.5,
+            2.0,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.5,
+            2.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            7.5,
+            3.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            1.5,
+            7.5,
+            3.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_1_4",
+      "from": [
+        7.0,
+        4,
+        6.6
+      ],
+      "to": [
+        9.0,
+        6,
+        7.25
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2.0,
+            7.0,
+            3.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            7.5,
+            3.0,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            2.0,
+            7.5,
+            3.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            2.0,
+            7.5,
+            3.0,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_1_5",
+      "from": [
+        7.0,
+        6,
+        6.6
+      ],
+      "to": [
+        8.0,
+        7,
+        7.25
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2.0,
+            7.0,
+            2.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            2.0,
+            7.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            7.5,
+            3.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_2_6",
+      "from": [
+        5.0,
+        0,
+        5.9
+      ],
+      "to": [
+        6.0,
+        7,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.0,
+            0.0,
+            1.5,
+            3.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "south": {
+          "uv": [
+            1.0,
+            7.0,
+            1.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            1.0,
+            7.0,
+            1.5,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            1.0,
+            7.0,
+            1.5,
+            7.5
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            7.0,
+            3.5,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            0.0,
+            7.0,
+            3.5,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_2_7",
+      "from": [
+        6.0,
+        1,
+        5.9
+      ],
+      "to": [
+        7.0,
+        8,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            0.5,
+            2.0,
+            4.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "south": {
+          "uv": [
+            1.5,
+            7.0,
+            2.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.0,
+            2.0,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            1.5,
+            7.0,
+            2.0,
+            7.5
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            7.0,
+            4.0,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            0.5,
+            7.0,
+            4.0,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_2_8",
+      "from": [
+        4.0,
+        2,
+        5.9
+      ],
+      "to": [
+        5.0,
+        6,
+        6.6
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0.5,
+            7.0,
+            1.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            7.0,
+            1.0,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            0.5,
+            7.0,
+            1.0,
+            7.5
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            7.0,
+            3.0,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_2_9",
+      "from": [
+        7.0,
+        2,
+        5.9
+      ],
+      "to": [
+        8.0,
+        8,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.0,
+            1.0,
+            2.5,
+            4.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "south": {
+          "uv": [
+            2.0,
+            7.0,
+            2.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            7.0,
+            2.5,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            2.0,
+            7.0,
+            2.5,
+            7.5
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            1.0,
+            7.0,
+            4.0,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_2_10",
+      "from": [
+        8.0,
+        3,
+        5.9
+      ],
+      "to": [
+        9.0,
+        7,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            1.5,
+            3.0,
+            3.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "south": {
+          "uv": [
+            2.5,
+            7.0,
+            3.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            7.0,
+            3.0,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            2.5,
+            7.0,
+            3.0,
+            7.5
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            7.0,
+            3.5,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_2_11",
+      "from": [
+        3.0,
+        4,
+        5.9
+      ],
+      "to": [
+        4.0,
+        5,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            2.0,
+            0.5,
+            2.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "south": {
+          "uv": [
+            0.0,
+            7.0,
+            0.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            7.0,
+            0.5,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            0.0,
+            7.0,
+            0.5,
+            7.5
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            2.0,
+            7.0,
+            2.5,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_2_12",
+      "from": [
+        9.0,
+        4,
+        5.9
+      ],
+      "to": [
+        10.0,
+        6,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.0,
+            2.0,
+            3.5,
+            3.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "south": {
+          "uv": [
+            3.0,
+            7.0,
+            3.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            3.0,
+            7.0,
+            3.5,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            3.0,
+            7.0,
+            3.5,
+            7.5
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            2.0,
+            7.0,
+            3.0,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_3_13",
+      "from": [
+        5.0,
+        1,
+        4.85
+      ],
+      "to": [
+        6.0,
+        7,
+        5.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.0,
+            0.5,
+            1.5,
+            3.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            1.0,
+            6.5,
+            1.5,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            1.0,
+            6.5,
+            1.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            6.5,
+            3.5,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            0.5,
+            6.5,
+            3.5,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_3_14",
+      "from": [
+        4.0,
+        2,
+        4.85
+      ],
+      "to": [
+        5.0,
+        6,
+        5.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            1.0,
+            1.0,
+            3.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            0.5,
+            6.5,
+            1.0,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            0.5,
+            6.5,
+            1.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            6.5,
+            3.0,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_3_15",
+      "from": [
+        6.0,
+        2,
+        4.85
+      ],
+      "to": [
+        7.0,
+        7,
+        5.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            1.0,
+            2.0,
+            3.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            1.5,
+            6.5,
+            2.0,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            1.5,
+            6.5,
+            2.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            1.0,
+            6.5,
+            3.5,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_3_16",
+      "from": [
+        7.0,
+        3,
+        4.85
+      ],
+      "to": [
+        8.0,
+        7,
+        5.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.0,
+            1.5,
+            2.5,
+            3.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2.0,
+            6.5,
+            2.5,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            2.0,
+            6.5,
+            2.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            6.5,
+            3.5,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_3_17",
+      "from": [
+        8.0,
+        4,
+        4.85
+      ],
+      "to": [
+        9.0,
+        7,
+        5.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            2.0,
+            3.0,
+            3.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2.5,
+            6.5,
+            3.0,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            2.5,
+            6.5,
+            3.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            2.0,
+            6.5,
+            3.5,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_4_18",
+      "from": [
+        5.0,
+        2,
+        3.7
+      ],
+      "to": [
+        6.0,
+        6,
+        4.85
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.0,
+            1.0,
+            1.5,
+            3.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            1.0,
+            6.0,
+            1.5,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            1.0,
+            6.0,
+            1.5,
+            6.5
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            6.0,
+            3.0,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            1.0,
+            6.0,
+            3.0,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_4_19",
+      "from": [
+        6.0,
+        3,
+        3.7
+      ],
+      "to": [
+        7.0,
+        7,
+        4.85
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            1.5,
+            2.0,
+            3.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            1.5,
+            6.0,
+            2.0,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            1.5,
+            6.0,
+            2.0,
+            6.5
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            6.0,
+            3.5,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            1.5,
+            6.0,
+            3.5,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_4_20",
+      "from": [
+        7.0,
+        4,
+        3.7
+      ],
+      "to": [
+        9.0,
+        6,
+        4.85
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.0,
+            2.0,
+            3.0,
+            3.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            2.0,
+            6.0,
+            3.0,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            2.0,
+            6.0,
+            3.0,
+            6.5
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            2.0,
+            6.0,
+            3.0,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_4_21",
+      "from": [
+        7.0,
+        6,
+        3.7
+      ],
+      "to": [
+        8.0,
+        7,
+        4.85
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.0,
+            3.0,
+            2.5,
+            3.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            2.0,
+            6.0,
+            2.5,
+            6.5
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            6.0,
+            3.5,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_layer_5_22",
+      "from": [
+        6.0,
+        4,
+        2.75
+      ],
+      "to": [
+        8.0,
+        6,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            2.0,
+            2.5,
+            3.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            1.5,
+            5.0,
+            2.5,
+            6.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            1.5,
+            5.0,
+            2.5,
+            6.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            2.0,
+            5.0,
+            3.0,
+            6.0
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        },
+        "east": {
+          "uv": [
+            2.0,
+            5.0,
+            3.0,
+            6.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_1_attachment_1",
+      "from": [
+        4.2,
+        0,
+        7.55
+      ],
+      "to": [
+        6.6,
+        0.36,
+        8.2
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.0,
+            7.5,
+            1.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            7.5,
+            1.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            6.5,
+            1.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            7.5,
+            1.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            7.5,
+            1.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            0.0,
+            7.5,
+            1.0,
+            8.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "oyster_1_attachment_2",
+      "from": [
+        3.65,
+        0,
+        6.7
+      ],
+      "to": [
+        7.1,
+        0.66,
+        7.55
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.5,
+            7.5,
+            1.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            7.5,
+            1.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            6.5,
+            1.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            7.5,
+            1.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            7.5,
+            1.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            0.5,
+            7.5,
+            1.5,
+            8.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "oyster_1_attachment_3",
+      "from": [
+        3.25,
+        0,
+        5.5
+      ],
+      "to": [
+        7.65,
+        0.92,
+        6.7
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1.0,
+            7.5,
+            2.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            7.5,
+            2.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            1.0,
+            6.5,
+            2.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            1.0,
+            7.5,
+            2.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            1.0,
+            7.5,
+            2.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            1.0,
+            7.5,
+            2.0,
+            8.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "oyster_1_attachment_4",
+      "from": [
+        3.6,
+        0,
+        4.5
+      ],
+      "to": [
+        7.2,
+        0.7,
+        5.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            6.5,
+            2.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            1.5,
+            7.5,
+            2.5,
+            8.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "oyster_1_attachment_5",
+      "from": [
+        4.35,
+        0,
+        3.55
+      ],
+      "to": [
+        6.7,
+        0.38,
+        4.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2.0,
+            7.5,
+            3.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            2.0,
+            7.5,
+            3.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            2.0,
+            6.5,
+            3.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            7.5,
+            3.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            2.0,
+            7.5,
+            3.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            2.0,
+            7.5,
+            3.0,
+            8.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "oyster_1_attachment_6",
+      "from": [
+        4.35,
+        0.66,
+        6.7
+      ],
+      "to": [
+        6.45,
+        1.62,
+        7.53
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2.5,
+            6.5,
+            3.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            6.5,
+            3.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            6.0,
+            3.5,
+            6.5
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            6.5,
+            3.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            6.5,
+            3.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            2.5,
+            6.5,
+            3.5,
+            7.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "oyster_1_attachment_7",
+      "from": [
+        4.1,
+        0.92,
+        5.5
+      ],
+      "to": [
+        6.8,
+        2.16,
+        6.7
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            3.0,
+            6.5,
+            4.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            3.0,
+            6.5,
+            4.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            3.0,
+            6.0,
+            4.0,
+            6.5
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            3.0,
+            6.5,
+            4.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            3.0,
+            6.5,
+            4.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            3.0,
+            6.5,
+            4.0,
+            7.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "oyster_1_attachment_8",
+      "from": [
+        4.55,
+        0.7,
+        4.9
+      ],
+      "to": [
+        6.5,
+        1.38,
+        5.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            3.5,
+            6.5,
+            4.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            6.5,
+            4.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            6.0,
+            4.5,
+            6.5
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            6.5,
+            4.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            6.5,
+            4.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            3.5,
+            6.5,
+            4.5,
+            7.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_1_1",
+      "from": [
+        11.8,
+        3,
+        7.45
+      ],
+      "to": [
+        12.8,
+        8,
+        7.999
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.5,
+            7.0,
+            10.0,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            9.5,
+            7.5,
+            10.0,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            9.5,
+            7.5,
+            10.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            7.5,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        },
+        "east": {
+          "uv": [
+            8.0,
+            7.5,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_1_2",
+      "from": [
+        10.8,
+        4,
+        7.45
+      ],
+      "to": [
+        11.8,
+        7,
+        7.999
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.0,
+            7.0,
+            9.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            9.0,
+            7.5,
+            9.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            9.0,
+            7.5,
+            9.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            7.5,
+            10.0,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_1_3",
+      "from": [
+        12.8,
+        4,
+        7.45
+      ],
+      "to": [
+        13.8,
+        7,
+        7.999
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.0,
+            7.0,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            10.0,
+            7.5,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            10.0,
+            7.5,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            8.5,
+            7.5,
+            10.0,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_1_4",
+      "from": [
+        12.8,
+        0,
+        7.45
+      ],
+      "to": [
+        13.8,
+        1,
+        7.999
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.0,
+            7.0,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            10.0,
+            7.5,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            10.0,
+            7.5,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            11.5,
+            7.5,
+            12.0,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        },
+        "east": {
+          "uv": [
+            11.5,
+            7.5,
+            12.0,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_2_5",
+      "from": [
+        9.8,
+        4,
+        7.999
+      ],
+      "to": [
+        13.8,
+        8,
+        8.59
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            8.5,
+            0.0,
+            10.5,
+            2.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            8.5,
+            7.0,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            8.5,
+            7.0,
+            10.5,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            8.5,
+            7.0,
+            10.5,
+            7.5
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            7.0,
+            10.0,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        },
+        "east": {
+          "uv": [
+            8.0,
+            7.0,
+            10.0,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_2_6",
+      "from": [
+        8.8,
+        5,
+        7.999
+      ],
+      "to": [
+        9.8,
+        7,
+        8.59
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            8.0,
+            0.5,
+            8.5,
+            1.5
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            8.0,
+            7.0,
+            8.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            8.0,
+            7.0,
+            8.5,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            8.0,
+            7.0,
+            8.5,
+            7.5
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            7.0,
+            9.5,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_2_7",
+      "from": [
+        13.8,
+        4,
+        7.999
+      ],
+      "to": [
+        14.8,
+        7,
+        8.59
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            10.5,
+            0.5,
+            11.0,
+            2.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            10.5,
+            7.0,
+            11.0,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "up": {
+          "uv": [
+            10.5,
+            7.0,
+            11.0,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            10.5,
+            7.0,
+            11.0,
+            7.5
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            8.5,
+            7.0,
+            10.0,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_2_8",
+      "from": [
+        10.8,
+        3,
+        7.999
+      ],
+      "to": [
+        13.8,
+        4,
+        8.59
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.0,
+            7.0,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            9.0,
+            7.0,
+            10.5,
+            7.5
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            10.0,
+            7.0,
+            10.5,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        },
+        "east": {
+          "uv": [
+            10.0,
+            7.0,
+            10.5,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_2_9",
+      "from": [
+        11.8,
+        1,
+        7.999
+      ],
+      "to": [
+        13.8,
+        3,
+        8.59
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            9.5,
+            2.5,
+            10.5,
+            3.5
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            9.5,
+            7.0,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            9.5,
+            7.0,
+            10.5,
+            7.5
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            7.0,
+            11.5,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        },
+        "east": {
+          "uv": [
+            10.5,
+            7.0,
+            11.5,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_2_10",
+      "from": [
+        12.8,
+        0,
+        7.999
+      ],
+      "to": [
+        13.8,
+        1,
+        8.59
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            10.0,
+            3.5,
+            10.5,
+            4.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            10.0,
+            7.0,
+            10.5,
+            7.5
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            11.5,
+            7.0,
+            12.0,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        },
+        "east": {
+          "uv": [
+            11.5,
+            7.0,
+            12.0,
+            7.5
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_3_11",
+      "from": [
+        10.8,
+        3,
+        8.59
+      ],
+      "to": [
+        13.8,
+        8,
+        9.477
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            9.0,
+            0.0,
+            10.5,
+            2.5
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            9.0,
+            6.5,
+            10.5,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            9.0,
+            6.5,
+            10.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            6.5,
+            10.5,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        },
+        "east": {
+          "uv": [
+            8.0,
+            6.5,
+            10.5,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_3_12",
+      "from": [
+        9.8,
+        4,
+        8.59
+      ],
+      "to": [
+        10.8,
+        7,
+        9.477
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            8.5,
+            0.5,
+            9.0,
+            2.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            8.5,
+            6.5,
+            9.0,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            8.5,
+            6.5,
+            9.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            6.5,
+            10.0,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_3_13",
+      "from": [
+        13.8,
+        6,
+        8.59
+      ],
+      "to": [
+        14.8,
+        7,
+        9.477
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            10.5,
+            0.5,
+            11.0,
+            1.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            6.5,
+            11.0,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            10.5,
+            6.5,
+            11.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            8.5,
+            6.5,
+            9.0,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_3_14",
+      "from": [
+        11.8,
+        1,
+        8.59
+      ],
+      "to": [
+        12.8,
+        3,
+        9.477
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            9.5,
+            2.5,
+            10.0,
+            3.5
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            9.5,
+            6.5,
+            10.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            6.5,
+            11.5,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        },
+        "east": {
+          "uv": [
+            10.5,
+            6.5,
+            11.5,
+            7.0
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_4_15",
+      "from": [
+        11.8,
+        3,
+        9.477
+      ],
+      "to": [
+        12.8,
+        8,
+        10.448
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            9.5,
+            0.0,
+            10.0,
+            2.5
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            9.5,
+            6.0,
+            10.0,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            9.5,
+            6.0,
+            10.0,
+            6.5
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            6.0,
+            10.5,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        },
+        "east": {
+          "uv": [
+            8.0,
+            6.0,
+            10.5,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_4_16",
+      "from": [
+        10.8,
+        4,
+        9.477
+      ],
+      "to": [
+        11.8,
+        7,
+        10.448
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            9.0,
+            0.5,
+            9.5,
+            2.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            9.0,
+            6.0,
+            9.5,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            9.0,
+            6.0,
+            9.5,
+            6.5
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            6.0,
+            10.0,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_4_17",
+      "from": [
+        12.8,
+        4,
+        9.477
+      ],
+      "to": [
+        13.8,
+        7,
+        10.448
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            10.0,
+            0.5,
+            10.5,
+            2.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            10.0,
+            6.0,
+            10.5,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            10.0,
+            6.0,
+            10.5,
+            6.5
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            8.5,
+            6.0,
+            10.0,
+            6.5
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_2_layer_5_18",
+      "from": [
+        11.8,
+        4,
+        10.448
+      ],
+      "to": [
+        12.8,
+        7,
+        11.25
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            9.5,
+            0.5,
+            10.0,
+            2.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            9.5,
+            5.0,
+            10.0,
+            6.0
+          ],
+          "texture": "#shell",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            9.5,
+            5.0,
+            10.0,
+            6.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            5.0,
+            10.0,
+            6.0
+          ],
+          "texture": "#shell",
+          "rotation": 270
+        },
+        "east": {
+          "uv": [
+            8.5,
+            5.0,
+            10.0,
+            6.0
+          ],
+          "texture": "#shell",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "oyster_2_attachment_1",
+      "from": [
+        12.182,
+        0.0,
+        6.633
+      ],
+      "to": [
+        14.246,
+        0.3096,
+        7.192
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            8.0,
+            7.5,
+            9.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            7.5,
+            9.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            8.0,
+            6.5,
+            9.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            7.5,
+            9.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            8.0,
+            7.5,
+            9.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            8.0,
+            7.5,
+            9.0,
+            8.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "oyster_2_attachment_2",
+      "from": [
+        11.709,
+        0.0,
+        7.192
+      ],
+      "to": [
+        14.676,
+        0.5676,
+        7.923
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            8.5,
+            7.5,
+            9.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            7.5,
+            9.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            8.5,
+            6.5,
+            9.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            8.5,
+            7.5,
+            9.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            8.5,
+            7.5,
+            9.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            8.5,
+            7.5,
+            9.5,
+            8.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "oyster_2_attachment_3",
+      "from": [
+        11.365,
+        0.0,
+        7.923
+      ],
+      "to": [
+        15.149,
+        0.7912,
+        8.955
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            9.0,
+            7.5,
+            10.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            9.0,
+            7.5,
+            10.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            9.0,
+            6.5,
+            10.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            9.0,
+            7.5,
+            10.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            9.0,
+            7.5,
+            10.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            9.0,
+            7.5,
+            10.0,
+            8.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "oyster_2_attachment_4",
+      "from": [
+        11.666,
+        0.0,
+        8.955
+      ],
+      "to": [
+        14.762,
+        0.602,
+        9.815
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            9.5,
+            7.5,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            9.5,
+            7.5,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            9.5,
+            6.5,
+            10.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            9.5,
+            7.5,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            9.5,
+            7.5,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            9.5,
+            7.5,
+            10.5,
+            8.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "oyster_2_attachment_5",
+      "from": [
+        12.311,
+        0.0,
+        9.815
+      ],
+      "to": [
+        14.332,
+        0.3268,
+        10.632
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10.0,
+            7.5,
+            11.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            10.0,
+            7.5,
+            11.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            10.0,
+            6.5,
+            11.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            10.0,
+            7.5,
+            11.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            10.0,
+            7.5,
+            11.0,
+            8.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            10.0,
+            7.5,
+            11.0,
+            8.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "oyster_2_attachment_6",
+      "from": [
+        12.311,
+        0.5676,
+        7.2092
+      ],
+      "to": [
+        14.117,
+        1.3932,
+        7.923
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10.5,
+            6.5,
+            11.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            6.5,
+            11.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            10.5,
+            6.0,
+            11.5,
+            6.5
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            10.5,
+            6.5,
+            11.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            10.5,
+            6.5,
+            11.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            10.5,
+            6.5,
+            11.5,
+            7.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "oyster_2_attachment_7",
+      "from": [
+        12.096,
+        0.7912,
+        7.923
+      ],
+      "to": [
+        14.418,
+        1.8576,
+        8.955
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            11.0,
+            6.5,
+            12.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            11.0,
+            6.5,
+            12.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            11.0,
+            6.0,
+            12.0,
+            6.5
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            11.0,
+            6.5,
+            12.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            11.0,
+            6.5,
+            12.0,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            11.0,
+            6.5,
+            12.0,
+            7.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "oyster_2_attachment_8",
+      "from": [
+        12.483,
+        0.602,
+        8.955
+      ],
+      "to": [
+        14.16,
+        1.1868,
+        9.471
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            11.5,
+            6.5,
+            12.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            11.5,
+            6.5,
+            12.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            11.5,
+            6.0,
+            12.5,
+            6.5
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            11.5,
+            6.5,
+            12.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            11.5,
+            6.5,
+            12.5,
+            7.0
+          ],
+          "texture": "#shell"
+        },
+        "north": {
+          "uv": [
+            11.5,
+            6.5,
+            12.5,
+            7.0
+          ],
+          "texture": "#shell"
+        }
+      }
+    }
+  ]
+}

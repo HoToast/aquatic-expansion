@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_conduit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": ["minecraft:conduit"]}]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {"recipe": "aquatic_expansion:pressure_suit"}
+    }
+  },
+  "requirements": [["has_conduit", "has_the_recipe"]],
+  "rewards": {"recipes": ["aquatic_expansion:pressure_suit"]}
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "aquatic_expansion:block/deep_sea_fan_cluster_magenta_upper",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "detail": "aquatic_expansion:block/dead_magenta_deep_sea_fan",
+    "particle": "#detail"
+  }
+}

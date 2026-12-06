@@ -1,0 +1,146 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "detail": "aquatic_expansion:block/deep_sea_fan_cluster_yellow",
+    "particle": "#detail"
+  },
+  "elements": [
+    {
+      "name": "primary_fan",
+      "from": [
+        -0.5,
+        0,
+        8.5
+      ],
+      "to": [
+        16.5,
+        16,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.5,
+            8.0,
+            0.0,
+            16.0
+          ],
+          "texture": "#detail"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            8.0,
+            8.5,
+            16.0
+          ],
+          "texture": "#detail"
+        }
+      }
+    },
+    {
+      "name": "secondary_spray",
+      "from": [
+        8,
+        0,
+        2.0
+      ],
+      "to": [
+        8,
+        16,
+        14.0
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            9.5,
+            8.0,
+            15.0,
+            16.0
+          ],
+          "texture": "#detail"
+        },
+        "east": {
+          "uv": [
+            15.0,
+            8.0,
+            9.5,
+            16.0
+          ],
+          "texture": "#detail"
+        }
+      }
+    },
+    {
+      "name": "holdfast",
+      "from": [
+        6.25,
+        0,
+        6.6
+      ],
+      "to": [
+        10.15,
+        1.8,
+        10.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.0,
+            12.5,
+            16.0,
+            13.5
+          ],
+          "texture": "#detail"
+        },
+        "south": {
+          "uv": [
+            15.0,
+            12.5,
+            16.0,
+            13.5
+          ],
+          "texture": "#detail"
+        },
+        "east": {
+          "uv": [
+            15.0,
+            12.5,
+            16.0,
+            13.5
+          ],
+          "texture": "#detail"
+        },
+        "west": {
+          "uv": [
+            15.0,
+            12.5,
+            16.0,
+            13.5
+          ],
+          "texture": "#detail"
+        },
+        "up": {
+          "uv": [
+            15.0,
+            13.5,
+            16.0,
+            14.5
+          ],
+          "texture": "#detail"
+        },
+        "down": {
+          "uv": [
+            15.0,
+            12.5,
+            16.0,
+            13.5
+          ],
+          "texture": "#detail"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

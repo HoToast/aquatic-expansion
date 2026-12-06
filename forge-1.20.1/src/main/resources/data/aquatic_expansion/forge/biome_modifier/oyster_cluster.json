@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#aquatic_expansion:oyster_habitats",
+  "features": "aquatic_expansion:oyster_cluster",
+  "step": "vegetal_decoration"
+}

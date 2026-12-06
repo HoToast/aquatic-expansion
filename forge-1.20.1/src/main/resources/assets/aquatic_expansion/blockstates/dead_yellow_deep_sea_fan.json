@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "aquatic_expansion:block/dead_yellow_deep_sea_fan_lower"
+    },
+    "half=upper": {
+      "model": "aquatic_expansion:block/dead_yellow_deep_sea_fan_upper"
+    }
+  }
+}

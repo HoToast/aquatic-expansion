@@ -1,0 +1,8 @@
+{
+  "type": "aquatic_expansion:research_station",
+  "template": "aquatic_expansion:research_station/intact",
+  "biomes": "#aquatic_expansion:has_structure/deep_sea_research_station",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

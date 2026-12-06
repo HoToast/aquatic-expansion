@@ -1,0 +1,8 @@
+{
+  "type": "aquatic_expansion:pufferfish_spawn_weight",
+  "biomes": [
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean"
+  ],
+  "weight": 6
+}
