@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "side": "aquatic_expansion:block/white_sandstone",
+    "top": "aquatic_expansion:block/white_sandstone_top",
+    "bottom": "aquatic_expansion:block/white_sandstone_bottom",
+    "particle": "aquatic_expansion:block/white_sandstone"
+  }
+}

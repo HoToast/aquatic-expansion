@@ -83,7 +83,14 @@ public final class AquaticCreativeTabGameTests {
     @GameTest(template = "sea_platinum_test")
     public static void aquaticTabKeepsCreativeCategoriesAndFamiliesTogether(GameTestHelper test) {
         var items = contents(test);
-        assertRun(test, items, ModItems.NET_FENCE.get(), ModItems.SEA_PLATINUM_BLOCK.get(),
+        assertRun(test, items, ModItems.NET_FENCE.get(), ModBlocks.WHITE_SAND.get().asItem(),
+                ModBlocks.WHITE_SANDSTONE.get().asItem(), ModBlocks.CUT_WHITE_SANDSTONE.get().asItem(),
+                ModBlocks.SMOOTH_WHITE_SANDSTONE.get().asItem(), ModBlocks.TRIDENT_CARVED_WHITE_SANDSTONE.get().asItem(),
+                ModBlocks.MEANDER_CARVED_WHITE_SANDSTONE.get().asItem(), ModBlocks.WAVE_CARVED_WHITE_SANDSTONE.get().asItem(),
+                ModBlocks.WHITE_SANDSTONE_STAIRS.get().asItem(), ModBlocks.SMOOTH_WHITE_SANDSTONE_STAIRS.get().asItem(),
+                ModBlocks.WHITE_SANDSTONE_SLAB.get().asItem(), ModBlocks.CUT_WHITE_SANDSTONE_SLAB.get().asItem(),
+                ModBlocks.SMOOTH_WHITE_SANDSTONE_SLAB.get().asItem(), ModBlocks.WHITE_SANDSTONE_WALL.get().asItem(),
+                ModItems.SEA_PLATINUM_BLOCK.get(),
                 ModItems.SEA_PLATINUM_ORE.get(), ModItems.DEEPSLATE_SEA_PLATINUM_ORE.get(),
                 ModBlocks.RED_DEEP_SEA_FAN.get().asItem(), ModBlocks.ORANGE_DEEP_SEA_FAN.get().asItem(),
                 ModBlocks.MAGENTA_DEEP_SEA_FAN.get().asItem(), ModBlocks.YELLOW_DEEP_SEA_FAN.get().asItem(),
@@ -102,23 +109,32 @@ public final class AquaticCreativeTabGameTests {
                 ModItems.WOODEN_CUTLASS.get(), ModItems.STONE_CUTLASS.get(), ModItems.IRON_CUTLASS.get(),
                 ModItems.GOLDEN_CUTLASS.get(), ModItems.DIAMOND_CUTLASS.get(), ModItems.SEA_PLATINUM_CUTLASS.get(),
                 ModItems.NETHERITE_CUTLASS.get(), ModItems.RUSTED_CUTLASS.get(),
+                ModItems.CORAL_SWORD.get(), ModItems.CURSED_CORAL_SWORD.get(),
                 ModItems.harpoon(HarpoonVariant.BAMBOO), ModItems.harpoon(HarpoonVariant.FLINT),
                 ModItems.harpoon(HarpoonVariant.SHARK_TOOTH), ModItems.harpoon(HarpoonVariant.IRON),
                 ModItems.harpoon(HarpoonVariant.SEA_PLATINUM), ModItems.HARPOON_CROSSBOW.get(),
                 ModItems.SEA_PLATINUM_HELMET.get(), ModItems.SEA_PLATINUM_CHESTPLATE.get(),
                 ModItems.SEA_PLATINUM_LEGGINGS.get(), ModItems.SEA_PLATINUM_BOOTS.get(), ModItems.PRESSURE_SUIT.get(),
-                ModItems.FLINTLOCK_PISTOL.get(),
+                ModItems.DRAKESKIN_HELMET.get(), ModItems.DRAKESKIN_CHESTPLATE.get(), ModItems.DRAKESKIN_LEGGINGS.get(),
+                ModItems.DRAKESKIN_BOOTS.get(), ModItems.DRAGON_FANG_ARROW.get(), ModItems.FLINTLOCK_PISTOL.get(),
                 ModItems.BLUNDERBUSS.get(), ModItems.BARNACLE_FLINTLOCK.get(), ModItems.GRAPESHOT.get(),
                 ModItems.FLINTLOCK_RIFLE.get(), ModItems.SPYGLASS_FLINTLOCK_RIFLE.get(),
                 ModItems.BAYONET_FLINTLOCK_RIFLE.get(), ModItems.SLUG.get(), Items.TIPPED_ARROW);
+        assertRun(test, items, ModItems.STURGEON_BUCKET.get(), ModItems.SEA_BREAM_BUCKET.get(),
+                ModItems.PARROTFISH_BUCKET.get());
+        assertRun(test, items, ModItems.RAW_SEA_BREAM.get(), ModItems.COOKED_SEA_BREAM.get(),
+                ModItems.RAW_PARROTFISH.get(), ModItems.COOKED_PARROTFISH.get());
         assertRun(test, items, ModItems.RAW_GROUPER.get(), ModItems.COOKED_GROUPER.get(),
                 ModItems.RAW_GROUPER_FILLET.get(), ModItems.COOKED_GROUPER_FILLET.get());
         assertRun(test, items, ModItems.RAW_KING_CRAB_BODY.get(), ModItems.SHARK_TOOTH.get(),
-                ModItems.SAILFISH_FIN.get(), ModItems.CUTTLEBONE.get(), ModItems.BOUNCING_JELLYFISH.get(), ModItems.FISH_MAW.get(),
+                ModItems.DRAGON_FANG.get(), ModItems.SEA_DRAKE_HIDE.get(), ModItems.SAILFISH_FIN.get(), ModItems.CUTTLEBONE.get(),
+                ModItems.BOUNCING_JELLYFISH.get(), ModItems.FISH_MAW.get(), ModItems.FISH_FOOD.get(),
+                ModItems.PARROTFISH_DROPPINGS.get(),
                 ModItems.FLASHLIGHT_FISH.get(), ModItems.COELACANTH.get(),
                 ModItems.MACKEREL_SPAWN_EGG.get(), ModItems.SKIPJACK_TUNA_SPAWN_EGG.get(),
                 ModItems.FLASHLIGHT_FISH_SPAWN_EGG.get(), ModItems.COELACANTH_SPAWN_EGG.get(),
-                ModItems.SAILFISH_SPAWN_EGG.get());
+                ModItems.CATFISH_SPAWN_EGG.get(), ModItems.STURGEON_SPAWN_EGG.get(),
+                ModItems.SEA_BREAM_SPAWN_EGG.get(), ModItems.PARROTFISH_SPAWN_EGG.get(), ModItems.SAILFISH_SPAWN_EGG.get());
         int firstEgg = indexOf(items, ModItems.MACKEREL_SPAWN_EGG.get());
         test.assertTrue(firstEgg >= 0 && items.subList(firstEgg, items.size()).stream()
                 .allMatch(stack -> stack.getItem() instanceof SpawnEggItem), "Spawn eggs must be the trailing group");

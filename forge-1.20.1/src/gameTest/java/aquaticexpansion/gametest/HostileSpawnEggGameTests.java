@@ -33,6 +33,7 @@ public final class HostileSpawnEggGameTests {
         verifyEgg(test, ModItems.DROWNED_SAILOR_SPAWN_EGG.get(), ModEntityTypes.DROWNED_SAILOR.get(), 0x596C85, 0xC4BFA9);
         verifyEgg(test, ModItems.DROWNED_CAPTAIN_SPAWN_EGG.get(), ModEntityTypes.DROWNED_CAPTAIN.get(), 0x212F43, 0xAA8D58);
         verifyEgg(test, ModItems.GLYDE_SPAWN_EGG.get(), ModEntityTypes.GLYDE.get(), 0x8449BC, 0xF2B2E1);
+        verifyEgg(test, ModItems.SKELETON_FISH_SPAWN_EGG.get(), ModEntityTypes.SKELETON_FISH.get(), 0x515B69, 0xA4D1C5);
         test.succeed();
     }
 

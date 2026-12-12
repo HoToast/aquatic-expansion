@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "aquatic_expansion:meander_carved_white_sandstone"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "aquatic_expansion:blocks/meander_carved_white_sandstone"
+}

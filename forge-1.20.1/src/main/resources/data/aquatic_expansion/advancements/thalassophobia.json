@@ -1,0 +1,35 @@
+{
+  "parent": "aquatic_expansion:root",
+  "display": {
+    "icon": {
+      "item": "aquatic_expansion:flashlight_fish"
+    },
+    "title": {
+      "translate": "advancements.aquatic_expansion.thalassophobia.title"
+    },
+    "description": {
+      "translate": "advancements.aquatic_expansion.thalassophobia.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "aquatic_expansion:midnight_zone"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

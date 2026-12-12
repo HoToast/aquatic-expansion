@@ -1,0 +1,415 @@
+package aquaticexpansion.gametest;
+
+import aquaticexpansion.AquaticExpansion;
+import aquaticexpansion.advancement.OceanAdvancements;
+import aquaticexpansion.entity.fish.AbstractBreedableMarineFish;
+import aquaticexpansion.entity.fish.Grouper;
+import aquaticexpansion.entity.fish.MarineAngelfish;
+import aquaticexpansion.entity.fish.Parrotfish;
+import aquaticexpansion.entity.fish.SeaBream;
+import aquaticexpansion.entity.projectile.FlintlockPellet;
+import aquaticexpansion.item.FlintlockItem;
+import aquaticexpansion.item.HarpoonVariant;
+import aquaticexpansion.registry.ModEntityTypes;
+import aquaticexpansion.registry.ModItems;
+import aquaticexpansion.worldgen.PelagicBiomes;
+import com.mojang.authlib.GameProfile;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementProgress;
+import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
+import net.minecraft.world.level.levelgen.structure.structures.BuriedTreasurePieces;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(AquaticExpansion.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class OceanAdvancementGameTests {
+    private static final String TEMPLATE = "sea_platinum_test";
+    private static final String BATCH = "ocean_advancements";
+
+    @GameTest(template = TEMPLATE, batch = BATCH)
+    public static void coelacanthKillUsesVanillaCreditWithoutParent(GameTestHelper test) {
+        var player = testPlayer(test);
+        try {
+            var level = test.getLevel();
+            var progress = progress(player, "living_fossil");
+            var origin = player.blockPosition();
+            for (int offset = 16; level.getBiome(player.blockPosition()).is(BiomeTags.IS_OCEAN) && offset <= 2048; offset += 16) {
+                var candidate = origin.offset(offset, 0, 0);
+                if (!level.getBiome(candidate).is(BiomeTags.IS_OCEAN))
+                    player.moveTo(candidate.getX() + 0.5, candidate.getY(), candidate.getZ() + 0.5, 0, 0);
+            }
+            test.assertTrue(!level.getBiome(player.blockPosition()).is(BiomeTags.IS_OCEAN),
+                    "The player must be outside an ocean");
+            int experience = player.totalExperience;
+
+            var cod = EntityType.COD.create(level);
+            cod.hurt(level.damageSources().playerAttack(player), 100);
+            test.assertTrue(!cod.isAlive() && !progress.isDone(), "Killing a cod must not award Living Fossil");
+
+            var uncredited = ModEntityTypes.COELACANTH.get().create(level);
+            uncredited.hurt(level.damageSources().generic(), 100);
+            test.assertTrue(!uncredited.isAlive() && !progress.isDone(), "A death without a killer must not award it");
+
+            var coelacanth = ModEntityTypes.COELACANTH.get().create(level);
+            coelacanth.setPos(player.position());
+            var arrow = new Arrow(level, player);
+            coelacanth.hurt(level.damageSources().arrow(arrow, player), 100);
+            test.assertTrue(!coelacanth.isAlive() && progress.isDone(), "The player's arrow must award Living Fossil");
+            test.assertTrue(!progress(player, "thalassophobia").isDone() && player.totalExperience == experience,
+                    "Living Fossil must award without its parent and without granting XP");
+            test.succeed();
+        } finally {
+            closePlayer(player);
+        }
+    }
+
+    @GameTest(template = TEMPLATE, batch = BATCH)
+    public static void locationAndChildProgress(GameTestHelper test) {
+        var player = testPlayer(test);
+        var undoBiomes = new ArrayList<Runnable>();
+        try {
+            var pos = test.absolutePos(new BlockPos(2, 2, 2));
+            player.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0, 0);
+            TestBiomes.setBiome(player.serverLevel(), pos, Biomes.RIVER, undoBiomes);
+            test.assertTrue(player.level().getBiome(pos).is(Biomes.RIVER),
+                    "River fixture must cover the biome actually sampled by the player");
+            OceanAdvancements.checkLocation(new TickEvent.PlayerTickEvent(TickEvent.Phase.END, player));
+            test.assertTrue(!progress(player, "root").isDone(), "River must not award root");
+
+            player.getInventory().add(new ItemStack(ModItems.SPYGLASS_FLINTLOCK_RIFLE.get()));
+            player.getInventory().add(new ItemStack(ModItems.CURSED_CORAL_SWORD.get()));
+            player.getInventory().add(new ItemStack(ModItems.HARPOON_CROSSBOW.get()));
+            player.inventoryMenu.broadcastChanges();
+            test.assertTrue(progress(player, "age_of_firearms").isDone() && progress(player, "the_lurker").isDone(),
+                    "Scoped rifle and sword must award their criteria before their parents");
+            test.assertTrue(!progress(player, "sushi_chef").isDone(), "Harpoon crossbow alone must not count");
+
+            player.getInventory().add(new ItemStack(ModItems.harpoon(HarpoonVariant.BAMBOO)));
+            player.getInventory().add(new ItemStack(Items.TRIDENT));
+            player.getInventory().add(new ItemStack(ModItems.BARNACLE_FLINTLOCK.get()));
+            player.inventoryMenu.broadcastChanges();
+            test.assertTrue(progress(player, "sushi_chef").isDone() && progress(player, "poseidon").isDone()
+                    && progress(player, "expellioxygen").isDone(), "Vanilla inventory must award the item criteria");
+
+            TestBiomes.setBiome(player.serverLevel(), pos, Biomes.LUKEWARM_OCEAN, undoBiomes);
+            OceanAdvancements.checkLocation(new TickEvent.PlayerTickEvent(TickEvent.Phase.END, player));
+            test.assertTrue(progress(player, "root").isDone() && !progress(player, "thalassophobia").isDone(),
+                    "Lukewarm Ocean must award root only");
+
+            TestBiomes.setBiome(player.serverLevel(), pos, PelagicBiomes.MIDNIGHT_ZONE, undoBiomes);
+            CriteriaTriggers.LOCATION.trigger(player);
+            test.assertTrue(progress(player, "thalassophobia").isDone(), "The biome predicate must detect Midnight Zone");
+            test.assertTrue(!progress(player, "the_lost_past").isDone() && !progress(player, "shipwreck").isDone(),
+                    "Biome and loot alone must not mark a structure as discovered");
+
+            // Exercise the real chunk-reference lookup with registered structures and small fixture pieces.
+            for (String[] entry : new String[][]{{"aquatic_expansion:atlantis_ruins", "the_lost_past"},
+                    {"minecraft:shipwreck_beached", "shipwreck"}}) {
+                var level = player.serverLevel();
+                var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+                var structure = registry.get(ResourceLocation.parse(entry[0]));
+                var chunk = level.getChunk(pos);
+                var oldStarts = new HashMap<>(chunk.getAllStarts());
+                var oldReferences = new HashMap<>(chunk.getAllReferences());
+                oldReferences.replaceAll((key, refs) -> new LongOpenHashSet(refs));
+                var chunkPos = new ChunkPos(pos);
+                var piece = new BuriedTreasurePieces.BuriedTreasurePiece(pos);
+                try {
+                    chunk.setStartForStructure(structure, new StructureStart(structure, chunkPos, 0,
+                            new PiecesContainer(List.of(piece))));
+                    chunk.addReferenceForStructure(structure, chunkPos.toLong());
+                    player.moveTo(pos.getX() + 0.5, pos.getY() + 4, pos.getZ() + 0.5, 0, 0);
+                    OceanAdvancements.checkLocation(new TickEvent.PlayerTickEvent(TickEvent.Phase.END, player));
+                    test.assertTrue(!progress(player, entry[1]).isDone(), "Player above the piece must not discover it");
+                    player.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0, 0);
+                    OceanAdvancements.checkLocation(new TickEvent.PlayerTickEvent(TickEvent.Phase.END, player));
+                    test.assertTrue(progress(player, entry[1]).isDone(), "Player inside the piece must discover it");
+                } finally {
+                    chunk.setAllStarts(oldStarts);
+                    chunk.setAllReferences(oldReferences);
+                }
+            }
+            test.succeed();
+        } finally {
+            for (int i = undoBiomes.size() - 1; i >= 0; i--) undoBiomes.get(i).run();
+            closePlayer(player);
+        }
+    }
+
+    @GameTest(template = TEMPLATE, batch = BATCH)
+    public static void bucketCapturesRespectVariantsAndPlayers(GameTestHelper test) {
+        var player = testPlayer(test);
+        var other = testPlayer(test);
+        try {
+            var progress = progress(player, "ornamental_fish_trade");
+            player.getInventory().add(new ItemStack(ModItems.MARINE_ANGELFISH_BUCKET.get()));
+            player.inventoryMenu.broadcastChanges();
+            test.assertTrue(progress.getPercent() == 0, "Obtaining a bucket must not record a capture");
+            int xp = player.totalExperience;
+            for (String variant : MarineAngelfish.VARIANTS) {
+                var fish = ModEntityTypes.MARINE_ANGELFISH.get().create(test.getLevel());
+                setBucketVariant(fish, variant);
+                capture(test, player, fish);
+            }
+            var repeat = ModEntityTypes.MARINE_ANGELFISH.get().create(test.getLevel());
+            setBucketVariant(repeat, MarineAngelfish.VARIANTS.get(0));
+            capture(test, player, repeat);
+            test.assertTrue(progress.getPercent() == 6F / 14F, "Repeat capture must not add a seventh variety");
+            for (String variant : Grouper.VARIANTS) {
+                var fish = ModEntityTypes.GROUPER.get().create(test.getLevel());
+                setBucketVariant(fish, variant);
+                capture(test, player, fish);
+            }
+            for (String variant : Parrotfish.VARIANTS) {
+                var fish = ModEntityTypes.PARROTFISH.get().create(test.getLevel());
+                setBucketVariant(fish, variant);
+                capture(test, player, fish);
+            }
+            test.assertTrue(progress.isDone() && player.totalExperience - xp == 100,
+                    "Actual bucket interactions must award all 14 varieties and 100 XP");
+            test.assertTrue(progress(player, "marine_biologist").getPercent() == 3F / 19F
+                    && progress(other, "ornamental_fish_trade").getPercent() == 0,
+                    "Catalog must count types once and keep players' records separate");
+            test.succeed();
+        } finally {
+            closePlayer(other);
+            closePlayer(player);
+        }
+    }
+
+    @GameTest(template = TEMPLATE, batch = BATCH)
+    public static void marineCatalogUsesAllFillPaths(GameTestHelper test) {
+        var player = testPlayer(test);
+        try {
+            var level = test.getLevel();
+            var advancement = advancement(player, "marine_biologist");
+            int xp = player.totalExperience;
+            for (var type : List.of(ModEntityTypes.CATFISH, ModEntityTypes.STURGEON, ModEntityTypes.PARROTFISH,
+                    ModEntityTypes.MACKEREL, ModEntityTypes.SKIPJACK_TUNA, ModEntityTypes.FLASHLIGHT_FISH,
+                    ModEntityTypes.COELACANTH, ModEntityTypes.HAIRTAIL, ModEntityTypes.MARINE_ANGELFISH,
+                    ModEntityTypes.GROUPER, ModEntityTypes.BLACKTIP_REEF_SHARK, ModEntityTypes.CUTTLEFISH,
+                    ModEntityTypes.ANGLERFISH, ModEntityTypes.LIONFISH, ModEntityTypes.SWIMMING_CRAB,
+                    ModEntityTypes.BROWN_CRAB, ModEntityTypes.KING_CRAB)) {
+                capture(test, player, (Mob) type.get().create(level));
+            }
+            capture(test, player, ModEntityTypes.SEA_URCHIN.get().create(level));
+            var progress = progress(player, "marine_biologist");
+            test.assertTrue(!progress.isDone() && progress.getPercent() == 18F / 19F,
+                    "A new collection still needs a sea bream");
+            float ornamental = progress(player, "ornamental_fish_trade").getPercent();
+            for (String variant : SeaBream.VARIANTS) {
+                var fish = ModEntityTypes.SEA_BREAM.get().create(level);
+                setBucketVariant(fish, variant);
+                capture(test, player, fish);
+                test.assertTrue(progress.isDone() && progress(player, "ornamental_fish_trade").getPercent() == ornamental,
+                        "A single sea bream species belongs only to the marine catalog");
+            }
+            player.getAdvancements().revoke(advancement, "sea_bream");
+            test.assertTrue(progress.isDone() && progress.getCriterion("completed_catalog").isDone()
+                    && player.totalExperience - xp == 300 && !progress(player, "ornamental_fish_trade").isDone(),
+                    "All 19 types, including a Sea Urchin, must award 300 XP independently of the parent");
+            var source = player.createCommandSourceStack().withPermission(4).withSuppressedOutput();
+            player.server.getCommands().performPrefixedCommand(source,
+                    "advancement revoke @s only " + advancement.getId());
+            test.assertTrue(progress.getPercent() == 0, "Full vanilla revoke must clear the collection");
+            capture(test, player, ModEntityTypes.SEA_URCHIN.get().create(level));
+            test.assertTrue(progress.getPercent() == 1F / 19F, "Capture must count again after revocation");
+            test.succeed();
+        } finally {
+            closePlayer(player);
+        }
+    }
+
+    @GameTest(template = TEMPLATE, batch = BATCH)
+    public static void huntTracksDamageAndPersistsDisqualification(GameTestHelper test) {
+        var player = testPlayer(test);
+        var rival = testPlayer(test);
+        try {
+            var level = test.getLevel();
+            var drake = ModEntityTypes.SEA_DRAKE.get().create(level);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
+            drake.hurt(level.damageSources().playerAttack(player), 1);
+            var saved = drake.saveWithoutId(new CompoundTag());
+            var loaded = ModEntityTypes.SEA_DRAKE.get().create(level);
+            loaded.load(saved);
+
+            var bolt = ModEntityTypes.HARPOON.get().create(level);
+            bolt.setOwner(player);
+            var projectile = level.damageSources().trident(bolt, player);
+            loaded.invulnerableTime = 0;
+            loaded.hurt(projectile, 100);
+            test.assertTrue(!progress(player, "cretaceous_fisherman").isDone(),
+                    "A loaded drake must retain effective sword damage");
+
+            drake.heal(50);
+            var rivalBolt = ModEntityTypes.HARPOON.get().create(level);
+            rivalBolt.setOwner(rival);
+            drake.invulnerableTime = 0;
+            drake.hurt(level.damageSources().trident(rivalBolt, rival), 1);
+            drake.invulnerableTime = 0;
+            drake.hurt(projectile, 100);
+            test.assertTrue(!progress(player, "cretaceous_fisherman").isDone(),
+                    "Damage by a second hunter must invalidate an otherwise legal hunt");
+
+            drake = ModEntityTypes.SEA_DRAKE.get().create(level);
+            drake.hurt(level.damageSources().generic(), 1);
+            drake.heal(50);
+            drake.invulnerableTime = 0;
+            drake.setAbsorptionAmount(5);
+            drake.hurt(level.damageSources().playerAttack(rival), 2);
+            test.assertTrue(drake.getHealth() == drake.getMaxHealth(), "Absorption must prevent any health loss");
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.harpoon(HarpoonVariant.BAMBOO)));
+            drake.invulnerableTime = 0;
+            drake.hurt(level.damageSources().playerAttack(player), 6);
+            drake.invulnerableTime = 0;
+            int xp = player.totalExperience;
+            drake.hurt(projectile, 100);
+            test.assertTrue(progress(player, "cretaceous_fisherman").isDone()
+                    && player.totalExperience - xp == 100 && !progress(rival, "cretaceous_fisherman").isDone(),
+                    "A mixed harpoon hunt from full health must award the matching player 100 XP");
+            test.succeed();
+        } finally {
+            closePlayer(rival);
+            closePlayer(player);
+        }
+    }
+
+    @GameTest(template = TEMPLATE, batch = BATCH)
+    public static void rifleUsesActualImpactAndScopeState(GameTestHelper test) throws ReflectiveOperationException {
+        var player = testPlayer(test);
+        var level = test.getLevel();
+        var difficulty = level.getDifficulty();
+        level.getServer().setDifficulty(Difficulty.NORMAL, true);
+        try {
+            var origin = test.absoluteVec(new Vec3(2.5, 220, 2.5));
+            var advancement = progress(player, "white_death");
+            var scope = new ItemStack(ModItems.SPYGLASS_FLINTLOCK_RIFLE.get());
+            int xp = player.totalExperience;
+            double[] distances = {79.5, 80.0, 84.0, 84.0};
+            for (int shot = 0; shot < distances.length; shot++) {
+                double distance = distances[shot];
+                boolean aiming = shot == 2;
+                var hostile = EntityType.ZOMBIE.create(level);
+                fireAt(test, player, scope, origin, hostile, distance, aiming);
+                test.assertTrue(advancement.isDone() == (distance == 84.0 && !aiming),
+                        "Only an unscoped kill strictly past 80 blocks must count");
+            }
+            test.assertTrue(player.totalExperience - xp == 100, "White Death must grant exactly 100 XP");
+            test.assertTrue(!progress(player, "aye_captain").isDone(), "Ordinary mobs must not count as captains");
+            fireAt(test, player, scope, origin, ModEntityTypes.DROWNED_CAPTAIN.get().create(level), 45, false);
+            test.assertTrue(progress(player, "aye_captain").isDone(),
+                    "A final player rifle hit on the actual Captain must award the vanilla kill criterion");
+            test.succeed();
+        } finally {
+            level.getServer().setDifficulty(difficulty, true);
+            closePlayer(player);
+        }
+    }
+
+    private static void fireAt(GameTestHelper test, ServerPlayer player, ItemStack rifle, Vec3 origin,
+                               Mob target, double distance, boolean aiming) throws ReflectiveOperationException {
+        var level = test.getLevel();
+        target.setNoAi(true);
+        target.setHealth(1.0F);
+        player.moveTo(origin.x, origin.y - player.getEyeHeight(), origin.z, -90, 0);
+        player.stopUsingItem();
+        player.getCooldowns().removeCooldown(rifle.getItem());
+        player.setItemInHand(InteractionHand.MAIN_HAND, rifle);
+        rifle.getOrCreateTag().putBoolean("aquatic_expansion:loaded", true);
+        if (aiming) {
+            player.startUsingItem(InteractionHand.MAIN_HAND);
+        }
+        test.assertTrue(FlintlockItem.fireSelected(player), "Rifle must fire using the normal server entry point");
+        var pellets = level.getEntitiesOfClass(FlintlockPellet.class, AABB.ofSize(origin, 3, 3, 3));
+        test.assertTrue(pellets.size() == 1, "Expected one live slug");
+        var pellet = pellets.get(0);
+        // Supply an exact collision independently of chunk tracking and test-world terrain.
+        Vec3 contact = pellet.position().add(distance, 0, 0);
+        target.setPos(contact.x + target.getBbWidth() / 2, contact.y - 0.85, contact.z);
+        player.moveTo(contact.x, contact.y + 3, contact.z, -90, 0);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        pellet.setPos(contact.subtract(1, 0, 0));
+        var damage = FlintlockPellet.class.getDeclaredMethod("damageEntity", EntityHitResult.class, Vec3.class);
+        damage.setAccessible(true);
+        try {
+            damage.invoke(pellet, new EntityHitResult(target, contact), contact);
+            test.assertTrue(!target.isAlive(), "Slug must kill the target at the supplied contact point");
+        } finally {
+            pellet.discard();
+        }
+        target.discard();
+    }
+
+    private static ServerPlayer testPlayer(GameTestHelper test) {
+        var level = test.getLevel();
+        var id = UUID.randomUUID();
+        var profile = new GameProfile(id, "adv_" + id.toString().substring(0, 8));
+        var player = new ServerPlayer(level.getServer(), level, profile);
+        var pos = test.absoluteVec(new Vec3(1.5, 2, 1.5));
+        player.moveTo(pos.x, pos.y, pos.z, 0, 0);
+        player.connection = new ServerGamePacketListenerImpl(level.getServer(),
+                new Connection(PacketFlow.SERVERBOUND), player);
+        player.initInventoryMenu();
+        level.addNewPlayer(player);
+        return player;
+    }
+
+    private static void closePlayer(ServerPlayer player) {
+        player.getAdvancements().stopListening();
+        player.discard();
+    }
+
+    private static void setBucketVariant(AbstractBreedableMarineFish fish, String variant) {
+        var bucketData = new CompoundTag();
+        bucketData.putString("Variant", variant);
+        fish.loadFromBucketTag(bucketData);
+    }
+
+    private static void capture(GameTestHelper test, ServerPlayer player, Mob creature) {
+        creature.setPos(player.position());
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+        test.assertTrue(creature.interact(player, InteractionHand.MAIN_HAND).consumesAction() && creature.isRemoved(),
+                "Creature must accept a water bucket in its real interaction path: " + creature.getType());
+    }
+
+    private static Advancement advancement(ServerPlayer player, String id) {
+        return player.server.getAdvancements().getAdvancement(
+                ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, id));
+    }
+
+    private static AdvancementProgress progress(ServerPlayer player, String id) {
+        return player.getAdvancements().getOrStartProgress(advancement(player, id));
+    }
+}

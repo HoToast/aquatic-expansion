@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:tropical_fish",
+    "aquatic_expansion:raw_mackerel",
+    "aquatic_expansion:raw_catfish",
+    "aquatic_expansion:raw_sturgeon",
+    "aquatic_expansion:raw_parrotfish",
+    "aquatic_expansion:raw_skipjack_tuna",
+    "aquatic_expansion:sailfish_fillet",
+    "aquatic_expansion:toothfish_fillet",
+    "aquatic_expansion:raw_hairtail",
+    "aquatic_expansion:raw_marine_angelfish",
+    "aquatic_expansion:raw_grouper",
+    "aquatic_expansion:raw_grouper_fillet",
+    "aquatic_expansion:raw_shark_steak",
+    "aquatic_expansion:raw_barracuda",
+    "aquatic_expansion:raw_anglerfish",
+    "aquatic_expansion:raw_sea_bream"
+  ]
+}

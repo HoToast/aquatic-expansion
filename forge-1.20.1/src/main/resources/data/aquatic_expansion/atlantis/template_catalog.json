@@ -1,0 +1,3111 @@
+{
+  "schema": 1,
+  "coordinates": "x=east, y=up, z=south; inclusive bounds, dimensions in X/Y/Z; entrance surface is the centre floor block, feet one above; first entrance is primary",
+  "clearance": "horizontal setback per edge in blocks, independent of template size",
+  "templates": [
+    {
+      "id": "aquatic_expansion:atlantis/small/house_01",
+      "name_zh": "前廊灶间民居",
+      "name_en": "Porch House",
+      "category": "small",
+      "cost": 1,
+      "size_xyz": [
+        9,
+        9,
+        11
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          8,
+          10
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          8,
+          8,
+          10
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 1,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            4,
+            0,
+            0
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "灶间",
+          "feet": [
+            4,
+            1,
+            8
+          ]
+        }
+      ],
+      "design": "北侧双柱门廊通往长屋。红砂岩压脊伸过门廊，灶间后方以石墩分隔双窗。",
+      "ruin": "西北屋面脱落，廊柱仍承托门楣。",
+      "white_sandstone_blocks": 211,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 82,
+        "aquatic_expansion:cut_white_sandstone_slab": 16,
+        "aquatic_expansion:meander_carved_white_sandstone": 5,
+        "aquatic_expansion:smooth_white_sandstone": 74,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 2,
+        "aquatic_expansion:white_sandstone": 29,
+        "aquatic_expansion:white_sandstone_slab": 1,
+        "aquatic_expansion:white_sandstone_wall": 2,
+        "minecraft:barrel": 1,
+        "minecraft:cut_red_sandstone_slab": 10,
+        "minecraft:decorated_pot": 1,
+        "minecraft:flower_pot": 1,
+        "minecraft:orange_terracotta": 1,
+        "minecraft:smooth_sandstone": 66,
+        "minecraft:smooth_sandstone_stairs": 16
+      },
+      "container_count": 1,
+      "decorated_pot_count": 1,
+      "furnishings": [
+        {
+          "block": "minecraft:flower_pot",
+          "pos": [
+            2,
+            2,
+            8
+          ],
+          "facing": null
+        },
+        {
+          "block": "minecraft:barrel",
+          "pos": [
+            3,
+            1,
+            8
+          ],
+          "facing": "up"
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            6,
+            1,
+            4
+          ],
+          "facing": "north"
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/small/house_02",
+      "name_zh": "弯院陶工宅",
+      "name_en": "Potter’s Court",
+      "category": "small",
+      "cost": 1,
+      "size_xyz": [
+        11,
+        8,
+        13
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          7,
+          12
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          10,
+          7,
+          12
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 1,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "east",
+          "surface": [
+            10,
+            0,
+            9
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "露天制陶台",
+          "feet": [
+            7,
+            1,
+            9
+          ]
+        },
+        {
+          "name": "西翼卧室",
+          "feet": [
+            2,
+            1,
+            8
+          ]
+        }
+      ],
+      "design": "东侧院门转入制陶间与卧室。两道浅砂岩单坡屋顶向院内排水，内檐嵌一条赤色缘石。",
+      "ruin": "院角半塌，留下一段断檐和门框。",
+      "white_sandstone_blocks": 298,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 92,
+        "aquatic_expansion:cut_white_sandstone_slab": 4,
+        "aquatic_expansion:meander_carved_white_sandstone": 6,
+        "aquatic_expansion:smooth_white_sandstone": 99,
+        "aquatic_expansion:white_sandstone": 86,
+        "aquatic_expansion:white_sandstone_slab": 1,
+        "aquatic_expansion:white_sandstone_wall": 10,
+        "minecraft:barrel": 1,
+        "minecraft:chest": 1,
+        "minecraft:cut_red_sandstone": 4,
+        "minecraft:cut_red_sandstone_slab": 5,
+        "minecraft:cut_sandstone": 13,
+        "minecraft:decorated_pot": 1,
+        "minecraft:flower_pot": 1,
+        "minecraft:smooth_sandstone": 30,
+        "minecraft:smooth_sandstone_stairs": 20
+      },
+      "container_count": 2,
+      "decorated_pot_count": 1,
+      "furnishings": [
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            2,
+            1,
+            10
+          ],
+          "facing": "east"
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            6,
+            2,
+            10
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:barrel",
+          "pos": [
+            8,
+            1,
+            2
+          ],
+          "facing": "up"
+        },
+        {
+          "block": "minecraft:flower_pot",
+          "pos": [
+            8,
+            2,
+            10
+          ],
+          "facing": null
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/small/house_03",
+      "name_zh": "双台露台屋",
+      "name_en": "Terrace House",
+      "category": "small",
+      "cost": 1,
+      "size_xyz": [
+        11,
+        6,
+        11
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          5,
+          10
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          10,
+          5,
+          8
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 1,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "south",
+          "surface": [
+            6,
+            0,
+            10
+          ],
+          "width": 3
+        },
+        {
+          "direction": "west",
+          "surface": [
+            0,
+            0,
+            8
+          ],
+          "width": 1
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "起居间",
+          "feet": [
+            6,
+            1,
+            4
+          ]
+        },
+        {
+          "name": "晾晒台",
+          "feet": [
+            5,
+            5,
+            4
+          ]
+        }
+      ],
+      "design": "南入口通向底层起居室，西侧的室外梯另通平顶露台，女儿墙环抱晾晒区。",
+      "ruin": "东侧露台连同墙顶坍落，南侧踏步尚存。",
+      "white_sandstone_blocks": 250,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 58,
+        "aquatic_expansion:cut_white_sandstone_slab": 14,
+        "aquatic_expansion:meander_carved_white_sandstone": 2,
+        "aquatic_expansion:smooth_white_sandstone": 119,
+        "aquatic_expansion:smooth_white_sandstone_slab": 1,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 11,
+        "aquatic_expansion:white_sandstone": 45,
+        "minecraft:chest": 1,
+        "minecraft:decorated_pot": 1,
+        "minecraft:orange_terracotta": 3
+      },
+      "container_count": 1,
+      "decorated_pot_count": 1,
+      "furnishings": [
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            4,
+            5,
+            2
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            8,
+            1,
+            2
+          ],
+          "facing": "south"
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/small/shop",
+      "name_zh": "沿街鱼货铺",
+      "name_en": "Taberna",
+      "category": "small",
+      "cost": 1,
+      "size_xyz": [
+        9,
+        8,
+        11
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          7,
+          10
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          8,
+          7,
+          10
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 1,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            4,
+            0,
+            0
+          ],
+          "width": 7
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "柜台后",
+          "feet": [
+            6,
+            1,
+            5
+          ]
+        }
+      ],
+      "design": "临街大开间，L 形石柜台留有东侧进出缺口。后店有器皿与存货。",
+      "ruin": "街廊东端顶棚和侧墙脱落。",
+      "white_sandstone_blocks": 196,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 70,
+        "aquatic_expansion:cut_white_sandstone_slab": 4,
+        "aquatic_expansion:meander_carved_white_sandstone": 6,
+        "aquatic_expansion:smooth_white_sandstone": 66,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 1,
+        "aquatic_expansion:white_sandstone": 46,
+        "aquatic_expansion:white_sandstone_slab": 1,
+        "aquatic_expansion:white_sandstone_wall": 2,
+        "minecraft:barrel": 1,
+        "minecraft:chest": 1,
+        "minecraft:cut_sandstone": 9,
+        "minecraft:cut_sandstone_slab": 5,
+        "minecraft:decorated_pot": 1,
+        "minecraft:flower_pot": 1,
+        "minecraft:smooth_sandstone": 43,
+        "minecraft:smooth_sandstone_stairs": 16
+      },
+      "container_count": 2,
+      "decorated_pot_count": 1,
+      "furnishings": [
+        {
+          "block": "minecraft:flower_pot",
+          "pos": [
+            2,
+            2,
+            3
+          ],
+          "facing": null
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            2,
+            2,
+            7
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            5,
+            1,
+            9
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:barrel",
+          "pos": [
+            7,
+            1,
+            9
+          ],
+          "facing": "up"
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/small/shrine",
+      "name_zh": "潮汐壁龛",
+      "name_en": "Tidal Shrine",
+      "category": "small",
+      "cost": 1,
+      "size_xyz": [
+        9,
+        7,
+        9
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          6,
+          8
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          7,
+          6,
+          7
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 1,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            4,
+            0,
+            0
+          ],
+          "width": 5
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "奉献庭",
+          "feet": [
+            4,
+            1,
+            4
+          ]
+        }
+      ],
+      "design": "露天奉献庭以折弧神龛收束视线；两侧短翼留置供器。",
+      "ruin": "左侧神龛上檐损毁，柱础和祭坛保存。",
+      "white_sandstone_blocks": 128,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 34,
+        "aquatic_expansion:cut_white_sandstone_slab": 9,
+        "aquatic_expansion:smooth_white_sandstone": 62,
+        "aquatic_expansion:smooth_white_sandstone_slab": 5,
+        "aquatic_expansion:trident_carved_white_sandstone": 5,
+        "aquatic_expansion:wave_carved_white_sandstone": 9,
+        "aquatic_expansion:white_sandstone_slab": 2,
+        "aquatic_expansion:white_sandstone_wall": 2,
+        "minecraft:blue_terracotta": 1,
+        "minecraft:chest": 1,
+        "minecraft:decorated_pot": 1,
+        "minecraft:prismarine_bricks": 3
+      },
+      "container_count": 1,
+      "decorated_pot_count": 1,
+      "furnishings": [
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            3,
+            2,
+            5
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            6,
+            1,
+            5
+          ],
+          "facing": "north"
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/small/warehouse",
+      "name_zh": "双廒港仓",
+      "name_en": "Harbour Magazine",
+      "category": "small",
+      "cost": 2,
+      "size_xyz": [
+        15,
+        10,
+        19
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          9,
+          18
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          14,
+          9,
+          18
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 1,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            7,
+            0,
+            0
+          ],
+          "width": 5
+        },
+        {
+          "direction": "south",
+          "surface": [
+            7,
+            0,
+            18
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "搬运道",
+          "feet": [
+            7,
+            1,
+            13
+          ]
+        }
+      ],
+      "design": "卸货门正对通长搬运道。两侧分仓的短隔墙、货台和器皿按货种分组。",
+      "ruin": "后廒屋架连同西侧墙段坍塌，装卸面仍完整。",
+      "white_sandstone_blocks": 507,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 160,
+        "aquatic_expansion:meander_carved_white_sandstone": 2,
+        "aquatic_expansion:smooth_white_sandstone": 240,
+        "aquatic_expansion:wave_carved_white_sandstone": 1,
+        "aquatic_expansion:white_sandstone": 102,
+        "aquatic_expansion:white_sandstone_slab": 1,
+        "aquatic_expansion:white_sandstone_stairs": 1,
+        "minecraft:barrel": 8,
+        "minecraft:chest": 1,
+        "minecraft:cut_red_sandstone_slab": 38,
+        "minecraft:cut_sandstone": 160,
+        "minecraft:decorated_pot": 2,
+        "minecraft:smooth_sandstone_stairs": 52
+      },
+      "container_count": 9,
+      "decorated_pot_count": 2,
+      "furnishings": [
+        {
+          "block": "minecraft:barrel",
+          "pos": [
+            2,
+            1,
+            4
+          ],
+          "facing": "south"
+        },
+        {
+          "block": "minecraft:barrel",
+          "pos": [
+            2,
+            1,
+            9
+          ],
+          "facing": "south"
+        },
+        {
+          "block": "minecraft:barrel",
+          "pos": [
+            2,
+            2,
+            4
+          ],
+          "facing": "up"
+        },
+        {
+          "block": "minecraft:barrel",
+          "pos": [
+            3,
+            1,
+            4
+          ],
+          "facing": "south"
+        },
+        {
+          "block": "minecraft:barrel",
+          "pos": [
+            3,
+            1,
+            9
+          ],
+          "facing": "south"
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            3,
+            1,
+            13
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            4,
+            1,
+            14
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:barrel",
+          "pos": [
+            11,
+            1,
+            4
+          ],
+          "facing": "south"
+        },
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            11,
+            1,
+            9
+          ],
+          "facing": "west"
+        },
+        {
+          "block": "minecraft:barrel",
+          "pos": [
+            12,
+            1,
+            4
+          ],
+          "facing": "south"
+        },
+        {
+          "block": "minecraft:barrel",
+          "pos": [
+            12,
+            1,
+            13
+          ],
+          "facing": "south"
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/small/fountain_court",
+      "name_zh": "双盏喷泉庭",
+      "name_en": "Fountain Court",
+      "category": "small",
+      "cost": 2,
+      "size_xyz": [
+        13,
+        6,
+        13
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          5,
+          12
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          12,
+          5,
+          12
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 1,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            6,
+            0,
+            0
+          ],
+          "width": 3
+        },
+        {
+          "direction": "south",
+          "surface": [
+            6,
+            0,
+            12
+          ],
+          "width": 3
+        },
+        {
+          "direction": "east",
+          "surface": [
+            12,
+            0,
+            6
+          ],
+          "width": 3
+        },
+        {
+          "direction": "west",
+          "surface": [
+            0,
+            0,
+            6
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "环池步道",
+          "feet": [
+            6,
+            1,
+            2
+          ]
+        }
+      ],
+      "design": "四方入口通往环形步道；八角池与叠置石盏使喷泉在海水中仍有轮廓。",
+      "ruin": "西南池沿与外栏有两处豁口。",
+      "white_sandstone_blocks": 189,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 60,
+        "aquatic_expansion:cut_white_sandstone_slab": 5,
+        "aquatic_expansion:smooth_white_sandstone": 77,
+        "aquatic_expansion:smooth_white_sandstone_slab": 1,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 1,
+        "aquatic_expansion:trident_carved_white_sandstone": 1,
+        "aquatic_expansion:wave_carved_white_sandstone": 19,
+        "aquatic_expansion:white_sandstone_slab": 1,
+        "aquatic_expansion:white_sandstone_wall": 24,
+        "minecraft:prismarine_bricks": 45,
+        "minecraft:water": 24
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    },
+    {
+      "id": "aquatic_expansion:atlantis/medium/domus",
+      "name_zh": "列柱天井宅邸",
+      "name_en": "Peristyle Domus",
+      "category": "medium",
+      "cost": 3,
+      "size_xyz": [
+        23,
+        10,
+        25
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          22,
+          9,
+          24
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          22,
+          9,
+          24
+        ]
+      ],
+      "street_grade": 1,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 2,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            11,
+            1,
+            0
+          ],
+          "width": 3
+        },
+        {
+          "direction": "south",
+          "surface": [
+            17,
+            1,
+            24
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "中庭西廊",
+          "feet": [
+            8,
+            2,
+            12
+          ]
+        },
+        {
+          "name": "会客室",
+          "feet": [
+            11,
+            2,
+            20
+          ]
+        },
+        {
+          "name": "宴饮室",
+          "feet": [
+            19,
+            2,
+            19
+          ]
+        }
+      ],
+      "design": "街门、接客中庭和后部会客室贯成一线，蓄雨池四面设柱。卧室与宴饮室开向回廊。",
+      "ruin": "东北卧室露天，砂岩坡面在院角断开，赤色内檐还环绕着中庭。",
+      "white_sandstone_blocks": 1679,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 254,
+        "aquatic_expansion:meander_carved_white_sandstone": 31,
+        "aquatic_expansion:smooth_white_sandstone": 427,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 11,
+        "aquatic_expansion:wave_carved_white_sandstone": 16,
+        "aquatic_expansion:white_sandstone": 915,
+        "aquatic_expansion:white_sandstone_slab": 1,
+        "aquatic_expansion:white_sandstone_wall": 24,
+        "minecraft:barrel": 1,
+        "minecraft:blue_glazed_terracotta": 11,
+        "minecraft:chest": 1,
+        "minecraft:cut_red_sandstone_slab": 28,
+        "minecraft:cut_sandstone": 123,
+        "minecraft:cyan_glazed_terracotta": 9,
+        "minecraft:dark_prismarine": 20,
+        "minecraft:decorated_pot": 1,
+        "minecraft:flower_pot": 1,
+        "minecraft:prismarine_bricks": 16,
+        "minecraft:smooth_sandstone": 441,
+        "minecraft:water": 9
+      },
+      "container_count": 2,
+      "decorated_pot_count": 1,
+      "furnishings": [
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            2,
+            2,
+            7
+          ],
+          "facing": "east"
+        },
+        {
+          "block": "minecraft:barrel",
+          "pos": [
+            3,
+            2,
+            20
+          ],
+          "facing": "up"
+        },
+        {
+          "block": "minecraft:flower_pot",
+          "pos": [
+            7,
+            2,
+            21
+          ],
+          "facing": null
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            20,
+            2,
+            5
+          ],
+          "facing": "north"
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/medium/stoa",
+      "name_zh": "滨市长柱廊",
+      "name_en": "Market Stoa",
+      "category": "medium",
+      "cost": 3,
+      "size_xyz": [
+        29,
+        10,
+        11
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          28,
+          9,
+          10
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          28,
+          9,
+          10
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 1,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            15,
+            0,
+            0
+          ],
+          "width": 3
+        },
+        {
+          "direction": "west",
+          "surface": [
+            0,
+            1,
+            5
+          ],
+          "width": 3
+        },
+        {
+          "direction": "east",
+          "surface": [
+            28,
+            1,
+            5
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "檐下步道",
+          "feet": [
+            15,
+            2,
+            5
+          ]
+        },
+        {
+          "name": "摊位",
+          "feet": [
+            14,
+            2,
+            7
+          ]
+        }
+      ],
+      "design": "沿广场的长边有八个开敞柱间；第二排内柱与背墙之间依次为摊位、长凳和货柜。",
+      "ruin": "东端一跨整体敞开，内柱留下矮墩，连续回纹檐带在断端可见。",
+      "white_sandstone_blocks": 919,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 446,
+        "aquatic_expansion:cut_white_sandstone_slab": 43,
+        "aquatic_expansion:meander_carved_white_sandstone": 53,
+        "aquatic_expansion:smooth_white_sandstone": 258,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 42,
+        "aquatic_expansion:white_sandstone": 61,
+        "aquatic_expansion:white_sandstone_slab": 3,
+        "aquatic_expansion:white_sandstone_wall": 13,
+        "minecraft:barrel": 1,
+        "minecraft:cut_sandstone": 1,
+        "minecraft:decorated_pot": 1,
+        "minecraft:smooth_sandstone": 113,
+        "minecraft:smooth_sandstone_stairs": 22
+      },
+      "container_count": 1,
+      "decorated_pot_count": 1,
+      "furnishings": [
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            6,
+            2,
+            8
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:barrel",
+          "pos": [
+            15,
+            2,
+            8
+          ],
+          "facing": "up"
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/medium/bouleuterion",
+      "name_zh": "城邦议事厅",
+      "name_en": "Bouleuterion",
+      "category": "medium",
+      "cost": 3,
+      "size_xyz": [
+        21,
+        13,
+        23
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          20,
+          12,
+          22
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          20,
+          12,
+          22
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 2,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            10,
+            0,
+            0
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "发言区",
+          "feet": [
+            10,
+            1,
+            10
+          ]
+        },
+        {
+          "name": "后排议席",
+          "feet": [
+            10,
+            5,
+            20
+          ]
+        }
+      ],
+      "design": "北门进入发言席，两条侧通道绕至三面折回的阶梯议席。后壁高窗与残留屋架围合厅堂。",
+      "ruin": "南端屋顶大部脱落，西翼仍有遮蔽，席位和中央讲台保存。",
+      "white_sandstone_blocks": 1354,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 174,
+        "aquatic_expansion:cut_white_sandstone_slab": 37,
+        "aquatic_expansion:meander_carved_white_sandstone": 19,
+        "aquatic_expansion:smooth_white_sandstone": 426,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 112,
+        "aquatic_expansion:trident_carved_white_sandstone": 3,
+        "aquatic_expansion:white_sandstone": 571,
+        "aquatic_expansion:white_sandstone_wall": 12,
+        "minecraft:chest": 1,
+        "minecraft:cut_red_sandstone_slab": 4,
+        "minecraft:cut_sandstone_slab": 3,
+        "minecraft:dark_prismarine": 20,
+        "minecraft:decorated_pot": 1,
+        "minecraft:light_blue_glazed_terracotta": 11,
+        "minecraft:smooth_sandstone": 135,
+        "minecraft:smooth_sandstone_stairs": 38
+      },
+      "container_count": 1,
+      "decorated_pot_count": 1,
+      "furnishings": [
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            3,
+            1,
+            6
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            17,
+            1,
+            6
+          ],
+          "facing": "west"
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/medium/lighthouse",
+      "name_zh": "岬角灯塔",
+      "name_en": "Pharos",
+      "category": "medium",
+      "cost": 3,
+      "size_xyz": [
+        13,
+        27,
+        13
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          26,
+          12
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          12,
+          26,
+          12
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 2,
+      "terrain": "平整岩台或港湾岬角",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            6,
+            0,
+            0
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "内梯起点",
+          "feet": [
+            6,
+            1,
+            3
+          ]
+        },
+        {
+          "name": "灯室平台",
+          "feet": [
+            7,
+            19,
+            7
+          ]
+        }
+      ],
+      "design": "方形基座逐层收分，内梯绕着塔心通到四面透空的火盆平台。蓝带与海浪纹标示层高。",
+      "ruin": "上层栏杆和朝海的一角檐口折损，内梯连续。",
+      "white_sandstone_blocks": 1070,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 318,
+        "aquatic_expansion:cut_white_sandstone_slab": 89,
+        "aquatic_expansion:meander_carved_white_sandstone": 20,
+        "aquatic_expansion:smooth_white_sandstone": 209,
+        "aquatic_expansion:smooth_white_sandstone_slab": 1,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 17,
+        "aquatic_expansion:wave_carved_white_sandstone": 78,
+        "aquatic_expansion:white_sandstone": 300,
+        "aquatic_expansion:white_sandstone_wall": 38,
+        "minecraft:blue_terracotta": 8,
+        "minecraft:chest": 1,
+        "minecraft:cut_sandstone": 22,
+        "minecraft:dark_prismarine": 1,
+        "minecraft:smooth_sandstone": 30
+      },
+      "container_count": 1,
+      "decorated_pot_count": 0,
+      "furnishings": [
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            8,
+            19,
+            8
+          ],
+          "facing": "west"
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/medium/thermae",
+      "name_zh": "三池公共浴场",
+      "name_en": "Harbour Thermae",
+      "category": "medium",
+      "cost": 4,
+      "size_xyz": [
+        25,
+        12,
+        29
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          24,
+          11,
+          28
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          24,
+          11,
+          28
+        ]
+      ],
+      "street_grade": 1,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 2,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            12,
+            1,
+            0
+          ],
+          "width": 5
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "前厅",
+          "feet": [
+            12,
+            2,
+            5
+          ]
+        },
+        {
+          "name": "两池之间",
+          "feet": [
+            12,
+            2,
+            12
+          ]
+        },
+        {
+          "name": "后浴室",
+          "feet": [
+            12,
+            2,
+            25
+          ]
+        }
+      ],
+      "design": "更衣前厅的分格拱窗照入门廊；长边的三联浴场窗面向双池、大冷水池与半圆后厅。",
+      "ruin": "大池上方的桶形拱顶只剩数道拱肋；西廊一段矮墙崩落。",
+      "white_sandstone_blocks": 1799,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 354,
+        "aquatic_expansion:cut_white_sandstone_slab": 14,
+        "aquatic_expansion:smooth_white_sandstone": 494,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 48,
+        "aquatic_expansion:wave_carved_white_sandstone": 112,
+        "aquatic_expansion:white_sandstone": 737,
+        "aquatic_expansion:white_sandstone_wall": 40,
+        "minecraft:barrel": 1,
+        "minecraft:cut_sandstone": 16,
+        "minecraft:cut_sandstone_slab": 7,
+        "minecraft:cyan_glazed_terracotta": 94,
+        "minecraft:dark_prismarine": 26,
+        "minecraft:decorated_pot": 1,
+        "minecraft:light_blue_glazed_terracotta": 13,
+        "minecraft:prismarine_bricks": 78,
+        "minecraft:smooth_sandstone": 158,
+        "minecraft:smooth_sandstone_stairs": 65,
+        "minecraft:water": 84
+      },
+      "container_count": 1,
+      "decorated_pot_count": 1,
+      "furnishings": [
+        {
+          "block": "minecraft:barrel",
+          "pos": [
+            4,
+            2,
+            4
+          ],
+          "facing": "up"
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            20,
+            2,
+            4
+          ],
+          "facing": "north"
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/large/library",
+      "name_zh": "潮历图书馆",
+      "name_en": "Library of the Tides",
+      "category": "large",
+      "cost": 5,
+      "size_xyz": [
+        27,
+        17,
+        31
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          26,
+          16,
+          30
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          25,
+          16,
+          29
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 2,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            13,
+            0,
+            0
+          ],
+          "width": 9
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "阅览中厅",
+          "feet": [
+            13,
+            3,
+            15
+          ]
+        },
+        {
+          "name": "东侧楼梯前",
+          "feet": [
+            19,
+            3,
+            17
+          ]
+        },
+        {
+          "name": "二层回廊",
+          "feet": [
+            20,
+            9,
+            25
+          ]
+        }
+      ],
+      "design": "阅览中厅从两层券窗和记录席背后的长窗采光。档案壁龛穿插在窗间，东南直梯通向二层回廊。",
+      "ruin": "西南上廊及部分屋顶坍毁，碎石落在封闭书龛旁；前立面保留交替山花。",
+      "white_sandstone_blocks": 3389,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 604,
+        "aquatic_expansion:cut_white_sandstone_slab": 75,
+        "aquatic_expansion:meander_carved_white_sandstone": 38,
+        "aquatic_expansion:smooth_white_sandstone": 1406,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 87,
+        "aquatic_expansion:trident_carved_white_sandstone": 12,
+        "aquatic_expansion:white_sandstone": 1136,
+        "aquatic_expansion:white_sandstone_slab": 1,
+        "aquatic_expansion:white_sandstone_wall": 30,
+        "minecraft:chest": 2,
+        "minecraft:cut_sandstone": 42,
+        "minecraft:dark_prismarine": 50,
+        "minecraft:decorated_pot": 1,
+        "minecraft:flower_pot": 1,
+        "minecraft:smooth_sandstone": 198,
+        "minecraft:smooth_sandstone_stairs": 29,
+        "minecraft:yellow_glazed_terracotta": 25
+      },
+      "container_count": 2,
+      "decorated_pot_count": 1,
+      "furnishings": [
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            4,
+            3,
+            26
+          ],
+          "facing": "east"
+        },
+        {
+          "block": "minecraft:flower_pot",
+          "pos": [
+            10,
+            4,
+            27
+          ],
+          "facing": null
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            13,
+            4,
+            27
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            22,
+            9,
+            26
+          ],
+          "facing": "west"
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/large/temple",
+      "name_zh": "海神六柱大神殿",
+      "name_en": "Temple of the Sea God",
+      "category": "large",
+      "cost": 6,
+      "size_xyz": [
+        31,
+        22,
+        41
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          21,
+          40
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          29,
+          21,
+          39
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 3,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            15,
+            0,
+            0
+          ],
+          "width": 15
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "东回廊",
+          "feet": [
+            24,
+            4,
+            18
+          ]
+        },
+        {
+          "name": "主殿",
+          "feet": [
+            15,
+            4,
+            20
+          ]
+        },
+        {
+          "name": "祭坛前",
+          "feet": [
+            15,
+            4,
+            25
+          ]
+        }
+      ],
+      "design": "三重台基上设六柱门面与环柱廊，外廊、前室、祭坛和两间侧库层层递进。主殿尽端有三叉戟壁画。",
+      "ruin": "西南列柱和屋面缺失一跨，主山墙与东侧斜屋面保留。",
+      "white_sandstone_blocks": 5277,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 2377,
+        "aquatic_expansion:cut_white_sandstone_slab": 187,
+        "aquatic_expansion:meander_carved_white_sandstone": 81,
+        "aquatic_expansion:smooth_white_sandstone": 2150,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 70,
+        "aquatic_expansion:trident_carved_white_sandstone": 54,
+        "aquatic_expansion:white_sandstone": 347,
+        "aquatic_expansion:white_sandstone_slab": 3,
+        "aquatic_expansion:white_sandstone_wall": 8,
+        "minecraft:blue_glazed_terracotta": 17,
+        "minecraft:blue_terracotta": 32,
+        "minecraft:chest": 3,
+        "minecraft:cut_sandstone_slab": 43,
+        "minecraft:dark_prismarine": 36,
+        "minecraft:prismarine_bricks": 20,
+        "minecraft:smooth_sandstone": 419,
+        "minecraft:smooth_sandstone_slab": 24,
+        "minecraft:smooth_sandstone_stairs": 169
+      },
+      "container_count": 3,
+      "decorated_pot_count": 0,
+      "furnishings": [
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            9,
+            4,
+            30
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            20,
+            4,
+            27
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            20,
+            4,
+            30
+          ],
+          "facing": "north"
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/large/theatre",
+      "name_zh": "七弧露天剧场",
+      "name_en": "Theatre of Seven Tiers",
+      "category": "large",
+      "cost": 6,
+      "size_xyz": [
+        39,
+        9,
+        35
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          38,
+          8,
+          33
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          38,
+          8,
+          33
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 2,
+      "terrain": "平整或南高北低的缓坡",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "west",
+          "surface": [
+            0,
+            0,
+            13
+          ],
+          "width": 3
+        },
+        {
+          "direction": "east",
+          "surface": [
+            38,
+            0,
+            13
+          ],
+          "width": 3
+        },
+        {
+          "direction": "north",
+          "surface": [
+            19,
+            0,
+            0
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "乐池",
+          "feet": [
+            19,
+            1,
+            14
+          ]
+        },
+        {
+          "name": "后台",
+          "feet": [
+            19,
+            2,
+            4
+          ]
+        },
+        {
+          "name": "上层看台",
+          "feet": [
+            19,
+            8,
+            33
+          ]
+        }
+      ],
+      "design": "七道弧形石席拥抱圆形乐池。两翼观众通道与后台分开，三扇布景门通向演员更衣区。",
+      "ruin": "西席上沿崩落两段，舞台右端柱头佚失。",
+      "white_sandstone_blocks": 4009,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 536,
+        "aquatic_expansion:cut_white_sandstone_slab": 37,
+        "aquatic_expansion:meander_carved_white_sandstone": 28,
+        "aquatic_expansion:smooth_white_sandstone": 1226,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 298,
+        "aquatic_expansion:wave_carved_white_sandstone": 14,
+        "aquatic_expansion:white_sandstone": 1854,
+        "aquatic_expansion:white_sandstone_slab": 1,
+        "aquatic_expansion:white_sandstone_wall": 15,
+        "minecraft:barrel": 1,
+        "minecraft:cut_red_sandstone_slab": 17,
+        "minecraft:cut_sandstone": 27,
+        "minecraft:decorated_pot": 1,
+        "minecraft:light_blue_glazed_terracotta": 12,
+        "minecraft:prismarine_bricks": 25,
+        "minecraft:smooth_sandstone": 32
+      },
+      "container_count": 1,
+      "decorated_pot_count": 1,
+      "furnishings": [
+        {
+          "block": "minecraft:barrel",
+          "pos": [
+            5,
+            2,
+            3
+          ],
+          "facing": "up"
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            33,
+            2,
+            3
+          ],
+          "facing": "north"
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/large/amphitheatre",
+      "name_zh": "双层拱廊竞技场",
+      "name_en": "Elliptic Amphitheatre",
+      "category": "large",
+      "cost": 8,
+      "size_xyz": [
+        43,
+        11,
+        49
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          42,
+          10,
+          48
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          42,
+          10,
+          48
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 3,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            21,
+            0,
+            0
+          ],
+          "width": 3
+        },
+        {
+          "direction": "south",
+          "surface": [
+            21,
+            0,
+            48
+          ],
+          "width": 3
+        },
+        {
+          "direction": "west",
+          "surface": [
+            0,
+            0,
+            24
+          ],
+          "width": 3
+        },
+        {
+          "direction": "east",
+          "surface": [
+            42,
+            0,
+            24
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "竞技场芯",
+          "feet": [
+            21,
+            1,
+            24
+          ]
+        },
+        {
+          "name": "环廊",
+          "feet": [
+            40,
+            1,
+            24
+          ]
+        },
+        {
+          "name": "东侧看台",
+          "feet": [
+            35,
+            5,
+            29
+          ]
+        }
+      ],
+      "design": "椭圆场芯外叠六层环席；四条轴向券洞从外街穿入场芯，转角处由下层拱廊进入斜向席梯。",
+      "ruin": "西南段上层券墙与后排石席一同坍落，下层拱廊仍可环行。",
+      "white_sandstone_blocks": 5886,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 743,
+        "aquatic_expansion:cut_white_sandstone_slab": 238,
+        "aquatic_expansion:meander_carved_white_sandstone": 358,
+        "aquatic_expansion:smooth_white_sandstone": 1796,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 428,
+        "aquatic_expansion:trident_carved_white_sandstone": 18,
+        "aquatic_expansion:white_sandstone": 2302,
+        "aquatic_expansion:white_sandstone_slab": 3,
+        "minecraft:chest": 3,
+        "minecraft:orange_terracotta": 199
+      },
+      "container_count": 3,
+      "decorated_pot_count": 0,
+      "furnishings": [
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            20,
+            1,
+            6
+          ],
+          "facing": "east"
+        },
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            22,
+            1,
+            40
+          ],
+          "facing": "west"
+        },
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            39,
+            1,
+            27
+          ],
+          "facing": "north"
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/large/palace",
+      "name_zh": "双庭海王宫",
+      "name_en": "Palace of the Two Courts",
+      "category": "large",
+      "cost": 8,
+      "size_xyz": [
+        39,
+        14,
+        45
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          38,
+          13,
+          44
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          37,
+          13,
+          43
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 3,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            19,
+            0,
+            0
+          ],
+          "width": 9
+        },
+        {
+          "direction": "south",
+          "surface": [
+            6,
+            0,
+            44
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "前朝广庭",
+          "feet": [
+            19,
+            2,
+            14
+          ]
+        },
+        {
+          "name": "东内庭",
+          "feet": [
+            32,
+            2,
+            27
+          ]
+        },
+        {
+          "name": "接见厅",
+          "feet": [
+            19,
+            2,
+            30
+          ]
+        },
+        {
+          "name": "王座台",
+          "feet": [
+            19,
+            5,
+            38
+          ]
+        }
+      ],
+      "design": "由三门仪仗廊进入前朝广庭；第二道门楼连接四柱接见厅与高台王座。侧殿、档案室和两座内庭绕主轴连通。",
+      "ruin": "东南侧殿失顶，观礼廊有一处落柱；王座厅后墙和主要仪仗轴线保存。",
+      "white_sandstone_blocks": 5080,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 922,
+        "aquatic_expansion:cut_white_sandstone_slab": 118,
+        "aquatic_expansion:meander_carved_white_sandstone": 81,
+        "aquatic_expansion:smooth_white_sandstone": 3043,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 66,
+        "aquatic_expansion:trident_carved_white_sandstone": 34,
+        "aquatic_expansion:wave_carved_white_sandstone": 11,
+        "aquatic_expansion:white_sandstone": 757,
+        "aquatic_expansion:white_sandstone_slab": 1,
+        "aquatic_expansion:white_sandstone_wall": 47,
+        "minecraft:blue_glazed_terracotta": 21,
+        "minecraft:chest": 4,
+        "minecraft:cut_red_sandstone_slab": 16,
+        "minecraft:cut_sandstone": 193,
+        "minecraft:cyan_glazed_terracotta": 11,
+        "minecraft:dark_prismarine": 120,
+        "minecraft:decorated_pot": 8,
+        "minecraft:prismarine_bricks": 48,
+        "minecraft:smooth_sandstone": 132,
+        "minecraft:smooth_sandstone_slab": 17,
+        "minecraft:smooth_sandstone_stairs": 85,
+        "minecraft:yellow_glazed_terracotta": 22
+      },
+      "container_count": 4,
+      "decorated_pot_count": 8,
+      "furnishings": [
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            5,
+            2,
+            38
+          ],
+          "facing": "east"
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            5,
+            3,
+            11
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            5,
+            3,
+            15
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            6,
+            2,
+            27
+          ],
+          "facing": "east"
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            8,
+            2,
+            37
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            16,
+            6,
+            39
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            21,
+            6,
+            40
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            22,
+            6,
+            39
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:chest",
+          "pos": [
+            30,
+            2,
+            38
+          ],
+          "facing": "east"
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            33,
+            2,
+            37
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            33,
+            3,
+            11
+          ],
+          "facing": "north"
+        },
+        {
+          "block": "minecraft:decorated_pot",
+          "pos": [
+            33,
+            3,
+            15
+          ],
+          "facing": "north"
+        }
+      ]
+    },
+    {
+      "id": "aquatic_expansion:atlantis/infrastructure/roads/straight",
+      "name_zh": "直街",
+      "name_en": "Straight Street",
+      "category": "infrastructure",
+      "cost": 0,
+      "size_xyz": [
+        5,
+        1,
+        11
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          10
+        ]
+      ],
+      "above_grade_bounds": null,
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 0,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            2,
+            0,
+            0
+          ],
+          "width": 5
+        },
+        {
+          "direction": "south",
+          "surface": [
+            2,
+            0,
+            10
+          ],
+          "width": 5
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "路心",
+          "feet": [
+            2,
+            1,
+            5
+          ]
+        }
+      ],
+      "design": "五格宽石路；切制缘石齐平，接头由中点对齐。",
+      "ruin": "一段缘石磨损，路面贯通。",
+      "white_sandstone_blocks": 55,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 22,
+        "aquatic_expansion:smooth_white_sandstone": 27,
+        "aquatic_expansion:white_sandstone": 6
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    },
+    {
+      "id": "aquatic_expansion:atlantis/infrastructure/roads/corner",
+      "name_zh": "街角",
+      "name_en": "Street Corner",
+      "category": "infrastructure",
+      "cost": 0,
+      "size_xyz": [
+        9,
+        1,
+        9
+      ],
+      "occupied_bounds": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          6
+        ]
+      ],
+      "above_grade_bounds": null,
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 0,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            4,
+            0,
+            0
+          ],
+          "width": 5
+        },
+        {
+          "direction": "east",
+          "surface": [
+            8,
+            0,
+            4
+          ],
+          "width": 5
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "路心",
+          "feet": [
+            4,
+            1,
+            4
+          ]
+        }
+      ],
+      "design": "五格宽石路；切制缘石齐平，接头由中点对齐。",
+      "ruin": "一段缘石磨损，路面贯通。",
+      "white_sandstone_blocks": 45,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 17,
+        "aquatic_expansion:smooth_white_sandstone": 23,
+        "aquatic_expansion:white_sandstone": 5
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    },
+    {
+      "id": "aquatic_expansion:atlantis/infrastructure/roads/tee",
+      "name_zh": "丁字街口",
+      "name_en": "T Junction",
+      "category": "infrastructure",
+      "cost": 0,
+      "size_xyz": [
+        9,
+        1,
+        9
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          6
+        ]
+      ],
+      "above_grade_bounds": null,
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 0,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            4,
+            0,
+            0
+          ],
+          "width": 5
+        },
+        {
+          "direction": "west",
+          "surface": [
+            0,
+            0,
+            4
+          ],
+          "width": 5
+        },
+        {
+          "direction": "east",
+          "surface": [
+            8,
+            0,
+            4
+          ],
+          "width": 5
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "路心",
+          "feet": [
+            4,
+            1,
+            4
+          ]
+        }
+      ],
+      "design": "五格宽石路；切制缘石齐平，接头由中点对齐。",
+      "ruin": "一段缘石磨损，路面贯通。",
+      "white_sandstone_blocks": 55,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 17,
+        "aquatic_expansion:smooth_white_sandstone": 31,
+        "aquatic_expansion:white_sandstone": 7
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    },
+    {
+      "id": "aquatic_expansion:atlantis/infrastructure/roads/cross",
+      "name_zh": "十字街口",
+      "name_en": "Crossroads",
+      "category": "infrastructure",
+      "cost": 0,
+      "size_xyz": [
+        9,
+        1,
+        9
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          8
+        ]
+      ],
+      "above_grade_bounds": null,
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 0,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            4,
+            0,
+            0
+          ],
+          "width": 5
+        },
+        {
+          "direction": "south",
+          "surface": [
+            4,
+            0,
+            8
+          ],
+          "width": 5
+        },
+        {
+          "direction": "west",
+          "surface": [
+            0,
+            0,
+            4
+          ],
+          "width": 5
+        },
+        {
+          "direction": "east",
+          "surface": [
+            8,
+            0,
+            4
+          ],
+          "width": 5
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "路心",
+          "feet": [
+            4,
+            1,
+            4
+          ]
+        }
+      ],
+      "design": "五格宽石路；切制缘石齐平，接头由中点对齐。",
+      "ruin": "一段缘石磨损，路面贯通。",
+      "white_sandstone_blocks": 65,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 16,
+        "aquatic_expansion:smooth_white_sandstone": 40,
+        "aquatic_expansion:white_sandstone": 9
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    },
+    {
+      "id": "aquatic_expansion:atlantis/infrastructure/plazas/square",
+      "name_zh": "街坊小广场",
+      "name_en": "Neighbourhood Square",
+      "category": "infrastructure",
+      "cost": 0,
+      "size_xyz": [
+        13,
+        3,
+        13
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          2,
+          12
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          10,
+          2,
+          10
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 0,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            6,
+            0,
+            0
+          ],
+          "width": 5
+        },
+        {
+          "direction": "south",
+          "surface": [
+            6,
+            0,
+            12
+          ],
+          "width": 5
+        },
+        {
+          "direction": "east",
+          "surface": [
+            12,
+            0,
+            6
+          ],
+          "width": 5
+        },
+        {
+          "direction": "west",
+          "surface": [
+            0,
+            0,
+            6
+          ],
+          "width": 5
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "广场中心",
+          "feet": [
+            6,
+            1,
+            6
+          ]
+        }
+      ],
+      "design": "四面开敞，中心铺纹与四边席台留下集会和摆摊空间。",
+      "ruin": "边角石席缺损，拼花有素石补缺。",
+      "white_sandstone_blocks": 140,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 52,
+        "aquatic_expansion:smooth_white_sandstone": 83,
+        "aquatic_expansion:smooth_white_sandstone_slab": 3,
+        "aquatic_expansion:white_sandstone": 1,
+        "aquatic_expansion:white_sandstone_slab": 1,
+        "minecraft:dark_prismarine": 24,
+        "minecraft:yellow_glazed_terracotta": 13
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    },
+    {
+      "id": "aquatic_expansion:atlantis/infrastructure/plazas/agora",
+      "name_zh": "海市集会广场",
+      "name_en": "Maritime Agora",
+      "category": "infrastructure",
+      "cost": 0,
+      "size_xyz": [
+        23,
+        5,
+        23
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          22,
+          4,
+          22
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          20,
+          4,
+          20
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 0,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            11,
+            0,
+            0
+          ],
+          "width": 5
+        },
+        {
+          "direction": "south",
+          "surface": [
+            11,
+            0,
+            22
+          ],
+          "width": 5
+        },
+        {
+          "direction": "east",
+          "surface": [
+            22,
+            0,
+            11
+          ],
+          "width": 5
+        },
+        {
+          "direction": "west",
+          "surface": [
+            0,
+            0,
+            11
+          ],
+          "width": 5
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "广场中心",
+          "feet": [
+            11,
+            1,
+            11
+          ]
+        }
+      ],
+      "design": "四面开敞，中心铺纹与四边席台留下集会和摆摊空间。",
+      "ruin": "边角石席缺损，拼花有素石补缺。",
+      "white_sandstone_blocks": 464,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 92,
+        "aquatic_expansion:cut_white_sandstone_slab": 4,
+        "aquatic_expansion:smooth_white_sandstone": 343,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 16,
+        "aquatic_expansion:wave_carved_white_sandstone": 3,
+        "aquatic_expansion:white_sandstone": 1,
+        "aquatic_expansion:white_sandstone_slab": 1,
+        "aquatic_expansion:white_sandstone_wall": 4,
+        "minecraft:cyan_glazed_terracotta": 33,
+        "minecraft:dark_prismarine": 64
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    },
+    {
+      "id": "aquatic_expansion:atlantis/infrastructure/decorations/colonnade_fragment",
+      "name_zh": "断柱残垣",
+      "name_en": "Broken Colonnade",
+      "category": "infrastructure",
+      "cost": 0,
+      "size_xyz": [
+        9,
+        5,
+        7
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          4,
+          6
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          7,
+          4,
+          5
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 1,
+      "terrain": "平整台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            4,
+            0,
+            0
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "残垣前",
+          "feet": [
+            4,
+            1,
+            2
+          ]
+        }
+      ],
+      "design": "折角残墙、尚立的半柱与横倒的回纹柱头构成路边遗迹。",
+      "ruin": "只剩基础与墙根。",
+      "white_sandstone_blocks": 92,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 34,
+        "aquatic_expansion:meander_carved_white_sandstone": 4,
+        "aquatic_expansion:smooth_white_sandstone": 35,
+        "aquatic_expansion:white_sandstone": 10,
+        "aquatic_expansion:white_sandstone_slab": 7,
+        "aquatic_expansion:white_sandstone_wall": 2
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    },
+    {
+      "id": "aquatic_expansion:atlantis/infrastructure/roads/terrace_steps",
+      "name_zh": "三级驳岸街梯",
+      "name_en": "Quay Steps",
+      "category": "infrastructure",
+      "cost": 0,
+      "size_xyz": [
+        5,
+        4,
+        9
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          8
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          4,
+          3,
+          8
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 0,
+      "terrain": "北低南高、相差三格的台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            2,
+            0,
+            0
+          ],
+          "width": 5
+        },
+        {
+          "direction": "south",
+          "surface": [
+            2,
+            3,
+            8
+          ],
+          "width": 5
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "上层平台",
+          "feet": [
+            2,
+            4,
+            8
+          ]
+        }
+      ],
+      "design": "五格宽连续台阶连接两条标高相差三格的街道，两端各留平段。",
+      "ruin": "东侧一枚缘石磨平。",
+      "white_sandstone_blocks": 105,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 11,
+        "aquatic_expansion:smooth_white_sandstone": 18,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 15,
+        "aquatic_expansion:white_sandstone": 61
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    }
+  ]
+}

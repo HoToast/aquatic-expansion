@@ -28,6 +28,7 @@ public final class ModSoundEvents {
 
     static {
         registerFish(ModEntityTypes.MARINE_ANGELFISH.getId());
+        registerFish(ModEntityTypes.SEA_BREAM.getId());
         registerFish(ModEntityTypes.GROUPER.getId());
         registerFish(ModEntityTypes.HUMPHEAD_WRASSE.getId());
         registerFish(ModEntityTypes.BLACKTIP_REEF_SHARK.getId());
@@ -45,6 +46,7 @@ public final class ModSoundEvents {
 
     public static final DeferredHolder<SoundEvent, SoundEvent> HARPOON_THROW = registerSound("item.harpoon.throw");
     public static final DeferredHolder<SoundEvent, SoundEvent> HARPOON_HIT = registerSound("entity.harpoon.hit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CALL_OF_THE_DEEP = registerSound("event.call_of_the_deep");
     public static final DeferredHolder<SoundEvent, SoundEvent> FLINTLOCK_RELOAD = registerSound("item.flintlock.reload");
     public static final DeferredHolder<SoundEvent, SoundEvent> FLINTLOCK_MISFIRE = registerSound("item.flintlock.misfire");
     public static final DeferredHolder<SoundEvent, SoundEvent> FLINTLOCK_FIRE = registerSound("item.flintlock.fire");
@@ -53,6 +55,13 @@ public final class ModSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> BARNACLE_FIRE = registerSound("item.barnacle_flintlock.fire");
     // Keep the legacy registry ID for existing worlds. Pellets no longer play a hit sound.
     public static final DeferredHolder<SoundEvent, SoundEvent> FLINTLOCK_IMPACT = registerSound("entity.flintlock_pellet.hit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WAVE_RAIN = registerSound("effect.wave_rain");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WAVE_SUBMERGED = registerSound("effect.wave_submerged");
+    public static final DeferredHolder<SoundEvent, SoundEvent> AIR_IMPACT = registerSound("effect.air_impact");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GHOST_WAVE = registerSound("effect.ghost_wave");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SPIRIT_SUMMON = registerSound("effect.spirit_summon");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SPIRIT_RELEASE = registerSound("effect.spirit_release");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SPIRIT_DISSOLVE = registerSound("effect.spirit_dissolve");
 
     private ModSoundEvents() {
     }

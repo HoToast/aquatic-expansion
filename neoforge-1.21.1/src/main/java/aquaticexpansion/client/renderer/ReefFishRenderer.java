@@ -9,8 +9,12 @@ import aquaticexpansion.entity.fish.AbstractBreedableMarineFish;
 import aquaticexpansion.entity.fish.AbstractBreedableMarineFish.Motion;
 import aquaticexpansion.entity.fish.Grouper;
 import aquaticexpansion.entity.fish.MarineAngelfish;
+import aquaticexpansion.entity.fish.Parrotfish;
+import aquaticexpansion.entity.fish.SeaBream;
+import aquaticexpansion.entity.fish.Sturgeon;
 import aquaticexpansion.registry.ModEntityTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,6 +24,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -27,6 +32,7 @@ import net.neoforged.fml.common.Mod;
 
 @EventBusSubscriber(modid = AquaticExpansion.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ReefFishRenderer extends MobRenderer<AbstractBreedableMarineFish, ReefFishModel> {
+    private static final float STURGEON_HALF_FIN_SPAN = 0.2284F;
     private static final List<String> ANGELFISH_APPEARANCES = Stream.concat(
             MarineAngelfish.VARIANTS.stream(), Stream.of(MarineAngelfish.PATCHOULI_APPEARANCE)).toList();
     private final Map<String, ReefFishModel> models;
@@ -65,7 +71,13 @@ public final class ReefFishRenderer extends MobRenderer<AbstractBreedableMarineF
         event.registerEntityRenderer(ModEntityTypes.MARINE_ANGELFISH.get(), context ->
                 new ReefFishRenderer(context, "marine_angelfish", ANGELFISH_APPEARANCES, 0.25F, 0.8075F));
         event.registerEntityRenderer(ModEntityTypes.GROUPER.get(), context ->
-                new ReefFishRenderer(context, "grouper", Grouper.VARIANTS, 0.35F, 0.76F));
+                new ReefFishRenderer(context, "grouper", Grouper.VARIANTS, 0.35F, 0.608F));
+        event.registerEntityRenderer(ModEntityTypes.SEA_BREAM.get(), context ->
+                new ReefFishRenderer(context, SeaBream.ID, SeaBream.VARIANTS, 0.24F, 1.0F));
+        event.registerEntityRenderer(ModEntityTypes.PARROTFISH.get(), context ->
+                new ReefFishRenderer(context, Parrotfish.ID, Parrotfish.VARIANTS, 0.23F, 1.0F));
+        event.registerEntityRenderer(ModEntityTypes.STURGEON.get(), context ->
+                new ReefFishRenderer(context, Sturgeon.ID, List.of("default"), 0.38F, 1.0F));
     }
 
     private static ModelLayerLocation layer(String species, String variant) {
@@ -76,17 +88,42 @@ public final class ReefFishRenderer extends MobRenderer<AbstractBreedableMarineF
     private static Map<String, ReefFishModel> bakeModels(EntityRendererProvider.Context context,
                                                         String species, List<String> variants) {
         Map<String, ReefFishModel> models = new HashMap<>();
+        if (species.equals(SeaBream.ID)) {
+            var shared = ReefFishModel.perFace(species, "default", "mesh",
+                    ReefFishArt.loadAnimations(species, "default", Motion.class));
+            variants.forEach(variant -> models.put(variant, shared));
+            return models;
+        }
         for (String variant : variants) {
             var animations = ReefFishArt.loadAnimations(species, variant, Motion.class);
+            String meshName = species.equals(Sturgeon.ID) ? "mesh" : variant;
             models.put(variant, usesPerFaceMesh(species, variant)
-                    ? ReefFishModel.perFace(species, variant, animations)
+                    ? ReefFishModel.perFace(species, variant, meshName, animations)
                     : new ReefFishModel(context.bakeLayer(layer(species, variant)), variant, animations));
         }
         return models;
     }
 
     private static boolean usesPerFaceMesh(String species, String variant) {
-        return species.equals("grouper") || species.equals("marine_angelfish") && variant.equals("emperor");
+        return species.equals("grouper") || species.equals(Parrotfish.ID) || species.equals(Sturgeon.ID)
+                || species.equals("marine_angelfish") && variant.equals("emperor");
+    }
+
+    @Override
+    protected void setupRotations(AbstractBreedableMarineFish fish, PoseStack stack, float age, float yaw, float partialTick, float scale) {
+        if (fish instanceof Parrotfish && fish.motion() == Motion.FORAGE) {
+            super.setupRotations(fish, stack, age, Mth.rotLerp(partialTick, fish.yRotO, fish.getYRot()), partialTick, scale);
+            float pivot = fish.getBbHeight() * 0.5F;
+            stack.translate(0.0F, pivot, 0.0F);
+            MarineSwimRenderPose.applyPitch(fish, stack, partialTick, 85.0F);
+            stack.translate(0.0F, -pivot, 0.0F);
+        } else {
+            super.setupRotations(fish, stack, age, yaw, partialTick, scale);
+            if (fish instanceof Sturgeon && fish.isAlive() && fish.isStranded() && !fish.isInWater()) {
+                stack.translate(0.0F, STURGEON_HALF_FIN_SPAN * fish.getAgeScale(), 0.0F);
+                stack.mulPose(Axis.ZP.rotationDegrees(90.0F));
+            }
+        }
     }
 
     @Override
@@ -98,7 +135,7 @@ public final class ReefFishRenderer extends MobRenderer<AbstractBreedableMarineF
 
     @Override
     protected void scale(AbstractBreedableMarineFish fish, PoseStack stack, float partialTick) {
-        float scale = modelScale * fish.getScale();
+        float scale = modelScale * fish.getAgeScale();
         stack.scale(scale, scale, scale);
     }
 

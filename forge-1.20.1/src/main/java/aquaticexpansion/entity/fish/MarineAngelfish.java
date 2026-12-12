@@ -60,7 +60,7 @@ public final class MarineAngelfish extends AbstractBreedableMarineFish {
     }
 
     @Override
-    protected boolean isBreedingFood(ItemStack stack) {
+    protected boolean isSpeciesBreedingFood(ItemStack stack) {
         return BREEDING_CORALS.stream().anyMatch(coral -> stack.is(coral.asItem()));
     }
 

@@ -58,6 +58,7 @@ public final class OceanFishingGameTest {
 
     @GameTest(template = TEMPLATE, timeoutTicks = 120)
     public static void oceanCatchWeightsAndBobberBiome(GameTestHelper test) {
+        Item bream = ModItems.RAW_SEA_BREAM.get();
         Item mackerel = ModItems.RAW_MACKEREL.get();
         Item tuna = ModItems.RAW_SKIPJACK_TUNA.get();
         Item cuttlefish = ModItems.RAW_CUTTLEFISH.get();
@@ -71,28 +72,35 @@ public final class OceanFishingGameTest {
 
         // Fishing uses vanilla weights before Forge modifiers and effective mod weights, in tenths.
         var pools = Map.of(
-                Biomes.WARM_OCEAN, Map.ofEntries(Map.entry(Items.TROPICAL_FISH, 250), Map.entry(Items.PUFFERFISH, 150), Map.entry(angelfish, 90), 
+                Biomes.WARM_OCEAN, Map.ofEntries(Map.entry(bream, 30),
+                        Map.entry(Items.TROPICAL_FISH, 250), Map.entry(Items.PUFFERFISH, 150), Map.entry(angelfish, 90), 
                         Map.entry(grouper, 30), Map.entry(barracuda, 30), Map.entry(cuttlefish, 60),
                         Map.entry(urchin, 120), Map.entry(lionfish, 30)),
-                Biomes.LUKEWARM_OCEAN, Map.ofEntries(Map.entry(Items.COD, 150), Map.entry(Items.TROPICAL_FISH, 250), Map.entry(Items.PUFFERFISH, 50), 
+                Biomes.LUKEWARM_OCEAN, Map.ofEntries(Map.entry(bream, 60),
+                        Map.entry(Items.COD, 150), Map.entry(Items.TROPICAL_FISH, 250), Map.entry(Items.PUFFERFISH, 50), 
                         Map.entry(mackerel, 90), Map.entry(angelfish, 90), Map.entry(grouper, 50),
                         Map.entry(barracuda, 20), Map.entry(cuttlefish, 60), Map.entry(urchin, 120), 
                         Map.entry(lionfish, 20), Map.entry(tuna, 50)),
-                Biomes.DEEP_LUKEWARM_OCEAN, Map.ofEntries(Map.entry(Items.COD, 80), Map.entry(Items.TROPICAL_FISH, 250), Map.entry(Items.PUFFERFISH, 50), 
+                Biomes.DEEP_LUKEWARM_OCEAN, Map.ofEntries(Map.entry(bream, 60),
+                        Map.entry(Items.COD, 80), Map.entry(Items.TROPICAL_FISH, 250), Map.entry(Items.PUFFERFISH, 50), 
                         Map.entry(mackerel, 90), Map.entry(angelfish, 60), Map.entry(grouper, 60),
                         Map.entry(barracuda, 20), Map.entry(cuttlefish, 40), Map.entry(urchin, 120), Map.entry(tuna, 80)),
-                Biomes.OCEAN, Map.ofEntries(Map.entry(Items.COD, 100), Map.entry(mackerel, 220), Map.entry(cuttlefish, 40), 
+                Biomes.OCEAN, Map.ofEntries(Map.entry(bream, 80),
+                        Map.entry(Items.COD, 100), Map.entry(mackerel, 220), Map.entry(cuttlefish, 40), 
                         Map.entry(urchin, 120), Map.entry(tuna, 120)),
-                Biomes.COLD_OCEAN, Map.ofEntries(Map.entry(Items.COD, 150), Map.entry(Items.SALMON, 150), Map.entry(mackerel, 220), 
+                Biomes.COLD_OCEAN, Map.ofEntries(Map.entry(bream, 30),
+                        Map.entry(Items.COD, 150), Map.entry(Items.SALMON, 150), Map.entry(mackerel, 220), 
                         Map.entry(cuttlefish, 20), Map.entry(urchin, 120), Map.entry(tuna, 80)),
-                Biomes.DEEP_OCEAN, Map.ofEntries(Map.entry(Items.COD, 100), Map.entry(mackerel, 170), Map.entry(cuttlefish, 20), 
+                Biomes.DEEP_OCEAN, Map.ofEntries(Map.entry(bream, 80),
+                        Map.entry(Items.COD, 100), Map.entry(mackerel, 170), Map.entry(cuttlefish, 20), 
                         Map.entry(urchin, 120), Map.entry(tuna, 180)),
-                Biomes.DEEP_COLD_OCEAN, Map.ofEntries(Map.entry(Items.COD, 150), Map.entry(Items.SALMON, 150), Map.entry(mackerel, 170), 
+                Biomes.DEEP_COLD_OCEAN, Map.ofEntries(Map.entry(bream, 30),
+                        Map.entry(Items.COD, 150), Map.entry(Items.SALMON, 150), Map.entry(mackerel, 170), 
                         Map.entry(cuttlefish, 20), Map.entry(urchin, 120), Map.entry(tuna, 120)),
                 Biomes.FROZEN_OCEAN, Map.ofEntries(Map.entry(Items.SALMON, 150), Map.entry(tuna, 20)),
                 Biomes.DEEP_FROZEN_OCEAN, Map.ofEntries(Map.entry(Items.SALMON, 150), Map.entry(tuna, 40)));
-        Set<Item> allCatches = Set.of(mackerel, cuttlefish, angelfish, grouper, barracuda, anglerfish, urchin, lionfish,
-                hairtail, tuna, ModItems.SAILFISH_FILLET.get());
+        Set<Item> allCatches = Set.of(bream, mackerel, cuttlefish, angelfish, grouper, barracuda, anglerfish, urchin, lionfish,
+                hairtail, tuna, ModItems.SAILFISH_FILLET.get(), ModItems.RAW_CATFISH.get(), ModItems.RAW_STURGEON.get());
         BlockPos bobberPos = test.absolutePos(new BlockPos(1, 12, 1));
         BlockPos playerPos = bobberPos.offset(0, 0, 20);
         var level = test.getLevel();
@@ -125,7 +133,7 @@ public final class OceanFishingGameTest {
                     restore(restoreBobber);
                 }
             }
-            for (var biome : List.of(Biomes.RIVER, Biomes.SWAMP)) {
+            for (var biome : List.of(Biomes.SWAMP, Biomes.MANGROVE_SWAMP)) {
                 List<Runnable> restoreBobber = new ArrayList<>();
                 try {
                     setBiome(level, bobberPos, biome, restoreBobber);
@@ -139,6 +147,89 @@ public final class OceanFishingGameTest {
             }
         } finally {
             hook.discard();
+            restore(undo);
+        }
+        test.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void riverUsesOneWeightedFishPoolAtTheBobber(GameTestHelper test) {
+        var level = test.getLevel();
+        var pos = test.absolutePos(new BlockPos(2, 12, 2));
+        var angler = pos.offset(0, 0, 20);
+        var catfish = ModItems.RAW_CATFISH.get();
+        List<Runnable> undo = new ArrayList<>();
+        FishingHook hook = null;
+        try {
+            setBiome(level, pos, Biomes.RIVER, undo);
+            setBiome(level, angler, Biomes.BEACH, undo);
+            var biome = level.getBiome(pos);
+            test.assertTrue(biome.is(Biomes.RIVER) && level.getBiome(angler).is(Biomes.BEACH),
+                    "Expected the bobber in a river and the player on a beach");
+            test.assertTrue(OceanFishing.Species.CATFISH.scaledWeight(biome.value()) == 20
+                    && OceanFishing.Species.SALMON.scaledWeight(biome.value()) == 50,
+                    "River weights in tenths must be 20 (catfish) and 50 (salmon)");
+            prepareWater(level, pos, false);
+            hook = hook(test, pos, angler);
+            positionReadyHook(hook, pos);
+            test.assertTrue(hook.isOpenWaterFishing(), "River was not open water");
+            int rolls = 8000;
+            var fish = sample(test, table(level, BuiltInLootTables.FISHING_FISH), params(level, hook, 0), rolls);
+            test.assertTrue(fish.keySet().equals(Set.of(catfish, Items.SALMON))
+                    && Math.abs(fish.get(catfish) - rolls * 2.0 / 7.0) < 220,
+                    "Wrong river catches or relative weights: " + fish);
+            var treasure = sample(test, table(level, BuiltInLootTables.FISHING_TREASURE), params(level, hook, 3), 1000);
+            test.assertTrue(treasure.containsKey(Items.NAME_TAG) && !treasure.containsKey(catfish)
+                    && !treasure.containsKey(ModItems.CUTTLEBONE.get()) && !treasure.containsKey(ModItems.ANGLERFISH_LIVER.get()),
+                    "River treasure changed: " + treasure);
+            var junk = sample(test, table(level, BuiltInLootTables.FISHING_JUNK), params(level, hook, 3), 1000);
+            test.assertTrue(junk.containsKey(Items.STICK) && !junk.containsKey(catfish), "River junk changed: " + junk);
+            LOGGER.info("Unified river fish pool, bobber in river and player on beach: {}", fish);
+        } finally {
+            if (hook != null) hook.discard();
+            restore(undo);
+        }
+        test.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void frozenRiverUsesFractionalSturgeonWeightAtTheBobber(GameTestHelper test) {
+        var level = test.getLevel();
+        var pos = test.absolutePos(new BlockPos(2, 12, 2));
+        var angler = pos.offset(0, 0, 20);
+        var sturgeon = ModItems.RAW_STURGEON.get();
+        List<Runnable> undo = new ArrayList<>();
+        FishingHook hook = null;
+        try {
+            setBiome(level, pos, Biomes.FROZEN_RIVER, undo);
+            setBiome(level, angler, Biomes.RIVER, undo);
+            var biome = level.getBiome(pos);
+            test.assertTrue(biome.is(Biomes.FROZEN_RIVER) && level.getBiome(angler).is(Biomes.RIVER),
+                    "Expected the bobber and angler in different river biomes");
+            test.assertTrue(OceanFishing.Species.STURGEON.scaledWeight(biome.value()) == 5
+                            && OceanFishing.Species.SALMON.scaledWeight(biome.value()) == 50,
+                    "Frozen river weight must be five tenths for sturgeon and fifty for salmon");
+
+            prepareWater(level, pos, false);
+            hook = hook(test, pos, angler);
+            positionReadyHook(hook, pos);
+            int rolls = 8000;
+            var fish = sample(test, table(level, BuiltInLootTables.FISHING_FISH), params(level, hook, 0), rolls);
+            test.assertTrue(fish.keySet().equals(Set.of(sturgeon, Items.SALMON))
+                            && Math.abs(fish.get(sturgeon) - rolls / 11.0) < 150,
+                    "Wrong frozen river catches or relative weights: " + fish);
+
+            var treasure = sample(test, table(level, BuiltInLootTables.FISHING_TREASURE), params(level, hook, 3), 1000);
+            var junk = sample(test, table(level, BuiltInLootTables.FISHING_JUNK), params(level, hook, 3), 1000);
+            var excluded = Set.of(sturgeon, ModItems.CAVIAR.get(), ModItems.COOKED_STURGEON.get(),
+                    ModItems.STURGEON_BUCKET.get(), ModItems.ANGLERFISH_LIVER.get(), ModItems.CUTTLEBONE.get());
+            test.assertTrue(hook.isOpenWaterFishing() && treasure.containsKey(Items.NAME_TAG) && junk.containsKey(Items.STICK)
+                            && treasure.keySet().stream().noneMatch(excluded::contains)
+                            && junk.keySet().stream().noneMatch(excluded::contains),
+                    "Frozen river treasure or junk changed: " + treasure + "; " + junk);
+            LOGGER.info("Unified frozen river fish pool, player in ordinary river: {}", fish);
+        } finally {
+            if (hook != null) hook.discard();
             restore(undo);
         }
         test.succeed();
@@ -255,6 +346,15 @@ public final class OceanFishingGameTest {
 
     @GameTest(template = TEMPLATE)
     public static void reelingOceanFishGivesOneItemAndVanillaExperience(GameTestHelper test) {
+        verifyReel(test, Biomes.DEEP_FROZEN_OCEAN, ModItems.RAW_SKIPJACK_TUNA.get());
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void reelingRiverFishGivesOneItemAndDoesNotSpawnCatfish(GameTestHelper test) {
+        verifyReel(test, Biomes.RIVER, ModItems.RAW_CATFISH.get());
+    }
+
+    private static void verifyReel(GameTestHelper test, ResourceKey<Biome> biome, Item specialCatch) {
         var level = test.getLevel();
         BlockPos pos = test.absolutePos(new BlockPos(2, 12, 2));
         BlockPos playerPos = pos.offset(0, 0, 8);
@@ -264,7 +364,7 @@ public final class OceanFishingGameTest {
         player.setItemInHand(InteractionHand.MAIN_HAND, tool);
         List<Runnable> undo = new ArrayList<>();
         try {
-            setBiome(level, pos, Biomes.DEEP_FROZEN_OCEAN, undo);
+            setBiome(level, pos, biome, undo);
             prepareWater(level, pos, false);
             var itemBox = new AABB(pos).inflate(1);
             var xpBox = new AABB(playerPos).inflate(1);
@@ -281,14 +381,14 @@ public final class OceanFishingGameTest {
                 test.assertTrue(drops.size() == 1 && expectedStackSize(drops.get(0).getItem()) && xp.size() == 1
                         && xp.get(0).getValue() >= 1 && xp.get(0).getValue() <= 6, "Reeling added duplicate rewards or changed XP");
                 var stack = drops.get(0).getItem();
-                if (stack.is(ModItems.RAW_SKIPJACK_TUNA.get())) {
+                if (stack.is(specialCatch)) {
                     special++;
                 }
                 test.assertTrue(level.getEntitiesOfClass(Mob.class, itemBox).isEmpty(), "Fishing spawned a live mob");
                 drops.forEach(ItemEntity::discard);
                 xp.forEach(ExperienceOrb::discard);
             }
-            test.assertTrue(special > 0, "The normal rod path never returned skipjack tuna");
+            test.assertTrue(special > 0, "The normal rod path never returned " + specialCatch);
         } finally {
             player.discard();
             restore(undo);

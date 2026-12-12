@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "aquatic_expansion:white_sandstone"
+  },
+  "result": "aquatic_expansion:white_sandstone_stairs",
+  "count": 1
+}

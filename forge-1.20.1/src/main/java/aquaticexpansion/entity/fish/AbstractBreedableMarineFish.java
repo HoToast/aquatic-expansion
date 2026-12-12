@@ -1,5 +1,6 @@
 package aquaticexpansion.entity.fish;
 
+import aquaticexpansion.registry.ModItems;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
@@ -47,7 +48,14 @@ public abstract class AbstractBreedableMarineFish extends AbstractBucketableMari
 
     protected abstract List<String> variants();
 
-    protected abstract boolean isBreedingFood(ItemStack stack);
+    // Only species with the existing breeding and age lifecycle can accept the common feed.
+    protected final boolean isBreedingFood(ItemStack stack) {
+        return stack.is(ModItems.FISH_FOOD.get()) || isSpeciesBreedingFood(stack);
+    }
+
+    protected boolean isSpeciesBreedingFood(ItemStack stack) {
+        return false;
+    }
 
     @Override
     protected void defineSynchedData() {
@@ -142,6 +150,9 @@ public abstract class AbstractBreedableMarineFish extends AbstractBucketableMari
         if (bucket.consumesAction() || !isAlive() || !isBreedingFood(stack)) {
             return bucket;
         }
+        if (stack.is(ModItems.FISH_FOOD.get()) && (isBaby() || !inBreedingHabitat())) {
+            return bucket;
+        }
         if (!(level() instanceof ServerLevel server)) {
             return InteractionResult.SUCCESS;
         }
@@ -197,7 +208,7 @@ public abstract class AbstractBreedableMarineFish extends AbstractBucketableMari
         setAge(tag.getInt(AGE_TAG));
     }
 
-    private void selectRandomVariant() {
+    protected void selectRandomVariant() {
         setVariant(variants().get(getRandom().nextInt(variants().size())));
     }
 
@@ -239,7 +250,8 @@ public abstract class AbstractBreedableMarineFish extends AbstractBucketableMari
     }
 
     private void breedWith(AbstractBreedableMarineFish mate) {
-        if (!(level() instanceof ServerLevel server) || !isInLove() || !canBreedWith(mate)) {
+        if (!(level() instanceof ServerLevel server) || !isAlive() || !inBreedingHabitat()
+                || !isInLove() || !canBreedInCurrentState() || !canBreedWith(mate)) {
             return;
         }
         if (getType().create(server) instanceof AbstractBreedableMarineFish baby) {
@@ -260,7 +272,7 @@ public abstract class AbstractBreedableMarineFish extends AbstractBucketableMari
     }
 
     public enum Motion {
-        SWIM, DISPLACE, FLEE, AMBUSH, STRIKE, IDLE
+        SWIM, DISPLACE, FLEE, AMBUSH, STRIKE, IDLE, FORAGE
     }
 
     private final class BreedFishGoal extends Goal {

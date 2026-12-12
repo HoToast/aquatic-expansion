@@ -14,7 +14,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluids;
 
-public final class ReefFishBucketItem extends MobBucketItem {
+public class ReefFishBucketItem extends MobBucketItem {
     private final List<String> variants;
 
     public ReefFishBucketItem(Supplier<? extends EntityType<? extends AbstractBreedableMarineFish>> type,

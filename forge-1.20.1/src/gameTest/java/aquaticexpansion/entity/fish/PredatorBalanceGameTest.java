@@ -339,7 +339,8 @@ public final class PredatorBalanceGameTest {
                 ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, "blacktip_reef_shark_prey"));
         var preyTypes = BuiltInRegistries.ENTITY_TYPE.getTag(preyTag).orElseThrow().stream()
                 .map(holder -> holder.value()).collect(Collectors.toSet());
-        test.assertTrue(preyTypes.equals(Set.of(EntityType.COD, EntityType.TROPICAL_FISH, ModEntityTypes.MARINE_ANGELFISH.get(),
+        test.assertTrue(preyTypes.equals(Set.of(EntityType.COD, EntityType.TROPICAL_FISH,
+                ModEntityTypes.SEA_BREAM.get(),
                 ModEntityTypes.CUTTLEFISH.get(), ModEntityTypes.MACKEREL.get(), ModEntityTypes.SWIMMING_CRAB.get())), "Unexpected reef shark diet");
         test.assertTrue(Math.abs(shark.getBbWidth() - 1.35F) < 1e-6 && Math.abs(shark.getBbHeight() - 0.90F) < 1e-6
                         && shark.getMaxHealth() == 18 && test.getLevel().noCollision(shark),
@@ -359,6 +360,21 @@ public final class PredatorBalanceGameTest {
             hunt.stop();
             test.succeed();
         });
+    }
+
+    @GameTest(template = TANK)
+    public static void angelfishTagsResolveTheExistingEntityAndRawFish(GameTestHelper test) {
+        var angelfish = ModEntityTypes.MARINE_ANGELFISH.get();
+        for (String tag : List.of("angelfish", "tiger_shark_prey", "giant_grouper_prey")) {
+            test.assertTrue(angelfish.is(TagKey.create(Registries.ENTITY_TYPE,
+                    ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, tag))), "Missing angelfish from " + tag);
+        }
+        var raw = ModItems.RAW_MARINE_ANGELFISH.get().getDefaultInstance();
+        for (String tag : List.of("raw_angelfish", "fish_meat_breeding")) {
+            test.assertTrue(raw.is(TagKey.create(Registries.ITEM,
+                    ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, tag))), "Missing raw angelfish from " + tag);
+        }
+        test.succeed();
     }
 
     @GameTest(template = TANK)

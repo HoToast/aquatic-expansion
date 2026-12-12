@@ -87,7 +87,8 @@ public final class SeaPlatinumGameTests {
         helper.assertTrue(nativeMobs.equals(Set.of("mackerel", "hairtail", "marine_angelfish", "grouper",
                 "blacktip_reef_shark", "tiger_shark", "barracuda", "cuttlefish", "anglerfish", "lionfish",
                 "king_crab", "sea_urchin", "skipjack_tuna", "sailfish", "antarctic_toothfish",
-                "shortfin_mako_shark", "humphead_wrasse", "flashlight_fish", "giant_grouper", "coelacanth", "sleeper_shark", "swimming_crab", "brown_crab")),
+                "shortfin_mako_shark", "humphead_wrasse", "flashlight_fish", "giant_grouper", "coelacanth", "sleeper_shark", "swimming_crab", "brown_crab",
+                "parrotfish", "catfish", "sturgeon")),
                 "Unexpected native mob registry: " + nativeMobs);
         for (String name : nativeMobs) {
             var type = BuiltInRegistries.ENTITY_TYPE.get(id(name));

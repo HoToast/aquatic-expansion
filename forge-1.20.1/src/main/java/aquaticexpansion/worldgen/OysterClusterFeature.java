@@ -3,6 +3,7 @@ package aquaticexpansion.worldgen;
 import aquaticexpansion.AquaticExpansion;
 import aquaticexpansion.block.OysterClusterBlock;
 import aquaticexpansion.registry.ModBlocks;
+import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -17,14 +18,21 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 
-public final class OysterClusterFeature extends Feature<NoneFeatureConfiguration> {
+public final class OysterClusterFeature extends Feature<OysterClusterFeature.Config> {
+    public record Config(boolean stonyShoreOnly) implements FeatureConfiguration {
+        // Existing configured features use {} and keep the original habitat rules.
+        static final Codec<Config> CODEC = Codec.BOOL.optionalFieldOf("stony_shore_only", false)
+                .xmap(Config::new, Config::stonyShoreOnly).codec();
+    }
+
     private static final TagKey<Biome> HABITATS = TagKey.create(Registries.BIOME,
             ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, "oyster_habitats"));
     private static final int MAX_WATER_DEPTH = 16;
@@ -34,11 +42,11 @@ public final class OysterClusterFeature extends Feature<NoneFeatureConfiguration
     private static final Direction[] FACES = {Direction.UP, Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
 
     public OysterClusterFeature() {
-        super(NoneFeatureConfiguration.CODEC);
+        super(Config.CODEC);
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+    public boolean place(FeaturePlaceContext<Config> context) {
         var level = context.level();
         if (level.getLevel().dimension() != Level.OVERWORLD) return false;
         var origin = context.origin();
@@ -47,18 +55,19 @@ public final class OysterClusterFeature extends Feature<NoneFeatureConfiguration
         for (int i = 0; i < COLUMN_TRIES; i++) {
             int x = i == 0 ? origin.getX() : chunk.getMinBlockX() + random.nextInt(16);
             int z = i == 0 ? origin.getZ() : chunk.getMinBlockZ() + random.nextInt(16);
-            if (placeInColumn(level, x, z, random)) return true;
+            if (placeInColumn(level, x, z, random, context.config().stonyShoreOnly())) return true;
         }
         return false;
     }
 
-    static boolean placeInColumn(WorldGenLevel level, int x, int z, RandomSource random) {
+    static boolean placeInColumn(WorldGenLevel level, int x, int z, RandomSource random, boolean stonyShoreOnly) {
         int sea = level.getSeaLevel();
         int bottom = level.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
         int depth = sea - bottom;
         if (depth < 1 || depth > MAX_WATER_DEPTH) return false;
         var seabed = new BlockPos(x, bottom, z);
-        if (!level.getBiome(seabed).is(HABITATS)) return false;
+        var biome = level.getBiome(seabed);
+        if (!biome.is(HABITATS) || (stonyShoreOnly && !biome.is(Biomes.STONY_SHORE))) return false;
         for (int y = bottom; y < sea; y++) {
             if (!level.getFluidState(seabed.atY(y)).is(FluidTags.WATER)) return false;
         }
@@ -67,15 +76,24 @@ public final class OysterClusterFeature extends Feature<NoneFeatureConfiguration
         int firstFace = random.nextInt(FACES.length);
         for (int y = bottom; y <= Math.min(sea - 1, bottom + 2); y++) {
             var pos = seabed.atY(y);
+            // The retries can cross a biome boundary, including vertically on a cliff.
+            if (stonyShoreOnly && y != bottom && !level.getBiome(pos).is(Biomes.STONY_SHORE)) continue;
             var water = level.getBlockState(pos);
             if (!water.is(Blocks.WATER) || !water.getFluidState().isSource() || !level.ensureCanWrite(pos)) continue;
             for (int i = 0; i < FACES.length; i++) {
                 var face = FACES[(firstFace + i) % FACES.length];
                 var state = wet.setValue(OysterClusterBlock.FACING, face);
                 if (!state.canSurvive(level, pos)) continue;
+                var support = pos.relative(face.getOpposite());
+                if (stonyShoreOnly && level.getBlockState(support).is(BlockTags.LOGS)) continue;
                 if (!hasShore(level, x, z, sea)) return false;
-                if (inStructure(level, pos) || inStructure(level, pos.relative(face.getOpposite()))) continue;
-                return level.setBlock(pos, state.setValue(OysterClusterBlock.OYSTERS, initialCount(random)), Block.UPDATE_CLIENTS);
+                if (inStructure(level, pos) || inStructure(level, support)) continue;
+                boolean placed = level.setBlock(pos, state.setValue(OysterClusterBlock.OYSTERS, initialCount(random)), Block.UPDATE_CLIENTS);
+                // A neighbouring chunk's ore vein can still replace this support after decoration.
+                if (placed && (stonyShoreOnly || level.getBiome(pos).is(Biomes.STONY_SHORE))) {
+                    level.scheduleTick(pos, state.getBlock(), 1);
+                }
+                return placed;
             }
         }
         return false;

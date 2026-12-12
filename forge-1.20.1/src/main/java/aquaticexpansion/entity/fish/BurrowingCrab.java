@@ -77,7 +77,7 @@ public final class BurrowingCrab extends AbstractBreedableMarineFish {
     @Override protected boolean canGrowHere() { return isInWater(); }
     @Override protected boolean inBreedingHabitat() { return isInWater() || onGround(); }
     @Override protected boolean canBreedInCurrentState() { return !digging() && fleeTicks == 0 && swimTicks == 0; }
-    @Override protected boolean isBreedingFood(ItemStack stack) { return stack.is(Items.KELP) || stack.is(Items.SEAGRASS); }
+    @Override protected boolean isSpeciesBreedingFood(ItemStack stack) { return stack.is(Items.KELP) || stack.is(Items.SEAGRASS); }
     @Override protected boolean flopsWhenStranded() { return false; }
     @Override protected void handleAirSupply(int air) { setAirSupply(getMaxAirSupply()); }
     @Override protected PathNavigation createNavigation(Level level) { return new SeabedNavigation(this, level, true); }

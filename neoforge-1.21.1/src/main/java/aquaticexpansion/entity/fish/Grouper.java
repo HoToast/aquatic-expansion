@@ -35,7 +35,8 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.phys.Vec3;
 
 public final class Grouper extends AbstractBreedableMarineFish {
-    public static final List<String> VARIANTS = List.of("coral_trout", "humpback", "tiger");
+    public static final List<String> VARIANTS = List.of(
+            "coral_trout", "humpback", "tiger", "bluespotted_hind", "honeycomb_grouper");
     private static final TagKey<Item> FISH_MEAT = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, "fish_meat_breeding"));
     private static final int MIN_HUNT_COOLDOWN = 15 * 20;
@@ -82,7 +83,7 @@ public final class Grouper extends AbstractBreedableMarineFish {
     }
 
     @Override
-    protected boolean isBreedingFood(ItemStack stack) {
+    protected boolean isSpeciesBreedingFood(ItemStack stack) {
         return stack.is(FISH_MEAT);
     }
 
@@ -174,6 +175,7 @@ public final class Grouper extends AbstractBreedableMarineFish {
         EntityType<?> type = entity.getType();
         return (type == EntityType.COD || type == EntityType.TROPICAL_FISH
                 || type == ModEntityTypes.CUTTLEFISH.get() || type == ModEntityTypes.MACKEREL.get()
+                || type == ModEntityTypes.SEA_BREAM.get()
                 || type == ModEntityTypes.SWIMMING_CRAB.get()) && BurrowingCrab.visibleTo(this, entity)
                 && entity.isAlive() && entity.isInWater() && distanceToSqr(entity) <= DETECT_DISTANCE * DETECT_DISTANCE
                 && !inkAvoidance.isAvoided(entity.getUUID(), level().getGameTime());

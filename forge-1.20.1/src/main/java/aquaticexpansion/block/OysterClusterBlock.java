@@ -105,6 +105,14 @@ public final class OysterClusterBlock extends Block implements SimpleWaterlogged
     }
 
     @Override
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        // One check requested by worldgen once the surrounding terrain is complete.
+        if (state.getValue(WATERLOGGED) && !state.canSurvive(level, pos)) {
+            level.setBlock(pos, state.getFluidState().createLegacyBlock(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    @Override
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (isRandomlyTicking(state) && random.nextInt(GROWTH_CHANCE_DENOMINATOR) == 0 && state.canSurvive(level, pos)) {
             level.setBlock(pos, state.setValue(OYSTERS, state.getValue(OYSTERS) + 1), Block.UPDATE_CLIENTS);

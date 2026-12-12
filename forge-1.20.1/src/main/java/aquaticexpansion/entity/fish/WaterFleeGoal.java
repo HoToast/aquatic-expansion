@@ -6,6 +6,7 @@ import java.util.function.Supplier;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.util.RandomPos;
 import net.minecraft.world.level.pathfinder.Path;
@@ -15,6 +16,8 @@ import net.minecraft.world.phys.Vec3;
 class WaterFleeGoal extends Goal {
     private static final int PATH_RETRY_TICKS = 10;
     private static final int PATH_ATTEMPTS = 4;
+    private static final int SEARCH_WIDTH = 10;
+    private static final int SEARCH_HEIGHT = 7;
 
     private final AbstractMarineFish fish;
     private final double speedModifier;
@@ -80,11 +83,15 @@ class WaterFleeGoal extends Goal {
         double currentDistance = fish.distanceToSqr(source);
         Vec3 away = fish.position().subtract(source);
         Vec3 preferredHeading = preferredEscapeHeading(source);
+        double navigationRange = fish.getAttributeValue(Attributes.FOLLOW_RANGE);
+        double localBudget = navigationRange <= SEARCH_WIDTH ? navigationRange - 1.0 : Double.POSITIVE_INFINITY;
         for (int attempt = 0; attempt < PATH_ATTEMPTS; attempt++) {
             boolean coordinated = preferredHeading != null && attempt < PATH_ATTEMPTS / 2;
             Vec3 direction = coordinated ? preferredHeading : away;
             double spread = coordinated ? Math.PI / 5 : Math.PI / 2;
-            Vec3 target = RandomPos.generateRandomPos(() -> sampleWaterPosition(direction, spread),
+            // If the distant candidates failed, reserve path length for turns and the swim node's offset.
+            double budget = attempt < PATH_ATTEMPTS / 2 ? Double.POSITIVE_INFINITY : localBudget;
+            Vec3 target = RandomPos.generateRandomPos(() -> sampleWaterPosition(direction, spread, budget),
                     pos -> Vec3.atBottomCenterOf(pos).distanceToSqr(source));
             if (target == null || target.distanceToSqr(source) <= currentDistance) {
                 continue;
@@ -102,14 +109,18 @@ class WaterFleeGoal extends Goal {
     }
 
     @Nullable
-    private BlockPos sampleWaterPosition(Vec3 away, double spread) {
-        BlockPos offset = RandomPos.generateRandomDirectionWithinRadians(fish.getRandom(), 10, 7, 0,
+    private BlockPos sampleWaterPosition(Vec3 away, double spread, double pathBudget) {
+        int horizontal = Math.min(SEARCH_WIDTH, Math.max(1, (int) (pathBudget * 2 / 3)));
+        int vertical = Math.min(SEARCH_HEIGHT, Math.max(1, (int) (pathBudget / 3)));
+        BlockPos offset = RandomPos.generateRandomDirectionWithinRadians(fish.getRandom(), horizontal, vertical, 0,
                 away.x, away.z, spread);
         if (offset == null) {
             return null;
         }
-        BlockPos pos = PelagicDepth.preferShallower(fish, fish.blockPosition().offset(offset));
-        return fish.level().getFluidState(pos).is(FluidTags.WATER)
+        BlockPos origin = fish.blockPosition();
+        BlockPos pos = PelagicDepth.preferShallower(fish, origin.offset(offset));
+        return pos.distManhattan(origin) < pathBudget
+                && fish.level().getFluidState(pos).is(FluidTags.WATER)
                 && fish.level().getBlockState(pos).isPathfindable(fish.level(), pos, PathComputationType.WATER)
                 ? pos : null;
     }

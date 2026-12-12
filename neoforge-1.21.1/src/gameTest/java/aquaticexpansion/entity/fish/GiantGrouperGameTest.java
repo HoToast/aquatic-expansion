@@ -73,7 +73,8 @@ public final class GiantGrouperGameTest {
                         ModEntityTypes.MACKEREL.get(), ModEntityTypes.FLASHLIGHT_FISH.get(), ModEntityTypes.CUTTLEFISH.get(),
                         ModEntityTypes.MARINE_ANGELFISH.get(), ModEntityTypes.GROUPER.get(),
                         ModEntityTypes.SKIPJACK_TUNA.get(), ModEntityTypes.ANGLERFISH.get(),
-                        ModEntityTypes.SWIMMING_CRAB.get(), ModEntityTypes.BROWN_CRAB.get())),
+                        ModEntityTypes.SEA_BREAM.get(),
+                        ModEntityTypes.SWIMMING_CRAB.get(), ModEntityTypes.BROWN_CRAB.get(), ModEntityTypes.PARROTFISH.get())),
                 "Wrong prey list: " + actual);
         var egg = ModItems.GIANT_GROUPER_SPAWN_EGG.get();
         test.assertTrue(egg.getType(egg.getDefaultInstance()) == type && egg.getColor(0) == 0x514C43 && egg.getColor(1) == 0x9BA48B,
@@ -238,13 +239,17 @@ public final class GiantGrouperGameTest {
         for (var block : BlockPos.betweenClosed(center.offset(-2, -1, -2), center.offset(2, -1, 2))) {
             test.getLevel().setBlock(block, Blocks.STONE.defaultBlockState(), 2);
         }
+        for (var block : BlockPos.betweenClosed(center.offset(-2, 0, -2), center.offset(2, 3, 2))) {
+            test.getLevel().setBlock(block, Blocks.AIR.defaultBlockState(), 2);
+        }
         var start = Vec3.atBottomCenterOf(center);
         var grouper = spawn(test, ModEntityTypes.GIANT_GROUPER.get(), start);
         grouper.setAirSupply(-18);
         for (int tick = 5; tick <= 25; tick++) {
             test.runAtTickTime(tick, () -> test.assertTrue(grouper.isStranded() && grouper.onGround()
                             && grouper.position().distanceToSqr(start) < 1.0E-6,
-                    "Stranded grouper left its grounded position: " + grouper.position()));
+                    "Stranded grouper at " + grouper.position() + ", ground=" + grouper.onGround()
+                            + ", stranded=" + grouper.isStranded() + ", wet=" + grouper.isInWaterOrBubble()));
         }
         test.runAtTickTime(26, () -> {
             test.assertTrue(grouper.getHealth() < grouper.getMaxHealth(), "The stranded grouper stopped taking air damage");

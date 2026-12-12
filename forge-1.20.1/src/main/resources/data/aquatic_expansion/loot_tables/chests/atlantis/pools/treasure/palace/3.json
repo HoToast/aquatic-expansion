@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "aquatic_expansion:chests/atlantis/pools/treasure/palace/3_heart",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "aquatic_expansion:chests/atlantis/pools/treasure/palace/3_other",
+          "weight": 85
+        }
+      ]
+    }
+  ]
+}

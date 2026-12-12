@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "aquatic_expansion:fish_food_plants"
+    },
+    {
+      "item": "aquatic_expansion:raw_oyster"
+    },
+    {
+      "tag": "aquatic_expansion:fish_food_raw_fish"
+    }
+  ],
+  "result": {
+    "id": "aquatic_expansion:fish_food",
+    "count": 4
+  }
+}

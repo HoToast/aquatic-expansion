@@ -1,0 +1,17 @@
+// Apply with -I for the isolated authoring/test server. Normal builds never load this source set.
+allprojects { p ->
+    p.layout.buildDirectory.set(p.layout.projectDirectory.dir('build/atlantis-qa/output'))
+    p.afterEvaluate {
+        p.sourceSets.main.java.srcDir(p.file('tools/atlantis/verify/server'))
+        p.tasks.named('compileJava').configure {
+            destinationDirectory.set(p.layout.buildDirectory.dir('sourceSets/main'))
+            mustRunAfter(p.tasks.named('processResources'))
+        }
+        p.minecraft.runs.named('server').configure {
+            workingDir.set(p.layout.projectDirectory.dir('build/atlantis-qa/server'))
+            jvmArgs '-Xmx2600M', '-XX:ActiveProcessorCount=4',
+                    '-Dhttps.proxyHost=127.0.0.1', '-Dhttps.proxyPort=9',
+                    "-Datlantis.scene=" + p.file('tools/atlantis/showcase.json').absolutePath
+        }
+    }
+}

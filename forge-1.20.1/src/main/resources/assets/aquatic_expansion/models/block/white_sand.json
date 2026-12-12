@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "aquatic_expansion:block/white_sand",
+    "particle": "aquatic_expansion:block/white_sand"
+  }
+}

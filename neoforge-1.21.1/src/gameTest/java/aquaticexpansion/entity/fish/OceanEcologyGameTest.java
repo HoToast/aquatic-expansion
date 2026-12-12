@@ -75,6 +75,7 @@ public final class OceanEcologyGameTest {
                 Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN,
                 Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN, Biomes.MANGROVE_SWAMP);
         var rows = List.of(
+                new SpawnRow(ModEntityTypes.SEA_BREAM.get(), 3, 5, 3, 6, 6, 8, 8, 3, 3, 0, 0, 4),
                 new SpawnRow(ModEntityTypes.MARINE_ANGELFISH.get(), 1, 2, 9, 9, 6, 0, 0, 0, 0, 0, 0, 3),
                 new SpawnRow(ModEntityTypes.GROUPER.get(), 1, 2, 3, 5, 6, 0, 0, 0, 0, 0, 0, 3),
                 new SpawnRow(ModEntityTypes.BLACKTIP_REEF_SHARK.get(), 1, 1, 3, 3, 1, 0, 0, 0, 0, 0, 0, 0),
@@ -170,7 +171,8 @@ public final class OceanEcologyGameTest {
                 new SpawnRow(ModEntityTypes.CUTTLEFISH.get(), 1, 2, 1),
                 new SpawnRow(ModEntityTypes.SHORTFIN_MAKO_SHARK.get(), 1, 1, 1),
                 new SpawnRow(ModEntityTypes.COELACANTH.get(), 1, 2, 1),
-                new SpawnRow(EntityType.DOLPHIN, 1, 2, 1));
+                new SpawnRow(EntityType.DOLPHIN, 1, 2, 1),
+                new SpawnRow(ModEntityTypes.SKELETON_FISH.get(), 1, 3, 3));
         int count = 0;
         for (var category : MobCategory.values()) {
             count += settings.getMobs(category).unwrap().size();

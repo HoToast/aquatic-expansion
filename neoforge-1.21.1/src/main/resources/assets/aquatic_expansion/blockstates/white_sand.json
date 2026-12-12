@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "aquatic_expansion:block/white_sand"
+      },
+      {
+        "model": "aquatic_expansion:block/white_sand",
+        "y": 90
+      },
+      {
+        "model": "aquatic_expansion:block/white_sand",
+        "y": 180
+      },
+      {
+        "model": "aquatic_expansion:block/white_sand",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -32,6 +32,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 public final class FixedPrimaryDropGameTest {
     private static final List<Drop> DROPS = List.of(
             new Drop(ModEntityTypes.MACKEREL, ModItems.RAW_MACKEREL),
+            new Drop(ModEntityTypes.CATFISH, ModItems.RAW_CATFISH),
             new Drop(ModEntityTypes.MARINE_ANGELFISH, ModItems.RAW_MARINE_ANGELFISH),
             new Drop(ModEntityTypes.GROUPER, ModItems.RAW_GROUPER),
             new Drop(ModEntityTypes.HAIRTAIL, ModItems.RAW_HAIRTAIL),
@@ -97,6 +98,9 @@ public final class FixedPrimaryDropGameTest {
                     }
                     if (type == ModEntityTypes.CUTTLEFISH.get()) {
                         test.assertTrue(count(spawned, Items.INK_SAC) == 1, "Cuttlefish ink drop changed");
+                    }
+                    if (type == ModEntityTypes.CATFISH.get()) {
+                        test.assertTrue(spawned.size() == 1, "Catfish dropped an extra stack");
                     }
                     spawned.forEach(ItemEntity::discard);
                     mob.discard();

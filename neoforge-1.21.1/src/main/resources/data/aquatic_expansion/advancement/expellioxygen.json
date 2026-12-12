@@ -1,0 +1,37 @@
+{
+  "parent": "aquatic_expansion:age_of_firearms",
+  "display": {
+    "icon": {
+      "id": "aquatic_expansion:barnacle_flintlock"
+    },
+    "title": {
+      "translate": "advancements.aquatic_expansion.expellioxygen.title"
+    },
+    "description": {
+      "translate": "advancements.aquatic_expansion.expellioxygen.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "aquatic_expansion:barnacle_flintlock"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

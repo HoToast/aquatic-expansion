@@ -54,7 +54,7 @@ public final class SleeperSharkGameTest {
         var type = ModEntityTypes.SLEEPER_SHARK.get();
         var fish = type.create(level);
         test.assertTrue(fish.getMaxHealth() == 40 && fish.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) == 0.30
-                        && !Bucketable.class.isInstance(fish) && type.getCategory() == MobCategory.WATER_CREATURE
+                        && !Bucketable.class.isInstance(fish) && type.getCategory() == MobCategory.WATER_AMBIENT
                         && SpawnPlacements.getPlacementType(type) == SpawnPlacements.Type.IN_WATER,
                 "Wrong sleeper profile");
         var biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
@@ -70,8 +70,8 @@ public final class SleeperSharkGameTest {
                 AquaticExpansion.MOD_ID, SleeperShark.ID + "_prey"));
         var diet = BuiltInRegistries.ENTITY_TYPE.getTag(tag).orElseThrow().stream()
                 .map(Holder::value).collect(Collectors.toSet());
-        test.assertTrue(diet.equals(Set.of(ModEntityTypes.FLASHLIGHT_FISH.get(), ModEntityTypes.COELACANTH.get(),
-                        ModEntityTypes.ANGLERFISH.get())), "Incorrect sleeper prey list");
+        test.assertTrue(diet.equals(Set.of(ModEntityTypes.COELACANTH.get(), ModEntityTypes.ANGLERFISH.get())),
+                "Incorrect sleeper prey list");
 
         var site = pool(test, -22, 3);
         var chunk = level.getChunkAt(site);
@@ -130,9 +130,23 @@ public final class SleeperSharkGameTest {
         });
     }
 
-    @GameTest(template = TANK, batch = "sleeper_hunts_flashlight", timeoutTicks = 125)
-    public static void activelyCatchesFlashlightFish(GameTestHelper test) {
-        checkPredation(test, ModEntityTypes.FLASHLIGHT_FISH.get());
+    @GameTest(template = TANK, batch = "sleeper_ignores_flashlight", timeoutTicks = 90)
+    public static void doesNotHuntFlashlightFish(GameTestHelper test) {
+        var center = Vec3.atBottomCenterOf(pool(test, 126, 8));
+        var fish = spawn(test, ModEntityTypes.FLASHLIGHT_FISH.get(), center.add(3.5, 0, 0));
+        fish.setNoAi(true);
+        var shark = spawn(test, ModEntityTypes.SLEEPER_SHARK.get(), center);
+        shark.goalSelector.removeAllGoals(goal -> goal instanceof RandomSwimmingGoal);
+        float health = fish.getHealth();
+        test.onEachTick(() -> test.assertTrue(shark.getTarget() == null && fish.getHealth() == health,
+                "The sleeper shark hunted a flashlight fish"));
+        test.runAtTickTime(60, () -> {
+            test.assertTrue(shark.isInWater() && fish.isInWater() && shark.distanceTo(fish) < 5,
+                    "The flashlight fish was not available for prey selection");
+            shark.discard();
+            fish.discard();
+            test.succeed();
+        });
     }
 
     @GameTest(template = TANK, batch = "sleeper_hunts_coelacanth", timeoutTicks = 125)
@@ -232,13 +246,14 @@ public final class SleeperSharkGameTest {
         chunk.fillBiomesFromNoise((x, y, z, noise) -> y < 0 ? midnight : upper, sampler);
         var shark = spawn(test, ModEntityTypes.SLEEPER_SHARK.get(), center);
         shark.goalSelector.removeAllGoals(goal -> goal instanceof RandomSwimmingGoal);
-        var prey = spawn(test, ModEntityTypes.FLASHLIGHT_FISH.get(), center.add(3.5, 0, 0));
+        var prey = spawn(test, ModEntityTypes.COELACANTH.get(), center.add(3.5, 0, 0));
         prey.setNoAi(true);
+        float health = prey.getHealth();
         test.startSequence().thenWaitUntil(() -> test.assertTrue(shark.getTarget() == prey,
                         "The shark never acquired the reachable midnight prey"))
                 .thenExecute(() -> prey.setPos(prey.getX(), 1, prey.getZ()))
                 .thenWaitUntil(() -> test.assertTrue(shark.getTarget() == null && shark.motion() == SleeperShark.Motion.SWIM
-                                && shark.getY() < 0 && prey.getHealth() == 4,
+                                && shark.getY() < 0 && prey.getHealth() == health,
                         "The shark followed the prey out of Midnight Zone"))
                 .thenExecute(() -> {
                     prey.setPos(center.add(3.3, 0, 0));
@@ -246,7 +261,7 @@ public final class SleeperSharkGameTest {
                         level.setBlock(wall, Blocks.STONE.defaultBlockState(), 2);
                     }
                 }).thenIdle(45).thenExecute(() -> {
-                    test.assertTrue(shark.getTarget() == null && prey.getHealth() == 4,
+                    test.assertTrue(shark.getTarget() == null && prey.getHealth() == health,
                             "Full wall did not block the shark's target and bite");
                     chunk.fillBiomesFromNoise((x, y, z, noise) -> oldBiome, sampler);
                     shark.discard();
@@ -261,18 +276,19 @@ public final class SleeperSharkGameTest {
         var cod = spawn(test, EntityType.COD, center.add(1.5, 0, 2));
         cod.setNoAi(true);
         var shark = spawn(test, ModEntityTypes.SLEEPER_SHARK.get(), center);
-        var prey = spawn(test, ModEntityTypes.FLASHLIGHT_FISH.get(), center.add(5, 0, 0));
+        var prey = spawn(test, ModEntityTypes.COELACANTH.get(), center.add(5, 0, 0));
         prey.setNoAi(true);
+        float health = prey.getHealth();
         var player = test.makeMockSurvivalPlayer();
         player.setPos(center.add(8, 0, 0));
         player.baseTick();
         test.startSequence().thenWaitUntil(() -> test.assertTrue(shark.getTarget() == prey
                         && shark.getMoveControl().hasWanted() && shark.getMoveControl().getSpeedModifier() == 2.0,
-                "The shark should pass the cod and pursue the flashlight fish"))
+                "The shark should pass the cod and pursue the coelacanth"))
                 .thenExecute(() -> test.assertTrue(shark.hurt(level.damageSources().playerAttack(player), 1),
                         "Player attack did not provoke the shark"))
                 .thenWaitUntil(() -> test.assertTrue(shark.getTarget() == player && shark.getMoveControl().hasWanted()
-                                && shark.getMoveControl().getSpeedModifier() == 1.90 && prey.getHealth() == 4,
+                                && shark.getMoveControl().getSpeedModifier() == 1.90 && prey.getHealth() == health,
                         "Player retaliation must take over using its own pursuit speed"))
                 .thenExecute(() -> {
                     shark.discard();

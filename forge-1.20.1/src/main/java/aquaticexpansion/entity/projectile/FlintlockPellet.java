@@ -1,6 +1,8 @@
 package aquaticexpansion.entity.projectile;
 
+import aquaticexpansion.advancement.OceanAdvancements;
 import aquaticexpansion.entity.projectile.FlintlockCombat.DrowningMode;
+import aquaticexpansion.item.FlintlockType;
 import aquaticexpansion.registry.ModEntityTypes;
 import java.util.HashSet;
 import java.util.Set;
@@ -18,12 +20,15 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.boss.EnderDragonPart;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
@@ -60,6 +65,23 @@ public final class FlintlockPellet extends Projectile implements IEntityAddition
     private boolean slugEnteredWater;
     private final Set<UUID> pierced;
     @Nullable private FlintlockCombat.CaptainVolley captainVolley;
+    @Nullable private RifleShot rifleShot;
+    @Nullable private Vec3 damageContact;
+
+    private record RifleShot(FlintlockType type, Vec3 origin, boolean scopeAimed) {}
+
+    void recordRifleShot(FlintlockType type, Vec3 origin, boolean scopeAimed) {
+        rifleShot = new RifleShot(type, origin, scopeAimed);
+    }
+
+    public void recordAdvancementKill(LivingEntity victim, DamageSource source) {
+        if (rifleShot != null && damageContact != null && !rifleShot.scopeAimed()
+                && source.is(FlintlockCombat.PHYSICAL) && victim instanceof Enemy
+                && source.getEntity() instanceof ServerPlayer shooter
+                && rifleShot.origin().distanceToSqr(damageContact) > 80.0 * 80.0) {
+            OceanAdvancements.unscopedRifleKill(shooter);
+        }
+    }
 
     public FlintlockPellet(EntityType<? extends FlintlockPellet> type, Level level) {
         super(type, level);
@@ -245,7 +267,7 @@ public final class FlintlockPellet extends Projectile implements IEntityAddition
         var decision = ForgeEventFactory.onProjectileImpactResultNullable(this, hit);
         if (decision == null || decision == ImpactResult.SKIP_ENTITY) return false;
         boolean shieldFacesPellet = FlintlockCombat.shieldFacesPellet(this, target);
-        boolean accepted = decision != ImpactResult.STOP_AT_CURRENT_NO_DAMAGE && damageEntity(target, searchEnd);
+        boolean accepted = decision != ImpactResult.STOP_AT_CURRENT_NO_DAMAGE && damageEntity(hit, searchEnd);
         if (accepted) {
             if (target instanceof EnderDragonPart) pierced.add(piercingTargetId(target));
             physical -= 10.0F;
@@ -280,7 +302,7 @@ public final class FlintlockPellet extends Projectile implements IEntityAddition
         // Shield facing uses the direction back to the projectile, so resolve damage before moving to contact.
         if (decision != ImpactResult.STOP_AT_CURRENT_NO_DAMAGE) {
             if (hit instanceof EntityHitResult entity) {
-                damageEntity(entity.getEntity(), searchEnd);
+                damageEntity(entity, searchEnd);
             }
             onHit(hit);
         }
@@ -307,14 +329,20 @@ public final class FlintlockPellet extends Projectile implements IEntityAddition
         return true;
     }
 
-    private boolean damageEntity(Entity target, Vec3 searchEnd) {
+    private boolean damageEntity(EntityHitResult hit, Vec3 searchEnd) {
         if (physical <= 0.0F || batch == null) {
             return false;
         }
+        Entity target = hit.getEntity();
         boolean headshot = getType() != ModEntityTypes.BARNACLE_SHOT.get()
                 && FlintlockHeadshots.hitsHead(target, position(), searchEnd);
         float damage = headshot ? physical * HEADSHOT_MULTIPLIER : physical;
-        return FlintlockCombat.hit(this, target, damage, drowning, batch);
+        damageContact = hit.getLocation();
+        try {
+            return FlintlockCombat.hit(this, target, damage, drowning, batch);
+        } finally {
+            damageContact = null;
+        }
     }
 
     @Override
@@ -339,6 +367,15 @@ public final class FlintlockPellet extends Projectile implements IEntityAddition
         if (batch != null) {
             tag.putUUID("Batch", batch);
         }
+        if (rifleShot != null) {
+            var shot = new CompoundTag();
+            shot.putString("Type", rifleShot.type().id());
+            shot.putDouble("X", rifleShot.origin().x);
+            shot.putDouble("Y", rifleShot.origin().y);
+            shot.putDouble("Z", rifleShot.origin().z);
+            shot.putBoolean("ScopeAimed", rifleShot.scopeAimed());
+            tag.put("AdvancementShot", shot);
+        }
         if (isEmbedded()) {
             tag.put("BlockImpact", entityData.get(BLOCK_IMPACT).copy());
         }
@@ -362,6 +399,17 @@ public final class FlintlockPellet extends Projectile implements IEntityAddition
             default -> DrowningMode.NONE;
         };
         batch = tag.hasUUID("Batch") ? tag.getUUID("Batch") : null;
+        rifleShot = null;
+        if (tag.contains("AdvancementShot", Tag.TAG_COMPOUND)) {
+            var shot = tag.getCompound("AdvancementShot");
+            for (FlintlockType type : FlintlockType.values()) {
+                if (type.rifle() && type.id().equals(shot.getString("Type"))) {
+                    recordRifleShot(type, new Vec3(shot.getDouble("X"), shot.getDouble("Y"), shot.getDouble("Z")),
+                            shot.getBoolean("ScopeAimed"));
+                    break;
+                }
+            }
+        }
         if (tag.contains("BlockImpact", Tag.TAG_COMPOUND)) {
             entityData.set(BLOCK_IMPACT, tag.getCompound("BlockImpact").copy());
         }

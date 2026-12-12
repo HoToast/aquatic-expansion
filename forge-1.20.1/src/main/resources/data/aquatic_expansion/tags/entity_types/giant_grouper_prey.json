@@ -6,11 +6,13 @@
     "minecraft:cod",
     "minecraft:salmon",
     "minecraft:tropical_fish",
+    "aquatic_expansion:sea_bream",
     "aquatic_expansion:mackerel",
     "aquatic_expansion:flashlight_fish",
     "aquatic_expansion:cuttlefish",
-    "aquatic_expansion:marine_angelfish",
+    "#aquatic_expansion:angelfish",
     "aquatic_expansion:grouper",
+    "aquatic_expansion:parrotfish",
     "aquatic_expansion:skipjack_tuna",
     "aquatic_expansion:anglerfish"
   ]

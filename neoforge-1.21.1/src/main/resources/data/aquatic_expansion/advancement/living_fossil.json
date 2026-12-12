@@ -1,0 +1,33 @@
+{
+  "parent": "aquatic_expansion:thalassophobia",
+  "display": {
+    "icon": {
+      "id": "aquatic_expansion:coelacanth"
+    },
+    "title": {
+      "translate": "advancements.aquatic_expansion.living_fossil.title"
+    },
+    "description": {
+      "translate": "advancements.aquatic_expansion.living_fossil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "aquatic_expansion:coelacanth"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

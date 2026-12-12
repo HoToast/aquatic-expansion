@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "aquatic_expansion:chests/atlantis/pools/potions/minecraft/water_breathing/1"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "aquatic_expansion:chests/atlantis/pools/potions/minecraft/water_breathing/2"
+        }
+      ]
+    }
+  ]
+}

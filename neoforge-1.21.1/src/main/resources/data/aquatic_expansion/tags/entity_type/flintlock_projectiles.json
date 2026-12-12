@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "aquatic_expansion:grapeshot_projectile",
+    "aquatic_expansion:barnacle_shot",
+    "aquatic_expansion:slug_projectile"
+  ]
+}

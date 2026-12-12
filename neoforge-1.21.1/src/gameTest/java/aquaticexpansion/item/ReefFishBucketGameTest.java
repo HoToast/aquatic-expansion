@@ -8,6 +8,7 @@ import aquaticexpansion.AquaticExpansion;
 import aquaticexpansion.entity.fish.AbstractBreedableMarineFish;
 import aquaticexpansion.entity.fish.Grouper;
 import aquaticexpansion.entity.fish.MarineAngelfish;
+import aquaticexpansion.entity.fish.SeaBream;
 import aquaticexpansion.registry.ModItems;
 import com.mojang.authlib.GameProfile;
 import java.util.HashSet;
@@ -39,6 +40,7 @@ public final class ReefFishBucketGameTest {
         test.setBlock(cell, Blocks.WATER);
         BlockPos absoluteCell = test.absolutePos(cell);
         checkBucket(test, absoluteCell, ModItems.MARINE_ANGELFISH_BUCKET.get(), MarineAngelfish.VARIANTS);
+        checkBucket(test, absoluteCell, ModItems.SEA_BREAM_BUCKET.get(), SeaBream.VARIANTS);
         checkBucket(test, absoluteCell, ModItems.GROUPER_BUCKET.get(), Grouper.VARIANTS);
         test.succeed();
     }

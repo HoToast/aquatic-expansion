@@ -1,6 +1,18 @@
 {
   "replace": false,
   "values": [
+    "aquatic_expansion:white_sandstone",
+    "aquatic_expansion:cut_white_sandstone",
+    "aquatic_expansion:smooth_white_sandstone",
+    "aquatic_expansion:trident_carved_white_sandstone",
+    "aquatic_expansion:meander_carved_white_sandstone",
+    "aquatic_expansion:wave_carved_white_sandstone",
+    "aquatic_expansion:white_sandstone_stairs",
+    "aquatic_expansion:smooth_white_sandstone_stairs",
+    "aquatic_expansion:white_sandstone_slab",
+    "aquatic_expansion:cut_white_sandstone_slab",
+    "aquatic_expansion:smooth_white_sandstone_slab",
+    "aquatic_expansion:white_sandstone_wall",
     "aquatic_expansion:sea_platinum_ore",
     "aquatic_expansion:deepslate_sea_platinum_ore",
     "aquatic_expansion:sea_platinum_block"

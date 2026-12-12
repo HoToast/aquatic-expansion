@@ -5,6 +5,8 @@
     "aquatic_expansion:grapeshot",
     "aquatic_expansion:hairtail_shallow_drowning",
     "aquatic_expansion:sea_urchin_contact",
-    "aquatic_expansion:ocean_pressure"
+    "aquatic_expansion:ocean_pressure",
+    "aquatic_expansion:wavebreaker",
+    "aquatic_expansion:spirit_trident"
   ]
 }

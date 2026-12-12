@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "side": "aquatic_expansion:block/smooth_white_sandstone",
+    "top": "aquatic_expansion:block/smooth_white_sandstone",
+    "bottom": "aquatic_expansion:block/smooth_white_sandstone",
+    "particle": "aquatic_expansion:block/smooth_white_sandstone"
+  }
+}

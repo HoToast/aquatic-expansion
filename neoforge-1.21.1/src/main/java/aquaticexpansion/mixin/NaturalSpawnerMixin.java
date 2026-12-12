@@ -97,7 +97,7 @@ abstract class NaturalSpawnerMixin {
         var entry = getRandomSpawnMobAt(level, structures, generator, category, random, pos);
         if (category == MobCategory.WATER_AMBIENT && entry.isPresent()
                 && SchoolSpawnPositions.appliesTo(entry.get().type)) {
-            SchoolSpawnPositions.current().setCenter(pos);
+            SchoolSpawnPositions.current().setCenter(pos, entry.get().type);
         }
         return entry;
     }

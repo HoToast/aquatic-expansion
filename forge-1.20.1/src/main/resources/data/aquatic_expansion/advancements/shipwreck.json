@@ -1,0 +1,31 @@
+{
+  "parent": "aquatic_expansion:root",
+  "display": {
+    "icon": {
+      "item": "minecraft:oak_boat"
+    },
+    "title": {
+      "translate": "advancements.aquatic_expansion.shipwreck.title"
+    },
+    "description": {
+      "translate": "advancements.aquatic_expansion.shipwreck.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "aquatic_expansion:tagged_location",
+      "conditions": {
+        "structure_tag": "aquatic_expansion:shipwrecks"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

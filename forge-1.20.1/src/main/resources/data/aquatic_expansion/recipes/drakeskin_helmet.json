@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "aquatic_expansion:sea_drake_hide"
+    }
+  },
+  "result": {
+    "item": "aquatic_expansion:drakeskin_helmet"
+  }
+}

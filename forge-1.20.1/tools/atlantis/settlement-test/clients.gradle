@@ -1,0 +1,21 @@
+// Isolated, visibly rendered multiplayer QA clients. Never included in the mod.
+allprojects { p ->
+    def peer = System.getProperty('atlantis.peer')
+    if (!(peer in ['AtlantisWest','AtlantisEast','AtlantisLoot'])) throw new GradleException('Specify -Datlantis.peer=AtlantisWest, AtlantisEast or AtlantisLoot')
+    def base = "build/atlantis-worldgen/clients/${peer}"
+    p.layout.buildDirectory.set(p.layout.projectDirectory.dir("${base}/classes"))
+    p.afterEvaluate {
+        p.sourceSets.main.java.srcDir(p.file('tools/atlantis/settlement-test/client'))
+        p.tasks.named('compileJava').configure {
+            destinationDirectory.set(p.layout.buildDirectory.dir('sourceSets/main'))
+            mustRunAfter(p.tasks.named('processResources'))
+        }
+        p.minecraft.runs.named('client').configure {
+            workingDir.set(p.layout.projectDirectory.dir("${base}/game"))
+            args '--username', peer, '--quickPlayMultiplayer', "127.0.0.1:${System.getProperty('atlantis.port','25568')}"
+            jvmArgs '-Xmx2200M','-XX:ActiveProcessorCount=3','-Dhttps.proxyHost=127.0.0.1','-Dhttps.proxyPort=9'
+            systemProperty 'atlantis.peer',peer
+            systemProperty 'atlantis.result',p.file('build/atlantis-worldgen/results').absolutePath
+        }
+    }
+}

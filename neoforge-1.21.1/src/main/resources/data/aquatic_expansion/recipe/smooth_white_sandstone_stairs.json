@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "aquatic_expansion:smooth_white_sandstone"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "aquatic_expansion:smooth_white_sandstone_stairs"
+  }
+}

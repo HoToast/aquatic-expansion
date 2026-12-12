@@ -411,7 +411,7 @@ def ints(coords):
     return tag_list(3, (pack(">i", v) for v in coords))
 
 
-def template(blocks, size):
+def template(blocks, size, loot_tables=None, block_entities=None):
     palette = sorted(set(blocks.values()))
     ids = {block: i for i, block in enumerate(palette)}
     states = []
@@ -423,9 +423,12 @@ def template(blocks, size):
     entries = []
     for pos, block in sorted(blocks.items(), key=lambda p: (p[0][1], p[0][2], p[0][0])):
         fields = [(9, "pos", ints(pos)), (3, "state", pack(">i", ids[block]))]
-        if block[0] in ("chest", "barrel"):
-            fields.append((10, "nbt", compound((8, "id", utf("minecraft:" + block[0])),
-                                                (9, "Items", tag_list(10, [])))))
+        if block_entities and pos in block_entities:
+            fields.append((10, "nbt", compound(*block_entities[pos])))
+        elif block[0] in ("chest", "barrel"):
+            contents = ((8, "LootTable", utf(loot_tables[pos])) if loot_tables and pos in loot_tables
+                        else (9, "Items", tag_list(10, [])))
+            fields.append((10, "nbt", compound((8, "id", utf("minecraft:" + block[0])), contents)))
         entries.append(compound(*fields))
     root = compound((3, "DataVersion", pack(">i", 3465)), (9, "size", ints(size)),
                     (9, "palette", tag_list(10, states)), (9, "blocks", tag_list(10, entries)),

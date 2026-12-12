@@ -1,0 +1,17 @@
+{
+  "house":         { "templates": ["small/house_01", "small/house_02", "small/house_03"], "weight": 21, "max_per_settlement": 7 },
+  "shop":          { "templates": ["small/shop"],             "weight": 8, "max_per_settlement": 3 },
+  "shrine":        { "templates": ["small/shrine"],           "weight": 5, "max_per_settlement": 2 },
+  "warehouse":     { "templates": ["small/warehouse"],        "weight": 6, "max_per_settlement": 2 },
+  "fountain":      { "templates": ["small/fountain_court"],   "weight": 3, "max_per_settlement": 1 },
+  "domus":         { "templates": ["medium/domus"],           "weight": 6, "max_per_settlement": 2 },
+  "stoa":          { "templates": ["medium/stoa"],            "weight": 7, "max_per_settlement": 2 },
+  "bouleuterion":  { "templates": ["medium/bouleuterion"],    "weight": 4, "max_per_settlement": 1 },
+  "lighthouse":    { "templates": ["medium/lighthouse"],      "weight": 3, "max_per_settlement": 1 },
+  "thermae":       { "templates": ["medium/thermae"],         "weight": 4, "max_per_settlement": 1 },
+  "library":       { "templates": ["large/library"],          "weight": 4, "max_per_settlement": 1 },
+  "temple":        { "templates": ["large/temple"],           "weight": 4, "max_per_settlement": 1 },
+  "theatre":       { "templates": ["large/theatre"],          "weight": 4, "max_per_settlement": 1 },
+  "amphitheatre":  { "templates": ["large/amphitheatre"],     "weight": 2, "max_per_settlement": 1 },
+  "palace":        { "templates": ["large/palace"],           "weight": 2, "max_per_settlement": 1 }
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "aquatic_expansion:bamboo_harpoon",
+    "aquatic_expansion:flint_harpoon",
+    "aquatic_expansion:shark_tooth_harpoon",
+    "aquatic_expansion:iron_harpoon",
+    "aquatic_expansion:sea_platinum_harpoon"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "minecraft:ocean",
+  "spawners": {
+    "type": "aquatic_expansion:sea_bream",
+    "weight": 8,
+    "minCount": 3,
+    "maxCount": 5
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "parent": "aquatic_expansion:ornamental_fish_trade",
+  "display": {
+    "icon": {
+      "id": "aquatic_expansion:coelacanth_bucket"
+    },
+    "title": {
+      "translate": "advancements.aquatic_expansion.marine_biologist.title"
+    },
+    "description": {
+      "translate": "advancements.aquatic_expansion.marine_biologist.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "catfish": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:catfish_bucket"
+          ]
+        }
+      }
+    },
+    "sturgeon": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:sturgeon_bucket"
+          ]
+        }
+      }
+    },
+    "parrotfish": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:parrotfish_bucket"
+          ]
+        }
+      }
+    },
+    "sea_bream": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:sea_bream_bucket"
+          ]
+        }
+      }
+    },
+    "mackerel": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:mackerel_bucket"
+          ]
+        }
+      }
+    },
+    "skipjack_tuna": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:skipjack_tuna_bucket"
+          ]
+        }
+      }
+    },
+    "flashlight_fish": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:flashlight_fish_bucket"
+          ]
+        }
+      }
+    },
+    "coelacanth": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:coelacanth_bucket"
+          ]
+        }
+      }
+    },
+    "hairtail": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:hairtail_bucket"
+          ]
+        }
+      }
+    },
+    "marine_angelfish": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:marine_angelfish_bucket"
+          ]
+        }
+      }
+    },
+    "grouper": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:grouper_bucket"
+          ]
+        }
+      }
+    },
+    "blacktip_reef_shark": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:blacktip_reef_shark_bucket"
+          ]
+        }
+      }
+    },
+    "cuttlefish": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:cuttlefish_bucket"
+          ]
+        }
+      }
+    },
+    "anglerfish": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:anglerfish_bucket"
+          ]
+        }
+      }
+    },
+    "lionfish": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:lionfish_bucket"
+          ]
+        }
+      }
+    },
+    "swimming_crab": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:swimming_crab_bucket"
+          ]
+        }
+      }
+    },
+    "brown_crab": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:brown_crab_bucket"
+          ]
+        }
+      }
+    },
+    "king_crab": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:king_crab_bucket"
+          ]
+        }
+      }
+    },
+    "sea_urchin": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:sea_urchin_bucket"
+          ]
+        }
+      }
+    },
+    "completed_catalog": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "catfish",
+      "completed_catalog"
+    ],
+    [
+      "sturgeon",
+      "completed_catalog"
+    ],
+    [
+      "parrotfish",
+      "completed_catalog"
+    ],
+    [
+      "sea_bream",
+      "completed_catalog"
+    ],
+    [
+      "mackerel",
+      "completed_catalog"
+    ],
+    [
+      "skipjack_tuna",
+      "completed_catalog"
+    ],
+    [
+      "flashlight_fish",
+      "completed_catalog"
+    ],
+    [
+      "coelacanth",
+      "completed_catalog"
+    ],
+    [
+      "hairtail",
+      "completed_catalog"
+    ],
+    [
+      "marine_angelfish",
+      "completed_catalog"
+    ],
+    [
+      "grouper",
+      "completed_catalog"
+    ],
+    [
+      "blacktip_reef_shark",
+      "completed_catalog"
+    ],
+    [
+      "cuttlefish",
+      "completed_catalog"
+    ],
+    [
+      "anglerfish",
+      "completed_catalog"
+    ],
+    [
+      "lionfish",
+      "completed_catalog"
+    ],
+    [
+      "swimming_crab",
+      "completed_catalog"
+    ],
+    [
+      "brown_crab",
+      "completed_catalog"
+    ],
+    [
+      "king_crab",
+      "completed_catalog"
+    ],
+    [
+      "sea_urchin",
+      "completed_catalog"
+    ]
+  ],
+  "rewards": {
+    "experience": 300,
+    "function": "aquatic_expansion:advancements/complete_marine_catalog"
+  }
+}

@@ -18,6 +18,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -40,7 +41,7 @@ public final class FlintlockCombat {
     // Vanilla 1.20.1 CrossbowItem uses 3.15 for arrows. AbstractArrow subtracts 0.05 per tick.
     public static final float PELLET_SPEED = 2.0F * 3.15F;
     public static final double PELLET_GRAVITY = 0.5 * 0.05;
-    private static final ResourceKey<DamageType> PHYSICAL = damageKey("grapeshot");
+    static final ResourceKey<DamageType> PHYSICAL = damageKey("grapeshot");
     private static final ResourceKey<DamageType> DROWNING = damageKey("barnacle_drowning");
     private static final String HIT_BATCHES = "aquatic_expansion:flintlock_hits";
     private static final String CAPTAIN_READY_TICK = "aquatic_expansion:barnacle_ready_tick";
@@ -85,6 +86,10 @@ public final class FlintlockCombat {
             };
             var projectile = new FlintlockPellet(entityType, level, shooter, muzzle,
                     direction.scale(type.rifle() ? 2.0 * PELLET_SPEED : PELLET_SPEED), damage, drowning, batch);
+            if (type.rifle() && shooter instanceof ServerPlayer) {
+                projectile.recordRifleShot(type, muzzle,
+                        type == FlintlockType.SCOPED_RIFLE && FlintlockItem.isAiming(shooter));
+            }
             if (level.addFreshEntity(projectile)) {
                 fired = true;
                 if (volley != null && !projectile.isRemoved()) {

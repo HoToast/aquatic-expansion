@@ -1,0 +1,31 @@
+{
+  "parent": "aquatic_expansion:sushi_chef",
+  "display": {
+    "icon": {
+      "id": "aquatic_expansion:dragon_fang"
+    },
+    "title": {
+      "translate": "advancements.aquatic_expansion.cretaceous_fisherman.title"
+    },
+    "description": {
+      "translate": "advancements.aquatic_expansion.cretaceous_fisherman.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "aquatic_expansion:sea_drake_harpoon_hunt"
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

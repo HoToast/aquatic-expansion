@@ -1,15 +1,18 @@
 package aquaticexpansion;
 
+import aquaticexpansion.advancement.OceanAdvancements;
 import aquaticexpansion.config.ReefFishConfig;
 import aquaticexpansion.config.DrownedCaptainConfig;
 import aquaticexpansion.config.WaterAmbientCapConfig;
 import aquaticexpansion.loot.OceanFishing;
 import aquaticexpansion.loot.UniformLootingBonus;
+import aquaticexpansion.network.CallOfTheDeepNetwork;
 import aquaticexpansion.network.FlintlockNetwork;
 import aquaticexpansion.network.ParalysisNetwork;
 import aquaticexpansion.recipe.OrderedShapedRecipe;
 import aquaticexpansion.registry.ModBlocks;
 import aquaticexpansion.registry.ModEffects;
+import aquaticexpansion.registry.ModEnchantments;
 import aquaticexpansion.registry.ModEntityTypes;
 import aquaticexpansion.registry.ModFeatures;
 import aquaticexpansion.registry.ModItems;
@@ -39,6 +42,7 @@ public final class AquaticExpansion {
 
     public AquaticExpansion(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
+        modEventBus.addListener(OceanAdvancements::setup);
         ModBlocks.register(modEventBus);
         ModFeatures.register(modEventBus);
         ModStructures.register(modEventBus);
@@ -46,10 +50,12 @@ public final class AquaticExpansion {
         ModItems.register(modEventBus);
         OrderedShapedRecipe.register(modEventBus);
         ModEffects.register(modEventBus);
+        ModEnchantments.register(modEventBus);
         ModPotions.register(modEventBus);
         ModSoundEvents.register(modEventBus);
         FlintlockNetwork.register(modEventBus);
         modEventBus.addListener(ParalysisNetwork::register);
+        modEventBus.addListener(CallOfTheDeepNetwork::register);
         UniformLootingBonus.register(modEventBus);
         OceanFishing.register(modEventBus);
         BaseFishSpawnWeight.register(modEventBus);

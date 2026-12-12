@@ -1,0 +1,21 @@
+{
+  "description": {
+    "translate": "enchantment.aquatic_expansion.spirit_conjuration"
+  },
+  "supported_items": "#minecraft:enchantable/trident",
+  "weight": 2,
+  "max_level": 3,
+  "min_cost": {
+    "base": 16,
+    "per_level_above_first": 7
+  },
+  "max_cost": {
+    "base": 41,
+    "per_level_above_first": 7
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "hand"
+  ],
+  "effects": {}
+}

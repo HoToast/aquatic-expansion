@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "aquatic_expansion:midnight_zone",
+  "spawners": {
+    "type": "aquatic_expansion:skeleton_fish",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

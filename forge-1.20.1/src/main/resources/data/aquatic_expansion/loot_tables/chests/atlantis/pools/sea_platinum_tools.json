@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "aquatic_expansion:sea_platinum_pickaxe"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "aquatic_expansion:sea_platinum_axe"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "aquatic_expansion:sea_platinum_shovel"
+        }
+      ]
+    }
+  ]
+}

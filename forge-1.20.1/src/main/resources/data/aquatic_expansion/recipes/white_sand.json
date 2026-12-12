@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "aquatic_expansion:parrotfish_droppings"
+    }
+  },
+  "result": {
+    "item": "aquatic_expansion:white_sand",
+    "count": 1
+  }
+}

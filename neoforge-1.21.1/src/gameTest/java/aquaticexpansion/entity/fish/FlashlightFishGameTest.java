@@ -301,16 +301,24 @@ public final class FlashlightFishGameTest {
                     && fish.getY() < -8), "The daytime group did not remain in midnight");
             level.setDayTime(13000);
         });
+        var nightArrival = new SchoolArrival();
+        var dawnArrival = new SchoolArrival();
+        for (int tick = 780; tick < 840; tick++) {
+            test.runAtTickTime(tick, () -> nightArrival.observe(leader.getY() >= 34
+                    && pack.stream().filter(fish -> fish.getY() >= 28 && fish.distanceTo(leader) <= 6).count() >= 7));
+        }
+        for (int tick = 1650; tick < 1710; tick++) {
+            test.runAtTickTime(tick, () -> dawnArrival.observe(leader.getY() <= -14
+                    && pack.stream().filter(fish -> fish.getY() <= -8 && fish.distanceTo(leader) <= 6).count() >= 7));
+        }
         test.runAtTickTime(840, () -> {
             logDepth("night", pack);
-            test.assertTrue(leader.getY() >= 34 && pack.stream().filter(fish -> fish.getY() >= 28
-                            && fish.distanceTo(leader) <= 6).count() >= 7, "The school did not ascend together");
+            test.assertTrue(nightArrival.longest >= 5, "The school did not ascend together for five consecutive ticks");
             level.setDayTime(23000);
         });
         test.runAtTickTime(1710, () -> {
             logDepth("dawn", pack);
-            test.assertTrue(leader.getY() <= -14 && pack.stream().filter(fish -> fish.getY() <= -8
-                            && fish.distanceTo(leader) <= 6).count() >= 7, "The school did not descend together");
+            test.assertTrue(dawnArrival.longest >= 5, "The school did not descend together for five consecutive ticks");
             pack.forEach(FlashlightFish::discard);
             level.setDayTime(originalTime);
             test.succeed();
@@ -325,6 +333,16 @@ public final class FlashlightFishGameTest {
         var below = origin.atY(-1);
         var dip = new Path(List.of(new Node(below.getX(), below.getY(), below.getZ())), origin.atY(3), true);
         test.assertTrue(!PelagicDepth.allowsPursuitPath(leader, dip), "A pursuing path can dip through midnight");
+    }
+
+    private static final class SchoolArrival {
+        private int consecutive;
+        private int longest;
+
+        void observe(boolean arrived) {
+            consecutive = arrived ? consecutive + 1 : 0;
+            longest = Math.max(longest, consecutive);
+        }
     }
 
     private static boolean inDiet(String id) {

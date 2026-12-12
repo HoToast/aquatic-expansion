@@ -3,13 +3,19 @@ package aquaticexpansion.registry;
 import aquaticexpansion.AquaticExpansion;
 import aquaticexpansion.entity.fish.Grouper;
 import aquaticexpansion.entity.fish.MarineAngelfish;
+import aquaticexpansion.entity.fish.SeaBream;
+import aquaticexpansion.item.CoralSwordItem;
+import aquaticexpansion.item.RumItem;
 import aquaticexpansion.item.CutlassItem;
+import aquaticexpansion.item.DragonFangArrowItem;
+import aquaticexpansion.item.DrakeskinArmorItem;
 import aquaticexpansion.item.FlintlockItem;
 import aquaticexpansion.item.FlintlockType;
 import aquaticexpansion.item.HarpoonCrossbowItem;
 import aquaticexpansion.item.HarpoonItem;
 import aquaticexpansion.item.HarpoonVariant;
 import aquaticexpansion.item.MarineFishSpawnEggItem;
+import aquaticexpansion.item.ParrotfishBucketItem;
 import aquaticexpansion.item.ReefFishBucketItem;
 import aquaticexpansion.item.PressureSuitArmorMaterial;
 import aquaticexpansion.item.SeaPlatinumArmorMaterial;
@@ -64,6 +70,8 @@ public final class ModItems {
             registerBlockItem(ModBlocks.DEEPSLATE_SEA_PLATINUM_ORE);
     public static final RegistryObject<BlockItem> SEA_PLATINUM_BLOCK = registerBlockItem(ModBlocks.SEA_PLATINUM_BLOCK);
     public static final RegistryObject<BlockItem> NET_FENCE = registerBlockItem(ModBlocks.NET_FENCE);
+    private static final List<RegistryObject<BlockItem>> WHITE_SAND_FAMILY =
+            ModBlocks.WHITE_SAND_FAMILY.stream().map(ModItems::registerBlockItem).toList();
     private static final List<RegistryObject<BlockItem>> DEEP_SEA_DECORATIONS =
             ModBlocks.DEEP_SEA_DECORATIONS.stream().map(ModItems::registerBlockItem).toList();
     public static final RegistryObject<Item> RAW_SEA_PLATINUM = ITEMS.register("raw_sea_platinum",
@@ -94,9 +102,22 @@ public final class ModItems {
             registerSeaPlatinumArmor("sea_platinum_boots", ArmorItem.Type.BOOTS);
     public static final RegistryObject<ArmorItem> PRESSURE_SUIT = ITEMS.register("pressure_suit",
             () -> new ArmorItem(PressureSuitArmorMaterial.INSTANCE, ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+    public static final RegistryObject<Item> DRAGON_FANG = ITEMS.register("dragon_fang", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SEA_DRAKE_HIDE = ITEMS.register("sea_drake_hide", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<DragonFangArrowItem> DRAGON_FANG_ARROW =
+            ITEMS.register("dragon_fang_arrow", DragonFangArrowItem::new);
+    public static final RegistryObject<DrakeskinArmorItem> DRAKESKIN_HELMET = ITEMS.register("drakeskin_helmet",
+            () -> new DrakeskinArmorItem(ArmorItem.Type.HELMET));
+    public static final RegistryObject<DrakeskinArmorItem> DRAKESKIN_CHESTPLATE = ITEMS.register("drakeskin_chestplate",
+            () -> new DrakeskinArmorItem(ArmorItem.Type.CHESTPLATE));
+    public static final RegistryObject<DrakeskinArmorItem> DRAKESKIN_LEGGINGS = ITEMS.register("drakeskin_leggings",
+            () -> new DrakeskinArmorItem(ArmorItem.Type.LEGGINGS));
+    public static final RegistryObject<DrakeskinArmorItem> DRAKESKIN_BOOTS = ITEMS.register("drakeskin_boots",
+            () -> new DrakeskinArmorItem(ArmorItem.Type.BOOTS));
 
     public static final RegistryObject<Item> COOKED_TROPICAL_FISH = ITEMS.register("cooked_tropical_fish",
             () -> fishFood(4, 4.8F));
+    public static final RegistryObject<RumItem> RUM = ITEMS.register("rum", RumItem::new);
     public static final RegistryObject<ItemNameBlockItem> RAW_OYSTER = ITEMS.register("raw_oyster",
             () -> new ItemNameBlockItem(ModBlocks.OYSTER_CLUSTER.get(), new Item.Properties()
                     .food(new FoodProperties.Builder().nutrition(2).saturationMod(0.1F).build())));
@@ -105,6 +126,47 @@ public final class ModItems {
 
     public static final RegistryObject<Item> RAW_MACKEREL = ITEMS.register("raw_mackerel",
             () -> fishFood(2, 0.3F));
+    public static final RegistryObject<Item> RAW_CATFISH = ITEMS.register("raw_catfish",
+            () -> fishFood(3, 0.6F));
+    public static final RegistryObject<Item> COOKED_CATFISH = ITEMS.register("cooked_catfish",
+            () -> fishFood(8, 9.6F));
+    public static final RegistryObject<MobBucketItem> CATFISH_BUCKET = ITEMS.register("catfish_bucket",
+            () -> new MobBucketItem(ModEntityTypes.CATFISH, () -> Fluids.WATER,
+                    () -> SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<ForgeSpawnEggItem> CATFISH_SPAWN_EGG =
+            registerSpawnEgg(ModEntityTypes.CATFISH, 0x52686C, 0xB7C1B6);
+    public static final RegistryObject<Item> RAW_STURGEON = ITEMS.register("raw_sturgeon",
+            () -> fishFood(4, 1.6F));
+    public static final RegistryObject<Item> COOKED_STURGEON = ITEMS.register("cooked_sturgeon",
+            () -> fishFood(10, 16.0F));
+    public static final RegistryObject<Item> CAVIAR = ITEMS.register("caviar",
+            () -> fishFood(4, 9.6F));
+    public static final RegistryObject<MobBucketItem> STURGEON_BUCKET = ITEMS.register("sturgeon_bucket",
+            () -> new MobBucketItem(ModEntityTypes.STURGEON, () -> Fluids.WATER,
+                    () -> SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<ForgeSpawnEggItem> STURGEON_SPAWN_EGG =
+            registerSpawnEgg(ModEntityTypes.STURGEON, 0x626C65, 0xD1CEBA);
+    public static final RegistryObject<Item> RAW_SEA_BREAM = ITEMS.register("raw_sea_bream",
+            () -> fishFood(2, 0.4F));
+    public static final RegistryObject<Item> COOKED_SEA_BREAM = ITEMS.register("cooked_sea_bream",
+            () -> fishFood(6, 6 * 0.6F * 2));
+    public static final RegistryObject<Item> FISH_FOOD = ITEMS.register("fish_food",
+            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<MobBucketItem> SEA_BREAM_BUCKET = ITEMS.register("sea_bream_bucket",
+            () -> new ReefFishBucketItem(ModEntityTypes.SEA_BREAM, SeaBream.VARIANTS,
+                    new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<ForgeSpawnEggItem> SEA_BREAM_SPAWN_EGG =
+            registerSpawnEgg(ModEntityTypes.SEA_BREAM, 0xB75F69, 0x97CADA);
+    public static final RegistryObject<Item> RAW_PARROTFISH = ITEMS.register("raw_parrotfish",
+            () -> fishFood(3, 0.6F));
+    public static final RegistryObject<Item> COOKED_PARROTFISH = ITEMS.register("cooked_parrotfish",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationMod(0.6F).build())));
+    public static final RegistryObject<Item> PARROTFISH_DROPPINGS = ITEMS.register("parrotfish_droppings",
+            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<ParrotfishBucketItem> PARROTFISH_BUCKET = ITEMS.register("parrotfish_bucket",
+            () -> new ParrotfishBucketItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<ForgeSpawnEggItem> PARROTFISH_SPAWN_EGG =
+            registerSpawnEgg(ModEntityTypes.PARROTFISH, 0x3A8B78, 0xD98F9F);
     public static final RegistryObject<Item> COOKED_MACKEREL = ITEMS.register("cooked_mackerel",
             () -> fishFood(5, 8.0F));
     public static final RegistryObject<MobBucketItem> MACKEREL_BUCKET = ITEMS.register("mackerel_bucket",
@@ -300,6 +362,8 @@ public final class ModItems {
             registerSpawnEgg(ModEntityTypes.SHORTFIN_MAKO_SHARK, 0x213F61, 0xC7D3D3);
     public static final RegistryObject<ForgeSpawnEggItem> SLEEPER_SHARK_SPAWN_EGG =
             registerSpawnEgg(ModEntityTypes.SLEEPER_SHARK, 0x404A4B, 0xA5AEAA);
+    public static final RegistryObject<ForgeSpawnEggItem> SEA_DRAKE_SPAWN_EGG =
+            registerSpawnEgg(ModEntityTypes.SEA_DRAKE, 0x43596B, 0xE5E7DF);
 
     private static final Map<HarpoonVariant, RegistryObject<HarpoonItem>> HARPOONS = registerHarpoons();
     public static final RegistryObject<HarpoonCrossbowItem> HARPOON_CROSSBOW =
@@ -319,6 +383,9 @@ public final class ModItems {
     public static final RegistryObject<ForgeSpawnEggItem> GLYDE_SPAWN_EGG =
             ITEMS.register("glyde_spawn_egg", () ->
                     new ForgeSpawnEggItem(ModEntityTypes.GLYDE, 0x8449BC, 0xF2B2E1, new Item.Properties()));
+    public static final RegistryObject<ForgeSpawnEggItem> SKELETON_FISH_SPAWN_EGG =
+            ITEMS.register("skeleton_fish_spawn_egg", () ->
+                    new ForgeSpawnEggItem(ModEntityTypes.SKELETON_FISH, 0x515B69, 0xA4D1C5, new Item.Properties()));
 
     public static final RegistryObject<Item> GRAPESHOT =
             ITEMS.register("grapeshot", () -> new Item(new Item.Properties()));
@@ -340,6 +407,10 @@ public final class ModItems {
     public static final RegistryObject<CutlassItem> NETHERITE_CUTLASS = ITEMS.register("netherite_cutlass",
             () -> new CutlassItem(Tiers.NETHERITE, new Item.Properties().fireResistant()));
     public static final RegistryObject<CutlassItem> RUSTED_CUTLASS = ITEMS.register("rusted_cutlass", CutlassItem::rusted);
+    public static final RegistryObject<CoralSwordItem> CORAL_SWORD =
+            ITEMS.register("coral_sword", () -> new CoralSwordItem(false));
+    public static final RegistryObject<CoralSwordItem> CURSED_CORAL_SWORD =
+            ITEMS.register("cursed_coral_sword", () -> new CoralSwordItem(true));
 
     private static final RegistryObject<CreativeModeTab> AQUATIC_EXPANSION_TAB =
             CREATIVE_TABS.register(AquaticExpansion.MOD_ID, () -> CreativeModeTab.builder()
@@ -421,6 +492,7 @@ public final class ModItems {
                                                       CreativeModeTab.Output output) {
         // Building blocks
         output.accept(NET_FENCE.get().getDefaultInstance());
+        WHITE_SAND_FAMILY.forEach(item -> output.accept(item.get()));
         output.accept(SEA_PLATINUM_BLOCK.get().getDefaultInstance());
 
         // Natural blocks
@@ -448,6 +520,10 @@ public final class ModItems {
         addSeaUrchinBuckets(output::accept);
         output.accept(FLASHLIGHT_FISH_BUCKET.get().getDefaultInstance());
         output.accept(COELACANTH_BUCKET.get().getDefaultInstance());
+        output.accept(CATFISH_BUCKET.get().getDefaultInstance());
+        output.accept(STURGEON_BUCKET.get().getDefaultInstance());
+        output.accept(SEA_BREAM_BUCKET.get().getDefaultInstance());
+        output.accept(PARROTFISH_BUCKET.get().getDefaultInstance());
 
         // Combat: melee, trident-like weapons, armor, ranged weapons and ammunition
         output.accept(SEA_PLATINUM_SWORD.get().getDefaultInstance());
@@ -459,6 +535,8 @@ public final class ModItems {
         output.accept(SEA_PLATINUM_CUTLASS.get().getDefaultInstance());
         output.accept(NETHERITE_CUTLASS.get().getDefaultInstance());
         output.accept(RUSTED_CUTLASS.get().getDefaultInstance());
+        output.accept(CORAL_SWORD.get().getDefaultInstance());
+        output.accept(CURSED_CORAL_SWORD.get().getDefaultInstance());
         output.accept(harpoon(HarpoonVariant.BAMBOO).getDefaultInstance());
         output.accept(harpoon(HarpoonVariant.FLINT).getDefaultInstance());
         output.accept(harpoon(HarpoonVariant.SHARK_TOOTH).getDefaultInstance());
@@ -470,6 +548,11 @@ public final class ModItems {
         output.accept(SEA_PLATINUM_LEGGINGS.get().getDefaultInstance());
         output.accept(SEA_PLATINUM_BOOTS.get().getDefaultInstance());
         output.accept(PRESSURE_SUIT.get().getDefaultInstance());
+        output.accept(DRAKESKIN_HELMET.get().getDefaultInstance());
+        output.accept(DRAKESKIN_CHESTPLATE.get().getDefaultInstance());
+        output.accept(DRAKESKIN_LEGGINGS.get().getDefaultInstance());
+        output.accept(DRAKESKIN_BOOTS.get().getDefaultInstance());
+        output.accept(DRAGON_FANG_ARROW.get().getDefaultInstance());
         output.accept(FLINTLOCK_PISTOL.get().getDefaultInstance());
         output.accept(BLUNDERBUSS.get().getDefaultInstance());
         output.accept(BARNACLE_FLINTLOCK.get().getDefaultInstance());
@@ -484,6 +567,15 @@ public final class ModItems {
         output.accept(COOKED_TROPICAL_FISH.get().getDefaultInstance());
         output.accept(RAW_MACKEREL.get().getDefaultInstance());
         output.accept(COOKED_MACKEREL.get().getDefaultInstance());
+        output.accept(RAW_CATFISH.get().getDefaultInstance());
+        output.accept(COOKED_CATFISH.get().getDefaultInstance());
+        output.accept(RAW_STURGEON.get().getDefaultInstance());
+        output.accept(COOKED_STURGEON.get().getDefaultInstance());
+        output.accept(CAVIAR.get().getDefaultInstance());
+        output.accept(RAW_SEA_BREAM.get().getDefaultInstance());
+        output.accept(COOKED_SEA_BREAM.get().getDefaultInstance());
+        output.accept(RAW_PARROTFISH.get().getDefaultInstance());
+        output.accept(COOKED_PARROTFISH.get().getDefaultInstance());
         output.accept(RAW_SKIPJACK_TUNA.get().getDefaultInstance());
         output.accept(COOKED_SKIPJACK_TUNA.get().getDefaultInstance());
         output.accept(SAILFISH_FILLET.get().getDefaultInstance());
@@ -518,6 +610,7 @@ public final class ModItems {
         output.accept(COOKED_KING_CRAB_BODY.get().getDefaultInstance());
         output.accept(RAW_KING_CRAB_LEG.get().getDefaultInstance());
         output.accept(COOKED_KING_CRAB_LEG.get().getDefaultInstance());
+        output.accept(RUM.get());
         output.accept(RAW_SEA_URCHIN.get().getDefaultInstance());
         output.accept(COOKED_SEA_URCHIN.get().getDefaultInstance());
         ModPotions.addCreativeItems(output, Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION);
@@ -528,10 +621,14 @@ public final class ModItems {
         output.accept(SEA_PLATINUM_NUGGET.get().getDefaultInstance());
         output.accept(RAW_KING_CRAB_BODY.get().getDefaultInstance());
         output.accept(SHARK_TOOTH.get().getDefaultInstance());
+        output.accept(DRAGON_FANG.get().getDefaultInstance());
+        output.accept(SEA_DRAKE_HIDE.get().getDefaultInstance());
         output.accept(SAILFISH_FIN.get().getDefaultInstance());
         output.accept(CUTTLEBONE.get().getDefaultInstance());
         output.accept(BOUNCING_JELLYFISH.get().getDefaultInstance());
         output.accept(FISH_MAW.get().getDefaultInstance());
+        output.accept(FISH_FOOD.get().getDefaultInstance());
+        output.accept(PARROTFISH_DROPPINGS.get().getDefaultInstance());
         output.accept(FLASHLIGHT_FISH.get().getDefaultInstance());
         output.accept(COELACANTH.get().getDefaultInstance());
 
@@ -540,6 +637,10 @@ public final class ModItems {
         output.accept(SKIPJACK_TUNA_SPAWN_EGG.get().getDefaultInstance());
         output.accept(FLASHLIGHT_FISH_SPAWN_EGG.get().getDefaultInstance());
         output.accept(COELACANTH_SPAWN_EGG.get().getDefaultInstance());
+        output.accept(CATFISH_SPAWN_EGG.get().getDefaultInstance());
+        output.accept(STURGEON_SPAWN_EGG.get().getDefaultInstance());
+        output.accept(SEA_BREAM_SPAWN_EGG.get().getDefaultInstance());
+        output.accept(PARROTFISH_SPAWN_EGG.get().getDefaultInstance());
         output.accept(SAILFISH_SPAWN_EGG.get().getDefaultInstance());
         output.accept(ANTARCTIC_TOOTHFISH_SPAWN_EGG.get().getDefaultInstance());
         output.accept(HAIRTAIL_SPAWN_EGG.get().getDefaultInstance());
@@ -559,10 +660,12 @@ public final class ModItems {
         output.accept(HUMPHEAD_WRASSE_SPAWN_EGG.get().getDefaultInstance());
         output.accept(SHORTFIN_MAKO_SHARK_SPAWN_EGG.get().getDefaultInstance());
         output.accept(SLEEPER_SHARK_SPAWN_EGG.get().getDefaultInstance());
+        output.accept(SEA_DRAKE_SPAWN_EGG.get().getDefaultInstance());
         output.accept(DROWNED_FISHERMAN_SPAWN_EGG.get().getDefaultInstance());
         output.accept(DROWNED_SAILOR_SPAWN_EGG.get().getDefaultInstance());
         output.accept(DROWNED_CAPTAIN_SPAWN_EGG.get().getDefaultInstance());
         output.accept(GLYDE_SPAWN_EGG.get().getDefaultInstance());
+        output.accept(SKELETON_FISH_SPAWN_EGG.get().getDefaultInstance());
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
@@ -575,11 +678,22 @@ public final class ModItems {
         if (event.getTabKey().equals(CreativeModeTabs.BUILDING_BLOCKS)) {
             event.accept(SEA_PLATINUM_BLOCK);
             event.accept(NET_FENCE);
+            WHITE_SAND_FAMILY.forEach(item -> event.accept(item.get()));
         }
         if (event.getTabKey().equals(CreativeModeTabs.FOOD_AND_DRINKS)) {
             event.accept(COOKED_TROPICAL_FISH);
+            event.accept(RUM);
             event.accept(RAW_MACKEREL);
             event.accept(COOKED_MACKEREL);
+            event.accept(RAW_CATFISH);
+            event.accept(COOKED_CATFISH);
+            event.accept(RAW_STURGEON);
+            event.accept(COOKED_STURGEON);
+            event.accept(CAVIAR);
+            event.accept(RAW_SEA_BREAM);
+            event.accept(COOKED_SEA_BREAM);
+            event.accept(RAW_PARROTFISH);
+            event.accept(COOKED_PARROTFISH);
             event.accept(RAW_SKIPJACK_TUNA);
             event.accept(COOKED_SKIPJACK_TUNA);
             event.accept(SAILFISH_FILLET);
@@ -622,8 +736,12 @@ public final class ModItems {
             event.accept(SEA_PLATINUM_INGOT);
             event.accept(SEA_PLATINUM_NUGGET);
             event.accept(SHARK_TOOTH);
+            event.accept(DRAGON_FANG);
+            event.accept(SEA_DRAKE_HIDE);
             event.accept(SAILFISH_FIN);
             event.accept(FISH_MAW);
+            event.accept(FISH_FOOD);
+            event.accept(PARROTFISH_DROPPINGS);
             event.accept(CUTTLEBONE);
             event.accept(FLASHLIGHT_FISH);
             event.accept(COELACANTH);
@@ -639,6 +757,10 @@ public final class ModItems {
             event.accept(SKIPJACK_TUNA_BUCKET);
             event.accept(FLASHLIGHT_FISH_BUCKET);
             event.accept(COELACANTH_BUCKET);
+            event.accept(CATFISH_BUCKET);
+            event.accept(STURGEON_BUCKET);
+            event.accept(SEA_BREAM_BUCKET);
+            event.accept(PARROTFISH_BUCKET);
             event.accept(HAIRTAIL_BUCKET);
             event.accept(MARINE_ANGELFISH_BUCKET);
             event.accept(GROUPER_BUCKET);
@@ -660,6 +782,8 @@ public final class ModItems {
             event.accept(SEA_PLATINUM_CUTLASS);
             event.accept(NETHERITE_CUTLASS);
             event.accept(RUSTED_CUTLASS);
+            event.accept(CORAL_SWORD);
+            event.accept(CURSED_CORAL_SWORD);
             HARPOONS.values().forEach(event::accept);
             event.accept(HARPOON_CROSSBOW);
             event.accept(FLINTLOCK_PISTOL);
@@ -677,12 +801,21 @@ public final class ModItems {
             event.accept(SEA_PLATINUM_LEGGINGS);
             event.accept(SEA_PLATINUM_BOOTS);
             event.accept(PRESSURE_SUIT);
+            event.accept(DRAKESKIN_HELMET);
+            event.accept(DRAKESKIN_CHESTPLATE);
+            event.accept(DRAKESKIN_LEGGINGS);
+            event.accept(DRAKESKIN_BOOTS);
+            event.accept(DRAGON_FANG_ARROW);
         }
         if (event.getTabKey().equals(CreativeModeTabs.SPAWN_EGGS)) {
             event.accept(MACKEREL_SPAWN_EGG);
             event.accept(SKIPJACK_TUNA_SPAWN_EGG);
             event.accept(FLASHLIGHT_FISH_SPAWN_EGG);
             event.accept(COELACANTH_SPAWN_EGG);
+            event.accept(CATFISH_SPAWN_EGG);
+            event.accept(STURGEON_SPAWN_EGG);
+            event.accept(SEA_BREAM_SPAWN_EGG);
+            event.accept(PARROTFISH_SPAWN_EGG);
             event.accept(SAILFISH_SPAWN_EGG);
             event.accept(ANTARCTIC_TOOTHFISH_SPAWN_EGG);
             event.accept(HAIRTAIL_SPAWN_EGG);
@@ -702,10 +835,12 @@ public final class ModItems {
             event.accept(HUMPHEAD_WRASSE_SPAWN_EGG);
             event.accept(SHORTFIN_MAKO_SHARK_SPAWN_EGG);
             event.accept(SLEEPER_SHARK_SPAWN_EGG);
+            event.accept(SEA_DRAKE_SPAWN_EGG);
             event.accept(DROWNED_FISHERMAN_SPAWN_EGG);
             event.accept(DROWNED_SAILOR_SPAWN_EGG);
             event.accept(DROWNED_CAPTAIN_SPAWN_EGG);
             event.accept(GLYDE_SPAWN_EGG);
+            event.accept(SKELETON_FISH_SPAWN_EGG);
         }
     }
 }

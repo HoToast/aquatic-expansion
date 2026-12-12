@@ -83,7 +83,8 @@ public final class SeaPlatinumGameTests {
         helper.assertTrue(nativeMobs.equals(Set.of("mackerel", "hairtail", "marine_angelfish", "grouper",
                 "blacktip_reef_shark", "tiger_shark", "barracuda", "cuttlefish", "anglerfish", "lionfish",
                 "king_crab", "sea_urchin", "skipjack_tuna", "sailfish", "antarctic_toothfish",
-                "shortfin_mako_shark", "humphead_wrasse", "flashlight_fish", "giant_grouper", "coelacanth", "sleeper_shark", "swimming_crab", "brown_crab")),
+                "shortfin_mako_shark", "humphead_wrasse", "flashlight_fish", "giant_grouper", "coelacanth", "sleeper_shark", "swimming_crab", "brown_crab",
+                "parrotfish", "catfish", "sturgeon")),
                 "Unexpected native mob registry: " + nativeMobs);
         for (String name : nativeMobs) {
             var type = ForgeRegistries.ENTITY_TYPES.getValue(id(name));
@@ -264,7 +265,7 @@ public final class SeaPlatinumGameTests {
 
     @GameTest(template = TEMPLATE)
     public static void chestPoolsAndRolls(GameTestHelper helper) {
-        assertChest(helper, BuiltInLootTables.BURIED_TREASURE, 2, 5, 6);
+        assertChest(helper, BuiltInLootTables.BURIED_TREASURE, 2, 5, 7);
         assertChest(helper, BuiltInLootTables.SHIPWRECK_TREASURE, 1, 4, 3);
         for (ResourceLocation id : List.of(BuiltInLootTables.SHIPWRECK_MAP, BuiltInLootTables.SHIPWRECK_SUPPLY)) {
             var table = helper.getLevel().getServer().getLootData().getLootTable(id);
@@ -278,7 +279,7 @@ public final class SeaPlatinumGameTests {
         var level = helper.getLevel();
         var table = level.getServer().getLootData().getLootTable(id);
         var pools = LootDataType.TABLE.parser().toJsonTree(table).getAsJsonObject().getAsJsonArray("pools");
-        helper.assertTrue(pools.size() == poolCount, "Preserve the vanilla pool count for " + id);
+        helper.assertTrue(pools.size() == poolCount, "Unexpected number of loot pools for " + id);
         int matchingPools = 0;
         for (JsonElement pool : pools) {
             JsonObject diamond = null;

@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_parrotfish": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "aquatic_expansion:raw_parrotfish"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "aquatic_expansion:cooked_parrotfish_from_smoking"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_parrotfish",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "aquatic_expansion:cooked_parrotfish_from_smoking"
+    ]
+  },
+  "sends_telemetry_event": false
+}

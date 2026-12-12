@@ -1,4 +1,7 @@
 {
+  "event.call_of_the_deep": {
+    "sounds": ["aquatic_expansion:events/call_of_the_deep"]
+  },
   "item.flintlock.reload": {
     "subtitle": "subtitles.aquatic_expansion.flintlock.reload",
     "sounds": ["aquatic_expansion:flintlocks/reload"]
@@ -103,6 +106,42 @@
   },
   "entity.antarctic_toothfish.swim": {
     "subtitle": "subtitles.entity.aquatic_expansion.antarctic_toothfish.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.sea_bream.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.sea_bream.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.sea_bream.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.sea_bream.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.sea_bream.flop": {
+    "subtitle": "subtitles.entity.aquatic_expansion.sea_bream.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.sea_bream.swim": {
+    "subtitle": "subtitles.entity.aquatic_expansion.sea_bream.swim",
     "sounds": [
       {
         "name": "minecraft:entity.fish.swim",
@@ -562,6 +601,13 @@
       }
     ]
   },
+  "effect.wave_rain": { "subtitle": "subtitles.aquatic_expansion.wave_rain", "sounds": ["aquatic_expansion:trident/wave_rain"] },
+  "effect.wave_submerged": { "subtitle": "subtitles.aquatic_expansion.wave_submerged", "sounds": ["aquatic_expansion:trident/wave_submerged"] },
+  "effect.ghost_wave": { "subtitle": "subtitles.aquatic_expansion.ghost_wave", "sounds": ["aquatic_expansion:trident/ghost_wave"] },
+  "effect.air_impact": { "subtitle": "subtitles.aquatic_expansion.air_impact", "sounds": ["aquatic_expansion:trident/air_impact"] },
+  "effect.spirit_summon": { "subtitle": "subtitles.aquatic_expansion.spirit_summon", "sounds": ["aquatic_expansion:trident/spirit_summon"] },
+  "effect.spirit_release": { "subtitle": "subtitles.aquatic_expansion.spirit_release", "sounds": ["aquatic_expansion:trident/spirit_release"] },
+  "effect.spirit_dissolve": { "subtitle": "subtitles.aquatic_expansion.spirit_dissolve", "sounds": ["aquatic_expansion:trident/spirit_dissolve"] },
   "entity.sailfish.swim": {
     "subtitle": "subtitles.entity.sailfish.swim",
     "sounds": [

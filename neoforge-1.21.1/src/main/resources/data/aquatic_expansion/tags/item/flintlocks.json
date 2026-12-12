@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "aquatic_expansion:flintlock_pistol",
+    "aquatic_expansion:blunderbuss",
+    "aquatic_expansion:barnacle_flintlock",
+    "aquatic_expansion:flintlock_rifle",
+    "aquatic_expansion:spyglass_flintlock_rifle",
+    "aquatic_expansion:bayonet_flintlock_rifle"
+  ]
+}

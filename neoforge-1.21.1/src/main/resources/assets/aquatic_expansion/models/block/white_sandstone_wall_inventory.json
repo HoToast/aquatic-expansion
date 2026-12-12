@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "aquatic_expansion:block/white_sandstone",
+    "particle": "aquatic_expansion:block/white_sandstone"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_parrotfish"
+  },
+  "result": {
+    "id": "aquatic_expansion:cooked_parrotfish"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

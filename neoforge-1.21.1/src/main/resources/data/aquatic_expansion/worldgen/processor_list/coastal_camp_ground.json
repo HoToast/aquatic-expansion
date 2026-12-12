@@ -1,0 +1,7 @@
+{
+  "processors": [
+    {
+      "processor_type": "aquatic_expansion:coastal_camp_ground"
+    }
+  ]
+}

@@ -4,10 +4,15 @@ import aquaticexpansion.AquaticExpansion;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
+import java.util.ArrayList;
+import java.util.Comparator;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ColumnPos;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
@@ -108,6 +113,103 @@ public final class PelagicRegion {
             cache.known |= bit;
         }
         return (cache.inside & bit) != 0;
+    }
+
+    /** Nearest block column in the shared footprint, within the requested radius and world border.
+     *  Uses only seeded noise and the existing region caches. Call from a generation/search worker.
+     */
+    @Nullable
+    public ColumnPos closestColumn(BlockPos origin, int radius, int minX, int minZ, int maxX, int maxZ) {
+        int ox = origin.getX(), oz = origin.getZ();
+        if (ox >= minX && ox <= maxX && oz >= minZ && oz <= maxZ
+                && contains(QuartPos.fromBlock(ox), QuartPos.fromBlock(oz))) {
+            return new ColumnPos(ox, oz);
+        }
+        minX = Math.max(minX, ox - radius);
+        minZ = Math.max(minZ, oz - radius);
+        maxX = Math.min(maxX, ox + radius);
+        maxZ = Math.min(maxZ, oz + radius);
+        if (minX > maxX || minZ > maxZ) return null;
+        var options = new ArrayList<NearbyDisk>();
+        for (int cx = Math.floorDiv(minX - 3, CELL) - 1; cx <= Math.floorDiv(maxX, CELL) + 1; cx++) {
+            if (Thread.currentThread().isInterrupted()) return null;
+            for (int cz = Math.floorDiv(minZ - 3, CELL) - 1; cz <= Math.floorDiv(maxZ, CELL) + 1; cz++) {
+                long key = ColumnPos.asLong(cx, cz);
+                var disk = candidates.getUnchecked(key);
+                if (disk == EMPTY) continue;
+                int left = Math.max(minX, disk.x - disk.radius), right = Math.min(maxX, disk.x + disk.radius + 3);
+                int top = Math.max(minZ, disk.z - disk.radius), bottom = Math.min(maxZ, disk.z + disk.radius + 3);
+                if (left > right || top > bottom) continue;
+                int bound = squaredDistance(ox, oz, Mth.clamp(ox, left, right), Mth.clamp(oz, top, bottom));
+                if (bound <= radius * radius) options.add(new NearbyDisk(key, bound));
+            }
+        }
+
+        options.sort(Comparator.comparingInt(NearbyDisk::distance));
+        var nearest = new NearestColumn(radius * radius + 1);
+        for (var option : options) {
+            if (Thread.currentThread().isInterrupted()) return null;
+            if (option.distance >= nearest.distance) break;
+            var disk = disks.getUnchecked(option.key);
+            if (disk != EMPTY) searchDisk(disk, nearest, ox, oz, minX, minZ, maxX, maxZ);
+        }
+        return nearest.column;
+    }
+
+    private void searchDisk(Disk disk, NearestColumn nearest, int ox, int oz,
+                            int minX, int minZ, int maxX, int maxZ) {
+        int x0 = QuartPos.fromBlock(minX), x1 = QuartPos.fromBlock(maxX);
+        int z0 = Math.max(QuartPos.fromBlock(minZ), ceilQuart(disk.z - disk.radius));
+        int z1 = Math.min(QuartPos.fromBlock(maxZ), QuartPos.fromBlock(disk.z + disk.radius));
+        if (z0 > z1) return;
+        int start = Mth.clamp(QuartPos.fromBlock(oz), z0, z1);
+        for (int i = 0; i <= Math.max(start - z0, z1 - start); i++) {
+            if (Thread.currentThread().isInterrupted()) return;
+            for (int offset = i; offset >= -i; offset -= Math.max(1, i * 2)) {
+                int qz = start + offset;
+                if (qz < z0 || qz > z1) continue;
+                int firstBlockZ = QuartPos.toBlock(qz);
+                int z = Mth.clamp(oz, Math.max(minZ, firstBlockZ), Math.min(maxZ, firstBlockZ + 3));
+                int dz = firstBlockZ - disk.z;
+                int reach = Mth.floor(Math.sqrt(disk.radius * disk.radius - dz * dz));
+                int first = Math.max(x0, ceilQuart(disk.x - reach));
+                int last = Math.min(x1, QuartPos.fromBlock(disk.x + reach));
+                if (first > last) continue;
+                int closest = Mth.clamp(QuartPos.fromBlock(ox), first, last);
+                scanRow(nearest, ox, oz, minX, maxX, qz, z, closest, first, -1);
+                scanRow(nearest, ox, oz, minX, maxX, qz, z, closest + 1, last, 1);
+            }
+        }
+    }
+
+    private void scanRow(NearestColumn nearest, int ox, int oz, int minX, int maxX, int qz, int z,
+                         int from, int end, int step) {
+        for (int qx = from; step * (end - qx) >= 0; qx += step) {
+            int firstBlockX = QuartPos.toBlock(qx);
+            int x = Mth.clamp(ox, Math.max(minX, firstBlockX), Math.min(maxX, firstBlockX + 3));
+            int distance = squaredDistance(ox, oz, x, z);
+            if (distance >= nearest.distance) break;
+            if (hasSlopeRoom(qx, qz)) {
+                nearest.column = new ColumnPos(x, z);
+                nearest.distance = distance;
+                break;
+            }
+        }
+    }
+
+    private static int ceilQuart(int block) {
+        return QuartPos.fromBlock(block + 3);
+    }
+
+    private record NearbyDisk(long key, int distance) {}
+
+    private static final class NearestColumn {
+        ColumnPos column;
+        int distance;
+
+        NearestColumn(int distance) {
+            this.distance = distance;
+        }
     }
 
     /** Only our private probe sampler bypasses the overlay and reaches the original positional resolver. */

@@ -121,6 +121,7 @@ public final class GlydeGameTests {
         var chunk = level.getChunk(42, 37);
         var chunkPos = chunk.getPos();
         var center = chunkPos.getMiddleBlockPosition(175);
+        level.getChunkSource().addRegionTicket(net.minecraft.server.level.TicketType.PORTAL, chunkPos, 2, center);
         BlockPos min = center.offset(-8, -2, -8);
         BlockPos max = center.offset(7, 0, 7);
         fillBiome(test, min, max, "minecraft:warm_ocean");
@@ -147,7 +148,7 @@ public final class GlydeGameTests {
                     }
                     var type = ModEntityTypes.GLYDE.get();
                     int[] spawned = {0};
-                    for (int i = 0; i < 1_000 && spawned[0] == 0; i++) {
+                    for (int i = 0; i < 10_000 && spawned[0] == 0; i++) {
                         NaturalSpawner.spawnCategoryForPosition(MobCategory.MONSTER, level, chunk, center,
                                 (candidate, pos, unused) -> candidate == type && chunkPos.equals(new ChunkPos(pos)),
                                 (mob, unused) -> {

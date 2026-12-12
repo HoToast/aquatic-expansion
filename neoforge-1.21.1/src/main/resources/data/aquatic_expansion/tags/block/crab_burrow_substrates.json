@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "aquatic_expansion:white_sand",
     "minecraft:dirt",
     "minecraft:sand",
     "minecraft:gravel",

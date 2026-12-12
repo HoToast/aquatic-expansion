@@ -3,6 +3,8 @@ package aquaticexpansion.client.model;
 import aquaticexpansion.entity.fish.AbstractBreedableMarineFish;
 import aquaticexpansion.entity.fish.AbstractBreedableMarineFish.Motion;
 import aquaticexpansion.entity.fish.Grouper;
+import aquaticexpansion.entity.fish.SeaBream;
+import aquaticexpansion.entity.fish.Sturgeon;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.Map;
@@ -15,6 +17,13 @@ import net.minecraft.client.renderer.RenderType;
 import org.joml.Vector3f;
 
 public final class ReefFishModel extends HierarchicalModel<AbstractBreedableMarineFish> {
+    private enum Turn { TURN_LEFT, TURN_RIGHT }
+
+    private static final class BreamTurns {
+        static final Map<Turn, AnimationDefinition> CLIPS = ReefFishArt.loadAnimations(SeaBream.ID, "turn", Turn.class);
+    }
+
+    private static final float STURGEON_BLEND_TICKS = 3.0F;
     private final ModelPart root;
     private final String appearance;
     private final Map<Motion, AnimationDefinition> animations;
@@ -25,8 +34,9 @@ public final class ReefFishModel extends HierarchicalModel<AbstractBreedableMari
         this(root, appearance, animations, null);
     }
 
-    public static ReefFishModel perFace(String species, String appearance, Map<Motion, AnimationDefinition> animations) {
-        var mesh = PerFaceFishMesh.load(species, appearance);
+    public static ReefFishModel perFace(String species, String appearance, String meshName,
+                                        Map<Motion, AnimationDefinition> animations) {
+        var mesh = PerFaceFishMesh.load(species, meshName);
         return new ReefFishModel(mesh.pose(), appearance, animations, mesh);
     }
 
@@ -63,11 +73,37 @@ public final class ReefFishModel extends HierarchicalModel<AbstractBreedableMari
                 return;
             }
         }
-        animate(animations.getOrDefault(motion, animations.get(Motion.SWIM)), fish.motionTicks(ageInTicks));
+        var clip = animations.getOrDefault(motion, animations.get(Motion.SWIM));
+        float motionTicks = fish.motionTicks(ageInTicks);
+        if (fish instanceof SeaBream bream) {
+            float blend = bream.swimBlend(ageInTicks);
+            animate(clip, motionTicks, blend);
+            float strength = bream.turnStrength();
+            float ticks = bream.turnTicks(ageInTicks);
+            var turn = BreamTurns.CLIPS.get(strength > 0 ? Turn.TURN_RIGHT : Turn.TURN_LEFT);
+            if (strength != 0 && ticks >= 0 && ticks < turn.lengthInSeconds() * 20.0F) {
+                animate(turn, ticks, Math.abs(strength) * blend);
+            }
+            return;
+        }
+        if (fish instanceof Sturgeon) {
+            float blend = fish.tickCount <= STURGEON_BLEND_TICKS ? 1.0F : Math.min(1.0F, motionTicks / STURGEON_BLEND_TICKS);
+            if (blend < 1.0F) {
+                Motion previous = motion == Motion.FLEE ? Motion.SWIM : Motion.FLEE;
+                animate(animations.get(previous), ageInTicks, 1.0F - blend);
+            }
+            animate(clip, ageInTicks, blend);
+            return;
+        }
+        animate(clip, motionTicks);
     }
 
     private void animate(AnimationDefinition animation, float ticks) {
-        KeyframeAnimations.animate(this, animation, (long) (ticks * 50.0F), 1.0F, animationVector);
+        animate(animation, ticks, 1.0F);
+    }
+
+    private void animate(AnimationDefinition animation, float ticks, float weight) {
+        KeyframeAnimations.animate(this, animation, (long) (ticks * 50.0F), weight, animationVector);
     }
 
     @Override

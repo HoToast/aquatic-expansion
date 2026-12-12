@@ -1,0 +1,31 @@
+{
+  "parent": "aquatic_expansion:age_of_firearms",
+  "display": {
+    "icon": {
+      "item": "aquatic_expansion:slug"
+    },
+    "title": {
+      "translate": "advancements.aquatic_expansion.white_death.title"
+    },
+    "description": {
+      "translate": "advancements.aquatic_expansion.white_death.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "aquatic_expansion:unscoped_rifle_kill"
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

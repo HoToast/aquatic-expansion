@@ -57,12 +57,16 @@ public final class OceanFishing {
             return List.of();
         }
         Holder<Biome> biome = context.getLevel().getBiome(hook.blockPosition());
-        if (!isOcean(biome)) {
+        boolean frozenRiver = biome.is(Biomes.FROZEN_RIVER);
+        if (!isOcean(biome) && !biome.is(Biomes.RIVER) && !frozenRiver) {
             return List.of();
         }
 
         List<WeightedCatch> candidates = new ArrayList<>();
         for (Species species : Species.values()) {
+            if (species == Species.STURGEON && !frozenRiver) {
+                continue;
+            }
             int weight = species.scaledWeight(biome.value());
             if (weight > 0) {
                 candidates.add(new WeightedCatch(species.catchItem.get(), weight));
@@ -94,10 +98,13 @@ public final class OceanFishing {
         SALMON(() -> EntityType.SALMON, () -> Items.SALMON),
         TROPICAL_FISH(() -> EntityType.TROPICAL_FISH, () -> Items.TROPICAL_FISH),
         PUFFERFISH(() -> EntityType.PUFFERFISH, () -> Items.PUFFERFISH),
+        CATFISH(ModEntityTypes.CATFISH, ModItems.RAW_CATFISH),
+        STURGEON(ModEntityTypes.STURGEON, ModItems.RAW_STURGEON, 5),
         MACKEREL(ModEntityTypes.MACKEREL, ModItems.RAW_MACKEREL),
         SKIPJACK_TUNA(ModEntityTypes.SKIPJACK_TUNA, ModItems.RAW_SKIPJACK_TUNA),
         CUTTLEFISH(ModEntityTypes.CUTTLEFISH, ModItems.RAW_CUTTLEFISH),
         MARINE_ANGELFISH(ModEntityTypes.MARINE_ANGELFISH, ModItems.RAW_MARINE_ANGELFISH),
+        SEA_BREAM(ModEntityTypes.SEA_BREAM, ModItems.RAW_SEA_BREAM),
         GROUPER(ModEntityTypes.GROUPER, ModItems.RAW_GROUPER),
         BARRACUDA(ModEntityTypes.BARRACUDA, ModItems.RAW_BARRACUDA),
         ANGLERFISH(ModEntityTypes.ANGLERFISH, ModItems.RAW_ANGLERFISH, 4),

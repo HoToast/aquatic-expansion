@@ -107,15 +107,20 @@ public final class PelagicWorldgenGameTest {
             for (MobCategory category : MobCategory.values()) {
                 var spawns = lower.getSecond().value().getMobSettings().getMobs(category).unwrap();
                 if (category == MobCategory.WATER_AMBIENT) {
-                    helper.assertTrue(spawns.size() == 4
+                    helper.assertTrue(spawns.size() == 5
                                     && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.FLASHLIGHT_FISH.get())
                                     && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.ANGLERFISH.get())
                                     && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.GIANT_GROUPER.get())
-                                    && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.COELACANTH.get()),
+                                    && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.COELACANTH.get())
+                                    && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.SLEEPER_SHARK.get()),
                             "Unexpected midnight water ambient pool");
-                } else if (category == MobCategory.WATER_CREATURE) {
-                    helper.assertTrue(spawns.size() == 1 && spawns.get(0).type == ModEntityTypes.SLEEPER_SHARK.get(),
-                            "Unexpected midnight water creature pool");
+                } else if (category == MobCategory.MONSTER) {
+                    helper.assertTrue(spawns.size() == 2 && spawns.stream().anyMatch(entry ->
+                                    entry.type == ModEntityTypes.SEA_DRAKE.get() && entry.getWeight().asInt() == 3
+                                            && entry.minCount == 1 && entry.maxCount == 1)
+                                    && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.SKELETON_FISH.get()
+                                            && entry.getWeight().asInt() == 6 && entry.minCount == 1 && entry.maxCount == 3),
+                            "Unexpected midnight monster pool");
                 } else {
                     helper.assertTrue(spawns.isEmpty(), "Unexpected midnight spawns in " + category);
                 }

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:stony_shore",
+  "features": "aquatic_expansion:oyster_cluster_stony_shore",
+  "step": "vegetal_decoration"
+}

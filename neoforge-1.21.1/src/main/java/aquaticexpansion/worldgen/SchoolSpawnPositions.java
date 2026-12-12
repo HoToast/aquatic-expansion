@@ -25,6 +25,7 @@ public final class SchoolSpawnPositions {
     @Nullable private BlockPos center;
     @Nullable private BlockPos position;
     private int cursor;
+    private boolean shallowWater;
 
     private SchoolSpawnPositions(@Nullable SchoolSpawnPositions previous) {
         this.previous = previous;
@@ -52,7 +53,8 @@ public final class SchoolSpawnPositions {
         cursor = 0;
     }
 
-    public void setCenter(BlockPos selected) {
+    public void setCenter(BlockPos selected, EntityType<?> type) {
+        shallowWater = type == ModEntityTypes.SEA_BREAM.get();
         center = selected.immutable();
         position = center;
     }
@@ -74,7 +76,7 @@ public final class SchoolSpawnPositions {
 
     public static boolean appliesTo(EntityType<?> type) {
         return type == ModEntityTypes.MACKEREL.get() || type == ModEntityTypes.SKIPJACK_TUNA.get()
-                || type == ModEntityTypes.FLASHLIGHT_FISH.get();
+                || type == ModEntityTypes.FLASHLIGHT_FISH.get() || type == ModEntityTypes.SEA_BREAM.get();
     }
 
     @Nullable
@@ -82,8 +84,8 @@ public final class SchoolSpawnPositions {
         while (cursor < OFFSETS.size()) {
             BlockPos candidate = center.offset(OFFSETS.get(cursor++));
             if (level.hasChunkAt(candidate) && level.getFluidState(candidate).is(FluidTags.WATER)
-                    && level.getFluidState(candidate.above()).is(FluidTags.WATER)
-                    && level.getFluidState(candidate.below()).is(FluidTags.WATER)
+                    && (shallowWater || level.getFluidState(candidate.above()).is(FluidTags.WATER)
+                            && level.getFluidState(candidate.below()).is(FluidTags.WATER))
                     && isUnoccupied(level, candidate)) {
                 return candidate;
             }

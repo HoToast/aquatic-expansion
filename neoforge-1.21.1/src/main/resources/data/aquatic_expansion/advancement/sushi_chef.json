@@ -1,0 +1,35 @@
+{
+  "parent": "aquatic_expansion:root",
+  "display": {
+    "icon": {
+      "id": "aquatic_expansion:bamboo_harpoon"
+    },
+    "title": {
+      "translate": "advancements.aquatic_expansion.sushi_chef.title"
+    },
+    "description": {
+      "translate": "advancements.aquatic_expansion.sushi_chef.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#aquatic_expansion:harpoons"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

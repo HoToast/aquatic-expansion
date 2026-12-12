@@ -23,7 +23,6 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.UpgradeData;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
@@ -39,13 +38,17 @@ public final class OysterShoreTest {
     private static final int Z = 8;
 
     private static WorldGenRegion coast(GameTestHelper test, int depth, Block floor, int shoreDistance, Block shore) {
+        return coast(test, depth, floor, shoreDistance, shore, false);
+    }
+
+    private static WorldGenRegion coast(GameTestHelper test, int depth, Block floor, int shoreDistance, Block shore, boolean stony) {
         var level = test.getLevel();
         var biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
         var ocean = biomes.getHolderOrThrow(Biomes.OCEAN);
         var beach = biomes.getHolderOrThrow(Biomes.STONY_SHORE);
         var chunks = StaticCache2D.<GenerationChunkHolder>create(0, 0, 5, (cx, cz) -> {
             var chunk = new ProtoChunk(new ChunkPos(cx, cz), UpgradeData.EMPTY, level, biomes, null);
-            chunk.fillBiomesFromNoise((qx, qy, qz, climate) -> qx < 4 ? ocean : beach,
+            chunk.fillBiomesFromNoise((qx, qy, qz, climate) -> !stony && qx < 4 ? ocean : beach,
                     level.getChunkSource().randomState().sampler());
             chunk.setPersistedStatus(ChunkStatus.SURFACE);
             return new GenerationChunkHolder(chunk.getPos()) {
@@ -69,14 +72,54 @@ public final class OysterShoreTest {
     }
 
     private static boolean tryColumn(WorldGenRegion region) {
-        return OysterClusterFeature.placeInColumn(region, X, Z, RandomSource.create(42));
+        return OysterClusterFeature.placeInColumn(region, X, Z, RandomSource.create(42), false);
+    }
+
+    @GameTest(template = "sea_platinum_test", batch = "oyster_coast")
+    public static void bonusRequiresSubmergedStonyShore(GameTestHelper test) {
+        var ocean = coast(test, 3, Blocks.STONE, 16, Blocks.STONE);
+        test.assertTrue(!OysterClusterFeature.placeInColumn(ocean, X, Z, RandomSource.create(42), true)
+                && tryColumn(ocean), "Bonus leaked into a valid ordinary ocean site or disabled base placement");
+        var dry = coast(test, 0, Blocks.STONE, 16, Blocks.STONE, true);
+        test.assertTrue(!OysterClusterFeature.placeInColumn(dry, X, Z, RandomSource.create(42), true),
+                "Exposed stony shore received oysters");
+        var cliff = coast(test, 3, Blocks.GRAVEL, 16, Blocks.STONE, true);
+        set(cliff, X - 1, SEA - 3, Z, Blocks.ANDESITE);
+        var pos = new BlockPos(X, SEA - 3, Z);
+        test.assertTrue(OysterClusterFeature.placeInColumn(cliff, X, Z, RandomSource.create(42), true),
+                "Submerged cliff face rejected");
+        var state = cliff.getBlockState(pos);
+        test.assertTrue(state.is(ModBlocks.OYSTER_CLUSTER.get()) && state.getValue(OysterClusterBlock.WATERLOGGED)
+                && state.getValue(OysterClusterBlock.FACING) == Direction.EAST && state.canSurvive(cliff, pos),
+                "Invalid attachment on a stony cliff");
+        test.assertTrue(cliff.getBlockTicks().hasScheduledTick(pos, state.getBlock()),
+                "Missing post-generation support check");
+        test.succeed();
+    }
+
+    @GameTest(template = "sea_platinum_test", batch = "oyster_coast")
+    public static void veinCanReplaceCliffAfterDecoration(GameTestHelper test) {
+        var level = test.getLevel();
+        var pos = test.absolutePos(new BlockPos(2, 2, 2));
+        var oysters = ModBlocks.OYSTER_CLUSTER.get().defaultBlockState()
+                .setValue(OysterClusterBlock.WATERLOGGED, true).setValue(OysterClusterBlock.FACING, Direction.EAST);
+        level.setBlockAndUpdate(pos.west(), Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(pos, oysters);
+        level.scheduleTick(pos, oysters.getBlock(), 1);
+        level.setBlock(pos.west(), Blocks.COAL_ORE.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        test.assertTrue(level.getBlockState(pos).is(oysters.getBlock()), "Fixture must suppress neighbor updates");
+        test.runAfterDelay(4, () -> {
+            test.assertTrue(level.getBlockState(pos).is(Blocks.WATER) && level.getFluidState(pos).isSource()
+                    && level.getBlockState(pos.west()).is(Blocks.COAL_ORE), "Water or ore lost after support check");
+            test.succeed();
+        });
     }
 
     @GameTest(template = "sea_platinum_test", batch = "oyster_coast")
     public static void shallowStoneAndSubmergedTimber(GameTestHelper test) {
         var coast = coast(test, 16, Blocks.STONE, 64, Blocks.GRAVEL);
         var bottom = new BlockPos(X, SEA - 16, Z);
-        boolean placed = ModFeatures.OYSTER_CLUSTER.get().place(NoneFeatureConfiguration.INSTANCE, coast,
+        boolean placed = ModFeatures.OYSTER_CLUSTER.get().place(new OysterClusterFeature.Config(false), coast,
                 test.getLevel().getChunkSource().getGenerator(), RandomSource.create(42), bottom);
         var stoneOysters = coast.getBlockState(bottom);
         test.assertTrue(placed && stoneOysters.is(ModBlocks.OYSTER_CLUSTER.get())
@@ -129,10 +172,10 @@ public final class OysterShoreTest {
             var pieces = new PiecesContainer(List.of(new BuriedTreasurePieces.BuriedTreasurePiece(marker)));
             chunk.setStartForStructure(structure, new StructureStart(structure, chunkPos, 0, pieces));
             chunk.addReferenceForStructure(structure, chunkPos.toLong());
-            test.assertTrue(!OysterClusterFeature.placeInColumn(region, 15, Z, RandomSource.create(42))
+            test.assertTrue(!OysterClusterFeature.placeInColumn(region, 15, Z, RandomSource.create(42), false)
                     && region.getBlockState(target).is(Blocks.WATER), "Structure piece at " + marker + " was used");
             chunk.setAllReferences(java.util.Map.of());
-            test.assertTrue(OysterClusterFeature.placeInColumn(region, 15, Z, RandomSource.create(42)),
+            test.assertTrue(OysterClusterFeature.placeInColumn(region, 15, Z, RandomSource.create(42), false),
                     "This chunk-border site should otherwise be eligible");
         }
         test.succeed();

@@ -1,0 +1,221 @@
+{
+  "parent": "aquatic_expansion:root",
+  "display": {
+    "icon": {
+      "item": "aquatic_expansion:marine_angelfish_bucket"
+    },
+    "title": {
+      "translate": "advancements.aquatic_expansion.ornamental_fish_trade.title"
+    },
+    "description": {
+      "translate": "advancements.aquatic_expansion.ornamental_fish_trade.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "marine_angelfish_emperor": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:marine_angelfish_bucket"
+          ],
+          "nbt": "{Variant:\"emperor\"}"
+        }
+      }
+    },
+    "marine_angelfish_majestic": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:marine_angelfish_bucket"
+          ],
+          "nbt": "{Variant:\"majestic\"}"
+        }
+      }
+    },
+    "marine_angelfish_blue_ring": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:marine_angelfish_bucket"
+          ],
+          "nbt": "{Variant:\"blue_ring\"}"
+        }
+      }
+    },
+    "marine_angelfish_blue_face": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:marine_angelfish_bucket"
+          ],
+          "nbt": "{Variant:\"blue_face\"}"
+        }
+      }
+    },
+    "marine_angelfish_french": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:marine_angelfish_bucket"
+          ],
+          "nbt": "{Variant:\"french\"}"
+        }
+      }
+    },
+    "marine_angelfish_regal": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:marine_angelfish_bucket"
+          ],
+          "nbt": "{Variant:\"regal\"}"
+        }
+      }
+    },
+    "grouper_coral_trout": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:grouper_bucket"
+          ],
+          "nbt": "{Variant:\"coral_trout\"}"
+        }
+      }
+    },
+    "grouper_humpback": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:grouper_bucket"
+          ],
+          "nbt": "{Variant:\"humpback\"}"
+        }
+      }
+    },
+    "grouper_tiger": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:grouper_bucket"
+          ],
+          "nbt": "{Variant:\"tiger\"}"
+        }
+      }
+    },
+    "grouper_bluespotted_hind": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:grouper_bucket"
+          ],
+          "nbt": "{Variant:\"bluespotted_hind\"}"
+        }
+      }
+    },
+    "grouper_honeycomb_grouper": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:grouper_bucket"
+          ],
+          "nbt": "{Variant:\"honeycomb_grouper\"}"
+        }
+      }
+    },
+    "parrotfish_quoys": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:parrotfish_bucket"
+          ],
+          "nbt": "{Variant:\"quoys\"}"
+        }
+      }
+    },
+    "parrotfish_bluebarred": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:parrotfish_bucket"
+          ],
+          "nbt": "{Variant:\"bluebarred\"}"
+        }
+      }
+    },
+    "parrotfish_dusky": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:parrotfish_bucket"
+          ],
+          "nbt": "{Variant:\"dusky\"}"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "marine_angelfish_emperor"
+    ],
+    [
+      "marine_angelfish_majestic"
+    ],
+    [
+      "marine_angelfish_blue_ring"
+    ],
+    [
+      "marine_angelfish_blue_face"
+    ],
+    [
+      "marine_angelfish_french"
+    ],
+    [
+      "marine_angelfish_regal"
+    ],
+    [
+      "grouper_coral_trout"
+    ],
+    [
+      "grouper_humpback"
+    ],
+    [
+      "grouper_tiger"
+    ],
+    [
+      "grouper_bluespotted_hind"
+    ],
+    [
+      "grouper_honeycomb_grouper"
+    ],
+    [
+      "parrotfish_quoys"
+    ],
+    [
+      "parrotfish_bluebarred"
+    ],
+    [
+      "parrotfish_dusky"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

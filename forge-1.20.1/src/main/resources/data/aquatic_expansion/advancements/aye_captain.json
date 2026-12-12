@@ -1,0 +1,41 @@
+{
+  "parent": "aquatic_expansion:age_of_firearms",
+  "display": {
+    "icon": {
+      "item": "aquatic_expansion:rum"
+    },
+    "title": {
+      "translate": "advancements.aquatic_expansion.aye_captain.title"
+    },
+    "description": {
+      "translate": "advancements.aquatic_expansion.aye_captain.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "aquatic_expansion:drowned_captain"
+        },
+        "killing_blow": {
+          "direct_entity": {
+            "type": "#aquatic_expansion:flintlock_projectiles"
+          },
+          "source_entity": {
+            "type": "minecraft:player"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

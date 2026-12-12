@@ -267,6 +267,14 @@ public final class CoelacanthGameTest {
     public static void playerAttackInterruptsTheHuntAndFleeDoesNotStackSpeed(GameTestHelper test) {
         var level = test.getLevel();
         var start = Vec3.atBottomCenterOf(water(test, 28, 14));
+        var center = BlockPos.containing(start);
+        var chunks = net.minecraft.world.level.ChunkPos.rangeClosed(
+                new net.minecraft.world.level.ChunkPos(center.offset(-18, 0, -18)),
+                new net.minecraft.world.level.ChunkPos(center.offset(18, 0, 18))).toList();
+        var ticket = net.minecraft.server.level.TicketType.PORTAL;
+        for (var chunk : chunks) {
+            level.getChunkSource().addRegionTicket(ticket, chunk, 2, center);
+        }
         var prey = spawn(test, ModEntityTypes.FLASHLIGHT_FISH.get(), start.add(5, 0, 0));
         prey.setNoAi(true);
         var predator = spawn(test, ModEntityTypes.COELACANTH.get(), start);
@@ -313,6 +321,9 @@ public final class CoelacanthGameTest {
         }).thenExecute(() -> {
             predator.discard();
             dolphin.discard();
+            for (var chunk : chunks) {
+                level.getChunkSource().removeRegionTicket(ticket, chunk, 2, center);
+            }
         }).thenSucceed();
     }
 

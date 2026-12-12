@@ -81,7 +81,7 @@ public final class Cuttlefish extends AbstractBreedableMarineFish {
     }
 
     @Override
-    protected boolean isBreedingFood(ItemStack stack) {
+    protected boolean isSpeciesBreedingFood(ItemStack stack) {
         return stack.is(ModItems.RAW_MACKEREL.get()) || stack.is(Items.TROPICAL_FISH);
     }
 

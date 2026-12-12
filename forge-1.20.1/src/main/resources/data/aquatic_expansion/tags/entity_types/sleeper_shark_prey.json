@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "aquatic_expansion:flashlight_fish",
     "aquatic_expansion:coelacanth",
     "aquatic_expansion:anglerfish"
   ]

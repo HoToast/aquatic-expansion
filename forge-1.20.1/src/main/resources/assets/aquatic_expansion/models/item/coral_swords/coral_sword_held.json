@@ -1,0 +1,2198 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "aquatic_expansion:item/coral_swords/coral",
+    "coral": "aquatic_expansion:item/coral_swords/coral"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        10
+      ],
+      "translation": [
+        0,
+        -1.3272,
+        1.4393
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -10
+      ],
+      "translation": [
+        0,
+        -1.3272,
+        1.4393
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        -12
+      ],
+      "translation": [
+        -1.95,
+        0.9,
+        -0.4
+      ],
+      "scale": [
+        0.46,
+        0.46,
+        0.46
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        12
+      ],
+      "translation": [
+        -1.95,
+        0.9,
+        -0.4
+      ],
+      "scale": [
+        0.46,
+        0.46,
+        0.46
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2.65,
+        0
+      ],
+      "scale": [
+        0.41,
+        0.41,
+        0.41
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        -36
+      ],
+      "translation": [
+        -3.4,
+        -4.5,
+        0
+      ],
+      "scale": [
+        0.57,
+        0.57,
+        0.57
+      ]
+    }
+  },
+  "elements": [
+    {
+      "name": "pommel",
+      "from": [
+        6.85,
+        4.55,
+        7.05
+      ],
+      "to": [
+        9.15,
+        5.6,
+        8.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            14,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            14,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            14,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            14,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            14,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            14,
+            2
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "wrapped_grip",
+      "from": [
+        7.175,
+        5.3,
+        7.25
+      ],
+      "to": [
+        8.825,
+        10.45,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2,
+            5
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2,
+            5
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            5
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            5
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "binding0",
+      "from": [
+        7.085,
+        5.8,
+        7.16
+      ],
+      "to": [
+        8.915,
+        6.17,
+        8.84
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "binding1",
+      "from": [
+        7.085,
+        7.15,
+        7.16
+      ],
+      "to": [
+        8.915,
+        7.52,
+        8.84
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            6,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            6,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            6,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            6,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            6,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            6,
+            2
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "binding2",
+      "from": [
+        7.085,
+        8.5,
+        7.16
+      ],
+      "to": [
+        8.915,
+        8.87,
+        8.84
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "spine1",
+      "from": [
+        6.675,
+        9.7,
+        7.025
+      ],
+      "to": [
+        9.325,
+        13.2,
+        8.975
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            11,
+            4
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            11,
+            4
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            10,
+            4
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            10,
+            4
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            11,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            11,
+            2
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "spine2",
+      "from": [
+        6.975,
+        13.04,
+        7.225
+      ],
+      "to": [
+        9.025,
+        16.14,
+        8.775
+      ],
+      "rotation": {
+        "origin": [
+          8.0,
+          13.04,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            10,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            10,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            10,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            10,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            10,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            10,
+            2
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "spine3",
+      "from": [
+        8.3751,
+        15.7562,
+        7.35
+      ],
+      "to": [
+        9.8751,
+        18.5562,
+        8.65
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            10,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            10,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            9,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            9,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            10,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            10,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "spine4",
+      "from": [
+        8.6001,
+        18.3962,
+        7.5
+      ],
+      "to": [
+        9.6501,
+        20.3962,
+        8.5
+      ],
+      "rotation": {
+        "origin": [
+          9.1251,
+          18.3962,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            1,
+            10
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            1,
+            10
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            1,
+            10
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            1,
+            10
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "spine5",
+      "from": [
+        8.161,
+        20.0961,
+        7.75
+      ],
+      "to": [
+        8.681,
+        21.0961,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            1,
+            9
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "rose_tine1",
+      "from": [
+        7.8,
+        12.5,
+        7.4
+      ],
+      "to": [
+        9.1,
+        15.15,
+        8.6
+      ],
+      "rotation": {
+        "origin": [
+          8.45,
+          12.5,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            9,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            9,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            9,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            9,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            9,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            9,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "rose_tine2",
+      "from": [
+        9.7507,
+        14.2607,
+        7.56
+      ],
+      "to": [
+        10.6707,
+        16.0607,
+        8.44
+      ],
+      "rotation": {
+        "origin": [
+          10.2107,
+          14.2607,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "rose_tine3",
+      "from": [
+        10.5683,
+        15.7759,
+        7.71
+      ],
+      "to": [
+        11.1083,
+        16.4759,
+        8.29
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "rose_bud1",
+      "from": [
+        6.99,
+        15.1,
+        7.5
+      ],
+      "to": [
+        8.21,
+        17.1,
+        8.5
+      ],
+      "rotation": {
+        "origin": [
+          7.6,
+          15.1,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            9,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            9,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            9,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            9,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            9,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            9,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "rose_bud2",
+      "from": [
+        5.9239,
+        16.4011,
+        7.675
+      ],
+      "to": [
+        6.6739,
+        17.6511,
+        8.325
+      ],
+      "rotation": {
+        "origin": [
+          6.2989,
+          16.4011,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "root_bud1",
+      "from": [
+        6.89,
+        10.2,
+        7.4
+      ],
+      "to": [
+        8.11,
+        11.9,
+        8.6
+      ],
+      "rotation": {
+        "origin": [
+          7.5,
+          10.2,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            9,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            9,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            9,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            9,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            8,
+            0,
+            9,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            9,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "root_bud2",
+      "from": [
+        6.0311,
+        11.2889,
+        7.65
+      ],
+      "to": [
+        6.7911,
+        12.0389,
+        8.35
+      ],
+      "rotation": {
+        "origin": [
+          6.4111,
+          11.2889,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "back_bud1",
+      "from": [
+        7.525,
+        12.0,
+        7.9
+      ],
+      "to": [
+        8.475,
+        13.55,
+        8.9
+      ],
+      "rotation": {
+        "origin": [
+          8.0,
+          12.0,
+          8.4
+        ],
+        "axis": "x",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "rose_seam1",
+      "from": [
+        6.88,
+        12.6,
+        8.11
+      ],
+      "to": [
+        8.06,
+        14.9,
+        9.05
+      ],
+      "rotation": {
+        "origin": [
+          7.47,
+          12.6,
+          8.58
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "rose_seam2",
+      "from": [
+        6.1011,
+        14.5771,
+        8.11
+      ],
+      "to": [
+        7.2011,
+        17.1771,
+        9.05
+      ],
+      "rotation": {
+        "origin": [
+          6.6511,
+          14.5771,
+          8.58
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            13,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13,
+            3
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "rose_seam3",
+      "from": [
+        7.0848,
+        16.8314,
+        8.14
+      ],
+      "to": [
+        8.0848,
+        19.0314,
+        9.02
+      ],
+      "rotation": {
+        "origin": [
+          7.5848,
+          16.8314,
+          8.58
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "lower_fork1",
+      "from": [
+        6.46,
+        14.25,
+        8.17
+      ],
+      "to": [
+        7.54,
+        16.37,
+        9.03
+      ],
+      "rotation": {
+        "origin": [
+          7.0,
+          14.25,
+          8.6
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "lower_fork2",
+      "from": [
+        5.2541,
+        15.6359,
+        8.24
+      ],
+      "to": [
+        5.9741,
+        16.6959,
+        8.96
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "upper_fork1",
+      "from": [
+        7.93,
+        17.55,
+        7.96
+      ],
+      "to": [
+        8.95,
+        19.65,
+        8.88
+      ],
+      "rotation": {
+        "origin": [
+          8.44,
+          17.55,
+          8.42
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "upper_fork2",
+      "from": [
+        6.6982,
+        18.9218,
+        8.05
+      ],
+      "to": [
+        7.4382,
+        20.0818,
+        8.79
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            13,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "reef_guard1",
+      "from": [
+        7.865,
+        9.95,
+        7.42
+      ],
+      "to": [
+        9.135,
+        12.15,
+        8.58
+      ],
+      "rotation": {
+        "origin": [
+          8.5,
+          9.95,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            5,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            5,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            5,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            5,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "reef_guard2",
+      "from": [
+        9.5375,
+        11.3925,
+        7.575
+      ],
+      "to": [
+        10.3475,
+        12.2125,
+        8.425
+      ],
+      "rotation": {
+        "origin": [
+          9.9425,
+          11.3925,
+          8.0
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    },
+    {
+      "name": "reef_guard_l1",
+      "from": [
+        6.955,
+        10.6,
+        7.435
+      ],
+      "to": [
+        8.085,
+        12.75,
+        8.565
+      ],
+      "rotation": {
+        "origin": [
+          7.52,
+          10.6,
+          8.0
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            5,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            5,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            5,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            5,
+            2
+          ],
+          "texture": "#coral"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            5,
+            1
+          ],
+          "texture": "#coral"
+        }
+      }
+    }
+  ]
+}

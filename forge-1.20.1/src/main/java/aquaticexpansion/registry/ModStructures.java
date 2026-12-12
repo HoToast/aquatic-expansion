@@ -1,10 +1,14 @@
 package aquaticexpansion.registry;
 
 import aquaticexpansion.AquaticExpansion;
+import aquaticexpansion.worldgen.CoastalCampGround;
+import aquaticexpansion.worldgen.CoastalCampStructure;
 import aquaticexpansion.worldgen.ResearchStationPiece;
 import aquaticexpansion.worldgen.ResearchStationStructure;
 import aquaticexpansion.worldgen.WhaleFallStructure;
 import aquaticexpansion.worldgen.WhaleFallSeating;
+import aquaticexpansion.worldgen.atlantis.AtlantisPiece;
+import aquaticexpansion.worldgen.atlantis.AtlantisStructure;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -24,13 +28,23 @@ public final class ModStructures {
 
     public static final RegistryObject<StructureProcessorType<WhaleFallSeating>> WHALE_FALL_SEATING =
             PROCESSORS.register("whale_fall_seating", () -> () -> Codec.unit(WhaleFallSeating.INSTANCE));
+    public static final RegistryObject<StructureProcessorType<CoastalCampGround>> COASTAL_CAMP_GROUND =
+            PROCESSORS.register("coastal_camp_ground", () -> () -> Codec.unit(CoastalCampGround.INSTANCE));
 
     public static final RegistryObject<StructureType<ResearchStationStructure>> RESEARCH_STATION =
             TYPES.register("research_station", () -> () -> ResearchStationStructure.CODEC);
     public static final RegistryObject<StructureType<WhaleFallStructure>> WHALE_FALL =
             TYPES.register("whale_fall", () -> () -> WhaleFallStructure.CODEC);
+    public static final RegistryObject<StructureType<CoastalCampStructure>> COASTAL_CAMP =
+            TYPES.register("coastal_camp", () -> () -> CoastalCampStructure.CODEC);
     public static final RegistryObject<StructurePieceType> RESEARCH_STATION_PIECE =
             PIECES.register("research_station", () -> (context, tag) -> new ResearchStationPiece(context.structureTemplateManager(), tag));
+    public static final RegistryObject<StructureType<AtlantisStructure>> ATLANTIS =
+            TYPES.register("atlantis_ruins", () -> () -> AtlantisStructure.CODEC);
+    public static final RegistryObject<StructurePieceType> ATLANTIS_MODULE =
+            PIECES.register("atlantis_module", () -> (context, tag) -> new AtlantisPiece(context.structureTemplateManager(), tag));
+    public static final RegistryObject<StructureProcessorType<AtlantisPiece.Flooding>> ATLANTIS_FLOODING =
+            PROCESSORS.register("atlantis_flooding", () -> () -> Codec.unit(AtlantisPiece.Flooding.INSTANCE));
 
     private ModStructures() {}
 

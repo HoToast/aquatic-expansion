@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "aquatic_expansion:white_sandstone",
+    "aquatic_expansion:cut_white_sandstone",
+    "aquatic_expansion:smooth_white_sandstone",
+    "aquatic_expansion:trident_carved_white_sandstone",
+    "aquatic_expansion:meander_carved_white_sandstone",
+    "aquatic_expansion:wave_carved_white_sandstone"
+  ]
+}

@@ -1,0 +1,19 @@
+// Opt-in dedicated-server checks. The normal mod never includes the audit subscriber.
+allprojects { p ->
+    def audit = System.getProperty('atlantis.audit', 'discover')
+    def networkTest = audit in ['multiplayer','loot_photo']
+    p.layout.buildDirectory.set(p.layout.projectDirectory.dir(networkTest ? 'build/atlantis-worldgen/network-classes' : 'build/atlantis-worldgen/test-classes'))
+    p.afterEvaluate {
+        p.sourceSets.main.java.srcDir(p.file('tools/atlantis/settlement-test/java'))
+        p.tasks.named('compileJava').configure {
+            destinationDirectory.set(p.layout.buildDirectory.dir('sourceSets/main'))
+            mustRunAfter(p.tasks.named('processResources'))
+        }
+        p.minecraft.runs.named('server').configure {
+            workingDir.set(p.layout.projectDirectory.dir(networkTest ? 'build/atlantis-worldgen/network-server' : 'build/atlantis-worldgen/server'))
+            jvmArgs '-Xmx4G', '-XX:ActiveProcessorCount=5', '-Dhttps.proxyHost=127.0.0.1', '-Dhttps.proxyPort=9'
+            systemProperty 'atlantis.audit', audit
+            systemProperty 'atlantis.result', p.file('build/atlantis-worldgen/results').absolutePath
+        }
+    }
+}

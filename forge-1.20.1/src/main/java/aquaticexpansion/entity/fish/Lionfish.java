@@ -68,7 +68,7 @@ public final class Lionfish extends AbstractBreedableMarineFish {
     }
 
     @Override
-    protected boolean isBreedingFood(ItemStack stack) {
+    protected boolean isSpeciesBreedingFood(ItemStack stack) {
         return stack.is(FISH_MEAT);
     }
 

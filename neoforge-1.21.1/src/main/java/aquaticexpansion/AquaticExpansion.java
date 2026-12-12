@@ -1,35 +1,39 @@
 package aquaticexpansion;
 
-import aquaticexpansion.config.ReefFishConfig;
+import aquaticexpansion.advancement.OceanAdvancements;
 import aquaticexpansion.config.DrownedCaptainConfig;
-import aquaticexpansion.network.FlintlockNetwork;
-import aquaticexpansion.network.ParalysisNetwork;
-import aquaticexpansion.world.BaseFishSpawnWeight;
-import aquaticexpansion.registry.ModStructures;
-import aquaticexpansion.item.PressureSuitArmorMaterial;
-import aquaticexpansion.world.SquidSpawnWeight;
+import aquaticexpansion.config.ReefFishConfig;
 import aquaticexpansion.config.WaterAmbientCapConfig;
-import aquaticexpansion.item.SeaPlatinumArmorMaterial;
 import aquaticexpansion.item.CutlassItem;
+import aquaticexpansion.item.DrakeskinArmorMaterial;
+import aquaticexpansion.item.PressureSuitArmorMaterial;
+import aquaticexpansion.item.SeaPlatinumArmorMaterial;
 import aquaticexpansion.loot.OceanFishing;
 import aquaticexpansion.loot.UniformLootingBonus;
+import aquaticexpansion.network.CallOfTheDeepNetwork;
+import aquaticexpansion.network.FlintlockNetwork;
+import aquaticexpansion.network.ParalysisNetwork;
 import aquaticexpansion.recipe.OrderedShapedRecipe;
 import aquaticexpansion.registry.ModBlocks;
 import aquaticexpansion.registry.ModEffects;
+import aquaticexpansion.registry.ModEnchantments;
 import aquaticexpansion.registry.ModEntityTypes;
 import aquaticexpansion.registry.ModFeatures;
 import aquaticexpansion.registry.ModItems;
 import aquaticexpansion.registry.ModPotions;
 import aquaticexpansion.registry.ModSoundEvents;
-import net.minecraft.world.entity.EntityType;
+import aquaticexpansion.registry.ModStructures;
+import aquaticexpansion.world.BaseFishSpawnWeight;
+import aquaticexpansion.world.SquidSpawnWeight;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.entity.EntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.EntityEvent;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
+import net.neoforged.neoforge.event.entity.EntityEvent;
 
 @Mod(AquaticExpansion.MOD_ID)
 public final class AquaticExpansion {
@@ -39,6 +43,10 @@ public final class AquaticExpansion {
         ModBlocks.register(modBus);
         ModFeatures.register(modBus);
         ModStructures.register(modBus);
+        DrakeskinArmorMaterial.register(modBus);
+        ModEnchantments.register(modBus);
+        OceanAdvancements.register(modBus);
+        modBus.addListener(CallOfTheDeepNetwork::register);
         PressureSuitArmorMaterial.register(modBus);
         SeaPlatinumArmorMaterial.register(modBus);
         ModEntityTypes.register(modBus);
@@ -61,6 +69,8 @@ public final class AquaticExpansion {
     }
 
     private static void applyItemComponents(ModifyDefaultComponentsEvent event) {
+        event.modify(ModItems.CORAL_SWORD.get(), components -> components.set(DataComponents.MAX_DAMAGE, 232));
+        event.modify(ModItems.CURSED_CORAL_SWORD.get(), components -> components.set(DataComponents.MAX_DAMAGE, 567));
         event.modify(ModItems.RUSTED_CUTLASS.get(),
                 components -> components.set(DataComponents.MAX_DAMAGE, CutlassItem.RUSTED_DURABILITY));
     }

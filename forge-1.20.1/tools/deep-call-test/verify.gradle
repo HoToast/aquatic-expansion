@@ -1,0 +1,31 @@
+// Opt-in test code with independent saves and two visible, locally connected clients.
+allprojects { p ->
+    def peer = System.getProperty('deep_call.peer','')
+    def mode = System.getProperty('deep_call.mode','unit')
+    def base = 'build/deep-call'
+    def worker = peer.isEmpty() ? mode : peer
+    p.layout.buildDirectory.set(p.layout.projectDirectory.dir("${base}/classes/${worker}"))
+    p.afterEvaluate {
+        p.sourceSets.main.java.srcDir(p.file(peer.isEmpty() ? 'tools/deep-call-test/server' : 'tools/deep-call-test/client'))
+        p.tasks.named('compileJava').configure {
+            destinationDirectory.set(p.layout.buildDirectory.dir('sourceSets/main'))
+            mustRunAfter(p.tasks.named('processResources'))
+        }
+        if (peer.isEmpty()) {
+            p.minecraft.runs.named('server').configure {
+                workingDir.set(p.layout.projectDirectory.dir("${base}/${mode}"))
+                jvmArgs '-Xmx3200M','-XX:ActiveProcessorCount=4','-Dhttps.proxyHost=127.0.0.1','-Dhttps.proxyPort=9'
+                systemProperty 'deep_call.mode',mode
+                systemProperty 'deep_call.results',p.file("${base}/results").absolutePath
+            }
+        } else {
+            p.minecraft.runs.named('client').configure {
+                workingDir.set(p.layout.projectDirectory.dir("${base}/${peer}"))
+                args '--username', peer, '--quickPlayMultiplayer', '127.0.0.1:25571'
+                jvmArgs '-Xmx2100M','-XX:ActiveProcessorCount=3','-Dhttps.proxyHost=127.0.0.1','-Dhttps.proxyPort=9'
+                systemProperty 'deep_call.peer',peer
+                systemProperty 'deep_call.results',p.file("${base}/results").absolutePath
+            }
+        }
+    }
+}

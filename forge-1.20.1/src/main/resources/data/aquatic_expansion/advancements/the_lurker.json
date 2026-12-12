@@ -1,0 +1,37 @@
+{
+  "parent": "aquatic_expansion:the_lost_past",
+  "display": {
+    "icon": {
+      "item": "aquatic_expansion:cursed_coral_sword"
+    },
+    "title": {
+      "translate": "advancements.aquatic_expansion.the_lurker.title"
+    },
+    "description": {
+      "translate": "advancements.aquatic_expansion.the_lurker.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "aquatic_expansion:cursed_coral_sword"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_sea_bream"
+  },
+  "result": {
+    "id": "aquatic_expansion:cooked_sea_bream"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

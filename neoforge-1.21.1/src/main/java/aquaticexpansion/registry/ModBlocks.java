@@ -7,7 +7,12 @@ import aquaticexpansion.block.SeaFanBlock;
 import aquaticexpansion.block.WaterloggedDecorationBlock;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ColoredFallingBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
@@ -37,6 +42,39 @@ public final class ModBlocks {
     public static final DeferredHolder<Block, Block> NET_FENCE = BLOCKS.register("net_fence",
             () -> new NetFenceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
                     .strength(0.8F, 1.0F).sound(SoundType.WOOL).noOcclusion()));
+
+    public static final DeferredHolder<Block, Block> WHITE_SAND = BLOCKS.register("white_sand",
+            () -> new ColoredFallingBlock(new net.minecraft.util.ColorRGBA(0xEFE9DA), BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.SNOW)));
+    public static final DeferredHolder<Block, Block> WHITE_SANDSTONE = BLOCKS.register("white_sandstone",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE).mapColor(MapColor.SNOW)));
+    public static final DeferredHolder<Block, Block> CUT_WHITE_SANDSTONE = BLOCKS.register("cut_white_sandstone",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.CUT_SANDSTONE).mapColor(MapColor.SNOW)));
+    public static final DeferredHolder<Block, Block> SMOOTH_WHITE_SANDSTONE = BLOCKS.register("smooth_white_sandstone",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_SANDSTONE).mapColor(MapColor.SNOW)));
+    public static final DeferredHolder<Block, Block> TRIDENT_CARVED_WHITE_SANDSTONE = BLOCKS.register("trident_carved_white_sandstone",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_SANDSTONE).mapColor(MapColor.SNOW)));
+    public static final DeferredHolder<Block, Block> MEANDER_CARVED_WHITE_SANDSTONE = BLOCKS.register("meander_carved_white_sandstone",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_SANDSTONE).mapColor(MapColor.SNOW)));
+    public static final DeferredHolder<Block, Block> WAVE_CARVED_WHITE_SANDSTONE = BLOCKS.register("wave_carved_white_sandstone",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_SANDSTONE).mapColor(MapColor.SNOW)));
+    public static final DeferredHolder<Block, Block> WHITE_SANDSTONE_STAIRS = BLOCKS.register("white_sandstone_stairs",
+            () -> new StairBlock(WHITE_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_STAIRS).mapColor(MapColor.SNOW)));
+    public static final DeferredHolder<Block, Block> SMOOTH_WHITE_SANDSTONE_STAIRS = BLOCKS.register("smooth_white_sandstone_stairs",
+            () -> new StairBlock(SMOOTH_WHITE_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_SANDSTONE_STAIRS).mapColor(MapColor.SNOW)));
+    public static final DeferredHolder<Block, Block> WHITE_SANDSTONE_SLAB = BLOCKS.register("white_sandstone_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_SLAB).mapColor(MapColor.SNOW)));
+    public static final DeferredHolder<Block, Block> CUT_WHITE_SANDSTONE_SLAB = BLOCKS.register("cut_white_sandstone_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CUT_SANDSTONE_SLAB).mapColor(MapColor.SNOW)));
+    public static final DeferredHolder<Block, Block> SMOOTH_WHITE_SANDSTONE_SLAB = BLOCKS.register("smooth_white_sandstone_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_SANDSTONE_SLAB).mapColor(MapColor.SNOW)));
+    public static final DeferredHolder<Block, Block> WHITE_SANDSTONE_WALL = BLOCKS.register("white_sandstone_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE_WALL).mapColor(MapColor.SNOW)));
+
+    static final List<DeferredHolder<Block, Block>> WHITE_SAND_FAMILY = List.of(
+            WHITE_SAND, WHITE_SANDSTONE, CUT_WHITE_SANDSTONE, SMOOTH_WHITE_SANDSTONE,
+            TRIDENT_CARVED_WHITE_SANDSTONE, MEANDER_CARVED_WHITE_SANDSTONE, WAVE_CARVED_WHITE_SANDSTONE,
+            WHITE_SANDSTONE_STAIRS, SMOOTH_WHITE_SANDSTONE_STAIRS, WHITE_SANDSTONE_SLAB,
+            CUT_WHITE_SANDSTONE_SLAB, SMOOTH_WHITE_SANDSTONE_SLAB, WHITE_SANDSTONE_WALL);
 
     public static final DeferredHolder<Block, Block> DEAD_RED_DEEP_SEA_FAN = registerDeadFan("red");
     public static final DeferredHolder<Block, Block> DEAD_ORANGE_DEEP_SEA_FAN = registerDeadFan("orange");

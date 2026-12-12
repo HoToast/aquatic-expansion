@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -57,10 +58,22 @@ public final class SchoolingBehaviorGameTest {
                     || pos.getZ() == anchor.getZ() || pos.getZ() == anchor.getZ() + 8 || pos.getY() == -7;
             level.setBlock(pos, (wall ? Blocks.STONE : Blocks.WATER).defaultBlockState(), 2);
         }
+        int minQuartX = QuartPos.fromBlock(anchor.getX());
+        int maxQuartX = QuartPos.fromBlock(anchor.getX() + 37);
+        int minQuartZ = QuartPos.fromBlock(anchor.getZ());
+        int maxQuartZ = QuartPos.fromBlock(anchor.getZ() + 8);
         for (int x = anchor.getX() >> 4; x <= (anchor.getX() + 37) >> 4; x++) {
             for (int z = anchor.getZ() >> 4; z <= (anchor.getZ() + 8) >> 4; z++) {
-                level.getChunk(x, z).fillBiomesFromNoise((qx, qy, qz, sampler) -> qy >= 0 ? pelagic : midnight,
-                        level.getChunkSource().randomState().sampler());
+                var chunk = level.getChunk(x, z);
+                // The ordinary swimming tanks can share chunks with this boundary fixture.
+                chunk.fillBiomesFromNoise((qx, qy, qz, sampler) -> {
+                    boolean insideTank = qx >= minQuartX && qx <= maxQuartX && qz >= minQuartZ && qz <= maxQuartZ
+                            && qy >= QuartPos.fromBlock(-7) && qy <= QuartPos.fromBlock(15);
+                    if (insideTank) {
+                        return qy >= 0 ? pelagic : midnight;
+                    }
+                    return chunk.getNoiseBiome(qx, qy, qz);
+                }, level.getChunkSource().randomState().sampler());
             }
         }
         Vec3 center = Vec3.atBottomCenterOf(anchor.offset(8, 4, 4));

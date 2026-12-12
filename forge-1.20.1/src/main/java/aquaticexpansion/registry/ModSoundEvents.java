@@ -27,6 +27,7 @@ public final class ModSoundEvents {
 
     static {
         registerFish(ModEntityTypes.MARINE_ANGELFISH.getId());
+        registerFish(ModEntityTypes.SEA_BREAM.getId());
         registerFish(ModEntityTypes.GROUPER.getId());
         registerFish(ModEntityTypes.HUMPHEAD_WRASSE.getId());
         registerFish(ModEntityTypes.BLACKTIP_REEF_SHARK.getId());
@@ -44,6 +45,7 @@ public final class ModSoundEvents {
 
     public static final RegistryObject<SoundEvent> HARPOON_THROW = registerSound("item.harpoon.throw");
     public static final RegistryObject<SoundEvent> HARPOON_HIT = registerSound("entity.harpoon.hit");
+    public static final RegistryObject<SoundEvent> CALL_OF_THE_DEEP = registerSound("event.call_of_the_deep");
     public static final RegistryObject<SoundEvent> FLINTLOCK_RELOAD = registerSound("item.flintlock.reload");
     public static final RegistryObject<SoundEvent> FLINTLOCK_MISFIRE = registerSound("item.flintlock.misfire");
     public static final RegistryObject<SoundEvent> FLINTLOCK_FIRE = registerSound("item.flintlock.fire");
@@ -52,6 +54,13 @@ public final class ModSoundEvents {
     public static final RegistryObject<SoundEvent> BARNACLE_FIRE = registerSound("item.barnacle_flintlock.fire");
     // Keep the legacy registry ID for existing worlds. Pellets no longer play a hit sound.
     public static final RegistryObject<SoundEvent> FLINTLOCK_IMPACT = registerSound("entity.flintlock_pellet.hit");
+    public static final RegistryObject<SoundEvent> WAVE_RAIN = registerSound("effect.wave_rain");
+    public static final RegistryObject<SoundEvent> WAVE_SUBMERGED = registerSound("effect.wave_submerged");
+    public static final RegistryObject<SoundEvent> AIR_IMPACT = registerSound("effect.air_impact");
+    public static final RegistryObject<SoundEvent> GHOST_WAVE = registerSound("effect.ghost_wave");
+    public static final RegistryObject<SoundEvent> SPIRIT_SUMMON = registerSound("effect.spirit_summon");
+    public static final RegistryObject<SoundEvent> SPIRIT_RELEASE = registerSound("effect.spirit_release");
+    public static final RegistryObject<SoundEvent> SPIRIT_DISSOLVE = registerSound("effect.spirit_dissolve");
 
     private ModSoundEvents() {
     }

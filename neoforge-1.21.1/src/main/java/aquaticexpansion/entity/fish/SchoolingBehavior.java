@@ -24,6 +24,7 @@ final class SchoolingBehavior {
     private static final double LOADED_RANGE = 24.0;
     private static final int ELECTION_INTERVAL = 16;
     private static final int SNAPSHOT_INTERVAL = 10;
+    private static final int STEERING_INTERVAL = 3;
     private static final int PATH_INTERVAL = 8;
     private static final int BLOCKED_PATH_INTERVAL = 16;
 
@@ -132,8 +133,7 @@ final class SchoolingBehavior {
         return snapshot;
     }
 
-    private Vec3 formationSlot(AbstractSchoolingMarineFish leader, Snapshot group) {
-        Vec3 forward = group.heading();
+    private Vec3 formationSlot(AbstractSchoolingMarineFish leader, Snapshot group, Vec3 forward) {
         Vec3 right = new Vec3(-forward.z, 0.0, forward.x);
         int slot = group.members().indexOf(fish.getUUID());
         if (slot < 0) {
@@ -146,16 +146,23 @@ final class SchoolingBehavior {
                 .add(right.scale(lane * spacing)).add(0, row == 1 ? 0.45 : 0, 0);
     }
 
-    private Vec3 followTarget(AbstractSchoolingMarineFish leader, Snapshot group, Vec3 slot, double gap) {
-        boolean moving = leader.getDeltaMovement().lengthSqr() >= 0.0025;
-        Vec3 target = slot;
+    private Vec3 followTarget(AbstractSchoolingMarineFish leader, Snapshot group, Vec3 slot, Vec3 heading, double gap) {
+        Vec3 velocity = leader.getDeltaMovement();
+        boolean moving = velocity.horizontalDistanceSqr() >= 0.0025;
+        // A trailing fish needs to intercept a moving slot during the interval before its next path update.
+        // Recover close to the leader before trying to occupy a distant row again.
+        Vec3 target = gap > CLOSE_IN ? leader.position().lerp(slot, 0.30) : slot;
+        if (moving) {
+            target = target.add(velocity.scale(tuning.lookAhead()));
+        }
         if (moving && gap <= CLOSE_IN) {
-            // Keep steering in the school's direction as small slot errors are corrected.
-            double ahead = 0.9 + leader.getDeltaMovement().horizontalDistance() * tuning.lookAhead();
-            Vec3 travel = horizontal(leader.getDeltaMovement());
-            Vec3 aheadDirection = travel.lengthSqr() > 0.0025 ? travel.normalize() : group.heading();
-            target = fish.position().add(slot.subtract(fish.position()).scale(0.38))
-                    .add(aheadDirection.scale(ahead)).add(0, leader.getDeltaMovement().y * 6, 0);
+            // Turn with the leader even when rotating the formation puts a slot behind this fish.
+            Vec3 correction = slot.subtract(fish.position()).scale(0.38);
+            double ahead = 0.9 + velocity.horizontalDistance() * tuning.lookAhead();
+            double along = correction.dot(heading);
+            double forwardStep = Math.max(0.65, ahead + along);
+            target = fish.position().add(correction.subtract(heading.scale(along)))
+                    .add(heading.scale(forwardStep)).add(0, velocity.y * 6, 0);
         }
         Vec3 separation = Vec3.ZERO;
         if (gap <= CATCH_UP && fish.level() instanceof ServerLevel server) {
@@ -220,6 +227,7 @@ final class SchoolingBehavior {
 
     private final class FollowGoal extends Goal {
         private long nextPath;
+        private long nextSteering;
         @Nullable private BlockPos destination;
         private boolean blocked;
 
@@ -258,26 +266,38 @@ final class SchoolingBehavior {
         @Override
         public void tick() {
             var leader = followableLeader();
-            long now = fish.level().getGameTime();
-            if (leader == null || now < nextPath) {
+            if (leader == null) {
                 return;
             }
-            nextPath = now + PATH_INTERVAL;
-            var group = leader.schooling().snapshot();
-            double gap = fish.distanceTo(leader);
-            Vec3 slot = formationSlot(leader, group);
-            var aim = blocked ? leader.position() : followTarget(leader, group, slot, gap);
-            var target = PelagicDepth.cruiseTarget(fish, aim);
+            long now = fish.level().getGameTime();
             var navigation = (SchoolNavigation) fish.getNavigation();
-            boolean moving = leader.getDeltaMovement().lengthSqr() >= 0.0025;
-            double slotError = slot.subtract(fish.position()).dot(group.heading());
+            boolean pathDue = now >= nextPath;
+            double gapSquared = fish.distanceToSqr(leader);
+            // Close followers can refresh a clear steering target without restarting pathfinding.
+            if (!pathDue && (!navigation.isSteeringDirectly() || now < nextSteering
+                    || gapSquared > CLOSE_IN * CLOSE_IN)) {
+                return;
+            }
+            if (pathDue) {
+                nextPath = now + PATH_INTERVAL;
+            }
+            nextSteering = now + STEERING_INTERVAL;
+            var group = leader.schooling().snapshot();
+            double gap = Math.sqrt(gapSquared);
+            Vec3 velocity = leader.getDeltaMovement();
+            boolean moving = velocity.horizontalDistanceSqr() >= 0.0025;
+            // Membership is cached for ten ticks. Steering uses the current direction on a turn.
+            Vec3 heading = moving ? horizontal(velocity).normalize() : group.heading();
+            Vec3 slot = formationSlot(leader, group, heading);
+            var aim = blocked ? leader.position() : followTarget(leader, group, slot, heading, gap);
+            var target = PelagicDepth.cruiseTarget(fish, aim);
+            double slotError = slot.subtract(fish.position()).dot(heading);
             double speed = followSpeed(gap, group.cruisePace(), slotError, moving);
-            navigation.setSpeedModifier(speed);
             if (target == null || (gap <= CLOSE_IN && !moving && fish.distanceToSqr(target) < 0.65 * 0.65)) {
                 navigation.stop();
                 return;
             }
-            if (canSwimDirectly(target)) {
+            if (canSwimDirectly(navigation, target)) {
                 navigation.steerTo(target, speed);
                 destination = null;
                 blocked = false;
@@ -286,13 +306,19 @@ final class SchoolingBehavior {
             if (navigation.isSteeringDirectly()) {
                 navigation.stop();
             }
+            if (!pathDue) {
+                return;
+            }
             BlockPos waypoint = BlockPos.containing(target);
+            Path current = navigation.getPath();
+            navigation.setSpeedModifier(followSpeed(detourGap(leader, gap, current), group.cruisePace(), slotError, moving));
             if (!navigation.isDone() && destination != null && destination.distSqr(waypoint) <= 1.0) {
                 return;
             }
             if (fish.level().hasChunkAt(waypoint) && fish.level().getFluidState(waypoint).is(FluidTags.WATER)) {
                 Path path = navigation.createPath(waypoint, 0);
-                if (safeRoute(path, waypoint) && navigation.moveTo(path, speed)) {
+                if (safeRoute(path, waypoint) && navigation.moveToFormation(path,
+                        followSpeed(detourGap(leader, gap, path), group.cruisePace(), slotError, moving))) {
                     destination = waypoint;
                     blocked = false;
                     return;
@@ -303,15 +329,23 @@ final class SchoolingBehavior {
             nextPath = now + BLOCKED_PATH_INTERVAL;
         }
 
-        private boolean canSwimDirectly(Vec3 target) {
+        private double detourGap(AbstractSchoolingMarineFish leader, double gap, @Nullable Path path) {
+            if (gap <= CLOSE_IN || path == null || path.isDone()) {
+                return gap;
+            }
+            // A fish around a corner has farther to go than its direct distance to the leader.
+            Vec3 next = path.getNextEntityPos(fish);
+            Vec3 end = path.getEntityPosAtNode(fish, path.getNodeCount() - 1);
+            double length = path.getEndNode().walkedDistance - path.getNextNode().walkedDistance;
+            return Math.max(gap, fish.position().distanceTo(next) + length + end.distanceTo(leader.position()));
+        }
+
+        private boolean canSwimDirectly(SchoolNavigation navigation, Vec3 target) {
             Vec3 delta = target.subtract(fish.position());
             if (delta.lengthSqr() > CATCH_UP * CATCH_UP || delta.lengthSqr() < 0.04) {
                 return false;
             }
-            AABB corridor = fish.getBoundingBox().expandTowards(delta).deflate(1.0E-4);
-            if (!fish.level().hasChunksAt(BlockPos.containing(corridor.minX, corridor.minY, corridor.minZ),
-                    BlockPos.containing(corridor.maxX, corridor.maxY, corridor.maxZ))
-                    || fish.level().getBlockCollisions(fish, corridor).iterator().hasNext()) {
+            if (!navigation.hasClearance(target)) {
                 return false;
             }
             int samples = (int) Math.ceil(delta.length());
@@ -366,6 +400,7 @@ final class SchoolingBehavior {
     static final class SchoolNavigation extends WaterBoundPathNavigation {
         @Nullable private Vec3 directTarget;
         private double directSpeed;
+        private boolean formationPath;
 
         SchoolNavigation(AbstractSchoolingMarineFish fish, Level level) {
             super(fish, level);
@@ -375,12 +410,36 @@ final class SchoolingBehavior {
             if (directTarget == null) {
                 super.stop();
             }
+            formationPath = false;
             directTarget = target;
             directSpeed = speed;
         }
 
         boolean isSteeringDirectly() {
             return directTarget != null;
+        }
+
+        private boolean hasClearance(Vec3 target) {
+            AABB corridor = mob.getBoundingBox().expandTowards(target.subtract(mob.position())).deflate(1.0E-4);
+            return level.hasChunksAt(BlockPos.containing(corridor.minX, corridor.minY, corridor.minZ),
+                    BlockPos.containing(corridor.maxX, corridor.maxY, corridor.maxZ))
+                    && !level.getBlockCollisions(mob, corridor).iterator().hasNext();
+        }
+
+        @Override
+        protected void followThePath() {
+            if (!formationPath) {
+                super.followThePath();
+                return;
+            }
+            Path following = path;
+            int previous = following.getNextNodeIndex();
+            super.followThePath();
+            // Vanilla can advance within a full block vertically. Finish climbing before cutting a submerged corner.
+            if (following == path && !following.isDone() && following.getNextNodeIndex() != previous
+                    && !hasClearance(following.getNextEntityPos(mob))) {
+                following.setNextNodeIndex(previous);
+            }
         }
 
         @Override
@@ -406,12 +465,19 @@ final class SchoolingBehavior {
         @Override
         public boolean moveTo(@Nullable Path path, double speed) {
             directTarget = null;
+            formationPath = false;
             return super.moveTo(path, speed);
+        }
+
+        boolean moveToFormation(Path path, double speed) {
+            formationPath = moveTo(path, speed);
+            return formationPath;
         }
 
         @Override
         public void stop() {
             directTarget = null;
+            formationPath = false;
             super.stop();
         }
     }

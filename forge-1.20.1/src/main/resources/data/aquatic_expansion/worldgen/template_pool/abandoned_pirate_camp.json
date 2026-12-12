@@ -1,0 +1,60 @@
+{
+  "name": "aquatic_expansion:abandoned_pirate_camp",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "aquatic_expansion:abandoned_pirate_camp/quartermaster_yard",
+        "processors": "aquatic_expansion:coastal_camp_ground",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "aquatic_expansion:abandoned_pirate_camp/muster_ring",
+        "processors": "aquatic_expansion:coastal_camp_ground",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "aquatic_expansion:abandoned_pirate_camp/split_watch",
+        "processors": "aquatic_expansion:coastal_camp_ground",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "aquatic_expansion:abandoned_pirate_camp/horseshoe",
+        "processors": "aquatic_expansion:coastal_camp_ground",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "aquatic_expansion:abandoned_pirate_camp/forked_trail",
+        "processors": "aquatic_expansion:coastal_camp_ground",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "aquatic_expansion:abandoned_pirate_camp/long_court",
+        "processors": "aquatic_expansion:coastal_camp_ground",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

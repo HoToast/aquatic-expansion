@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F",
+    "S",
+    "P"
+  ],
+  "key": {
+    "F": {
+      "item": "aquatic_expansion:dragon_fang"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "P": {
+      "item": "minecraft:feather"
+    }
+  },
+  "result": {
+    "count": 8,
+    "id": "aquatic_expansion:dragon_fang_arrow"
+  }
+}

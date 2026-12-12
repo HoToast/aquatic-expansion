@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "aquatic_expansion:tnt_with_white_sand",
+  "pattern": [
+    "GNG",
+    "NGN",
+    "GWG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gunpowder"
+    },
+    "W": {
+      "item": "aquatic_expansion:white_sand"
+    },
+    "N": [
+      {
+        "item": "minecraft:sand"
+      },
+      {
+        "item": "minecraft:red_sand"
+      }
+    ]
+  },
+  "result": {
+    "id": "minecraft:tnt"
+  }
+}

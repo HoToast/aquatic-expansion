@@ -33,14 +33,29 @@
     "OceanVegetationGenerationMixin",
     "OceanPressureDamageMixin",
     "MerfolkSwimmingMixin",
-    "HarpoonArrowAccess"
+    "HarpoonArrowAccess",
+    "TridentEnchantmentWeightMixin",
+    "TridentEnchantmentTableMixin",
+    "TridentItemMixin",
+    "TridentMeleePacketMixin",
+    "ThrownTridentMixin",
+    "TridentBlockImpactMixin",
+    "TridentDamageMixin",
+    "TridentRiptideMovementMixin",
+    "TridentRiptideEndMixin",
+    "TridentProjectileOwnerAccess",
+    "CoralSwordAttackMixin",
+    "AdvancementCombatMixin"
   ],
   "client": [
     "TropicalFishRendererMixin",
     "FlintlockItemInHandLayerMixin",
     "RifleClientInputMixin",
     "RifleScopeMixin",
-    "HarpoonCrossbowHandMixin"
+    "HarpoonCrossbowHandMixin",
+    "CoralSwordSwingMixin",
+    "CoralSwordHumanoidMixin",
+    "CoralSwordHeldMixin"
   ],
   "injectors": {
     "defaultRequire": 1

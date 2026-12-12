@@ -581,7 +581,7 @@ public final class FlintlockClient {
         pose.popPose();
     }
 
-    private static void drawArm(AbstractClientPlayer actor, ModelPart arm, ModelPart sleeve, PlayerModelPart sleeveSetting,
+    static void drawArm(AbstractClientPlayer actor, ModelPart arm, ModelPart sleeve, PlayerModelPart sleeveSetting,
                                 Vec3 palm, Vec3 bodyShift, int side, PoseStack pose, MultiBufferSource buffers, int light) {
         Vec3 shoulder = new Vec3(0.52 * side, -0.50, 0.06)
                 .add(bodyShift.x / 16, bodyShift.y / 16, -bodyShift.z / 16);

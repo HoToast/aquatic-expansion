@@ -1,0 +1,16 @@
+allprojects { p ->
+    p.layout.buildDirectory.set(p.layout.projectDirectory.dir('build/atlantis-qa/client-output'))
+    p.afterEvaluate {
+        p.sourceSets.main.java.srcDir(p.file('tools/atlantis/verify/client'))
+        p.tasks.named('compileJava').configure {
+            destinationDirectory.set(p.layout.buildDirectory.dir('sourceSets/main'))
+            mustRunAfter(p.tasks.named('processResources'))
+        }
+        p.minecraft.runs.named('client').configure {
+            workingDir.set(p.layout.projectDirectory.dir('build/atlantis-qa/client-sandstone'))
+            args '--quickPlaySingleplayer', 'Atlantis-Sandstone'
+            jvmArgs '-Xmx3G','-XX:ActiveProcessorCount=5','-Dhttps.proxyHost=127.0.0.1','-Dhttps.proxyPort=9'
+            systemProperty 'atlantis.photos', System.getProperty('atlantis.photos','')
+        }
+    }
+}

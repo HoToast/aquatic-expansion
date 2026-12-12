@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "aquatic_expansion:white_sandstone"
+    }
+  },
+  "result": {
+    "item": "aquatic_expansion:cut_white_sandstone",
+    "count": 4
+  }
+}

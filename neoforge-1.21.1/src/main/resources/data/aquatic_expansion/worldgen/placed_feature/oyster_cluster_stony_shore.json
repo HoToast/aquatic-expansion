@@ -1,0 +1,17 @@
+{
+  "feature": {
+    "type": "aquatic_expansion:oyster_cluster",
+    "config": {
+      "stony_shore_only": true
+    }
+  },
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    }
+  ]
+}
