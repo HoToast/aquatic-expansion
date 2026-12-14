@@ -128,27 +128,36 @@ final class LiveSettlementAudit {
             var row=SettlementAudit.describe(level,at,built.getPieces());
             SettlementAudit.check(row.get("pieces").equals(expected.get("pieces")),"Natural structure changed: "+at);
             var digest=MessageDigest.getInstance("SHA-256");
+            int grass=0,above=0,ornaments=0,ornamentFeet=0,ornamentGaps=0;
             int examined=0,waterlogged=0,fixtures=0,wetMarkers=0,bridged=0,feet=0,vegetatedWater=0,kelpSegments=0,coralPlants=0;
             var decoration=new HashSet<String>();
             for (var piece:built.getPieces()) {
                 var t=(AtlantisPiece)piece; var tag=t.createTag(serialization);
+                grass += verifyGrass(level, piece.getBoundingBox());
                 kelpSegments += verifyKelp(level, piece.getBoundingBox());
                 if (mode.equals("warm_reef")) coralPlants += verifyCoral(level, piece.getBoundingBox());
                 var loot=AtlantisLoot.load(tag);
                 var data=names.get(tag.getString("Template"));
+                if (t.isDecoration()) {
+                    ornaments++;
+                    SettlementAudit.check(loot.isEmpty(), "extra loot in decorative plot");
+                }
                 for (var cell:((StructureTemplateAccess)t.template()).aquaticExpansion$getPalettes().get(0).blocks()) {
                     var pos=t.templatePosition().offset(cell.pos().rotate(t.getRotation()));
+                    SettlementAudit.check(piece.getBoundingBox().isInside(pos), "outside structure bounds " + pos);
+                    if (pos.getY()>=level.getSeaLevel()) above++;
                     var actual=level.getBlockState(pos);var want=cell.state().rotate(t.getRotation());
+                    if (want.is(Blocks.WATER) && pos.getY()>=level.getSeaLevel()) want=Blocks.AIR.defaultBlockState();
                     // Neighbouring vanilla decorators can grow seagrass in authored source-water
                     // cells. It preserves both the fluid and the swimmer's passage.
                     boolean plantInWater=want.is(Blocks.WATER) && actual.getFluidState().is(FluidTags.WATER)
                             && actual.getFluidState().isSource() && !actual.is(Blocks.WATER)
                             && actual.getCollisionShape(level,pos).isEmpty();
-                    SettlementAudit.check(pos.getY()<level.getSeaLevel()-1 && (actual.is(want.getBlock()) || plantInWater),
+                    SettlementAudit.check((actual.is(want.getBlock()) || plantInWater) && (pos.getY()<level.getSeaLevel() || actual.getFluidState().isEmpty()),
                             "Natural block "+tag.getString("Template")+" "+pos+" "+actual+" expected "+want);
                     if (plantInWater) vegetatedWater++;
                     if (want.hasProperty(BlockStateProperties.WATERLOGGED)) {
-                        boolean wet=!want.hasProperty(BlockStateProperties.SLAB_TYPE) || want.getValue(BlockStateProperties.SLAB_TYPE)!=SlabType.DOUBLE;
+                        boolean wet=pos.getY()<level.getSeaLevel() && (!want.hasProperty(BlockStateProperties.SLAB_TYPE) || want.getValue(BlockStateProperties.SLAB_TYPE)!=SlabType.DOUBLE);
                         SettlementAudit.check(actual.getValue(BlockStateProperties.WATERLOGGED)==wet,"incorrect waterlogging "+pos);
                         if (wet) waterlogged++;
                     }
@@ -160,7 +169,11 @@ final class LiveSettlementAudit {
                         digest.update(saved.toString().getBytes(StandardCharsets.UTF_8));fixtures++;
                     }
                     if (cell.pos().getY()==0 && want.blocksMotion()) {
-                        if (!level.getBlockState(pos.below()).blocksMotion()) bridged++;
+                        if (t.isDecoration()) ornamentFeet++;
+                        if (!level.getBlockState(pos.below()).blocksMotion()) {
+                            bridged++;
+                            if (t.isDecoration()) ornamentGaps++;
+                        }
                         feet++;
                         if ((pos.getX()&3)==0 && (pos.getZ()&3)==0)
                             SettlementAudit.check(level.getBiome(pos).is(AtlantisSeabed.BIOMES),"wrong live biome "+pos);
@@ -170,7 +183,7 @@ final class LiveSettlementAudit {
                 for (var lm:data.getAsJsonArray("landmarks")) {
                     var loc=lm.getAsJsonObject().getAsJsonArray("feet");
                     var p=t.templatePosition().offset(new BlockPos(loc.get(0).getAsInt(),loc.get(1).getAsInt(),loc.get(2).getAsInt()).rotate(t.getRotation()));
-                    SettlementAudit.check(level.getBlockState(p).getFluidState().is(FluidTags.WATER),
+                    SettlementAudit.check(p.getY()<level.getSeaLevel() ? level.getBlockState(p).getFluidState().is(FluidTags.WATER) : level.getBlockState(p).isAir(),
                             "dry/buried "+tag.getString("Template")+" "+p+" "+level.getBlockState(p));
                     wetMarkers++;
                 }
@@ -204,6 +217,13 @@ final class LiveSettlementAudit {
             row.addProperty("full_chunk_ms",total);row.add("chunk_ms",times);row.addProperty("examined_blocks",examined);
             row.addProperty("waterlogged",waterlogged);row.addProperty("block_entities",fixtures);row.addProperty("wet_landmarks",wetMarkers);
             row.addProperty("vegetated_source_water",vegetatedWater);
+            row.addProperty("supported_grass",grass);
+            LogUtils.getLogger().info("ATLANTIS_GRASS {} supported={} detached=0",at,grass);
+            row.addProperty("above_sea",above);
+            row.addProperty("ornaments",ornaments);
+            row.addProperty("ornament_feet",ornamentFeet);
+            row.addProperty("ornament_gaps",ornamentGaps);
+            com.mojang.logging.LogUtils.getLogger().info("ATLANTIS_HEIGHT {} dry={} ornaments={} footings={} gaps={}",at,above,ornaments,ornamentFeet,ornamentGaps);
             row.addProperty("foundation_columns",feet);row.addProperty("open_under_floor",bridged);
             row.addProperty("sha256",HexFormat.of().formatHex(digest.digest()));row.add("reef_blocks",SettlementAudit.JSON.toJsonTree(decoration));
             checks.add(row);
@@ -215,6 +235,25 @@ final class LiveSettlementAudit {
             LogUtils.getLogger().info("ATLANTIS_LIVE {} seed={} {} {} chunks={} ms={} blocks={} bridged={}/{}",mode,seed,at,row.get("scale"),chunks.size(),total,examined,bridged,feet);
         }
         Files.writeString(dir.resolve(seed+"-"+mode+".json"),SettlementAudit.JSON.toJson(checks));
+    }
+
+    private static int verifyGrass(ServerLevel level, net.minecraft.world.level.levelgen.structure.BoundingBox box) {
+        int count = 0;
+        var pos = new BlockPos.MutableBlockPos();
+        for (int x=box.minX(); x<=box.maxX(); x++) for (int z=box.minZ(); z<=box.maxZ(); z++)
+            for (int y=box.minY(); y<level.getSeaLevel(); y++) {
+                var state=level.getBlockState(pos.set(x,y,z));
+                if (!state.is(Blocks.SEAGRASS) && !state.is(Blocks.TALL_SEAGRASS)) continue;
+                SettlementAudit.check(state.canSurvive(level,pos),"floating grass " + pos + " " + state);
+                if (state.is(Blocks.TALL_SEAGRASS) && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)
+                        == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER) {
+                    var top=level.getBlockState(pos.above());
+                    SettlementAudit.check(top.is(Blocks.TALL_SEAGRASS) && top.canSurvive(level,pos.above()),
+                            "broken tall grass at " + pos);
+                }
+                count++;
+            }
+        return count;
     }
 
     private static int verifyKelp(ServerLevel level, net.minecraft.world.level.levelgen.structure.BoundingBox box) {

@@ -50,7 +50,7 @@ final class AtlantisGuards {
 
         // Every decoration chunk computes the same allocation. Only the assigned chunk creates each guard.
         var lotsByChunk = new LinkedHashMap<ChunkPos, AtlantisPiece>();
-        lots.stream().sorted(Comparator.comparing(AtlantisPiece::isOpenGuardArea).reversed()
+        lots.stream().filter(piece -> !piece.isDecoration()).sorted(Comparator.comparing(AtlantisPiece::isOpenGuardArea).reversed()
                         .thenComparingLong(piece -> Mth.getSeed(piece.getBoundingBox().getCenter()) ^ settlementSeed))
                 .forEach(piece -> lotsByChunk.putIfAbsent(new ChunkPos(piece.getBoundingBox().getCenter()), piece));
         var sites = List.copyOf(lotsByChunk.entrySet());
@@ -60,6 +60,7 @@ final class AtlantisGuards {
             var site = sites.get(slot % sites.size());
             if (!chunk.equals(site.getKey())) continue;
             var lot = site.getValue();
+            if (!lot.available()) continue;
             var type = slot < counts.skeletonFish() ? ModEntityTypes.SKELETON_FISH.get() : EntityType.DROWNED;
             spawn(level, clip, lot, type, occupied, random);
         }

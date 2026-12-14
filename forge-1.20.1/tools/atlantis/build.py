@@ -9,6 +9,7 @@ import small
 import medium
 import large
 import civic
+import ruins
 from masonry import MOD, MC, WATER, DIRECTIONS
 
 
@@ -33,7 +34,7 @@ def designs():
     buildings=[small.house_01(),small.house_02(),small.house_03(),small.shop(),small.shrine(),small.warehouse(),
                small.fountain(),medium.domus(),medium.stoa(),medium.bouleuterion(),medium.lighthouse(),medium.thermae(),
                large.library(),large.temple(),large.theatre(),large.amphitheatre(),large.palace()]
-    for p in buildings+civic.modules():
+    for p in buildings+civic.modules()+ruins.ruins():
         p.walls()
         yield p
 
@@ -161,7 +162,7 @@ def build(check):
         else:
             path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(raw,mtime=0))
         print(p.path,row["size_xyz"],len(p.cells))
-    assert len({r["id"] for r in records})==25
+    assert len({r["id"] for r in records})==32
     paths={str(p.relative_to(TEMPLATES).with_suffix("")).replace("\\","/") for p in TEMPLATES.rglob("*.nbt")}
     assert paths=={r["id"].split("atlantis/")[1] for r in records}
     doc=dict(schema=1,coordinates="x=east, y=up, z=south; inclusive bounds, dimensions in X/Y/Z; entrance surface is the centre floor block, feet one above; first entrance is primary",

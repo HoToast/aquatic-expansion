@@ -107,23 +107,16 @@ abstract class FishingLootTablesMixin {
 
     @Unique
     private static boolean aquaticExpansion$extendTreasure(JsonArray entries) {
-        String liver = ModItems.ANGLERFISH_LIVER.getId().toString();
         String bone = ModItems.CUTTLEBONE.getId().toString();
         boolean vanillaPool = false;
-        boolean hasLiver = false;
         boolean hasBone = false;
         for (JsonElement element : entries) {
             if (element.isJsonObject()) {
                 JsonObject entry = element.getAsJsonObject();
                 vanillaPool |= aquaticExpansion$vanillaPath(entry, "type").equals("item")
                         && aquaticExpansion$vanillaPath(entry, "name").equals("name_tag");
-                String item = GsonHelper.getAsString(entry, "name", "");
-                hasLiver |= item.equals(liver);
-                hasBone |= item.equals(bone);
+                hasBone |= GsonHelper.getAsString(entry, "name", "").equals(bone);
             }
-        }
-        if (vanillaPool && !hasLiver) {
-            entries.add(aquaticExpansion$treasure(liver, "anglerfish", 1));
         }
         if (vanillaPool && !hasBone) {
             entries.add(aquaticExpansion$treasure(bone, "cuttlefish", 2));

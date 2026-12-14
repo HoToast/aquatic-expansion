@@ -45,11 +45,11 @@ import net.minecraftforge.entity.IEntityAdditionalSpawnData;
 @Mod.EventBusSubscriber(modid = AquaticExpansion.MOD_ID)
 public final class CoralBubbleProjectile extends Projectile implements IEntityAdditionalSpawnData {
     public static final String ID = "coral_bubble_column";
-    public static final double RADIUS = 0.75;
-    public static final int FLIGHT_TICKS = 20;
+    public static final double RADIUS = 1.25;
+    public static final int FLIGHT_TICKS = 40;
     public static final ResourceKey<DamageType> DAMAGE_TYPE = ResourceKey.create(Registries.DAMAGE_TYPE,
             ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, ID));
-    private static final float DAMAGE = 8.0F;
+    private static final float DAMAGE = 10.0F;
     private final Set<UUID> hitTargets = new HashSet<>();
     private int flightTicks;
     private InteractionHand hand = InteractionHand.MAIN_HAND;
@@ -80,6 +80,13 @@ public final class CoralBubbleProjectile extends Projectile implements IEntityAd
     @Override
     public boolean isPushedByFluid() {
         return false;
+    }
+
+    @Override
+    public boolean shouldRenderAtSqrDistance(double distanceSquared) {
+        // The tiny tracking box would otherwise hide the column long before its final tick.
+        double visibleRange = (FLIGHT_TICKS + RADIUS) * getViewScale();
+        return distanceSquared < visibleRange * visibleRange;
     }
 
     @Override

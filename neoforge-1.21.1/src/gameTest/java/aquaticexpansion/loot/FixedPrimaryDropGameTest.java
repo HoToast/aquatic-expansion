@@ -43,7 +43,7 @@ public final class FixedPrimaryDropGameTest {
             new Drop(ModEntityTypes.LIONFISH, ModItems.RAW_LIONFISH),
             new Drop(ModEntityTypes.SWIMMING_CRAB, ModItems.RAW_SWIMMING_CRAB),
             new Drop(ModEntityTypes.BROWN_CRAB, ModItems.RAW_BROWN_CRAB),
-            new Drop(ModEntityTypes.KING_CRAB, ModItems.RAW_KING_CRAB_BODY));
+            new Drop(ModEntityTypes.KING_CRAB, ModItems.RAW_KING_CRAB_LEG));
 
     @GameTest(template = "sea_urchin_contact")
     public static void primaryEntityDropsAreFixedAtAllLootingLevels(GameTestHelper test) {
@@ -86,16 +86,18 @@ public final class FixedPrimaryDropGameTest {
                     test.assertTrue(mob.hurt(damage, mob.getMaxHealth() * 2) && mob.isDeadOrDying(),
                             "Expected a normal lethal hit on " + EntityType.getKey(type));
                     var spawned = level.getEntitiesOfClass(ItemEntity.class, area);
-                    test.assertTrue(count(spawned, primary) == 1,
-                            EntityType.getKey(type) + ", Looting " + looting + ", seed " + seed + ": expected one " + primary);
-
                     if (type == ModEntityTypes.KING_CRAB.get()) {
-                        int legs = count(spawned, ModItems.RAW_KING_CRAB_LEG.get());
+                        test.assertTrue(spawned.stream().allMatch(stack -> stack.getItem().is(primary)),
+                                "Snow crab must only drop legs");
+                        int legs = count(spawned, primary);
                         if (looting == 0) {
-                            test.assertTrue(legs >= 1 && legs <= 3, "Incorrect base crab leg count: " + legs);
+                            test.assertTrue(legs >= 3 && legs <= 5, "Incorrect base crab leg count: " + legs);
                             baseCrabLegs = legs;
                         }
                         test.assertTrue(legs == baseCrabLegs + looting, "Incorrect crab leg bonus at Looting " + looting);
+                    } else {
+                        test.assertTrue(count(spawned, primary) == 1,
+                                EntityType.getKey(type) + ", Looting " + looting + ", seed " + seed + ": expected one " + primary);
                     }
                     if (type == ModEntityTypes.CUTTLEFISH.get()) {
                         test.assertTrue(count(spawned, Items.INK_SAC) == 1, "Cuttlefish ink drop changed");

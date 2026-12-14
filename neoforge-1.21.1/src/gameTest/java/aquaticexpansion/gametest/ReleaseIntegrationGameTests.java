@@ -173,8 +173,10 @@ public final class ReleaseIntegrationGameTests {
         var strength = diner.getEffect(MobEffects.DAMAGE_BOOST);
         test.assertTrue(strength != null && strength.getDuration() == 300 && strength.getAmplifier() == 0,
                 "Cooked sea urchin must apply 15 seconds of Strength I");
-        test.assertTrue(!new ItemStack(ModItems.RAW_KING_CRAB_BODY.get()).has(DataComponents.FOOD),
-                "Raw king crab body must be inedible");
+        for (String retired : List.of("raw_king_crab_body", "cooked_king_crab_body")) {
+            var id = ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, retired);
+            test.assertTrue(!BuiltInRegistries.ITEM.containsKey(id), "Retired crab body still registered: " + retired);
+        }
         test.succeed();
     }
 

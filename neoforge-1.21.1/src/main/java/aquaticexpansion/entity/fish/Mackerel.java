@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-public final class Mackerel extends AbstractSchoolingMarineFish {
+public final class Mackerel extends AbstractFeedableSchoolFish {
     public static final int SWIM_CYCLE_TICKS = 16;
     public static final int FLEE_CYCLE_TICKS = 8;
 

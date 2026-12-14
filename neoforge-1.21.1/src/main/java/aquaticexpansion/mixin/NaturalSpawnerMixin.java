@@ -157,7 +157,9 @@ abstract class NaturalSpawnerMixin {
         return type == EntityType.COD || type == EntityType.DOLPHIN
                 || type == ModEntityTypes.MACKEREL.get() || type == ModEntityTypes.SKIPJACK_TUNA.get()
                 || type == ModEntityTypes.BARRACUDA.get() || type == ModEntityTypes.SAILFISH.get()
-                || type == ModEntityTypes.CUTTLEFISH.get() || type == ModEntityTypes.SHORTFIN_MAKO_SHARK.get();
+                || type == ModEntityTypes.TUNA.get()
+                || type == ModEntityTypes.CUTTLEFISH.get() || type == ModEntityTypes.SHORTFIN_MAKO_SHARK.get()
+                || type == ModEntityTypes.HAIRTAIL.get();
     }
 
     @Redirect(method = POSITION_SPAWNER,

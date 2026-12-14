@@ -10,6 +10,8 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
@@ -26,6 +28,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -35,6 +38,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.*;
 import net.minecraftforge.common.Tags;
 
 public final class AtlantisPiece extends TemplateStructurePiece {
+    private static final String REVISION = "AETemplateRevision";
+    private final int revision;
+    private final boolean available;
     private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
     private static final int MAX_PLATFORM_RISE = 3;
     private record Floor(byte[] height, int highest) {}
@@ -48,6 +54,8 @@ public final class AtlantisPiece extends TemplateStructurePiece {
                    AtlantisLoot lootConfig, long worldSeed) {
         super(ModStructures.ATLANTIS_MODULE.get(), 0, manager, lot.module().id(), lot.module().id().toString(),
                 settings(lot.turn()), lot.origin());
+        revision = currentRevision(templateName);
+        available = true;
         scale = settlement == null ? "" : settlement.scale().name();
         budget = settlement == null ? 0 : settlement.budget();
         spent = settlement == null ? 0 : settlement.spent();
@@ -57,12 +65,60 @@ public final class AtlantisPiece extends TemplateStructurePiece {
 
     public AtlantisPiece(StructureTemplateManager manager, CompoundTag tag) {
         super(ModStructures.ATLANTIS_MODULE.get(), tag, manager, id -> settings(Rotation.valueOf(tag.getString("Rot"))));
+        // Vanilla has already recomputed the box from today's template. Only the original tag
+        // still knows the old roof height. Keep Template logical for entrances, loot and guards.
+        int current = currentRevision(templateName);
+        revision = tag.contains(REVISION) ? tag.getInt(REVISION) : unversionedRevision(tag, templateName);
+        if (revision == current) {
+            available = true;
+        } else {
+            var id = ResourceLocation.parse(templateName);
+            var archived = ResourceLocation.fromNamespaceAndPath(id.getNamespace(),
+                    "atlantis_history/r" + revision + "/" + id.getPath().replaceFirst("^atlantis/", ""));
+            var old = manager.get(archived);
+            available = old.isPresent();
+            if (available) {
+                template = old.get();
+            } else {
+                // Never splice a different roof onto an existing building after a downgrade.
+                boundingBox = savedBox(tag);
+                com.mojang.logging.LogUtils.getLogger().warn("Missing {} at {}, skipping unfinished slices", archived, templatePosition);
+            }
+        }
         scale = tag.getString("Scale");
         budget = tag.getInt("Budget");
         spent = tag.getInt("Spent");
         loot = AtlantisLoot.load(tag);
-        includeFooting();
+        if (available) includeFooting();
     }
+
+    private static int currentRevision(String name) {
+        return originalHeight(name) == 0 ? 1 : 2;
+    }
+
+    // Only the five 2.2.2 rebuilds changed before explicit revisions were introduced.
+    private static int originalHeight(String name) {
+        return switch (name) {
+            case "aquatic_expansion:atlantis/medium/stoa" -> 10;
+            case "aquatic_expansion:atlantis/medium/bouleuterion" -> 13;
+            case "aquatic_expansion:atlantis/large/temple" -> 22;
+            case "aquatic_expansion:atlantis/large/palace" -> 14;
+            case "aquatic_expansion:atlantis/large/amphitheatre" -> 11;
+            default -> 0;
+        };
+    }
+
+    private static BoundingBox savedBox(CompoundTag tag) {
+        return BoundingBox.CODEC.parse(NbtOps.INSTANCE, tag.get("BB")).result().orElseThrow();
+    }
+
+    private static int unversionedRevision(CompoundTag tag, String name) {
+        int height = originalHeight(name);
+        // Footings extend downwards. Do not use getYSpan(), which includes them.
+        return height == 0 || savedBox(tag).maxY() - tag.getInt("TPY") + 1 == height ? 1 : 2;
+    }
+
+    boolean available() { return available; }
 
     private void includeFooting() {
         var b = template.getBoundingBox(placeSettings, templatePosition);
@@ -74,6 +130,8 @@ public final class AtlantisPiece extends TemplateStructurePiece {
 
     int guardianFloor() { return templatePosition.getY(); }
 
+    boolean isDecoration() { return templateName.contains("/infrastructure/decorations/"); }
+
     boolean isOpenGuardArea() { return templateName.contains("/infrastructure/"); }
 
     private static StructurePlaceSettings settings(Rotation turn) {
@@ -84,6 +142,7 @@ public final class AtlantisPiece extends TemplateStructurePiece {
     @Override
     protected void addAdditionalSaveData(StructurePieceSerializationContext context, CompoundTag tag) {
         super.addAdditionalSaveData(context, tag);
+        tag.putInt(REVISION, revision);
         tag.putString("Rot", getRotation().name());
         AtlantisLoot.save(tag, loot);
         if (!scale.isEmpty()) {
@@ -114,6 +173,7 @@ public final class AtlantisPiece extends TemplateStructurePiece {
     @Override
     public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator,
                             RandomSource random, BoundingBox clip, ChunkPos chunk, BlockPos pivot) {
+        if (!available) return;
         var feet = FEET.getUnchecked(template);
         if (feet.height().length == 0) return;
         var inverse = switch (getRotation()) {
@@ -132,7 +192,10 @@ public final class AtlantisPiece extends TemplateStructurePiece {
                 support(level, cursor.set(x, base - 1, z), Math.max(clip.minY(), base - AtlantisSeabed.MAX_FILL));
                 for (int y = Math.max(base + 1, clip.minY()); y <= top; y++) {
                     var state = level.getBlockState(cursor.set(x, y, z));
-                    if (state.isAir() || decoration(state) || (y <= base + rise + AtlantisSeabed.MAX_CUT && sediment(state)))
+                    // An isolated dirt cap can survive above the cut on a narrow ridge.
+                    boolean looseCap = state.is(Blocks.DIRT) && level.getFluidState(cursor.below()).is(FluidTags.WATER)
+                            && level.getFluidState(cursor.above()).is(FluidTags.WATER);
+                    if (state.isAir() || looseCap || decoration(state) || (y <= base + rise + AtlantisSeabed.MAX_CUT && sediment(state)))
                         level.setBlock(cursor, Blocks.WATER.defaultBlockState(), FLAGS);
                 }
             }
@@ -160,7 +223,7 @@ public final class AtlantisPiece extends TemplateStructurePiece {
                 var floor = gate.floor().relative(across, offset);
                 for (int height = 1; height <= 2; height++) {
                     var pos = floor.above(height);
-                    if (!clip.isInside(pos)) continue;
+                    if (!clip.isInside(pos) || pos.getY() >= level.getSeaLevel()) continue;
                     var state = level.getBlockState(pos);
                     if (!state.getFluidState().is(FluidTags.WATER) || !state.getCollisionShape(level, pos).isEmpty())
                         level.setBlock(pos, Blocks.WATER.defaultBlockState(), FLAGS);
@@ -172,7 +235,8 @@ public final class AtlantisPiece extends TemplateStructurePiece {
     private void removeDetachedPlants(WorldGenLevel level, BoundingBox clip) {
         int bottom = Math.max(Math.max(clip.minY(), boundingBox.minY()), level.getMinBuildHeight() + 1);
         int ceiling = Math.min(clip.maxY(), level.getMaxBuildHeight() - 1);
-        int top = Math.min(ceiling, boundingBox.maxY() + 1);
+        // A tall seagrass rooted on the last affected block reaches two cells above it.
+        int top = Math.min(ceiling, boundingBox.maxY() + 2);
         int minX = Math.max(clip.minX(), boundingBox.minX()), maxX = Math.min(clip.maxX(), boundingBox.maxX());
         int minZ = Math.max(clip.minZ(), boundingBox.minZ()), maxZ = Math.min(clip.maxZ(), boundingBox.maxZ());
         if (minX > maxX || minZ > maxZ) return;
@@ -183,6 +247,15 @@ public final class AtlantisPiece extends TemplateStructurePiece {
                 if (!inside && !level.hasChunk(x >> 4, z >> 4)) continue;
                 for (int y = bottom; y <= top; y++) {
                     var state = level.getBlockState(pos.set(x, y, z));
+                    if (inside && (state.is(Blocks.SEAGRASS) || state.is(Blocks.TALL_SEAGRASS))) {
+                        // Scan upwards so removing an unsupported lower half also invalidates its upper half.
+                        // Vanilla canSurvive on a lower half checks its substrate, not its partner.
+                        boolean lower = state.is(Blocks.TALL_SEAGRASS)
+                                && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER;
+                        if (!state.canSurvive(level, pos) || (lower && !isUpperGrass(level.getBlockState(pos.above()))))
+                            level.setBlock(pos, Blocks.WATER.defaultBlockState(), FLAGS);
+                        continue;
+                    }
                     if (state.getBlock() instanceof BaseCoralPlantTypeBlock) {
                         var support = state.getBlock() instanceof BaseCoralWallFanBlock
                                 ? pos.relative(state.getValue(BaseCoralWallFanBlock.FACING).getOpposite()) : pos.below();
@@ -205,6 +278,11 @@ public final class AtlantisPiece extends TemplateStructurePiece {
                 }
             }
         }
+    }
+
+    private static boolean isUpperGrass(BlockState state) {
+        return state.is(Blocks.TALL_SEAGRASS)
+                && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER;
     }
 
     private static boolean isKelp(BlockState state) {
@@ -254,11 +332,14 @@ public final class AtlantisPiece extends TemplateStructurePiece {
             if (settings.getBoundingBox() != null && !settings.getBoundingBox().isInside(placed.pos())) return null;
             var state = placed.state();
             if (state.is(Blocks.STRUCTURE_VOID)) return null;
-            if (placed.pos().getY() >= level.getSeaLevel()) return placed;
-            if (state.isAir()) state = Blocks.WATER.defaultBlockState();
-            else if (state.hasProperty(BlockStateProperties.WATERLOGGED) && !(state.hasProperty(BlockStateProperties.SLAB_TYPE)
-                    && state.getValue(BlockStateProperties.SLAB_TYPE) == SlabType.DOUBLE))
-                state = state.setValue(BlockStateProperties.WATERLOGGED, true);
+            boolean submerged = placed.pos().getY() < level.getSeaLevel();
+            if (state.isAir() && submerged) state = Blocks.WATER.defaultBlockState();
+            else if (state.is(Blocks.WATER) && !submerged) state = Blocks.AIR.defaultBlockState();
+            else if (state.hasProperty(BlockStateProperties.WATERLOGGED)) {
+                boolean solidSlab = state.hasProperty(BlockStateProperties.SLAB_TYPE)
+                        && state.getValue(BlockStateProperties.SLAB_TYPE) == SlabType.DOUBLE;
+                state = state.setValue(BlockStateProperties.WATERLOGGED, submerged && !solidSlab);
+            }
             return state == placed.state() ? placed : new StructureTemplate.StructureBlockInfo(placed.pos(), state, placed.nbt());
         }
 

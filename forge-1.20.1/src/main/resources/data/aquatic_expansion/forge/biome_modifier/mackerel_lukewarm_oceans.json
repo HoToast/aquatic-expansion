@@ -6,7 +6,7 @@
   ],
   "spawners": {
     "type": "aquatic_expansion:mackerel",
-    "weight": 9,
+    "weight": 10,
     "minCount": 4,
     "maxCount": 8
   }

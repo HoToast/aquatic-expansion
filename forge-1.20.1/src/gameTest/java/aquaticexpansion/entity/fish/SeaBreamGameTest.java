@@ -130,7 +130,7 @@ public final class SeaBreamGameTest {
                 .endsWith("_prey") && type.is(pair.getFirst())).map(pair -> pair.getFirst().location().getPath())
                 .collect(Collectors.toSet());
         test.assertTrue(predators.equals(Set.of("giant_grouper_prey", "blacktip_reef_shark_prey", "tiger_shark_prey",
-                "barracuda_prey")), "Unexpected predator tags: " + predators);
+                "barracuda_prey", "tuna_prey")), "Unexpected predator tags: " + predators);
         var counts = new HashMap<String, Integer>();
         fish.getRandom().setSeed(221L);
         for (int i = 0; i < 10000; i++) {
@@ -181,6 +181,7 @@ public final class SeaBreamGameTest {
             for (Item raw : List.of(Items.COD, Items.SALMON, Items.TROPICAL_FISH, ModItems.RAW_SEA_BREAM.get(),
                     ModItems.RAW_MACKEREL.get(), ModItems.RAW_CATFISH.get(), ModItems.RAW_STURGEON.get(),
                     ModItems.RAW_PARROTFISH.get(), ModItems.RAW_SKIPJACK_TUNA.get(), ModItems.SAILFISH_FILLET.get(),
+                    ModItems.RAW_TUNA_STEAK.get(),
                     ModItems.TOOTHFISH_FILLET.get(), ModItems.RAW_HAIRTAIL.get(), ModItems.RAW_MARINE_ANGELFISH.get(),
                     ModItems.RAW_GROUPER.get(), ModItems.RAW_GROUPER_FILLET.get(), ModItems.RAW_SHARK_STEAK.get(),
                     ModItems.RAW_BARRACUDA.get(), ModItems.RAW_ANGLERFISH.get())) {
@@ -194,7 +195,7 @@ public final class SeaBreamGameTest {
         var recipe = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, level).orElseThrow();
         for (Item wrong : List.of(Items.PUFFERFISH, ModItems.RAW_LIONFISH.get(), Items.COOKED_COD, Items.COD_BUCKET,
                 ModItems.SEA_BREAM_BUCKET.get(), ModItems.COOKED_SEA_BREAM.get(), ModItems.FISH_MAW.get(),
-                ModItems.SHARK_TOOTH.get(), Items.BONE)) {
+                ModItems.COOKED_TUNA_STEAK.get(), ModItems.SHARK_TOOTH.get(), Items.BONE)) {
             grid.setItem(0, new ItemStack(wrong));
             test.assertTrue(!recipe.matches(grid, level), "Invalid fish " + wrong);
         }
@@ -224,32 +225,44 @@ public final class SeaBreamGameTest {
                     && player.getActiveEffects().isEmpty() && item.getDefaultInstance().getMaxStackSize() == 64,
                     "Incorrect fish food properties: " + item);
         }
+        checkCookers(test, ModItems.RAW_SEA_BREAM.get(), ModItems.COOKED_SEA_BREAM.get());
+    }
+
+    static void checkCookers(GameTestHelper test, Item ingredient, Item result) {
+        var player = player(test);
         var cookers = List.of(Blocks.FURNACE, Blocks.SMOKER, Blocks.CAMPFIRE, Blocks.SOUL_CAMPFIRE);
         for (int i = 0; i < cookers.size(); i++) {
             var pos = new BlockPos(2 + i * 3, 2, 4);
             test.setBlock(pos.below(), Blocks.STONE);
             test.setBlock(pos, cookers.get(i));
-            var raw = new ItemStack(ModItems.RAW_SEA_BREAM.get());
+            var raw = new ItemStack(ingredient);
             if (test.getBlockEntity(pos) instanceof AbstractFurnaceBlockEntity furnace) {
                 furnace.setItem(0, raw);
                 furnace.setItem(1, new ItemStack(Items.COAL));
                 test.runAtTickTime(i == 0 ? 205 : 105, () -> test.assertTrue(furnace.getItem(0).isEmpty()
-                        && furnace.getItem(2).is(ModItems.COOKED_SEA_BREAM.get()) && furnace.getItem(2).getCount() == 1,
+                        && furnace.getItem(2).is(result) && furnace.getItem(2).getCount() == 1,
                         "Wrong cooking result at " + pos));
             } else {
                 var fire = (CampfireBlockEntity) test.getBlockEntity(pos);
+                // Catch each campfire's randomly ejected item in its own cell.
+                for (var side : Direction.Plane.HORIZONTAL) {
+                    for (int y = 0; y < 3; y++) {
+                        test.setBlock(pos.relative(side).above(y), Blocks.GLASS);
+                    }
+                }
+                test.setBlock(pos.above(3), Blocks.GLASS);
                 int time = fire.getCookableRecipe(raw).orElseThrow().getCookingTime();
                 test.assertTrue(time == 600 && fire.placeFood(player, raw, time) && raw.isEmpty(), "Campfire failed");
+                test.runAtTickTime(610, () -> {
+                    var box = new AABB(test.absolutePos(pos)).expandTowards(0, 2, 0);
+                    int portions = test.getLevel().getEntitiesOfClass(ItemEntity.class, box)
+                            .stream().map(e -> e.getItem()).filter(stack -> stack.is(result))
+                            .mapToInt(ItemStack::getCount).sum();
+                    test.assertTrue(portions == 1, "Expected one portion at " + pos + ", got " + portions);
+                });
             }
         }
-        test.runAtTickTime(610, () -> {
-            var box = new AABB(test.absolutePos(new BlockPos(7, 1, 2)), test.absolutePos(new BlockPos(14, 6, 7)));
-            int portions = test.getLevel().getEntitiesOfClass(ItemEntity.class, box)
-                    .stream().map(e -> e.getItem()).filter(stack -> stack.is(ModItems.COOKED_SEA_BREAM.get()))
-                    .mapToInt(ItemStack::getCount).sum();
-            test.assertTrue(portions == 2, "Expected one portion from each campfire: " + portions);
-            test.succeed();
-        });
+        test.runAtTickTime(611, test::succeed);
     }
 
     @GameTest(template = TANK, timeoutTicks = 190, batch = "bream_family")
@@ -341,17 +354,19 @@ public final class SeaBreamGameTest {
     public static void commonFeedOnlyAppliesToBreedableAnimals(GameTestHelper test) {
         tank(test);
         var player = player(test);
-        var food = new ItemStack(ModItems.FISH_FOOD.get(), 12);
+        var food = new ItemStack(ModItems.FISH_FOOD.get(), 11);
         var fish = List.of(ModEntityTypes.MARINE_ANGELFISH, ModEntityTypes.GROUPER, ModEntityTypes.CUTTLEFISH,
                 ModEntityTypes.LIONFISH, ModEntityTypes.SWIMMING_CRAB, ModEntityTypes.BROWN_CRAB,
-                ModEntityTypes.PARROTFISH, ModEntityTypes.STURGEON, ModEntityTypes.SEA_BREAM);
+                ModEntityTypes.PARROTFISH, ModEntityTypes.SEA_BREAM);
         var existing = new ArrayList<AbstractBreedableMarineFish>();
         for (var type : fish) {
             var animal = test.spawn(type.get(), 2 + existing.size(), 5, 6);
             animal.setNoAi(true);
             existing.add(animal);
         }
-        var mackerel = test.spawn(ModEntityTypes.MACKEREL.get(), 5, 4, 4);
+        var tuna = test.spawn(ModEntityTypes.SKIPJACK_TUNA.get(), 5, 4, 4);
+        var mackerel = test.spawn(ModEntityTypes.MACKEREL.get(), 4, 4, 4);
+        var salmon = test.spawn(EntityType.SALMON, 7, 4, 4);
         var cod = test.spawn(EntityType.COD, 6, 4, 4);
         test.runAtTickTime(4, () -> {
             player.setItemInHand(HAND, food);
@@ -360,10 +375,14 @@ public final class SeaBreamGameTest {
                 test.assertTrue(animal.isInLove(), "Food rejected: " + animal);
                 animal.discard();
             }
-            mackerel.interact(player, HAND);
             cod.interact(player, HAND);
             test.assertTrue(food.getCount() == 3, "Unexpected fish food use by incompatible species");
-            mackerel.discard();
+            for (var animal : List.of(mackerel, tuna, salmon)) {
+                animal.interact(player, HAND);
+                test.assertTrue(animal.saveWithoutId(new CompoundTag()).getInt("InLove") > 0, "Rejected fish food: " + animal);
+                animal.discard();
+            }
+            test.assertTrue(food.isEmpty(), "Expected one serving for each additional species");
             cod.discard();
             test.succeed();
         });
@@ -393,10 +412,16 @@ public final class SeaBreamGameTest {
             partner.interact(two, HAND);
             test.assertTrue(partner.isInLove(), "Adult pair failed to enter love mode");
         }).thenIdle(12).thenExecute(() -> {
+            // Keep a dry test surface even when a previous batch filled the area above the tank.
+            for (var pos : BlockPos.betweenClosed(0, 10, 0, 13, 12, 11)) {
+                test.setBlock(pos, Blocks.AIR);
+            }
             partner.moveTo(Vec3.atBottomCenterOf(test.absolutePos(new BlockPos(7, 10, 5))));
+            partner.setDeltaMovement(Vec3.ZERO);
         }).thenIdle(65).thenExecute(() -> {
-            test.assertTrue(!partner.isInWater() && first.isInLove() && partner.isInLove()
-                    && test.getEntities(type, new BlockPos(6, 5, 5), 10).stream().noneMatch(SeaBream::isBaby),
+            test.assertTrue(!partner.isInWater(), "Parent returned to water at " + partner.position());
+            test.assertTrue(first.isInLove() && partner.isInLove(), "Parent lost love on dry land");
+            test.assertTrue(test.getEntities(type, new BlockPos(6, 5, 5), 10).stream().noneMatch(SeaBream::isBaby),
                     "Stranded parent completed breeding");
             first.discard();
             partner.discard();

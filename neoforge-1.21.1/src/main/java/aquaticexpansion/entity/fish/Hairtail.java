@@ -5,6 +5,7 @@ import net.minecraft.world.item.component.CustomData;
 
 import aquaticexpansion.AquaticExpansion;
 import aquaticexpansion.registry.ModItems;
+import aquaticexpansion.worldgen.HairtailSpawns;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -43,7 +44,6 @@ public final class Hairtail extends AbstractSchoolingMarineFish {
     public static final int SWIM_CYCLE_TICKS = 24;
     public static final int FLEE_CYCLE_TICKS = 12;
 
-    private static final int MAX_SCHOOL_SIZE = 4;
     private static final int MAX_OXYGEN = 300;
     private static final int DAMAGE_INTERVAL = 20;
     private static final int FLEE_TICKS = 40;
@@ -74,6 +74,10 @@ public final class Hairtail extends AbstractSchoolingMarineFish {
 
     public static boolean checkSpawnRules(EntityType<Hairtail> type, LevelAccessor level, MobSpawnType reason,
                                           BlockPos pos, RandomSource random) {
+        if ((reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION)
+                && !HairtailSpawns.allowsPosition(level, pos)) {
+            return false;
+        }
         return WaterColumn.isDeep(level, pos);
     }
 
@@ -210,7 +214,7 @@ public final class Hairtail extends AbstractSchoolingMarineFish {
 
     @Override
     public int getMaxSpawnClusterSize() {
-        return MAX_SCHOOL_SIZE;
+        return HairtailSpawns.MAX_PACK;
     }
 
     @Override

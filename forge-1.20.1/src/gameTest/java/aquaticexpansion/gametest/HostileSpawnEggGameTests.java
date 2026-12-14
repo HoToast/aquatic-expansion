@@ -42,6 +42,7 @@ public final class HostileSpawnEggGameTests {
         CreativeModeTabs.tryRebuildTabContents(FeatureFlags.DEFAULT_FLAGS, false, test.getLevel().registryAccess());
         verifyEgg(test, ModItems.SKIPJACK_TUNA_SPAWN_EGG.get(), ModEntityTypes.SKIPJACK_TUNA.get(), 0xBBCDD5, 0x263650);
         verifyEgg(test, ModItems.SAILFISH_SPAWN_EGG.get(), ModEntityTypes.SAILFISH.get(), 0x284972, 0x78A9C8);
+        verifyEgg(test, ModItems.TUNA_SPAWN_EGG.get(), ModEntityTypes.TUNA.get(), 0x193657, 0xB6CED8);
         test.succeed();
     }
 

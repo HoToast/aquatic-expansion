@@ -32,7 +32,7 @@ record OceanTreasureCondition(OceanFishing.Species species) implements LootItemC
             return false;
         }
         var biome = context.getLevel().getBiome(hook.blockPosition());
-        return OceanFishing.isOcean(biome) && species.scaledWeight(biome.value()) > 0;
+        return OceanFishing.isOcean(biome) && species.scaledWeight(biome) > 0;
     }
 
     static final class Serializer implements net.minecraft.world.level.storage.loot.Serializer<OceanTreasureCondition> {
@@ -44,7 +44,6 @@ record OceanTreasureCondition(OceanFishing.Species species) implements LootItemC
         @Override
         public OceanTreasureCondition deserialize(JsonObject json, JsonDeserializationContext context) {
             return switch (GsonHelper.getAsString(json, "species")) {
-                case "anglerfish" -> new OceanTreasureCondition(OceanFishing.Species.ANGLERFISH);
                 case "cuttlefish" -> new OceanTreasureCondition(OceanFishing.Species.CUTTLEFISH);
                 default -> throw new JsonParseException("Unknown ocean fishing treasure species");
             };

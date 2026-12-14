@@ -97,15 +97,11 @@ public final class Wavefront extends Entity implements IEntityWithComplexSpawn {
         return horizontal > 1.0E-8 ? new Vec3(motion.x, 0, motion.z).normalize() : SOUTH;
     }
 
-    public double sectorEdge(Vec3 offset, int side) {
-        // The active sector is the union of the two forward half-planes at ±45°.
+    public boolean inKnockbackSector(Vec3 offset) {
+        // Include both 135° boundaries. The vertical component never narrows the wave.
         double forward = offset.x * heading.x + offset.z * heading.z;
         double lateral = offset.z * heading.x - offset.x * heading.z;
-        return forward + side * lateral;
-    }
-
-    public boolean inSector(Vec3 offset) {
-        return Math.max(sectorEdge(offset, 1), sectorEdge(offset, -1)) >= -1.0E-9;
+        return forward + Math.abs(lateral) >= -1.0E-9;
     }
 
     static Medium mediumAt(Level level, BlockPos cell, double impactY, @Nullable Entity primary) {
@@ -190,7 +186,6 @@ public final class Wavefront extends Entity implements IEntityWithComplexSpawn {
         var area = new AABB(position(), position()).inflate(outer + TridentParameters.FACE_EPSILON);
         for (var target : level.getEntities(this, area, entity -> (entity instanceof LivingEntity || entity.isPickable())
                 && !contacted.contains(entity.getUUID()) && TridentGeometry.canAffect(owner, ownerId, entity))) {
-            if (!inSector(target.getBoundingBox().getCenter().subtract(position()))) continue;
             Vec3 point = exposedContact(target.getBoundingBox(), inner, outer);
             if (point != null) contact(level, target, point, stats, source, damage);
         }
@@ -221,13 +216,15 @@ public final class Wavefront extends Entity implements IEntityWithComplexSpawn {
     private void contact(ServerLevel level, Entity target, Vec3 point, TridentParameters.WaveStats stats,
                          net.minecraft.world.damagesource.DamageSource source, float damage) {
         if (!contacted.add(target.getUUID()) || !target.hurt(source, damage) || !target.isAlive()) return;
+        // TridentDamageMixin suppresses the vanilla hurt impulse for this damage source.
+        Vec3 direction = target.getBoundingBox().getCenter().subtract(position());
+        if (!inKnockbackSector(direction)) return;
         double resistance = target instanceof LivingEntity living ? living.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) : 0;
         double requested = stats.knockback() * (1 - Math.min(position().distanceTo(point) / stats.radius(), 1))
                 * (1 - Mth.clamp(resistance, 0, 1));
         double force = TridentBatches.get(level).reserveImpulse(batchId, target.getUUID(), requested,
                 TridentParameters.batchKnockbackLimit(enchantmentLevel));
         if (force <= 0) return;
-        Vec3 direction = target.getBoundingBox().getCenter().subtract(position());
         direction = direction.lengthSqr() < 1.0E-6 ? incoming : direction.normalize();
         target.setDeltaMovement(target.getDeltaMovement().add(direction.scale(force)));
         target.hasImpulse = true;

@@ -2,6 +2,7 @@ package aquaticexpansion.client.model;
 
 import aquaticexpansion.entity.fish.AbstractBreedableMarineFish;
 import aquaticexpansion.entity.fish.AbstractMarineFish;
+import aquaticexpansion.entity.fish.Tuna;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -27,7 +28,8 @@ final class StrandingAnimations {
         if (!fish.isAlive() || !fish.isStranded()) {
             return false;
         }
-        String species = BuiltInRegistries.ENTITY_TYPE.getKey(fish.getType()).getPath();
+        String species = fish instanceof Tuna ? PelagicFishModel.TUNA_ART
+                : BuiltInRegistries.ENTITY_TYPE.getKey(fish.getType()).getPath();
         String clip = "stranding/" + appearance;
         CLIPS.computeIfAbsent(species + "/" + clip, ignored -> load(species, clip)).ifPresent(animation ->
                 KeyframeAnimations.animate(model, animation, (long) (fish.strandingAnimationTicks(ageInTicks) * 50.0F),

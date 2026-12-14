@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "aquatic_expansion:raw_tuna_steak"
+  },
+  "result": {
+    "id": "aquatic_expansion:cooked_tuna_steak"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

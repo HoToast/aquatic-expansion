@@ -6,13 +6,13 @@
       "type": "aquatic_expansion:marine_angelfish",
       "weight": 3,
       "minCount": 1,
-      "maxCount": 2
+      "maxCount": 3
     },
     {
       "type": "aquatic_expansion:grouper",
       "weight": 3,
       "minCount": 1,
-      "maxCount": 2
+      "maxCount": 3
     },
     {
       "type": "aquatic_expansion:lionfish",

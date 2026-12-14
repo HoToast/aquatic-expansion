@@ -72,6 +72,13 @@ public final class SettlementAudit {
                     controlled(level);
                 }
                 case "discover" -> discover(level);
+                case "rise" -> {
+                    ControlledBlocks.verifyDetachedKelp(level);
+                    ControlledBlocks.verifyDetachedCoral(level);
+                    controlled(level);
+                    discover(level);
+                    LiveSettlementAudit.check(level, "full", OUT);
+                }
                 case "full", "extra_large_full", "warm_reef", "reverse", "concurrent", "reload" -> LiveSettlementAudit.check(level, mode, OUT);
                 case "loot_tables" -> LootAudit.tables(level, OUT);
                 case "loot_open" -> LootAudit.natural(level, OUT, false);
@@ -156,6 +163,10 @@ public final class SettlementAudit {
             boxes.add(b);
             check(b.minX()>=start.getMiddleBlockX()-scale.radius && b.maxX()<=start.getMiddleBlockX()+scale.radius &&
                     b.minZ()>=start.getMiddleBlockZ()-scale.radius && b.maxZ()<=start.getMiddleBlockZ()+scale.radius,"city radius");
+            if (m.decorative()) {
+                check(item.getAsJsonArray("loot").size()==0 && m.sizeCost()==0,"decoration loot/cost");
+                continue;
+            }
             boolean street = m.category()==AtlantisCatalog.Category.INFRASTRUCTURE;
             var newGates = new ArrayList<AtlantisCatalog.Gate>();
             for (int i=0;i<(street?m.entrances().size():1);i++) newGates.add(lot.gate(i));
@@ -265,6 +276,10 @@ public final class SettlementAudit {
         check(!flooded.state().getValue(BlockStateProperties.WATERLOGGED),"double slab waterlogging");
         var dry=new StructureBlockInfo(below.atY(level.getSeaLevel()),Blocks.AIR.defaultBlockState(),null);
         check(AtlantisPiece.Flooding.INSTANCE.processBlock(level,below,below,dry,dry,settings).state().isAir(),"above-sea flooding");
+        var wetStair = new StructureBlockInfo(dry.pos(),Blocks.SANDSTONE_STAIRS.defaultBlockState()
+                .setValue(BlockStateProperties.WATERLOGGED,true), null);
+        check(!AtlantisPiece.Flooding.INSTANCE.processBlock(level,below,below,wetStair,wetStair,settings)
+                .state().getValue(BlockStateProperties.WATERLOGGED),"wet stair above sea");
         var air=new StructureBlockInfo(below,Blocks.AIR.defaultBlockState(),null);
         check(AtlantisPiece.Flooding.INSTANCE.processBlock(level,below,below,air,air,settings).state().is(Blocks.WATER),"explicit underwater air");
         var registry=level.registryAccess().registryOrThrow(Registries.BIOME);
@@ -314,7 +329,7 @@ public final class SettlementAudit {
             @Override int bed(int x,int z) {return Math.floorMod(x,16)<8?15:49;}
         };
         var shallow=new Ocean(warm,false) {
-            @Override int bed(int x,int z) {return 59;}
+            @Override int bed(int x,int z) {return 60;}
         };
         var dryCeiling=new Ocean(warm,false) {
             @Override public NoiseColumn getBaseColumn(int x,int z,LevelHeightAccessor level,RandomState state) {

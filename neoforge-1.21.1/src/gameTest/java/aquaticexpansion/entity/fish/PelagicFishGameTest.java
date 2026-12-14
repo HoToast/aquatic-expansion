@@ -9,6 +9,8 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffects;
@@ -57,6 +59,14 @@ public final class PelagicFishGameTest {
                 move(ram, sailfish, start, 3.0);
                 health(test, ahead, 26, "Swept nose missed a target crossed between tick endpoints");
                 health(test, tail, 32, "Tail contact caused ram damage");
+                var source = ahead.getLastDamageSource();
+                var player = test.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+                test.assertTrue(source != null && source.getDirectEntity() == sailfish
+                        && source.getLocalizedDeathMessage(player).equals(Component.translatable(
+                                "death.attack.sailfish_ram.player_victim", player.getDisplayName())),
+                        "Ram must retain the sailfish and use only the player's display name");
+                test.assertTrue(source.getLocalizedDeathMessage(ahead).getContents() instanceof TranslatableContents text
+                        && text.getKey().equals("death.attack.sailfish_ram"), "Non-player ram message changed");
             } finally {
                 level.getServer().setDifficulty(difficulty, true);
             }
@@ -95,6 +105,10 @@ public final class PelagicFishGameTest {
                 fish.setYRot(0.0F);
                 test.assertTrue(fish.tryBite(ahead), "Sailfish bite was rejected");
                 health(test, ahead, 28, "Sailfish bite did not do 4 HP");
+                var bite = ahead.getLastDamageSource();
+                test.assertTrue(bite != null && bite.getLocalizedDeathMessage(test.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL))
+                        .getContents() instanceof TranslatableContents text
+                        && !text.getKey().startsWith("death.attack.sailfish_ram"), "Bite used the nose collision message");
                 ahead.invulnerableTime = 0;
                 fish.setDeltaMovement(0, 0, 0.30);
                 fish.travel(Vec3.ZERO);

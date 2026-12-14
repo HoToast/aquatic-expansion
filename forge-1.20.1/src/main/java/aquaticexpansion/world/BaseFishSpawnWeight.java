@@ -15,6 +15,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
 public final class BaseFishSpawnWeight implements BiomeModifier {
+    private static final Codec<BaseFishSpawnWeight> COD_CODEC = codecFor(EntityType.COD);
     private static final Codec<BaseFishSpawnWeight> PUFFERFISH_CODEC = codecFor(EntityType.PUFFERFISH);
     private static final Codec<BaseFishSpawnWeight> TROPICAL_FISH_CODEC = codecFor(EntityType.TROPICAL_FISH);
     private static final DeferredRegister<Codec<? extends BiomeModifier>> SERIALIZERS =
@@ -38,6 +39,7 @@ public final class BaseFishSpawnWeight implements BiomeModifier {
     }
 
     public static void register(IEventBus bus) {
+        SERIALIZERS.register("cod_spawn_weight", () -> COD_CODEC);
         SERIALIZERS.register("pufferfish_spawn_weight", () -> PUFFERFISH_CODEC);
         SERIALIZERS.register("tropical_fish_spawn_weight", () -> TROPICAL_FISH_CODEC);
         SERIALIZERS.register(bus);
@@ -58,6 +60,9 @@ public final class BaseFishSpawnWeight implements BiomeModifier {
 
     @Override
     public Codec<BaseFishSpawnWeight> codec() {
+        if (fish == EntityType.COD) {
+            return COD_CODEC;
+        }
         return fish == EntityType.TROPICAL_FISH ? TROPICAL_FISH_CODEC : PUFFERFISH_CODEC;
     }
 }

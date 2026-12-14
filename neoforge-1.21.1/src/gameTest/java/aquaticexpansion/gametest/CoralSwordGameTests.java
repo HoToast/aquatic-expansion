@@ -246,17 +246,29 @@ public final class CoralSwordGameTests {
     public static void coralBubblesTraceWetSpaceAndExactRange(GameTestHelper test) {
         var origin = origin(test, 140);
         var player = player(test, origin);
-        for (int x = 1; x <= 22; x++) set(test, origin.offset(x, 4, 0), Blocks.STONE);
-        fillWater(test, origin, 1, 22, 0, 1, 0, 0);
+        for (int x = 1; x <= 44; x++) set(test, origin.offset(x, 4, 0), Blocks.STONE);
+        fillWater(test, origin, 1, 44, 0, 1, 0, 0);
         Vec3 start = point(origin, 1.5, 0.45, 0.5);
         var shot = bubble(test, player, start, EAST);
-        for (int tick = 1; tick <= 20; tick++) {
+        test.assertTrue(shot.shouldRenderAtSqrDistance(40 * 40), "Column culled before reaching full range");
+        for (int tick = 1; tick <= 40; tick++) {
             shot.tick();
             near(test, shot.getX(), start.x + tick);
             near(test, shot.getY(), start.y);
             near(test, shot.getZ(), start.z);
-            test.assertTrue(shot.isRemoved() == (tick == 20), "Wrong flight lifetime at " + tick);
+            test.assertTrue(shot.isRemoved() == (tick == 40), "Wrong flight lifetime at " + tick);
         }
+
+        // Fire back toward the loaded test area so the server tracks both targets.
+        var distant = pig(test, origin, 4.5, 0, 0.5);
+        var beyond = pig(test, origin, 1.5, 0, 0.5);
+        shot = bubble(test, player, point(origin, 43.5, 0.45, 0.5), EAST.reverse());
+        for (int tick = 0; tick < 40 && !shot.isRemoved(); tick++) shot.tick();
+        near(test, shot.getX(), origin.getX() + 3.5);
+        near(test, distant.getHealth(), 30);
+        near(test, beyond.getHealth(), 40);
+        distant.discard();
+        beyond.discard();
 
         set(test, origin.offset(3, 0, 0), Blocks.AIR);
         shot = bubble(test, player, start, EAST);
@@ -269,6 +281,25 @@ public final class CoralSwordGameTests {
         shot.tick();
         test.assertTrue(shot.isRemoved(), "Breaking the water surface in clear weather did not stop the shot");
         near(test, shot.getY(), origin.getY() + 8.0 / 9.0);
+        test.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void coralBubblesHitDistantTargetsInTheSameLoadedChunk(GameTestHelper test) {
+        // A vertical lane keeps both targets in the GameTest's active chunk.
+        var origin = origin(test, 220);
+        fillWater(test, origin, 1, 1, 0, 44, 0, 0);
+        var distant = pig(test, origin, 1.5, 40, 0.5);
+        var beyond = pig(test, origin, 1.5, 42, 0.5);
+        test.assertTrue(test.getLevel().getEntitiesOfClass(Pig.class, distant.getBoundingBox()).contains(distant),
+                "Target is absent from entity queries at " + distant.blockPosition());
+        var shot = bubble(test, player(test, origin), point(origin, 1.5, 0.5, 0.5), new Vec3(0, 1, 0));
+        for (int tick = 0; tick < 40 && !shot.isRemoved(); tick++) shot.tick();
+        near(test, shot.getY(), origin.getY() + 40.5);
+        near(test, distant.getHealth(), 30);
+        near(test, beyond.getHealth(), 40);
+        distant.discard();
+        beyond.discard();
         test.succeed();
     }
 
@@ -304,9 +335,9 @@ public final class CoralSwordGameTests {
             second.invulnerableTime = 0;
             shot.tick();
         }
-        near(test, first.getHealth(), 32);
-        near(test, second.getHealth(), 32);
-        near(test, protectedPig.getHealth(), 40 - 8 * 0.8 * 0.84);
+        near(test, first.getHealth(), 30);
+        near(test, second.getHealth(), 30);
+        near(test, protectedPig.getHealth(), 40 - 10 * 0.8 * 0.84);
         near(test, dry.getHealth(), 40);
         near(test, behind.getHealth(), 40);
         near(test, player.getHealth(), 20);
@@ -381,16 +412,16 @@ public final class CoralSwordGameTests {
         fillWater(test, origin, 1, 21, 0, 2, -1, 2);
         var targets = new java.util.ArrayList<Pig>();
         for (int i = 0; i < 6; i++) targets.add(pig(test, origin, 4.5 + 2 * i, 0, 0.5));
-        var withinRadius = pig(test, origin, 16.5, 0, 0.5 + 0.45 + 0.74);
-        var outsideRadius = pig(test, origin, 18.5, 0, 0.5 + 0.45 + 0.76);
-        var outsideRoundCorner = pig(test, origin, 20.5, 0.95, 0.5 + 0.45 + 0.55);
+        var withinRadius = pig(test, origin, 16.5, 0, 0.5 + 0.45 + 1.24);
+        var outsideRadius = pig(test, origin, 18.5, 0, 0.5 + 0.45 + 1.26);
+        var outsideRoundCorner = pig(test, origin, 20.5, 1.3, 0.5 + 0.45 + 0.9);
         var shot = bubble(test, player, point(origin, 1.5, 0.4, 0.5), EAST);
         while (!shot.isRemoved()) shot.tick();
         for (var target : targets) {
-            near(test, target.getHealth(), 32);
+            near(test, target.getHealth(), 30);
             target.discard();
         }
-        near(test, withinRadius.getHealth(), 32);
+        near(test, withinRadius.getHealth(), 30);
         near(test, outsideRadius.getHealth(), 40);
         near(test, outsideRoundCorner.getHealth(), 40);
         withinRadius.discard();
@@ -419,7 +450,7 @@ public final class CoralSwordGameTests {
             team.setAllowFriendlyFire(true);
             shot = bubble(test, player, start, EAST);
             for (int tick = 0; tick < 4; tick++) shot.tick();
-            near(test, victim.getHealth(), 32);
+            near(test, victim.getHealth(), 30);
             shot.discard();
         } finally {
             scoreboard.removePlayerTeam(team);

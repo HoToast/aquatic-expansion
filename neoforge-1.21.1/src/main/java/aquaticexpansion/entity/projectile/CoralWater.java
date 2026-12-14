@@ -41,7 +41,8 @@ public final class CoralWater {
                 double rise = end.y - start.y;
                 double fromY = start.y + rise * previous;
                 if (fromY > surface || fromY == surface && rise >= 0) return previous;
-                if (rise > 0 && start.y + rise * next >= surface) {
+                // A full cell ends at the next voxel face. The next interval checks the water above it.
+                if (rise > 0 && surface < cell.getY() + 1.0 && start.y + rise * next >= surface) {
                     return Math.max(previous, (surface - start.y) / rise);
                 }
             }

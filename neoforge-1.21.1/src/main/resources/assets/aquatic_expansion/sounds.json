@@ -1,4 +1,40 @@
 {
+  "entity.tuna.hurt": {
+    "subtitle": "subtitles.entity.tuna.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.tuna.death": {
+    "subtitle": "subtitles.entity.tuna.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.tuna.flop": {
+    "subtitle": "subtitles.entity.tuna.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.tuna.swim": {
+    "subtitle": "subtitles.entity.tuna.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  },
   "event.call_of_the_deep": {
     "sounds": ["aquatic_expansion:events/call_of_the_deep"]
   },

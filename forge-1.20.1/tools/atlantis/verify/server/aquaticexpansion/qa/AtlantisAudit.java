@@ -53,9 +53,9 @@ public final class AtlantisAudit {
                 try (var reader=resource.openAsReader()) {
                     records=JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("templates");
                 }
-                require(records.size()==25,"catalog count");
+                require(records.size()==32,"catalog count");
                 for (var base:List.of(DRY,WET,TIDAL)) {
-                    for (var p:BlockPos.betweenClosed(base.offset(-3,-1,-3),base.offset(53,29,53))) {
+                    for (var p:BlockPos.betweenClosed(base.offset(-3,-1,-3),base.offset(53,35,53))) {
                         boolean border=p.getX()==base.getX()-3 || p.getZ()==base.getZ()-3
                                 || p.getX()==base.getX()+53 || p.getZ()==base.getZ()+53;
                         var block=p.getY()<base.getY() || border ? Blocks.SMOOTH_STONE : ambient(base,p);
@@ -68,7 +68,7 @@ public final class AtlantisAudit {
                 placeCity(level);
             } else if (settle==65) {
                 checkGallery(level);
-                LOG.info("ATLANTIS_PASS 25 templates, 300 dry/tidal/submerged rotation placements and settled city");
+                LOG.info("ATLANTIS_PASS 32 templates, 384 dry/tidal/submerged rotation placements and settled city");
                 stopped=true;event.getServer().halt(false);
             }
         } catch (Throwable failure) {

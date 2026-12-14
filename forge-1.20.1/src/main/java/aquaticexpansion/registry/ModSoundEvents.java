@@ -36,6 +36,7 @@ public final class ModSoundEvents {
         registerFish(ModEntityTypes.MACKEREL.getId());
         registerFish(ModEntityTypes.SKIPJACK_TUNA.getId());
         registerFish(ModEntityTypes.SAILFISH.getId());
+        registerFish(ModEntityTypes.TUNA.getId());
         registerFish(ModEntityTypes.ANTARCTIC_TOOTHFISH.getId());
         registerFish(ModEntityTypes.HAIRTAIL.getId());
         registerFish(ModEntityTypes.BARRACUDA.getId());

@@ -61,6 +61,12 @@ public final class Sturgeon extends AbstractBreedableMarineFish {
     }
 
     @Override
+    protected boolean supportsBreeding() {
+        return false;
+    }
+
+    // Fish meat still accelerates growth of juveniles from existing worlds and buckets.
+    @Override
     protected boolean isSpeciesBreedingFood(ItemStack stack) {
         return stack.is(FISH_MEAT);
     }

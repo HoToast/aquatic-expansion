@@ -52,6 +52,9 @@ final class AtlantisSeabed {
         };
     }
 
+    // Allocate only after the last building trial. Decorations never consume a street survey.
+    void beginDecorations(int count) { maxSamples = samples() + 40 * count; }
+
     boolean surfaceBiome(int x, int z) {
         return allowed(QuartPos.fromBlock(x), QuartPos.fromBlock(sea - 1), QuartPos.fromBlock(z));
     }
@@ -116,7 +119,10 @@ final class AtlantisSeabed {
         int x = box.getCenter().getX(), z = box.getCenter().getZ();
         if (!surfaceBiome(x, z)) return null;
         int target = proposed.origin().getY();
-        int roofLimit = sea - 1 - proposed.module().size().getY();
+        // Keep thresholds submerged; only the build ceiling limits the skyline.
+        int roofLimit = context.heightAccessor().getMaxBuildHeight() - proposed.module().size().getY();
+        for (var gate : proposed.module().entrances())
+            roofLimit = Math.min(roofLimit, sea - 3 - gate.floor().getY());
         int low = Math.max(target - doorTolerance, context.heightAccessor().getMinBuildHeight() + MAX_FILL);
         int high = Math.min(target + doorTolerance, roofLimit);
         if (low > high) return null;
@@ -131,7 +137,7 @@ final class AtlantisSeabed {
         for (int i = 0; i < xs.length; i++) {
             // Narrow street segments share lattice samples while their thresholds and centres
             // remain exact. Larger buildings also get exact rotated corners.
-            boolean exact = i == 4 || proposed.module().category() != AtlantisCatalog.Category.INFRASTRUCTURE;
+            boolean exact = i == 4 || proposed.module().decorative() || proposed.module().category() != AtlantisCatalog.Category.INFRASTRUCTURE;
             int y = exact ? bed(xs[i], zs[i]) : nearbyBed(xs[i], zs[i]);
             if (!fits(y, low, high)) return null;
             min = Math.min(y, min); max = Math.max(y, max); sum += y; count++;
@@ -142,6 +148,11 @@ final class AtlantisSeabed {
             int y = bed(sx, sz);
             if (!fits(y, low, high)) return null;
             min = Math.min(y, min); max = Math.max(y, max); sum += y; count++;
+        }
+        if (proposed.module().decorative()) {
+            if (max - min > 5) return null;
+            low = Math.max(low, max - 1);
+            high = Math.min(high, min + 4);
         }
         low = Math.max(low, max - MAX_CUT);
         high = Math.min(high, min + MAX_FILL);

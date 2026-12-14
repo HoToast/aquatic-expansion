@@ -45,7 +45,7 @@ public final class PelagicSpawnPlacementGameTest {
         var ordinaryOcean = biomes.getHolderOrThrow(Biomes.DEEP_OCEAN);
         var sampler = level.getChunkSource().randomState().sampler();
         var types = List.of(EntityType.COD, EntityType.DOLPHIN, ModEntityTypes.MACKEREL.get(),
-                ModEntityTypes.SKIPJACK_TUNA.get(), ModEntityTypes.SAILFISH.get());
+                ModEntityTypes.SKIPJACK_TUNA.get(), ModEntityTypes.SAILFISH.get(), ModEntityTypes.TUNA.get());
         Map<BlockPos, Holder<Biome>> originalBiomes = new HashMap<>();
         int minX = QuartPos.fromSection(chunk.getPos().x);
         int minZ = QuartPos.fromSection(chunk.getPos().z);
@@ -63,8 +63,8 @@ public final class PelagicSpawnPlacementGameTest {
         try {
             chunk.fillBiomesFromNoise((x, y, z, climate) -> y >= 0 ? upper : lower, sampler);
             for (int y : new int[]{-35, -15, 16, 17, 33, 45, 54}) {
-                for (int dy : new int[]{-1, 0, 1}) {
-                    BlockPos pos = center.atY(y + dy);
+                for (BlockPos cursor : BlockPos.betweenClosed(center.offset(-1, y - 4, -1), center.offset(1, y + 4, 1))) {
+                    BlockPos pos = cursor.immutable();
                     originalBlocks.putIfAbsent(pos, level.getBlockState(pos));
                     level.setBlock(pos, Blocks.WATER.defaultBlockState(), 2);
                 }
@@ -95,6 +95,11 @@ public final class PelagicSpawnPlacementGameTest {
                         "Pelagic placement accepted obstructed water for " + type);
             }
             level.setBlock(ceiling, Blocks.WATER.defaultBlockState(), 2);
+            BlockPos edge = center.atY(45).east();
+            level.setBlock(edge, Blocks.STONE.defaultBlockState(), 2);
+            test.assertTrue(!allows(ModEntityTypes.TUNA.get(), level, MobSpawnType.NATURAL, center.atY(45)),
+                    "Tuna spawned with its body in a wall");
+            level.setBlock(edge, Blocks.WATER.defaultBlockState(), 2);
             chunk.fillBiomesFromNoise((x, y, z, climate) -> ordinaryOcean, sampler);
             for (EntityType<?> type : types) {
                 test.assertTrue(!allows(type, level, MobSpawnType.NATURAL, center.atY(45))

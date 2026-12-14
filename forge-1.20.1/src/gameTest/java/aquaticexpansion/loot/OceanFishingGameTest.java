@@ -2,6 +2,8 @@ package aquaticexpansion.loot;
 
 import aquaticexpansion.AquaticExpansion;
 import aquaticexpansion.registry.ModItems;
+import aquaticexpansion.worldgen.HairtailSpawns;
+import aquaticexpansion.worldgen.PelagicBiomes;
 import com.google.gson.JsonParser;
 import com.mojang.authlib.GameProfile;
 import com.mojang.logging.LogUtils;
@@ -29,6 +31,7 @@ import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
@@ -70,39 +73,53 @@ public final class OceanFishingGameTest {
         // Fishing uses vanilla weights before Forge modifiers and effective mod weights, in tenths.
         var pools = Map.of(
                 Biomes.WARM_OCEAN, Map.ofEntries(Map.entry(bream, 30),
-                        Map.entry(Items.TROPICAL_FISH, 250), Map.entry(Items.PUFFERFISH, 150), Map.entry(angelfish, 90), 
+                        Map.entry(Items.TROPICAL_FISH, 50), Map.entry(Items.PUFFERFISH, 150), Map.entry(angelfish, 54),
                         Map.entry(grouper, 30), Map.entry(barracuda, 30), Map.entry(cuttlefish, 60),
                         Map.entry(urchin, 120), Map.entry(lionfish, 30)),
                 Biomes.LUKEWARM_OCEAN, Map.ofEntries(Map.entry(bream, 60),
-                        Map.entry(Items.COD, 150), Map.entry(Items.TROPICAL_FISH, 250), Map.entry(Items.PUFFERFISH, 50), 
-                        Map.entry(mackerel, 90), Map.entry(angelfish, 90), Map.entry(grouper, 50),
-                        Map.entry(barracuda, 20), Map.entry(cuttlefish, 60), Map.entry(urchin, 120), 
+                        Map.entry(Items.COD, 150), Map.entry(Items.TROPICAL_FISH, 50), Map.entry(Items.PUFFERFISH, 50),
+                        Map.entry(mackerel, 100), Map.entry(angelfish, 54), Map.entry(grouper, 50),
+                        Map.entry(barracuda, 20), Map.entry(cuttlefish, 60), Map.entry(urchin, 120),
                         Map.entry(lionfish, 20), Map.entry(tuna, 50)),
                 Biomes.DEEP_LUKEWARM_OCEAN, Map.ofEntries(Map.entry(bream, 60),
-                        Map.entry(Items.COD, 80), Map.entry(Items.TROPICAL_FISH, 250), Map.entry(Items.PUFFERFISH, 50), 
-                        Map.entry(mackerel, 90), Map.entry(angelfish, 60), Map.entry(grouper, 60),
-                        Map.entry(barracuda, 20), Map.entry(cuttlefish, 40), Map.entry(urchin, 120), Map.entry(tuna, 80)),
+                        Map.entry(Items.COD, 80), Map.entry(Items.TROPICAL_FISH, 50), Map.entry(Items.PUFFERFISH, 50),
+                        Map.entry(mackerel, 100), Map.entry(angelfish, 36), Map.entry(grouper, 60),
+                        Map.entry(barracuda, 20), Map.entry(cuttlefish, 40), Map.entry(urchin, 120), Map.entry(tuna, 100),
+                        Map.entry(hairtail, 84)),
                 Biomes.OCEAN, Map.ofEntries(Map.entry(bream, 80),
-                        Map.entry(Items.COD, 100), Map.entry(mackerel, 220), Map.entry(cuttlefish, 40), 
+                        Map.entry(Items.COD, 100), Map.entry(mackerel, 220), Map.entry(cuttlefish, 40),
                         Map.entry(urchin, 120), Map.entry(tuna, 120)),
                 Biomes.COLD_OCEAN, Map.ofEntries(Map.entry(bream, 30),
-                        Map.entry(Items.COD, 150), Map.entry(Items.SALMON, 150), Map.entry(mackerel, 220), 
+                        Map.entry(Items.COD, 150), Map.entry(Items.SALMON, 150), Map.entry(mackerel, 220),
                         Map.entry(cuttlefish, 20), Map.entry(urchin, 120), Map.entry(tuna, 80)),
                 Biomes.DEEP_OCEAN, Map.ofEntries(Map.entry(bream, 80),
-                        Map.entry(Items.COD, 100), Map.entry(mackerel, 170), Map.entry(cuttlefish, 20), 
-                        Map.entry(urchin, 120), Map.entry(tuna, 180)),
+                        Map.entry(Items.COD, 100), Map.entry(mackerel, 170), Map.entry(cuttlefish, 20),
+                        Map.entry(urchin, 120), Map.entry(tuna, 180), Map.entry(hairtail, 84)),
                 Biomes.DEEP_COLD_OCEAN, Map.ofEntries(Map.entry(bream, 30),
-                        Map.entry(Items.COD, 150), Map.entry(Items.SALMON, 150), Map.entry(mackerel, 170), 
-                        Map.entry(cuttlefish, 20), Map.entry(urchin, 120), Map.entry(tuna, 120)),
+                        Map.entry(Items.COD, 150), Map.entry(Items.SALMON, 150), Map.entry(mackerel, 170),
+                        Map.entry(cuttlefish, 20), Map.entry(urchin, 120), Map.entry(tuna, 120), Map.entry(hairtail, 35)),
                 Biomes.FROZEN_OCEAN, Map.ofEntries(Map.entry(Items.SALMON, 150), Map.entry(tuna, 20)),
-                Biomes.DEEP_FROZEN_OCEAN, Map.ofEntries(Map.entry(Items.SALMON, 150), Map.entry(tuna, 40)));
+                Biomes.DEEP_FROZEN_OCEAN, Map.ofEntries(Map.entry(Items.SALMON, 150), Map.entry(tuna, 40),
+                        Map.entry(hairtail, 14)),
+                PelagicBiomes.PELAGIC_OCEAN, Map.of(Items.COD, 600, Items.SALMON, 250, Items.TROPICAL_FISH, 20,
+                        Items.PUFFERFISH, 130, hairtail, 70));
         Set<Item> allCatches = Set.of(bream, mackerel, cuttlefish, angelfish, grouper, barracuda, anglerfish, urchin, lionfish,
                 hairtail, tuna, ModItems.SAILFISH_FILLET.get(), ModItems.RAW_CATFISH.get(), ModItems.RAW_STURGEON.get());
-        BlockPos bobberPos = test.absolutePos(new BlockPos(1, 12, 1));
-        BlockPos playerPos = bobberPos.offset(0, 0, 20);
         var level = test.getLevel();
+        // Select adjacent special and ordinary chunks by seed alone, without loading the search area.
+        ChunkPos center = new ChunkPos(test.absolutePos(BlockPos.ZERO));
+        long seed = level.getSeed();
+        BlockPos pair = BlockPos.findClosestMatch(new BlockPos(center.x, 0, center.z), 16, 0,
+                p -> HairtailSpawns.isRibbonfishChunk(seed, p.getX(), p.getZ())
+                        && !HairtailSpawns.isRibbonfishChunk(seed, p.getX() + 1, p.getZ())).orElseThrow();
+        BlockPos special = new ChunkPos(pair.getX(), pair.getZ()).getMiddleBlockPosition(52);
+        BlockPos bobberPos = special.east(16);
+        BlockPos playerPos = bobberPos.offset(0, 0, 20);
+        test.assertTrue(HairtailSpawns.isRibbonfishChunk(seed, special)
+                && !HairtailSpawns.isRibbonfishChunk(seed, bobberPos), "Expected opposite sides of a ribbonfish boundary");
         LootTable fishing = table(level, BuiltInLootTables.FISHING_FISH);
         FishingHook hook = hook(test, bobberPos, playerPos);
+        FishingHook specialHook = hook(test, special, playerPos);
         List<Runnable> undo = new ArrayList<>();
         int samples = 8000;
         try {
@@ -115,7 +132,23 @@ public final class OceanFishingGameTest {
                     var hookBiome = level.getBiome(bobberPos);
                     test.assertTrue(level.getBiome(playerPos).is(Biomes.BEACH) && hookBiome.is(biome),
                             "The hook and the player must occupy different biomes");
+                    if (pool.getValue().containsKey(angelfish)) {
+                        test.assertTrue(OceanFishing.Species.TROPICAL_FISH.scaledWeight(hookBiome) == pool.getValue().get(Items.TROPICAL_FISH)
+                                        && OceanFishing.Species.MARINE_ANGELFISH.scaledWeight(hookBiome) == pool.getValue().get(angelfish),
+                                "Wrong tropical fish or angelfish fishing multiplier in " + biome.location());
+                    }
                     Map<Item, Integer> actual = sample(test, fishing, params(level, hook, 0), samples);
+                    if (pool.getValue().containsKey(hairtail)) {
+                        setBiome(level, special, biome, restoreBobber);
+                        test.assertTrue(level.getBiome(special).is(biome)
+                                        && OceanFishing.Species.HAIRTAIL.scaledWeight(hookBiome) == pool.getValue().get(hairtail),
+                                "Wrong regional hairtail weight in " + biome);
+                        // sample() replays the same seeds for both hooks.
+                        var other = sample(test, fishing, params(level, specialHook, 0), samples);
+                        test.assertTrue(actual.equals(other), "Ribbonfish chunk changed catches in " + biome + ": " + other);
+                        LOGGER.info("Hairtail in {} ordinary/special chunks: {}/{} of {} each",
+                                biome.location(), actual.get(hairtail), other.get(hairtail), samples);
+                    }
                     test.assertTrue(actual.keySet().equals(pool.getValue().keySet()),
                             biome.location() + " has wrong catch candidates: " + actual);
                     int units = pool.getValue().values().stream().mapToInt(Integer::intValue).sum();
@@ -130,6 +163,12 @@ public final class OceanFishingGameTest {
                     restore(restoreBobber);
                 }
             }
+            BlockPos midnight = special.atY(-16);
+            setBiome(level, midnight, PelagicBiomes.MIDNIGHT_ZONE, undo);
+            specialHook.setPos(Vec3.atCenterOf(midnight));
+            test.assertTrue(level.getBiome(midnight).is(PelagicBiomes.MIDNIGHT_ZONE)
+                            && !sample(test, fishing, params(level, specialHook, 0), 1000).containsKey(hairtail),
+                    "A ribbonfish chunk must not grant hairtail in the midnight zone");
             for (var biome : List.of(Biomes.SWAMP, Biomes.MANGROVE_SWAMP)) {
                 List<Runnable> restoreBobber = new ArrayList<>();
                 try {
@@ -143,6 +182,7 @@ public final class OceanFishingGameTest {
                 }
             }
         } finally {
+            specialHook.discard();
             hook.discard();
             restore(undo);
         }
@@ -163,8 +203,8 @@ public final class OceanFishingGameTest {
             var biome = level.getBiome(pos);
             test.assertTrue(biome.is(Biomes.RIVER) && level.getBiome(angler).is(Biomes.BEACH),
                     "Expected the bobber in a river and the player on a beach");
-            test.assertTrue(OceanFishing.Species.CATFISH.scaledWeight(biome.value()) == 20
-                    && OceanFishing.Species.SALMON.scaledWeight(biome.value()) == 50,
+            test.assertTrue(OceanFishing.Species.CATFISH.scaledWeight(biome) == 20
+                    && OceanFishing.Species.SALMON.scaledWeight(biome) == 50,
                     "River weights in tenths must be 20 (catfish) and 50 (salmon)");
             prepareWater(level, pos, false);
             hook = hook(test, pos, angler);
@@ -203,8 +243,8 @@ public final class OceanFishingGameTest {
             var biome = level.getBiome(pos);
             test.assertTrue(biome.is(Biomes.FROZEN_RIVER) && level.getBiome(angler).is(Biomes.RIVER),
                     "Expected the bobber and angler in different river biomes");
-            test.assertTrue(OceanFishing.Species.STURGEON.scaledWeight(biome.value()) == 5
-                            && OceanFishing.Species.SALMON.scaledWeight(biome.value()) == 50,
+            test.assertTrue(OceanFishing.Species.STURGEON.scaledWeight(biome) == 5
+                            && OceanFishing.Species.SALMON.scaledWeight(biome) == 50,
                     "Frozen river weight must be five tenths for sturgeon and fifty for salmon");
 
             prepareWater(level, pos, false);
@@ -292,6 +332,27 @@ public final class OceanFishingGameTest {
         } finally {
             restore(undo);
         }
+        test.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, batch = "fishing_entries")
+    public static void anglerfishIsAbsentFromFishingTables(GameTestHelper test) {
+        // A zero-weight or unfulfilled condition would also pass a sampling-only test.
+        for (var species : OceanFishing.Species.values()) {
+            test.assertTrue(!species.name().equals("ANGLERFISH"), "Dormant anglerfish fishing candidate");
+        }
+        var json = JsonParser.parseString("""
+                {"type":"minecraft:fishing","pools":[{"rolls":1,"entries":[
+                  {"type":"minecraft:item","name":"minecraft:name_tag"}
+                ]}]}
+                """);
+        ForgeHooks.loadLootTable(Deserializers.createLootTableSerializer().create(),
+                BuiltInLootTables.FISHING_TREASURE, json, true);
+        var entries = json.getAsJsonObject().getAsJsonArray("pools").get(0).getAsJsonObject().getAsJsonArray("entries");
+        test.assertTrue(entries.size() == 2 && !json.toString().contains("anglerfish"), "Unexpected treasure " + json);
+        var extra = entries.get(1).getAsJsonObject();
+        test.assertTrue(extra.get("name").getAsString().equals(ModItems.CUTTLEBONE.getId().toString())
+                && extra.get("weight").getAsInt() == 2, "Cuttlebone treasure changed");
         test.succeed();
     }
 

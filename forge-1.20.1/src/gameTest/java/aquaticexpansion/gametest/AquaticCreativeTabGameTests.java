@@ -128,7 +128,8 @@ public final class AquaticCreativeTabGameTests {
                 ModItems.RAW_PARROTFISH.get(), ModItems.COOKED_PARROTFISH.get());
         assertRun(test, items, ModItems.RAW_GROUPER.get(), ModItems.COOKED_GROUPER.get(),
                 ModItems.RAW_GROUPER_FILLET.get(), ModItems.COOKED_GROUPER_FILLET.get());
-        assertRun(test, items, ModItems.RAW_KING_CRAB_BODY.get(), ModItems.SHARK_TOOTH.get(),
+        assertRun(test, items, ModItems.RAW_KING_CRAB_LEG.get(), ModItems.COOKED_KING_CRAB_LEG.get());
+        assertRun(test, items, ModItems.SEA_PLATINUM_NUGGET.get(), ModItems.SHARK_TOOTH.get(),
                 ModItems.DRAGON_FANG.get(), ModItems.SEA_DRAKE_HIDE.get(), ModItems.SAILFISH_FIN.get(), ModItems.CUTTLEBONE.get(),
                 ModItems.BOUNCING_JELLYFISH.get(), ModItems.FISH_MAW.get(), ModItems.FISH_FOOD.get(),
                 ModItems.PARROTFISH_DROPPINGS.get(),

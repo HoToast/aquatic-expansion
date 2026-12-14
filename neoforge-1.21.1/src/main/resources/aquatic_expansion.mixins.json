@@ -21,6 +21,7 @@
     "ParalysisProjectileAccess",
     "ParalysisServerMovementMixin",
     "HarpoonCrossbowMixin",
+    "SalmonBreedingMixin",
     "MultiNoiseBiomeSourceMixin",
     "PelagicBiomeManagerMixin",
     "DolphinTreasureGoalMixin",
@@ -55,7 +56,8 @@
     "HarpoonCrossbowHandMixin",
     "CoralSwordSwingMixin",
     "CoralSwordHumanoidMixin",
-    "CoralSwordHeldMixin"
+    "CoralSwordHeldMixin",
+    "SalmonRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

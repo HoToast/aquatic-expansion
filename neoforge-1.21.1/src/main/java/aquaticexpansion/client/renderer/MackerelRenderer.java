@@ -42,7 +42,8 @@ public final class MackerelRenderer extends MobRenderer<Mackerel, MackerelModel>
 
     @Override
     protected void scale(Mackerel fish, PoseStack stack, float partialTick) {
-        stack.scale(MODEL_SCALE, MODEL_SCALE, MODEL_SCALE);
+        float size = MODEL_SCALE * fish.getAgeScale();
+        stack.scale(size, size, size);
     }
 
     @Override

@@ -1087,7 +1087,7 @@
       "cost": 3,
       "size_xyz": [
         29,
-        10,
+        15,
         11
       ],
       "occupied_bounds": [
@@ -1098,7 +1098,7 @@
         ],
         [
           28,
-          9,
+          14,
           10
         ]
       ],
@@ -1110,7 +1110,7 @@
         ],
         [
           28,
-          9,
+          14,
           10
         ]
       ],
@@ -1171,20 +1171,21 @@
           ]
         }
       ],
-      "design": "沿广场的长边有八个开敞柱间；第二排内柱与背墙之间依次为摊位、长凳和货柜。",
+      "design": "海浪纹楼板上增设二层敞廊，沿广场的长边有八个开敞柱间；第二排内柱与背墙之间依次为摊位、长凳和货柜。",
       "ruin": "东端一跨整体敞开，内柱留下矮墩，连续回纹檐带在断端可见。",
-      "white_sandstone_blocks": 919,
+      "white_sandstone_blocks": 1143,
       "material_counts": {
-        "aquatic_expansion:cut_white_sandstone": 446,
+        "aquatic_expansion:cut_white_sandstone": 610,
         "aquatic_expansion:cut_white_sandstone_slab": 43,
         "aquatic_expansion:meander_carved_white_sandstone": 53,
-        "aquatic_expansion:smooth_white_sandstone": 258,
+        "aquatic_expansion:smooth_white_sandstone": 273,
         "aquatic_expansion:smooth_white_sandstone_stairs": 42,
+        "aquatic_expansion:wave_carved_white_sandstone": 21,
         "aquatic_expansion:white_sandstone": 61,
         "aquatic_expansion:white_sandstone_slab": 3,
-        "aquatic_expansion:white_sandstone_wall": 13,
+        "aquatic_expansion:white_sandstone_wall": 37,
         "minecraft:barrel": 1,
-        "minecraft:cut_sandstone": 1,
+        "minecraft:cut_sandstone": 22,
         "minecraft:decorated_pot": 1,
         "minecraft:smooth_sandstone": 113,
         "minecraft:smooth_sandstone_stairs": 22
@@ -1220,7 +1221,7 @@
       "cost": 3,
       "size_xyz": [
         21,
-        13,
+        18,
         23
       ],
       "occupied_bounds": [
@@ -1231,7 +1232,7 @@
         ],
         [
           20,
-          12,
+          17,
           22
         ]
       ],
@@ -1243,7 +1244,7 @@
         ],
         [
           20,
-          12,
+          17,
           22
         ]
       ],
@@ -1286,26 +1287,27 @@
           ]
         }
       ],
-      "design": "北门进入发言席，两条侧通道绕至三面折回的阶梯议席。后壁高窗与残留屋架围合厅堂。",
+      "design": "北门进入发言席，两条侧通道绕至三面折回的阶梯议席。门廊上方的高窗层与残留屋架围合厅堂。",
       "ruin": "南端屋顶大部脱落，西翼仍有遮蔽，席位和中央讲台保存。",
-      "white_sandstone_blocks": 1354,
+      "white_sandstone_blocks": 1467,
       "material_counts": {
-        "aquatic_expansion:cut_white_sandstone": 174,
+        "aquatic_expansion:cut_white_sandstone": 202,
         "aquatic_expansion:cut_white_sandstone_slab": 37,
-        "aquatic_expansion:meander_carved_white_sandstone": 19,
-        "aquatic_expansion:smooth_white_sandstone": 426,
+        "aquatic_expansion:meander_carved_white_sandstone": 64,
+        "aquatic_expansion:smooth_white_sandstone": 421,
         "aquatic_expansion:smooth_white_sandstone_stairs": 112,
         "aquatic_expansion:trident_carved_white_sandstone": 3,
+        "aquatic_expansion:wave_carved_white_sandstone": 41,
         "aquatic_expansion:white_sandstone": 571,
-        "aquatic_expansion:white_sandstone_wall": 12,
+        "aquatic_expansion:white_sandstone_wall": 16,
         "minecraft:chest": 1,
         "minecraft:cut_red_sandstone_slab": 4,
         "minecraft:cut_sandstone_slab": 3,
         "minecraft:dark_prismarine": 20,
         "minecraft:decorated_pot": 1,
         "minecraft:light_blue_glazed_terracotta": 11,
-        "minecraft:smooth_sandstone": 135,
-        "minecraft:smooth_sandstone_stairs": 38
+        "minecraft:smooth_sandstone": 131,
+        "minecraft:smooth_sandstone_stairs": 34
       },
       "container_count": 1,
       "decorated_pot_count": 1,
@@ -1718,7 +1720,7 @@
       "cost": 6,
       "size_xyz": [
         31,
-        22,
+        33,
         41
       ],
       "occupied_bounds": [
@@ -1729,7 +1731,7 @@
         ],
         [
           30,
-          21,
+          32,
           40
         ]
       ],
@@ -1741,7 +1743,7 @@
         ],
         [
           29,
-          21,
+          32,
           39
         ]
       ],
@@ -1792,28 +1794,30 @@
           ]
         }
       ],
-      "design": "三重台基上设六柱门面与环柱廊，外廊、前室、祭坛和两间侧库层层递进。主殿尽端有三叉戟壁画。",
+      "design": "三重台基上设六柱门面与环柱廊，外廊、前室、祭坛和两间侧库层层递进。二重柱列与采光高窗围绕主殿尽端的三叉戟壁画。",
       "ruin": "西南列柱和屋面缺失一跨，主山墙与东侧斜屋面保留。",
-      "white_sandstone_blocks": 5277,
+      "white_sandstone_blocks": 6044,
       "material_counts": {
-        "aquatic_expansion:cut_white_sandstone": 2377,
-        "aquatic_expansion:cut_white_sandstone_slab": 187,
-        "aquatic_expansion:meander_carved_white_sandstone": 81,
-        "aquatic_expansion:smooth_white_sandstone": 2150,
+        "aquatic_expansion:cut_white_sandstone": 2614,
+        "aquatic_expansion:cut_white_sandstone_slab": 284,
+        "aquatic_expansion:meander_carved_white_sandstone": 191,
+        "aquatic_expansion:smooth_white_sandstone": 2343,
+        "aquatic_expansion:smooth_white_sandstone_slab": 1,
         "aquatic_expansion:smooth_white_sandstone_stairs": 70,
-        "aquatic_expansion:trident_carved_white_sandstone": 54,
+        "aquatic_expansion:trident_carved_white_sandstone": 69,
+        "aquatic_expansion:wave_carved_white_sandstone": 55,
         "aquatic_expansion:white_sandstone": 347,
         "aquatic_expansion:white_sandstone_slab": 3,
-        "aquatic_expansion:white_sandstone_wall": 8,
+        "aquatic_expansion:white_sandstone_wall": 67,
         "minecraft:blue_glazed_terracotta": 17,
         "minecraft:blue_terracotta": 32,
         "minecraft:chest": 3,
         "minecraft:cut_sandstone_slab": 43,
         "minecraft:dark_prismarine": 36,
-        "minecraft:prismarine_bricks": 20,
+        "minecraft:prismarine_bricks": 85,
         "minecraft:smooth_sandstone": 419,
-        "minecraft:smooth_sandstone_slab": 24,
-        "minecraft:smooth_sandstone_stairs": 169
+        "minecraft:smooth_sandstone_slab": 23,
+        "minecraft:smooth_sandstone_stairs": 167
       },
       "container_count": 3,
       "decorated_pot_count": 0,
@@ -1993,13 +1997,13 @@
     },
     {
       "id": "aquatic_expansion:atlantis/large/amphitheatre",
-      "name_zh": "双层拱廊竞技场",
+      "name_zh": "三层拱廊竞技场",
       "name_en": "Elliptic Amphitheatre",
       "category": "large",
       "cost": 8,
       "size_xyz": [
         43,
-        11,
+        19,
         49
       ],
       "occupied_bounds": [
@@ -2010,7 +2014,7 @@
         ],
         [
           42,
-          10,
+          18,
           48
         ]
       ],
@@ -2022,7 +2026,7 @@
         ],
         [
           42,
-          10,
+          18,
           48
         ]
       ],
@@ -2100,20 +2104,22 @@
           ]
         }
       ],
-      "design": "椭圆场芯外叠六层环席；四条轴向券洞从外街穿入场芯，转角处由下层拱廊进入斜向席梯。",
+      "design": "椭圆场芯外叠六层环席，顶层设临场观礼回廊。四条轴向券洞从外街穿入场芯，转角处由下层拱廊进入斜向席梯。",
       "ruin": "西南段上层券墙与后排石席一同坍落，下层拱廊仍可环行。",
-      "white_sandstone_blocks": 5886,
+      "white_sandstone_blocks": 6705,
       "material_counts": {
-        "aquatic_expansion:cut_white_sandstone": 743,
-        "aquatic_expansion:cut_white_sandstone_slab": 238,
-        "aquatic_expansion:meander_carved_white_sandstone": 358,
-        "aquatic_expansion:smooth_white_sandstone": 1796,
+        "aquatic_expansion:cut_white_sandstone": 1091,
+        "aquatic_expansion:cut_white_sandstone_slab": 127,
+        "aquatic_expansion:meander_carved_white_sandstone": 623,
+        "aquatic_expansion:smooth_white_sandstone": 1939,
         "aquatic_expansion:smooth_white_sandstone_stairs": 428,
         "aquatic_expansion:trident_carved_white_sandstone": 18,
+        "aquatic_expansion:wave_carved_white_sandstone": 174,
         "aquatic_expansion:white_sandstone": 2302,
         "aquatic_expansion:white_sandstone_slab": 3,
         "minecraft:chest": 3,
-        "minecraft:orange_terracotta": 199
+        "minecraft:orange_terracotta": 199,
+        "minecraft:prismarine_bricks": 55
       },
       "container_count": 3,
       "decorated_pot_count": 0,
@@ -2155,7 +2161,7 @@
       "cost": 8,
       "size_xyz": [
         39,
-        14,
+        21,
         45
       ],
       "occupied_bounds": [
@@ -2166,7 +2172,7 @@
         ],
         [
           38,
-          13,
+          20,
           44
         ]
       ],
@@ -2178,7 +2184,7 @@
         ],
         [
           37,
-          13,
+          20,
           43
         ]
       ],
@@ -2246,20 +2252,20 @@
           ]
         }
       ],
-      "design": "由三门仪仗廊进入前朝广庭；第二道门楼连接四柱接见厅与高台王座。侧殿、档案室和两座内庭绕主轴连通。",
+      "design": "由三门仪仗廊进入前朝广庭；第二道门楼连接带二层观礼台的四柱接见厅与高台王座。侧殿、档案室和两座内庭绕主轴连通。",
       "ruin": "东南侧殿失顶，观礼廊有一处落柱；王座厅后墙和主要仪仗轴线保存。",
-      "white_sandstone_blocks": 5080,
+      "white_sandstone_blocks": 5355,
       "material_counts": {
-        "aquatic_expansion:cut_white_sandstone": 922,
-        "aquatic_expansion:cut_white_sandstone_slab": 118,
-        "aquatic_expansion:meander_carved_white_sandstone": 81,
-        "aquatic_expansion:smooth_white_sandstone": 3043,
+        "aquatic_expansion:cut_white_sandstone": 1017,
+        "aquatic_expansion:cut_white_sandstone_slab": 166,
+        "aquatic_expansion:meander_carved_white_sandstone": 102,
+        "aquatic_expansion:smooth_white_sandstone": 3109,
         "aquatic_expansion:smooth_white_sandstone_stairs": 66,
-        "aquatic_expansion:trident_carved_white_sandstone": 34,
-        "aquatic_expansion:wave_carved_white_sandstone": 11,
+        "aquatic_expansion:trident_carved_white_sandstone": 40,
+        "aquatic_expansion:wave_carved_white_sandstone": 18,
         "aquatic_expansion:white_sandstone": 757,
         "aquatic_expansion:white_sandstone_slab": 1,
-        "aquatic_expansion:white_sandstone_wall": 47,
+        "aquatic_expansion:white_sandstone_wall": 79,
         "minecraft:blue_glazed_terracotta": 21,
         "minecraft:chest": 4,
         "minecraft:cut_red_sandstone_slab": 16,
@@ -2267,7 +2273,7 @@
         "minecraft:cyan_glazed_terracotta": 11,
         "minecraft:dark_prismarine": 120,
         "minecraft:decorated_pot": 8,
-        "minecraft:prismarine_bricks": 48,
+        "minecraft:prismarine_bricks": 78,
         "minecraft:smooth_sandstone": 132,
         "minecraft:smooth_sandstone_slab": 17,
         "minecraft:smooth_sandstone_stairs": 85,
@@ -3102,6 +3108,536 @@
         "aquatic_expansion:smooth_white_sandstone": 18,
         "aquatic_expansion:smooth_white_sandstone_stairs": 15,
         "aquatic_expansion:white_sandstone": 61
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    },
+    {
+      "id": "aquatic_expansion:atlantis/infrastructure/decorations/portico",
+      "name_zh": "断裂五柱门廊",
+      "name_en": "Shattered portico",
+      "category": "infrastructure",
+      "cost": 0,
+      "size_xyz": [
+        17,
+        12,
+        6
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          11,
+          5
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          15,
+          11,
+          4
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 2,
+      "terrain": "局部海床台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            8,
+            0,
+            0
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [],
+      "design": "五根柱子沿同一门面排列，两根保有波纹柱冠。",
+      "ruin": "中柱仅存柱础，石鼓与断掉的檐口落在前方。",
+      "white_sandstone_blocks": 138,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 43,
+        "aquatic_expansion:cut_white_sandstone_slab": 28,
+        "aquatic_expansion:meander_carved_white_sandstone": 3,
+        "aquatic_expansion:smooth_white_sandstone": 44,
+        "aquatic_expansion:smooth_white_sandstone_slab": 1,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 2,
+        "aquatic_expansion:wave_carved_white_sandstone": 2,
+        "aquatic_expansion:white_sandstone": 11,
+        "aquatic_expansion:white_sandstone_slab": 4,
+        "minecraft:cut_sandstone_slab": 2,
+        "minecraft:prismarine_bricks": 15
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    },
+    {
+      "id": "aquatic_expansion:atlantis/infrastructure/decorations/peristyle",
+      "name_zh": "庭院折角柱群",
+      "name_en": "Peristyle corner",
+      "category": "infrastructure",
+      "cost": 0,
+      "size_xyz": [
+        13,
+        13,
+        10
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          12,
+          9
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          11,
+          12,
+          9
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 2,
+      "terrain": "局部海床台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            6,
+            0,
+            0
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [],
+      "design": "六座柱基绕过庭院转角，内侧保留海晶石铺边。",
+      "ruin": "南排仅一柱保有完整柱冠，东翼高柱从颈部折断。",
+      "white_sandstone_blocks": 177,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 48,
+        "aquatic_expansion:cut_white_sandstone_slab": 28,
+        "aquatic_expansion:meander_carved_white_sandstone": 2,
+        "aquatic_expansion:smooth_white_sandstone": 77,
+        "aquatic_expansion:smooth_white_sandstone_slab": 1,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 4,
+        "aquatic_expansion:wave_carved_white_sandstone": 1,
+        "aquatic_expansion:white_sandstone": 10,
+        "aquatic_expansion:white_sandstone_slab": 6,
+        "minecraft:cut_sandstone_slab": 1,
+        "minecraft:prismarine_bricks": 11
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    },
+    {
+      "id": "aquatic_expansion:atlantis/infrastructure/decorations/stoa_ruin",
+      "name_zh": "残缺滨海柱廊",
+      "name_en": "Broken colonnade",
+      "category": "infrastructure",
+      "cost": 0,
+      "size_xyz": [
+        17,
+        10,
+        7
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          9,
+          6
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          15,
+          9,
+          6
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 2,
+      "terrain": "局部海床台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            8,
+            0,
+            0
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [],
+      "design": "前后两排柱础夹出旧街，断梁保留西段的回纹。",
+      "ruin": "东端楼板与最外侧一跨坍落，街面留有柱冠碎片。",
+      "white_sandstone_blocks": 226,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 57,
+        "aquatic_expansion:cut_white_sandstone_slab": 68,
+        "aquatic_expansion:meander_carved_white_sandstone": 20,
+        "aquatic_expansion:smooth_white_sandstone": 62,
+        "aquatic_expansion:wave_carved_white_sandstone": 5,
+        "aquatic_expansion:white_sandstone": 10,
+        "aquatic_expansion:white_sandstone_slab": 4,
+        "minecraft:prismarine_bricks": 15
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    },
+    {
+      "id": "aquatic_expansion:atlantis/infrastructure/decorations/high_arcade",
+      "name_zh": "双层水门拱廊",
+      "name_en": "Two-storey arcade",
+      "category": "infrastructure",
+      "cost": 0,
+      "size_xyz": [
+        17,
+        13,
+        7
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          12,
+          6
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          14,
+          12,
+          5
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 2,
+      "terrain": "局部海床台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            8,
+            0,
+            0
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [],
+      "design": "上下券洞共用墩轴，残存的后排柱托起二层步道。",
+      "ruin": "东端楼板与最外侧一跨坍落，街面留有柱冠碎片。",
+      "white_sandstone_blocks": 223,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 117,
+        "aquatic_expansion:cut_white_sandstone_slab": 10,
+        "aquatic_expansion:meander_carved_white_sandstone": 18,
+        "aquatic_expansion:smooth_white_sandstone": 39,
+        "aquatic_expansion:smooth_white_sandstone_slab": 8,
+        "aquatic_expansion:trident_carved_white_sandstone": 2,
+        "aquatic_expansion:wave_carved_white_sandstone": 4,
+        "aquatic_expansion:white_sandstone": 10,
+        "aquatic_expansion:white_sandstone_slab": 4,
+        "aquatic_expansion:white_sandstone_wall": 11,
+        "minecraft:prismarine_bricks": 22
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    },
+    {
+      "id": "aquatic_expansion:atlantis/infrastructure/decorations/tide_gate",
+      "name_zh": "潮纹拱门",
+      "name_en": "Tide gate",
+      "category": "infrastructure",
+      "cost": 0,
+      "size_xyz": [
+        11,
+        9,
+        6
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          8,
+          5
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          9,
+          8,
+          4
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 2,
+      "terrain": "局部海床台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            5,
+            0,
+            0
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [],
+      "design": "阶形券顶下留出五格门洞，两侧有护墩和波纹石带。",
+      "ruin": "拱顶一角剥落，仍能看见中轴三叉戟。",
+      "white_sandstone_blocks": 120,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 74,
+        "aquatic_expansion:meander_carved_white_sandstone": 12,
+        "aquatic_expansion:smooth_white_sandstone": 14,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 4,
+        "aquatic_expansion:trident_carved_white_sandstone": 6,
+        "aquatic_expansion:wave_carved_white_sandstone": 4,
+        "aquatic_expansion:white_sandstone": 6,
+        "minecraft:cut_sandstone_slab": 12,
+        "minecraft:prismarine_bricks": 9
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    },
+    {
+      "id": "aquatic_expansion:atlantis/infrastructure/decorations/split_gate",
+      "name_zh": "折断城门",
+      "name_en": "Split gate",
+      "category": "infrastructure",
+      "cost": 0,
+      "size_xyz": [
+        11,
+        9,
+        6
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          8,
+          5
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          9,
+          8,
+          4
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 2,
+      "terrain": "局部海床台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            5,
+            0,
+            0
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [],
+      "design": "阶形券顶下留出五格门洞，两侧有护墩和波纹石带。",
+      "ruin": "东墩上部和拱顶坠落。",
+      "white_sandstone_blocks": 90,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 56,
+        "aquatic_expansion:meander_carved_white_sandstone": 4,
+        "aquatic_expansion:smooth_white_sandstone": 14,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 4,
+        "aquatic_expansion:trident_carved_white_sandstone": 3,
+        "aquatic_expansion:wave_carved_white_sandstone": 2,
+        "aquatic_expansion:white_sandstone": 6,
+        "aquatic_expansion:white_sandstone_slab": 1,
+        "minecraft:cut_sandstone_slab": 4,
+        "minecraft:prismarine_bricks": 9
+      },
+      "container_count": 0,
+      "decorated_pot_count": 0,
+      "furnishings": []
+    },
+    {
+      "id": "aquatic_expansion:atlantis/infrastructure/decorations/fallen_shaft",
+      "name_zh": "倒塌的海纹柱",
+      "name_en": "Fallen shaft",
+      "category": "infrastructure",
+      "cost": 0,
+      "size_xyz": [
+        13,
+        3,
+        7
+      ],
+      "occupied_bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          2,
+          6
+        ]
+      ],
+      "above_grade_bounds": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          11,
+          2,
+          5
+        ]
+      ],
+      "street_grade": 0,
+      "foundation_bottom": 0,
+      "underground_rooms": [],
+      "clearance_xz": 2,
+      "terrain": "局部海床台地",
+      "environments": [
+        "coastal_land",
+        "tidal_shore",
+        "submerged_seabed"
+      ],
+      "entrances": [
+        {
+          "direction": "north",
+          "surface": [
+            6,
+            0,
+            0
+          ],
+          "width": 3
+        }
+      ],
+      "landmarks": [],
+      "design": "柱身在两处折断，横卧石鼓向后错开一格。",
+      "ruin": "柱础尚在原位，柱冠旁只剩破碎檐石。",
+      "white_sandstone_blocks": 86,
+      "material_counts": {
+        "aquatic_expansion:cut_white_sandstone": 37,
+        "aquatic_expansion:cut_white_sandstone_slab": 5,
+        "aquatic_expansion:smooth_white_sandstone": 33,
+        "aquatic_expansion:smooth_white_sandstone_stairs": 1,
+        "aquatic_expansion:wave_carved_white_sandstone": 1,
+        "aquatic_expansion:white_sandstone": 7,
+        "aquatic_expansion:white_sandstone_slab": 2,
+        "minecraft:prismarine_bricks": 11
       },
       "container_count": 0,
       "decorated_pot_count": 0,

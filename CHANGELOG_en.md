@@ -4,6 +4,18 @@
 
 Versions are listed from newest to oldest. Each entry identifies the loaders supported by the release or tested candidate at the time.
 
+## [v2.2.2 · Bluefin Tuna, Snow Crabs, and Atlantis](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.2.2)
+
+**Back up your world before upgrading. Raw and cooked King Crab Bodies will disappear without compensation.**
+
+- Added Bluefin Tuna to the Pelagic Ocean and several other ocean biomes. They hunt six types of prey and flee when injured. Cook the steaks or use them raw to craft Fish Food. Tuna cannot be bucketed or bred with Fish Food.
+- Hairtail spawn naturally again. About one in ten chunks qualify, subject to biome and water depth. Fishing for Hairtail in eligible biomes has no chunk restriction. Adjusted spawn and fishing weights for several species.
+- Fish Food now works on Mackerel, Skipjack Tuna, and vanilla Salmon. Sturgeon no longer breed, but existing juveniles still grow up. Fixed breeding after a scare and hunting cooldowns lost on reload.
+- Reworked King Crabs into Snow Crabs. Existing crabs, buckets, legs, spawn eggs, and capture progress carry over. Swimming Crabs and Brown Crabs are larger and slower. Updated Mackerel models, Sailfish death messages, and the hunger restored by whole cooked Grouper.
+- Raw Anglerfish and Anglerfish Liver are temporarily unavailable through fishing. Both remain available as mob drops. Remove any custom treasure entries that use the `anglerfish` condition of `aquatic_expansion:ocean_treasure`.
+- Raised five Atlantis buildings, added seven decorative ruins, and fixed seagrass support and water placement near the surface. Partially generated buildings continue with their original templates. Existing blocks stay in place.
+- Adjusted the Cursed Coral Sword bubble column's range and hit detection. Wavebreaker once again deals damage in a full circle, with knockback limited to the forward 270° arc.
+
 ## v2.2.1 · Sea bream and fish food
 
 [GitHub release](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.2.1) · Minecraft 1.20.1 with Forge and Minecraft 1.21.1 with NeoForge.

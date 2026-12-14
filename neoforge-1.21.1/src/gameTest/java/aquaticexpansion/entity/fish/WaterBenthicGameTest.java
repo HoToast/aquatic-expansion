@@ -50,7 +50,7 @@ public final class WaterBenthicGameTest {
     private static final MobCategory BENTHIC = ModMobCategories.WATER_BENTHIC;
     private static final MobCategory AMBIENT = MobCategory.WATER_AMBIENT;
     private static final Map<ResourceKey<Biome>, Integer> CRAB_WEIGHTS = Map.of(
-            Biomes.COLD_OCEAN, 2, Biomes.DEEP_COLD_OCEAN, 2, Biomes.FROZEN_OCEAN, 5, Biomes.DEEP_FROZEN_OCEAN, 5);
+            Biomes.COLD_OCEAN, 2, Biomes.DEEP_COLD_OCEAN, 4, Biomes.FROZEN_OCEAN, 8, Biomes.DEEP_FROZEN_OCEAN, 8);
     private static final Set<ResourceKey<Biome>> URCHIN_BIOMES = Set.of(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN,
             Biomes.DEEP_LUKEWARM_OCEAN, Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN);
 

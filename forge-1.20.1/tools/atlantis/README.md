@@ -1,6 +1,6 @@
 # 亚特兰蒂斯遗址模板
 
-Minecraft Java 1.20.1 通过 `StructureTemplateManager` 读取 25 个独立的压缩 NBT。建筑分为 7 个小型、5 个中型和 5 个大型模板。另有 8 个道路、广场和残垣模块。模板资源与方块注册共用 `aquatic_expansion` 命名空间。
+Minecraft Java 1.20.1 通过 `StructureTemplateManager` 读取 32 个独立的压缩 NBT。建筑分为 7 个小型、5 个中型和 5 个大型模板。另有 15 个道路、广场和残垣模块。模板资源与方块注册共用 `aquatic_expansion` 命名空间。
 
 ## 在游戏中放置
 
@@ -19,8 +19,8 @@ Minecraft Java 1.20.1 通过 `StructureTemplateManager` 读取 25 个独立的�
 - 坐标为局部 `[X,Y,Z]`，分别向东、向上、向南增加。包围盒两端均包括在内。`entrances[0]` 是主入口，`surface` 是门槛中心的地面方块，玩家双脚在上一格。`width` 是可对接街面的净宽。街梯两个端点的标高相差三格。
 - 先用原版旋转变换计算门槛、朝向和包围盒。让道路端点位于门槛外侧的相邻格，校准两端地面高度。将水平包围盒向四周各扩展 `clearance_xz` 格，可得到建议预留空间。
 - 基础底面为局部 Y=0。模板空位采用稀疏记录，放置时会保留原有环境。未来选址应预留整个建筑净空和稳定基底。
-- 水下使用原版 `StructurePlaceSettings.setKeepLiquids(true)`，在已有水体中放置。空窗、室内及柱间保留海水，支持含水的方块会从环境取水。干地模板中的喷泉与浴池含显式水源。1.20.1 原版花盆自身占用的一格无法含水。
-- 箱子和木桶均为空。目录给出其原始坐标和朝向，饰纹陶罐与花盆另列。后续需要设置战利品时，可用同一套旋转和平移计算位置。
+- 自然生成用 `setKeepLiquids(false)` 和 `AtlantisPiece.Flooding` 按世界高度决定含水状态。原版直接放置模板命令不经过这套处理器。
+- 箱子和木桶在独立模板中为空。自然生成由 `AtlantisLoot` 按原槽位绑定战利品。附属遗迹不设槽位。
 
 ## 重新导出
 
@@ -32,7 +32,7 @@ python -B tools/atlantis/build.py --check
 python -B tools/atlantis/plates.py <client.jar> <图版输出目录>
 ```
 
-`small.py`、`medium.py`、`large.py`、`civic.py` 分别保存单体设计。`masonry.py` 实现柱、半拱窗、双坡屋顶、拼花和器皿等共用构件。导出时检查门槛净宽、通往各指定房间的两格净空路线、陈设支撑、箱盖空间、残檐连接及材料白名单。
+`small.py`、`medium.py`、`large.py`、`civic.py`、`ruins.py` 分别保存单体设计。`masonry.py` 实现柱、半拱窗、双坡屋顶、拼花和器皿等共用构件。导出时检查门槛净宽、通往各指定房间的两格净空路线、陈设支撑、箱盖空间、残檐连接及材料白名单。附属遗迹选址及权重见[建筑群设计](../../../design/atlantis.md)。专服验收可用 `settlement-test` 的 `rise` 模式，复查时用同一世界运行 `reload`。
 
 屋面使用原版平滑砂岩、切制砂岩和对应的楼梯或台阶。部分民居、港仓及宅邸用切制红砂岩和红砂岩台阶勾勒脊线、檐口或内庭排水边。城墙、柱身、基座及雕带沿用项目白砂岩系列。
 

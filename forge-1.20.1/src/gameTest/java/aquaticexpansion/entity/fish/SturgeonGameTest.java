@@ -189,7 +189,7 @@ public final class SturgeonGameTest {
     }
 
     @GameTest(template = TANK, timeoutTicks = 240, batch = "sturgeon_breeding")
-    public static void sturgeonBreedsInAnAquariumWithSharedFishMeat(GameTestHelper test) {
+    public static void sturgeonRejectsBreedingButLegacyJuvenilesGrow(GameTestHelper test) {
         tank(test);
         var type = ModEntityTypes.STURGEON.get();
         var left = test.spawn(type, 5.5F, 4, 5.5F);
@@ -206,45 +206,45 @@ public final class SturgeonGameTest {
                 && !caviar.is(breedingFood), "Wrong breeding and food tags");
         BuiltInRegistries.ITEM.getTag(breedingFood).orElseThrow().forEach(item -> {
             var stack = new ItemStack(item.value());
-            test.assertTrue(left.isBreedingFood(stack) && grouper.isBreedingFood(stack), "Shared breeding food rejected: " + stack);
+            test.assertTrue(!left.isBreedingFood(stack) && grouper.isBreedingFood(stack), "Wrong breeding eligibility for " + stack);
         });
         var player = player(test);
-        var young = new Sturgeon[1];
-        player.setItemInHand(HAND, caviar);
-        test.assertTrue(!left.interact(player, HAND).consumesAction() && caviar.getCount() == 1, "Caviar triggered breeding");
-        feed(test, left, player, rawMackerel);
+        for (var adult : List.of(left, right)) {
+            var saved = adult.saveWithoutId(new CompoundTag());
+            saved.putInt("InLove", 600);
+            adult.readAdditionalSaveData(saved);
+            test.assertTrue(!adult.isInLove() && adult.saveWithoutId(new CompoundTag()).getInt("InLove") == 0,
+                    "Loaded a stale sturgeon courtship");
+            for (var food : List.of(caviar, rawMackerel, rawSturgeon, new ItemStack(ModItems.FISH_FOOD.get()))) {
+                player.setItemInHand(HAND, food);
+                test.assertTrue(!adult.interact(player, HAND).consumesAction() && food.getCount() == 1 && !adult.isInLove(),
+                        "Adult sturgeon accepted " + food);
+            }
+        }
         feed(test, grouper, player, new ItemStack(Items.COD));
-        test.startSequence().thenIdle(70)
+        test.startSequence().thenIdle(85)
                 .thenExecute(() -> {
-                    test.assertTrue(test.getEntities(type, new BlockPos(6, 4, 5), 9).stream().noneMatch(Sturgeon::isBaby)
-                            && left.isInLove(), "Sturgeon bred across species");
-                    grouper.discard();
-                    right.moveTo(left.position().add(0.7, 0, 0));
-                    feed(test, right, player, rawSturgeon);
-                })
-                .thenWaitUntil(() -> {
-                    var babies = test.getEntities(type, new BlockPos(6, 4, 5), 9).stream().filter(Sturgeon::isBaby).toList();
-                    test.assertTrue(babies.size() == 1, "Waiting for a single sturgeon offspring");
-                    young[0] = babies.get(0);
-                })
-                .thenExecute(() -> {
-                    var baby = young[0];
-                    var age = new CompoundTag();
-                    baby.addAdditionalSaveData(age);
-                    var adultData = new CompoundTag();
-                    left.addAdditionalSaveData(adultData);
-                    test.assertTrue(baby.getScale() == 0.5F && baby.getBbWidth() == left.getBbWidth() * 0.5F
-                            && baby.getBbHeight() == left.getBbHeight() * 0.5F && baby.isPersistenceRequired()
-                            && age.getInt("Age") <= -23998 && adultData.getInt("Age") >= 5998
-                            && !left.isInLove() && !right.isInLove(), "Incorrect newborn scale, persistence, growth or breeding cooldown");
-                    age.putInt("Age", -3);
-                    baby.readAdditionalSaveData(age);
+                    var fish = test.getEntities(type, new BlockPos(6, 4, 5), 9);
+                    test.assertTrue(fish.size() == 2 && fish.stream().noneMatch(Sturgeon::isBaby),
+                            "Sturgeon produced offspring");
+                    var saved = right.saveWithoutId(new CompoundTag());
+                    saved.putInt("Age", -100);
+                    right.readAdditionalSaveData(saved);
+                    test.assertTrue(right.isBaby() && right.getScale() == 0.5F
+                            && right.getBbWidth() == left.getBbWidth() * 0.5F
+                            && right.getBbHeight() == left.getBbHeight() * 0.5F, "Legacy juvenile lost its size");
+                    player.setItemInHand(HAND, rawMackerel);
+                    right.interact(player, HAND);
+                    test.assertTrue(rawMackerel.isEmpty() && right.saveWithoutId(new CompoundTag()).getInt("Age") == -90
+                            && !right.isInLove(), "Legacy growth feeding changed");
+                    saved.putInt("Age", -3);
+                    right.readAdditionalSaveData(saved);
                 })
                 .thenIdle(5)
                 .thenExecute(() -> {
-                    test.assertTrue(!young[0].isBaby() && young[0].getBbWidth() == left.getBbWidth(),
+                    test.assertTrue(!right.isBaby() && right.getBbWidth() == left.getBbWidth(),
                             "Sturgeon did not reach adult size at the end of growth");
-                    young[0].discard();
+                    grouper.discard();
                     left.discard();
                     right.discard();
                 })
@@ -389,7 +389,10 @@ public final class SturgeonGameTest {
         var firePos = new BlockPos(9, 2, 4);
         test.setBlock(furnacePos, Blocks.FURNACE);
         test.setBlock(smokerPos, Blocks.SMOKER);
-        test.setBlock(firePos.below(), Blocks.STONE);
+        // Catch the ejected item even when the campfire gives it a sideways impulse.
+        for (var floor : BlockPos.betweenClosed(firePos.offset(-2, -1, -2), firePos.offset(2, -1, 2))) {
+            test.setBlock(floor, Blocks.STONE);
+        }
         test.setBlock(firePos, Blocks.CAMPFIRE);
         var cookers = List.of((AbstractFurnaceBlockEntity) test.getBlockEntity(furnacePos),
                 (AbstractFurnaceBlockEntity) test.getBlockEntity(smokerPos));
@@ -409,7 +412,7 @@ public final class SturgeonGameTest {
                         "Furnace or smoker did not produce one cooked sturgeon");
             }
         });
-        test.runAtTickTime(610, () -> {
+        test.runAtTickTime(603, () -> {
             var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(test.absolutePos(firePos)).inflate(2));
             test.assertTrue(drops.size() == 1 && drops.get(0).getItem().is(cooked) && drops.get(0).getItem().getCount() == 1,
                     "Campfire did not produce one cooked sturgeon");

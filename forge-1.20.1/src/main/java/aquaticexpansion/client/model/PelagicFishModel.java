@@ -4,6 +4,7 @@ import aquaticexpansion.entity.fish.AbstractMarineFish;
 import aquaticexpansion.entity.fish.AntarcticToothfish;
 import aquaticexpansion.entity.fish.Sailfish;
 import aquaticexpansion.entity.fish.SkipjackTuna;
+import aquaticexpansion.entity.fish.Tuna;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.Map;
@@ -15,6 +16,7 @@ import net.minecraft.client.renderer.RenderType;
 import org.joml.Vector3f;
 
 public final class PelagicFishModel extends HierarchicalModel<AbstractMarineFish> {
+    public static final String TUNA_ART = "bluefin_tuna";
     private final ModelPart root;
     private final PerFaceFishMesh mesh;
     private final Map<Clip, AnimationDefinition> animations;
@@ -24,8 +26,8 @@ public final class PelagicFishModel extends HierarchicalModel<AbstractMarineFish
         this(root, null, animations);
     }
 
-    public static PelagicFishModel skipjack(Map<Clip, AnimationDefinition> animations) {
-        PerFaceFishMesh mesh = PerFaceFishMesh.load(SkipjackTuna.ID);
+    public static PelagicFishModel perFace(String species, Map<Clip, AnimationDefinition> animations) {
+        PerFaceFishMesh mesh = PerFaceFishMesh.load(species);
         return new PelagicFishModel(mesh.pose(), mesh, animations);
     }
 
@@ -61,10 +63,26 @@ public final class PelagicFishModel extends HierarchicalModel<AbstractMarineFish
         }
         if (fish instanceof Sailfish sailfish) {
             animateSailfish(sailfish, ageInTicks);
+        } else if (fish instanceof Tuna tuna) {
+            animateTuna(tuna, ageInTicks);
         } else if (fish instanceof AntarcticToothfish toothfish) {
             animateToothfish(toothfish, ageInTicks);
         } else if (fish instanceof SkipjackTuna tuna) {
             sample(tuna.isFleeing() ? Clip.FLEE : Clip.SWIM, ageInTicks * 50.0F);
+        }
+    }
+
+    private void animateTuna(Tuna tuna, float ageInTicks) {
+        float partial = ageInTicks - tuna.tickCount;
+        float blend = tuna.swimBlend(partial);
+        // Both loops use one phase. The faster clip is exactly half as long.
+        float phase = tuna.swimPhaseTicks(partial);
+        sample(Clip.SWIM, phase * 50, 1 - blend);
+        sample(Clip.FLEE, phase * 25, blend);
+        float turn = tuna.turnStrength();
+        sample(turn < 0 ? Clip.TURN_LEFT : Clip.TURN_RIGHT, tuna.turnTicks(ageInTicks) * 50, Math.abs(turn));
+        if (tuna.motion() == Tuna.Motion.PREDATE) {
+            sample(Clip.BITE, tuna.biteTicks(ageInTicks) * 50, 1);
         }
     }
 
@@ -107,7 +125,14 @@ public final class PelagicFishModel extends HierarchicalModel<AbstractMarineFish
         KeyframeAnimations.animate(this, animations.get(clip), (long) milliseconds, 1.0F, animationVector);
     }
 
+    private void sample(Clip clip, float milliseconds, float weight) {
+        var animation = animations.get(clip);
+        if (weight > 0 && milliseconds >= 0 && (animation.looping() || milliseconds < animation.lengthInSeconds() * 1000)) {
+            KeyframeAnimations.animate(this, animation, (long) milliseconds, weight, animationVector);
+        }
+    }
+
     public enum Clip {
-        SWIM, FLEE, BURST_SWIM, SAIL_OPEN, SAIL_CLOSED, FOLD_SAIL, DEPLOY_SAIL, BITE
+        SWIM, FLEE, BURST_SWIM, SAIL_OPEN, SAIL_CLOSED, FOLD_SAIL, DEPLOY_SAIL, BITE, TURN_LEFT, TURN_RIGHT
     }
 }

@@ -1,5 +1,8 @@
 {
   "replace": false,
+  "remove": [
+    "aquatic_expansion:raw_tuna_steak"
+  ],
   "values": [
     {
       "id": "#c:foods/raw_fish",

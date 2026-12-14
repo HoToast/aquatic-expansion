@@ -28,6 +28,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
@@ -215,13 +216,37 @@ public final class OceanAdvancementGameTests {
         try {
             var level = test.getLevel();
             var advancement = advancement(player, "marine_biologist");
+            var catalog = progress(player, "marine_biologist");
+            player.getInventory().add(new ItemStack(ModItems.KING_CRAB_BUCKET.get()));
+            player.inventoryMenu.broadcastChanges();
+            test.assertTrue(catalog.getPercent() == 0, "Owning a snow crab bucket is not a capture");
+            var crab = ModEntityTypes.KING_CRAB.get().create(level);
+            crab.setCustomName(Component.literal("Snow"));
+            crab.setHealth(10.5F);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.FISH_FOOD.get()));
+            test.assertTrue(!crab.interact(player, InteractionHand.MAIN_HAND).consumesAction()
+                    && player.getMainHandItem().getCount() == 1, "Snow crab accepted breeding food");
+            capture(test, player, crab);
+            var bucket = ItemStack.of(player.getMainHandItem().save(new CompoundTag()));
+            test.assertTrue(bucket.is(ModItems.KING_CRAB_BUCKET.get()) && bucket.getMaxStackSize() == 1
+                    && catalog.getCriterion("king_crab").isDone() && catalog.getPercent() == 1F / 19F
+                    && progress(player, "ornamental_fish_trade").getPercent() == 0, "Wrong snow crab capture credit");
+            var pos = test.absolutePos(new BlockPos(2, 3, 2));
+            ModItems.KING_CRAB_BUCKET.get().checkExtraContent(player, level, bucket, pos);
+            var released = level.getEntities(ModEntityTypes.KING_CRAB.get(), new AABB(pos).inflate(1), mob -> true);
+            test.assertTrue(released.size() == 1, "Expected one released snow crab");
+            var restored = released.get(0);
+            test.assertTrue(restored.fromBucket() && restored.requiresCustomPersistence() && !restored.removeWhenFarAway(100000)
+                    && restored.getHealth() == 10.5F && restored.getName().getString().equals("Snow"),
+                    "Snow crab lost bucket data or persistence");
+            restored.discard();
             int xp = player.totalExperience;
             for (var type : List.of(ModEntityTypes.CATFISH, ModEntityTypes.STURGEON, ModEntityTypes.PARROTFISH,
                     ModEntityTypes.MACKEREL, ModEntityTypes.SKIPJACK_TUNA, ModEntityTypes.FLASHLIGHT_FISH,
                     ModEntityTypes.COELACANTH, ModEntityTypes.HAIRTAIL, ModEntityTypes.MARINE_ANGELFISH,
                     ModEntityTypes.GROUPER, ModEntityTypes.BLACKTIP_REEF_SHARK, ModEntityTypes.CUTTLEFISH,
                     ModEntityTypes.ANGLERFISH, ModEntityTypes.LIONFISH, ModEntityTypes.SWIMMING_CRAB,
-                    ModEntityTypes.BROWN_CRAB, ModEntityTypes.KING_CRAB)) {
+                    ModEntityTypes.BROWN_CRAB)) {
                 capture(test, player, (Mob) type.get().create(level));
             }
             capture(test, player, ModEntityTypes.SEA_URCHIN.get().create(level));

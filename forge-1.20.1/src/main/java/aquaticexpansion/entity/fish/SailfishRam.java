@@ -5,7 +5,9 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 import javax.annotation.Nullable;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -97,7 +99,7 @@ final class SailfishRam {
                 continue;
             }
             var type = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DAMAGE);
-            if (target.hurt(new DamageSource(type, fish), damage)) {
+            if (target.hurt(new RamDamageSource(type, fish), damage)) {
                 contacts.add(id);
                 hitThisTick.add(id);
                 fish.recordPredationHit(target);
@@ -132,6 +134,21 @@ final class SailfishRam {
             }
         }
         return false;
+    }
+
+    private static final class RamDamageSource extends DamageSource {
+        private RamDamageSource(Holder<DamageType> type, Sailfish fish) {
+            super(type, fish);
+        }
+
+        @Override
+        public Component getLocalizedDeathMessage(LivingEntity victim) {
+            // Vanilla's ".player" suffix denotes kill credit, not the victim's type.
+            if (victim instanceof Player) {
+                return Component.translatable("death.attack.sailfish_ram.player_victim", victim.getDisplayName());
+            }
+            return super.getLocalizedDeathMessage(victim);
+        }
     }
 
     private record NosePart(double distance, double radius) {

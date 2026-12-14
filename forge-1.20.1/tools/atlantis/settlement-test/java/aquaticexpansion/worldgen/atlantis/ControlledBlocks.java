@@ -79,6 +79,26 @@ final class ControlledBlocks {
                 .filter(cell -> cell.pos().getY() == 0 && cell.state().blocksMotion())
                 .findFirst().orElseThrow().pos().offset(origin);
         var outside = new BlockPos(15, 32, 15);
+        var grass = new BlockPos(3, piece.getBoundingBox().maxY(), 6);
+        var lower = Blocks.TALL_SEAGRASS.defaultBlockState();
+        var upper = lower.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF,
+                net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER);
+        chunk.setBlockState(grass, Blocks.SAND.defaultBlockState(), false);
+        chunk.setBlockState(grass.above(), Blocks.SEAGRASS.defaultBlockState(), false);
+        for (var base : List.of(grass.east(), grass.east(2), grass.east(3))) {
+            chunk.setBlockState(base, Blocks.SAND.defaultBlockState(), false);
+            chunk.setBlockState(base.above(), lower, false);
+            chunk.setBlockState(base.above(2), upper, false);
+        }
+        // Let one pair straddle the cleared height, and one stand next to the road.
+        chunk.setBlockState(grass.east(2).below(), Blocks.SAND.defaultBlockState(), false);
+        chunk.setBlockState(grass.east(2), lower, false);
+        chunk.setBlockState(grass.east(2).above(), upper, false);
+        chunk.setBlockState(grass.east(2).above(2), Blocks.WATER.defaultBlockState(), false);
+        var kept = new BlockPos(7, origin.getY()+1, 8);
+        chunk.setBlockState(kept.below(), Blocks.SAND.defaultBlockState(), false);
+        chunk.setBlockState(kept, lower, false);
+        chunk.setBlockState(kept.above(), upper, false);
         int tip = piece.getBoundingBox().maxY() + 5;
         for (var column : List.of(root, outside)) {
             chunk.setBlockState(column.below(), Blocks.SAND.defaultBlockState(), false);
@@ -92,6 +112,10 @@ final class ControlledBlocks {
         SettlementAudit.check(!piece.getBoundingBox().isInside(outside), "unrelated kelp must be outside the module");
         var clip = new BoundingBox(0, level.getMinBuildHeight(), 0, 15, level.getMaxBuildHeight() - 1, 15);
         piece.postProcess(region, level.structureManager(), generator, RandomSource.create(42), clip, cp, origin);
+        for (var pos : List.of(grass.above(), grass.east().above(), grass.east().above(2), grass.east(2).above()))
+            SettlementAudit.check(region.getBlockState(pos).is(Blocks.WATER), "floating grass at " + pos);
+        SettlementAudit.check(region.getBlockState(kept).equals(lower) && region.getBlockState(kept.above()).equals(upper),
+                "rooted tall grass next to road lost");
         for (int y = piece.getBoundingBox().maxY() + 1; y <= tip; y++) {
             SettlementAudit.check(region.getBlockState(root.atY(y)).is(Blocks.WATER), "detached kelp at " + root.atY(y));
             SettlementAudit.check(region.getBlockState(outside.atY(y)).is(y == tip ? Blocks.KELP : Blocks.KELP_PLANT),
@@ -142,7 +166,7 @@ final class ControlledBlocks {
                 var region=regions.get(new ChunkPos(at).toLong());
                 var state=region.getBlockState(at);var expected=cell.state().rotate(t.getRotation());
                 if (expected.hasProperty(BlockStateProperties.WATERLOGGED)) {
-                    boolean wet=!expected.hasProperty(BlockStateProperties.SLAB_TYPE) || expected.getValue(BlockStateProperties.SLAB_TYPE)!=SlabType.DOUBLE;
+                    boolean wet=at.getY()<63 && (!expected.hasProperty(BlockStateProperties.SLAB_TYPE) || expected.getValue(BlockStateProperties.SLAB_TYPE)!=SlabType.DOUBLE);
                     expected=expected.setValue(BlockStateProperties.WATERLOGGED,wet);
                     if (wet) waterlogged++;
                 }

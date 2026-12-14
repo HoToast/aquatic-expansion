@@ -79,7 +79,7 @@ def library():
 
 def temple():
     p=Plan("large/temple","海神六柱大神殿","Temple of the Sea God",6,31,41,
-           "三重台基上设六柱门面与环柱廊，外廊、前室、祭坛和两间侧库层层递进。主殿尽端有三叉戟壁画。",
+           "三重台基上设六柱门面与环柱廊，外廊、前室、祭坛和两间侧库层层递进。二重柱列与采光高窗围绕主殿尽端的三叉戟壁画。",
            "西南列柱和屋面缺失一跨，主山墙与东侧斜屋面保留。",margin=3)
     paving(p,0,0,30,40)
     for level in (1,2,3):
@@ -116,9 +116,27 @@ def temple():
     p.box(15,31,15,31,5,8,TRIDENT)
     for x in (9,20):
         p.box(x,25,x+1,25,4,6,CUT);p.vessel(x,4,30,"chest")
-    p.gable(3,5,27,36,14,pitch=2,eave_trim=SAND_CUT_SLAB,ridge=SAND_SLAB)
+    # Outer and inner orders share an open ambulatory above the altar.
+    for y,mat in ((11,CUT),(12,WAVE),(21,KEY),(22,CUT)):
+        p.rim(8,11,22,32,y,mat)
+    for x in (8,22):
+        for z in (11,15,19,23,27,32):p.column(x,z,12,20,wide=True)
+    for z in (11,32):
+        for x in (11,15,19):p.column(x,z,12,20,motif=TRIDENT)
+    for x in (5,25):
+        p.rect(x-1,6,x+1,35,14,SMOOTH)
+        for z in (10,15,20,25,30):p.column(x,z,14,21,motif=WAVE)
+    for z in (6,35):
+        p.rect(5,z-1,25,z+1,14,CUT)
+        for x in (5,9,13,17,21,25):p.column(x,z,14,21,motif=TRIDENT,wide=True)
+    for y,mat in ((22,BRICK),(23,KEY)):p.rim(5,6,25,35,y,mat)
+    for z in (10,15,20,25,30):
+        p.line(5,z,"x",4,22,CUT);p.line(22,z,"x",4,22,CUT)
+    p.gable(3,5,27,36,24,pitch=2,eave_trim=SAND_CUT_SLAB,ridge=SAND_SLAB)
     for dx in range(-8,9):
-        p.put(15+dx,15,5,TRIDENT if dx%4==0 else KEY)
+        p.put(15+dx,25,5,TRIDENT if dx%4==0 else KEY)
+    for x in (5,25):p.put(x,25,5,slab(CUT_SLAB))
+    p.put(15,31,5,TRIDENT);p.put(15,32,5,slab())
     p.breach(6,26,9.5,11,9);p.breach(19,25,4.4,8,13)
     p.put(6,4,24,stair("west"));p.put(7,4,25,KEY);p.put(6,4,26,slab(RAW_SLAB))
     p.vessel(20,4,27,"chest","north")
@@ -170,8 +188,8 @@ def theatre():
 
 
 def amphitheatre():
-    p=Plan("large/amphitheatre","双层拱廊竞技场","Elliptic Amphitheatre",8,43,49,
-           "椭圆场芯外叠六层环席；四条轴向券洞从外街穿入场芯，转角处由下层拱廊进入斜向席梯。",
+    p=Plan("large/amphitheatre","三层拱廊竞技场","Elliptic Amphitheatre",8,43,49,
+           "椭圆场芯外叠六层环席，顶层设临场观礼回廊。四条轴向券洞从外街穿入场芯，转角处由下层拱廊进入斜向席梯。",
            "西南段上层券墙与后排石席一同坍落，下层拱廊仍可环行。",margin=3)
     cx,cz=21,24
     for z in range(49):
@@ -197,7 +215,20 @@ def amphitheatre():
                     if a==3 or near_pier > (.62 if a<2 else .42):
                         p.put(x,y,z,KEY if y in (4,8) else CUT if a in (0,2) else STONE)
                 if min(abs(dx),abs(dz))<=1:p.put(x,4,z,TRIDENT)
-                if not damaged:p.put(x,10,z,slab(CUT_SLAB))
+            # A cantilevered spectator walk, open to the bowl. The upper arcade
+            # loses its crown first on either side of the collapsed seating.
+            if r>=17.9 and not damaged:
+                p.put(x,12,z,KEY if r<18.9 else SMOOTH)
+                if r>=20.05:
+                    worn=1.48<theta<2.99
+                    for y in range(10,13):
+                        if y==12 or near_pier>(.62 if y==10 else .42):
+                            p.put(x,y,z,WAVE if y==12 else CUT)
+                    for y in range(13,18):
+                        if worn and y>13+(x+2*z)%3:break
+                        if y==17 or near_pier>(.66 if y<16 else .38):
+                            p.put(x,y,z,KEY if y==17 else BRICK if y==13 else CUT)
+                    if not worn and near_pier>.5:p.put(x,18,z,slab(CUT_SLAB))
             # Barrel-vaulted vomitoria pass beneath the middle rows; outer arches are open too.
             lateral=min(abs(dx),abs(dz))
             if lateral<=1 and r>7:
@@ -223,7 +254,7 @@ def amphitheatre():
 
 def palace():
     p=Plan("large/palace","双庭海王宫","Palace of the Two Courts",8,39,45,
-           "由三门仪仗廊进入前朝广庭；第二道门楼连接四柱接见厅与高台王座。侧殿、档案室和两座内庭绕主轴连通。",
+           "由三门仪仗廊进入前朝广庭；第二道门楼连接带二层观礼台的四柱接见厅与高台王座。侧殿、档案室和两座内庭绕主轴连通。",
            "东南侧殿失顶，观礼廊有一处落柱；王座厅后墙和主要仪仗轴线保存。",margin=3)
     paving(p,0,0,38,44)
     p.box(1,3,37,43,1,1,STONE);paving(p,1,3,37,43,1);portal_steps(p,19,2,17,1)
@@ -287,7 +318,20 @@ def palace():
     p.box(18,40,20,40,6,8,TRIDENT);p.put(19,9,40,slab(CUT_SLAB))
     for x in (16,22):
         p.put(x,5,39,KEY);p.vessel(x,6,39,pattern="prize")
-    p.gable(11,23,27,42,10,pitch=3,color=SAND_CUT,ridge=SAND_SLAB)
+    # Side balconies sit directly on the four audience hall columns.
+    for x in (15,23):
+        for z in (27,33):p.put(x,9,z,KEY)
+    for x in (12,23):
+        p.rect(x,24,x+3,39,10,SMOOTH)
+    for z in (24,39):p.rect(12,z,26,z+2,10,CUT)
+    for x in (12,26):
+        for z in (24,28,32,36,41):p.column(x,z,10,15,motif=WAVE)
+        p.line(x,24,"z",18,16,KEY)
+    for z in (24,41):
+        for x in (15,19,23):p.column(x,z,10,15,motif=TRIDENT,wide=True)
+        p.line(12,z,"x",15,16,BRICK)
+    for x in (15,23):p.line(x,27,"z",11,11,wall())
+    p.gable(11,23,27,42,17,pitch=3,color=SAND_CUT,ridge=SAND_SLAB)
     p.breach(24,32,6,7,8);p.breach(33,38,5,6,3)
     p.put(31,2,36,stair("east"));p.put(31,2,37,slab(RAW_SLAB))
     p.arch(5,42,"x",3,1,3,key=WAVE)

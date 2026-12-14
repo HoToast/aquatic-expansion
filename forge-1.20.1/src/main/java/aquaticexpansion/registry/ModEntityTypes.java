@@ -28,6 +28,7 @@ import aquaticexpansion.entity.fish.SkipjackTuna;
 import aquaticexpansion.entity.fish.SeaBream;
 import aquaticexpansion.entity.fish.Sturgeon;
 import aquaticexpansion.entity.fish.TigerShark;
+import aquaticexpansion.entity.fish.Tuna;
 import aquaticexpansion.entity.monster.DrownedFisherman;
 import aquaticexpansion.entity.monster.Glyde;
 import aquaticexpansion.entity.monster.SkeletonFish;
@@ -118,6 +119,10 @@ public final class ModEntityTypes {
             Sailfish.ID, () -> EntityType.Builder.of(Sailfish::new, MobCategory.WATER_AMBIENT)
                     .sized(Sailfish.WIDTH, Sailfish.HEIGHT).clientTrackingRange(8)
                     .build(AquaticExpansion.MOD_ID + ":" + Sailfish.ID));
+    public static final RegistryObject<EntityType<Tuna>> TUNA = ENTITY_TYPES.register(
+            Tuna.ID, () -> EntityType.Builder.of(Tuna::new, MobCategory.WATER_AMBIENT)
+                    .sized(Tuna.WIDTH, Tuna.HEIGHT).clientTrackingRange(8)
+                    .build(AquaticExpansion.MOD_ID + ":" + Tuna.ID));
     public static final RegistryObject<EntityType<AntarcticToothfish>> ANTARCTIC_TOOTHFISH = ENTITY_TYPES.register(
             AntarcticToothfish.ID, () -> EntityType.Builder.of(AntarcticToothfish::new, MobCategory.WATER_AMBIENT)
                     .sized(AntarcticToothfish.WIDTH, AntarcticToothfish.HEIGHT).clientTrackingRange(8)
@@ -291,6 +296,7 @@ public final class ModEntityTypes {
         event.put(CATFISH.get(), Catfish.createAttributes().build());
         event.put(STURGEON.get(), Sturgeon.createAttributes().build());
         event.put(SAILFISH.get(), Sailfish.createAttributes().build());
+        event.put(TUNA.get(), Tuna.createAttributes().build());
         event.put(ANTARCTIC_TOOTHFISH.get(), AntarcticToothfish.createAttributes().build());
         event.put(MARINE_ANGELFISH.get(), MarineAngelfish.createAttributes().build());
         event.put(SEA_BREAM.get(), SeaBream.createAttributes().build());
@@ -307,8 +313,8 @@ public final class ModEntityTypes {
         event.put(CUTTLEFISH.get(), Cuttlefish.createAttributes().build());
         event.put(ANGLERFISH.get(), Anglerfish.createAttributes().build());
         event.put(LIONFISH.get(), Lionfish.createAttributes().build());
-        event.put(SWIMMING_CRAB.get(), BurrowingCrab.attributes(4, 0.115).build());
-        event.put(BROWN_CRAB.get(), BurrowingCrab.attributes(6, 0.09).build());
+        event.put(SWIMMING_CRAB.get(), BurrowingCrab.attributes(4, 0.0575).build());
+        event.put(BROWN_CRAB.get(), BurrowingCrab.attributes(6, 0.045).build());
         event.put(KING_CRAB.get(), KingCrab.createAttributes().build());
         event.put(SEA_URCHIN.get(), SeaUrchin.createAttributes().build());
         event.put(DROWNED_FISHERMAN.get(), Drowned.createAttributes().build());
@@ -343,6 +349,11 @@ public final class ModEntityTypes {
                 SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(SAILFISH.get(), SpawnPlacements.Type.IN_WATER,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModEntityTypes::checkPelagicOrSurfaceWaterSpawn,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(TUNA.get(), SpawnPlacements.Type.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, level, reason, pos, random) -> checkPelagicOrSurfaceWaterSpawn(type, level, reason, pos, random)
+                        && Tuna.hasOpenWater(level, pos),
                 SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(ANTARCTIC_TOOTHFISH.get(), SpawnPlacements.Type.IN_WATER,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, AntarcticToothfish::checkSpawnRules,

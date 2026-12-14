@@ -51,7 +51,7 @@ def domus():
 
 def stoa():
     p=Plan("medium/stoa","滨市长柱廊","Market Stoa",3,29,11,
-           "沿广场的长边有八个开敞柱间；第二排内柱与背墙之间依次为摊位、长凳和货柜。",
+           "海浪纹楼板上增设二层敞廊，沿广场的长边有八个开敞柱间；第二排内柱与背墙之间依次为摊位、长凳和货柜。",
            "东端一跨整体敞开，内柱留下矮墩，连续回纹檐带在断端可见。")
     paving(p,0,0,28,10)
     p.box(0,3,28,10,1,1,CUT)
@@ -61,13 +61,19 @@ def stoa():
         p.column(x,3,1,6 if x!=25 else 3,wide=x not in (1,27),broken=x==25)
     for x in (1,9,17,25):
         p.column(x,7,1,6 if x!=25 else 3,broken=x==25)
+    p.rect(1,3,27,9,7,CUT)
+    p.line(1,3,"x",27,7,WAVE)
+    for x in (1,5,9,13,17,21,25,27):
+        for z in (3,9):p.column(x,z,7,11,motif=KEY)
+    for x in (1,9,17,25):p.line(x,3,"z",7,11,SMOOTH)
+    p.line(1,9,"x",27,11,CUT)
     for x in range(29):
         for z in range(2,11):
-            y=7+(z-2)//4
-            if z>=6 and (x in (1,9,17,25) or z==9):p.box(x,z,x,z,7,y-1,CUT)
+            y=12+(z-2)//4
+            if z>=6 and (x in (1,9,17,25) or z==9):p.box(x,z,x,z,12,y-1,CUT)
             if z==10:p.put(x,y-1,z,CUT)
             p.put(x,y,z,CUT if z in (2,10) else stair("south",SAND_STAIR) if z==6 else SAND_CUT if z==3 else SAND)
-    p.line(1,3,"x",27,7,KEY);p.line(1,9,"x",27,6,KEY)
+    p.line(1,3,"x",27,11,KEY);p.line(1,9,"x",27,6,KEY)
     for x in (3,8,13,18,23):
         p.window(x,9,"x",3,3,2)
         p.line(x,9,"x",3,6,KEY)
@@ -83,14 +89,20 @@ def stoa():
 
 def bouleuterion():
     p=Plan("medium/bouleuterion","城邦议事厅","Bouleuterion",3,21,23,
-           "北门进入发言席，两条侧通道绕至三面折回的阶梯议席。后壁高窗与残留屋架围合厅堂。",
+           "北门进入发言席，两条侧通道绕至三面折回的阶梯议席。门廊上方的高窗层与残留屋架围合厅堂。",
            "南端屋顶大部脱落，西翼仍有遮蔽，席位和中央讲台保存。",margin=2)
     paving(p,0,0,20,22);p.room(1,4,19,21,0,7)
     p.arch(9,4,"x",3,0,4,key=TRIDENT)
     for x in (4,8,12,16):
         p.column(x,2,0,5)
     p.line(3,2,"x",15,6,KEY);p.gable(2,1,18,4,7,pitch=3,ridge=RED_CUT_SLAB)
-    p.gable(0,5,20,22,8,pitch=3)
+    for y,material in ((8,WAVE),(12,KEY)):
+        p.rim(1,4,19,21,y,material)
+    for x in (1,19):
+        for z in (4,7,11,15,18,21):p.box(x,z,x,z,9,11,CUT)
+    for z in (4,21):
+        for x in (4,8,12,16):p.column(x,z,8,11)
+    p.gable(0,5,20,22,13,pitch=3)
     for x in (1,19):
         for z in (7,12,17):
             p.arched_window(x,z,"z",3,3,2)
@@ -99,7 +111,7 @@ def bouleuterion():
     for x in (4,13):
         p.window(x,21,"x",4,4,2)
     p.breach(11,17,10,10,5)
-    p.put(20,8,22,None)
+    p.put(20,13,22,None)
     p.mosaic(7,7,13,11,0);p.rect(9,7,11,7,1,slab(CUT_SLAB))
     # Three square horseshoes of seats, with side stairs separating the benches.
     for i in range(4):

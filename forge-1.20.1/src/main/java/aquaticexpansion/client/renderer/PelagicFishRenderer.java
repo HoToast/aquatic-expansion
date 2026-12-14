@@ -7,6 +7,7 @@ import aquaticexpansion.entity.fish.AbstractMarineFish;
 import aquaticexpansion.entity.fish.AntarcticToothfish;
 import aquaticexpansion.entity.fish.Sailfish;
 import aquaticexpansion.entity.fish.SkipjackTuna;
+import aquaticexpansion.entity.fish.Tuna;
 import aquaticexpansion.registry.ModEntityTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -30,8 +31,11 @@ public final class PelagicFishRenderer extends MobRenderer<AbstractMarineFish, P
 
     private static PelagicFishModel createModel(EntityRendererProvider.Context context, String species) {
         var clips = ReefFishArt.loadAnimations(species, "default", PelagicFishModel.Clip.class);
-        return SkipjackTuna.ID.equals(species) ? PelagicFishModel.skipjack(clips)
-                : new PelagicFishModel(context.bakeLayer(layer(species)), clips);
+        if (PelagicFishModel.TUNA_ART.equals(species)) {
+            clips.putAll(ReefFishArt.loadAnimations(species, "turn", PelagicFishModel.Clip.class));
+        }
+        return SkipjackTuna.ID.equals(species) || PelagicFishModel.TUNA_ART.equals(species)
+                ? PelagicFishModel.perFace(species, clips) : new PelagicFishModel(context.bakeLayer(layer(species)), clips);
     }
 
     private static ModelLayerLocation layer(String species) {
@@ -51,6 +55,8 @@ public final class PelagicFishRenderer extends MobRenderer<AbstractMarineFish, P
                 context -> new PelagicFishRenderer(context, SkipjackTuna.ID, 0.35F));
         event.registerEntityRenderer(ModEntityTypes.SAILFISH.get(),
                 context -> new PelagicFishRenderer(context, Sailfish.ID, 0.5F));
+        event.registerEntityRenderer(ModEntityTypes.TUNA.get(),
+                context -> new PelagicFishRenderer(context, PelagicFishModel.TUNA_ART, 0.5F));
         event.registerEntityRenderer(ModEntityTypes.ANTARCTIC_TOOTHFISH.get(),
                 context -> new PelagicFishRenderer(context, AntarcticToothfish.ID, 0.45F));
     }
@@ -58,8 +64,16 @@ public final class PelagicFishRenderer extends MobRenderer<AbstractMarineFish, P
     @Override
     protected void setupRotations(AbstractMarineFish fish, PoseStack stack, float age, float yaw, float partialTick) {
         super.setupRotations(fish, stack, age, yaw, partialTick);
-        if (fish instanceof SkipjackTuna || fish instanceof Sailfish) {
+        if (fish instanceof SkipjackTuna || fish instanceof Sailfish || fish instanceof Tuna) {
             MarineSwimRenderPose.applyPitch(fish, stack, partialTick);
+        }
+    }
+
+    @Override
+    protected void scale(AbstractMarineFish fish, PoseStack stack, float partialTick) {
+        if (fish instanceof SkipjackTuna) {
+            float size = fish.getScale();
+            stack.scale(size, size, size);
         }
     }
 

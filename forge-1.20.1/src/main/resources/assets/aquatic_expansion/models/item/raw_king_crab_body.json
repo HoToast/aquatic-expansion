@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "aquatic_expansion:item/raw_king_crab_body"
-  }
-}

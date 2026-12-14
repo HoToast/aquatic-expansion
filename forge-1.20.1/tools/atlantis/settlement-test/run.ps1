@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('controlled','discover','full','extra_large_full','warm_reef','reverse','concurrent','reload','multiplayer','interactive','loot_tables','loot_open','loot_reload','loot_photo')][string]$Mode = 'controlled',
+    [ValidateSet('controlled','rise','discover','full','extra_large_full','warm_reef','reverse','concurrent','reload','multiplayer','interactive','loot_tables','loot_open','loot_reload','loot_photo')][string]$Mode = 'controlled',
     [long]$Seed = 42,
     [ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Series = 'atlantis',
     [ValidateRange(0,65535)][int]$ServerPort = 0

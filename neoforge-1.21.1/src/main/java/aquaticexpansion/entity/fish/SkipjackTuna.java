@@ -16,7 +16,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-public final class SkipjackTuna extends AbstractSchoolingMarineFish {
+public final class SkipjackTuna extends AbstractFeedableSchoolFish {
     public static final String ID = "skipjack_tuna";
     public static final float WIDTH = 0.95F;
     public static final float HEIGHT = 0.38F;

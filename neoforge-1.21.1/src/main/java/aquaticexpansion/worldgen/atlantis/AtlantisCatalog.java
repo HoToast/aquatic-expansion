@@ -43,6 +43,8 @@ public final class AtlantisCatalog {
 
     record Module(ResourceLocation id, Category category, int sizeCost, BlockPos size, int setback,
                   List<Gate> entrances) {
+        boolean decorative() { return id.getPath().startsWith("atlantis/infrastructure/decorations/"); }
+
         Lot at(BlockPos origin, Rotation turn) {
             var last = size.offset(-1, -1, -1).rotate(turn);
             return new Lot(this, origin, turn, BoundingBox.fromCorners(origin, origin.offset(last)));

@@ -617,12 +617,18 @@ public final class TridentEnchantmentGameTests {
         var waves = level.getEntitiesOfClass(Wavefront.class, new AABB(start, start).inflate(7));
         test.assertTrue(waves.size() == 1 && waves.get(0).getX() < victim.getX(), "No wave at the first body contact");
         var wave = waves.get(0);
-        test.assertTrue(wave.inSector(EAST) && !wave.inSector(EAST.reverse()),
+        test.assertTrue(wave.inKnockbackSector(EAST) && !wave.inKnockbackSector(EAST.reverse()),
                 "Riptide wave followed the launch aim instead of actual movement before collision");
         test.assertTrue(wave.getY() > block.getY() + 1 && wave.medium() == Wavefront.Medium.SURFACE,
                 "The exposed Riptide impact on a wading target did not create a surface wave");
-        test.runAfterDelay(5, () -> {
+        Vec3 rearPosition = wave.position().add(-2.5, 0, 0);
+        var rear = target(test, rearPosition);
+        rear.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0);
+        test.runAfterDelay(11, () -> {
             near(test, victim.getHealth(), 96);
+            near(test, rear.getHealth(), 96);
+            near(test, rear.position().distanceTo(rearPosition), 0);
+            rear.discard();
             victim.discard();
             test.succeed();
         });
@@ -752,7 +758,7 @@ public final class TridentEnchantmentGameTests {
     }
 
     @GameTest(template = TEMPLATE, batch = "wavebreaker_air_sector", timeoutTicks = 30)
-    public static void nativeWaveDamagesForwardGroupButLeavesThrowersSideUntouched(GameTestHelper test) {
+    public static void nativeWaveDamagesTheHuskBetweenThrowerAndImpactWithoutPushingIt(GameTestHelper test) {
         var level = test.getLevel();
         Vec3 start = origin(test, 293);
         BlockPos roof = BlockPos.containing(start).above(6);
@@ -770,9 +776,16 @@ public final class TridentEnchantmentGameTests {
         var frontLeft = target(test, start.add(7, 0, 2));
         var frontRight = target(test, start.add(7, 0, -2));
         var side = target(test, start.add(3.4, 0, 3.2));
-        Vec3 rearPosition = start.add(0.8, 0, -1.6);
-        var rear = target(test, rearPosition);
+        frontLeft.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0);
+        side.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0);
+        Vec3 rearPosition = start.add(1.4, 0, -1.05);
+        var rear = EntityType.HUSK.create(level);
+        rear.setPos(rearPosition);
+        rear.setNoAi(true);
+        rear.setNoGravity(true);
+        rear.getAttribute(Attributes.ARMOR).setBaseValue(0);
         rear.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0);
+        level.addFreshEntity(rear);
 
         shot.setDeltaMovement(EAST.scale(5));
         shot.tick();
@@ -780,13 +793,21 @@ public final class TridentEnchantmentGameTests {
         test.assertTrue(waves.size() == 1 && waves.get(0).medium() == Wavefront.Medium.AIR,
                 "Expected a single air wave from the actual contact");
         near(test, direct.getHealth(), 92);
-        for (var mob : List.of(frontLeft, frontRight, side, rear)) near(test, mob.getHealth(), 100);
+        for (var mob : List.of(frontLeft, frontRight, side)) near(test, mob.getHealth(), 100);
+        near(test, rear.getHealth(), 20);
+        test.assertTrue(!waves.get(0).inKnockbackSector(rearPosition.subtract(waves.get(0).position())),
+                "Husk must be behind the impact");
 
         test.runAfterDelay(13, () -> {
             near(test, direct.getHealth(), 90);
             for (var mob : List.of(frontLeft, frontRight, side)) near(test, mob.getHealth(), 98);
-            near(test, rear.getHealth(), 100);
+            near(test, rear.getHealth(), 18);
             near(test, rear.position().distanceTo(rearPosition), 0);
+            near(test, rear.getDeltaMovement().length(), 0);
+            test.assertTrue(frontLeft.getX() > start.x + 7 || frontLeft.getDeltaMovement().x > 0,
+                    "Missing forward impulse: " + frontLeft.position() + " " + frontLeft.getDeltaMovement());
+            test.assertTrue(side.getZ() > start.z + 3.2 || side.getDeltaMovement().z > 0,
+                    "Missing lateral impulse: " + side.position() + " " + side.getDeltaMovement());
             List.of(direct, frontLeft, frontRight, side, rear).forEach(LivingEntity::discard);
             shot.discard();
             waves.get(0).discard();
@@ -795,7 +816,7 @@ public final class TridentEnchantmentGameTests {
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 30)
-    public static void submergedWaveLeavesTheRearSectorUntouched(GameTestHelper test) {
+    public static void submergedWaveDealsFullDamageBehindItWithoutImpulse(GameTestHelper test) {
         var level = test.getLevel();
         Vec3 center = origin(test, 242);
         BlockPos base = BlockPos.containing(center);
@@ -808,28 +829,58 @@ public final class TridentEnchantmentGameTests {
         var above = target(test, center.add(0, 4, 0));
         var rear = target(test, center.add(-4, 0, 0));
         var primary = target(test, center.add(-4, 0, 2.5));
-        for (var mob : List.of(front, frontLeft, side, above, primary)) {
+        for (var mob : List.of(front, frontLeft, side, above)) {
             mob.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
         }
+        primary.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0);
         rear.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0);
         var wave = Wavefront.spawn(level, center, new Vec3(1, -1, 0), null, primary, UUID.randomUUID(), 2, false);
         test.assertTrue(wave != null && wave.medium() == Wavefront.Medium.SUBMERGED, "Expected a deep wave");
-        test.assertTrue(wave.inSector(new Vec3(-1, 5, 1)) && wave.inSector(new Vec3(-1, -5, -1))
-                && !wave.inSector(new Vec3(-1.01, 5, 1)), "The two included edges must be exactly 135 degrees from forward");
+        test.assertTrue(wave.inKnockbackSector(new Vec3(-1, 5, 1)) && wave.inKnockbackSector(new Vec3(-1, -5, -1))
+                && !wave.inKnockbackSector(new Vec3(-1.01, 5, 1)), "The two included edges must be exactly 135 degrees from forward");
         var replica = new Wavefront(ModEntityTypes.WAVEBREAKER_WAVE.get(), level);
         var packet = new FriendlyByteBuf(Unpooled.buffer());
         try {
             wave.writeSpawnData(packet);
             replica.readSpawnData(packet);
-            test.assertTrue(replica.inSector(EAST) && !replica.inSector(EAST.reverse()), "Spawn packet lost the heading");
+            test.assertTrue(replica.inKnockbackSector(EAST) && !replica.inKnockbackSector(EAST.reverse()), "Spawn packet lost the heading");
         } finally {
             packet.release();
         }
-        test.runAfterDelay(13, () -> {
-            for (var mob : List.of(front, frontLeft, side, above, primary)) near(test, mob.getHealth(), 94);
+        test.runAfterDelay(2, () -> {
             near(test, rear.getHealth(), 100);
+            near(test, primary.getHealth(), 94);
+        });
+        test.runAfterDelay(13, () -> {
+            for (var mob : List.of(front, frontLeft, side, above, primary, rear)) near(test, mob.getHealth(), 94);
+            near(test, primary.position().distanceTo(center.add(-4, 0, 2.5)), 0);
             near(test, rear.position().distanceTo(center.add(-4, 0, 0)), 0);
             List.of(front, frontLeft, side, above, rear, primary).forEach(LivingEntity::discard);
+            test.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void ghostWaveBehindImpactDoesNotSuppressOtherAttacks(GameTestHelper test) {
+        var level = test.getLevel();
+        var center = origin(test, 228).add(0, 0, 32);
+        level.setBlock(BlockPos.containing(center), Blocks.WATER.defaultBlockState(), 2);
+        var owner = target(test, center.add(-4, 0, 0));
+        var rearPosition = center.add(-2, 0, 0);
+        var rear = target(test, rearPosition);
+        rear.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0);
+        var wave = Wavefront.spawn(level, center, EAST, owner.getUUID(), null, UUID.randomUUID(), 2, true);
+        test.assertTrue(wave != null && wave.medium() == Wavefront.Medium.SURFACE, "Expected a surface spirit wave");
+        // The medium is fixed at impact. Keep flowing water from moving the stationary target.
+        level.setBlock(BlockPos.containing(center), Blocks.AIR.defaultBlockState(), 2);
+        test.runAfterDelay(11, () -> {
+            near(test, rear.getHealth(), 98.5);
+            near(test, rear.position().distanceTo(rearPosition), 0);
+            near(test, rear.getDeltaMovement().length(), 0);
+            test.assertTrue(rear.hurt(level.damageSources().mobAttack(owner), 1) && rear.getDeltaMovement().x > 0,
+                    "A subsequent ordinary attack must still apply vanilla knockback");
+            owner.discard();
+            rear.discard();
             test.succeed();
         });
     }
@@ -855,7 +906,7 @@ public final class TridentEnchantmentGameTests {
         shot.setDeltaMovement(new Vec3(-0.005, -4, 0));
         shot.tick();
         var waves = level.getEntitiesOfClass(Wavefront.class, area);
-        test.assertTrue(waves.size() == 1 && waves.get(0).inSector(EAST) && !waves.get(0).inSector(EAST.reverse()),
+        test.assertTrue(waves.size() == 1 && waves.get(0).inKnockbackSector(EAST) && !waves.get(0).inKnockbackSector(EAST.reverse()),
                 "Vertical impact ignored the yaw recorded before the player turned");
         shot.discard();
         test.succeed();
@@ -877,8 +928,8 @@ public final class TridentEnchantmentGameTests {
             TridentBatches.get(level).retain(batch, ghost.getUUID(), level.getGameTime());
             ghost.tick();
             var waves = level.getEntitiesOfClass(Wavefront.class, new AABB(lane, lane).inflate(2.6));
-            test.assertTrue(ghost.impacting() && waves.size() == 1 && waves.get(0).inSector(forward)
-                    && !waves.get(0).inSector(forward.reverse()), "Spirit wave did not follow its own impact velocity");
+            test.assertTrue(ghost.impacting() && waves.size() == 1 && waves.get(0).inKnockbackSector(forward)
+                    && !waves.get(0).inKnockbackSector(forward.reverse()), "Spirit wave did not follow its own impact velocity");
             ghost.discard();
         }
         test.succeed();

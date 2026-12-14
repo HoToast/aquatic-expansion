@@ -24,6 +24,28 @@ import net.neoforged.neoforge.gametest.*;
 public final class BurrowingCrabGameTest {
     private static final String TANK = "sea_urchin_contact";
 
+    @GameTest(template = TANK)
+    public static void migrateOnlyLegacyCrabSpeeds(GameTestHelper test) {
+        for (var type : List.of(ModEntityTypes.SWIMMING_CRAB.get(), ModEntityTypes.BROWN_CRAB.get())) {
+            var crab = type.create(test.getLevel());
+            var speed = crab.getAttribute(Attributes.MOVEMENT_SPEED);
+            double current = speed.getBaseValue();
+            speed.setBaseValue(current * 2);
+            var tag = crab.saveWithoutId(new CompoundTag());
+            crab.load(tag);
+            test.assertTrue(speed.getBaseValue() == current * 2, "New custom speed overwritten");
+            tag.remove("CrabSpeedUpdated");
+            crab.load(tag);
+            test.assertTrue(speed.getBaseValue() == current, "Old base speed survived migration");
+            speed.setBaseValue(0.125);
+            var custom = crab.saveWithoutId(new CompoundTag());
+            custom.remove("CrabSpeedUpdated");
+            crab.load(custom);
+            test.assertTrue(speed.getBaseValue() == 0.125, "Old custom speed overwritten");
+        }
+        test.succeed();
+    }
+
     @GameTest(template=TANK)
     public static void spawnPoolsAndFood(GameTestHelper t) {
         var level = t.getLevel();
@@ -34,7 +56,7 @@ public final class BurrowingCrabGameTest {
             var weights = swims ? new int[]{6,12,12,7,7,0,0,0,0} : new int[]{0,3,3,7,7,12,12,5,5};
             var mob = type.create(level);
             t.assertTrue(type.getCategory() == ModMobCategories.WATER_BENTHIC && mob.getMaxHealth() == (swims ? 4 : 6)
-                    && mob.getAttributeValue(Attributes.MOVEMENT_SPEED) == (swims ? 0.115 : 0.09), "Crab attributes");
+                    && mob.getAttributeValue(Attributes.MOVEMENT_SPEED) == (swims ? 0.0575 : 0.045), "Crab attributes");
             for (var biome : level.registryAccess().registryOrThrow(Registries.BIOME).holders().toList()) {
                 var id = biome.key().location();
                 int i = id.getNamespace().equals("minecraft") ? order.indexOf(id.getPath()) : -1;

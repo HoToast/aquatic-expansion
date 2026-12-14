@@ -6,14 +6,16 @@
 
 ## 安装
 
-1. 在 [GitHub Releases](https://github.com/HoToast/aquatic-expansion/releases) 的 **Assets** 中选择与游戏版本和加载器匹配的 JAR。下表列出了 v2.2.1 的文件名。
+**升级前请备份存档。旧版生、熟帝王蟹躯干会消失，不会自动兑换为蟹腿。**
+
+1. 在 [GitHub Releases](https://github.com/HoToast/aquatic-expansion/releases) 的 **Assets** 中选择与游戏版本和加载器匹配的 JAR。下表列出了 v2.2.2 的文件名。
 2. 关闭游戏或专用服务器。升级前备份存档，从 `mods/` 移出旧版 Aquatic Expansion。
 3. 把下载的 JAR 放入 `mods/`，再启动游戏。多人游戏中，客户端和服务器应使用相同的加载器和模组版本。
 
 | Minecraft Java 版 | 加载器与源码 | Java | 安装包 |
 | --- | --- | --- | --- |
-| 1.20.1 | [Forge 47.4.29](forge-1.20.1/) | 17 | `aquatic_expansion-1.20.1-forge-2.2.1.jar` |
-| 1.21.1 | [NeoForge 21.1.267](neoforge-1.21.1/) | 21 | `aquatic_expansion-1.21.1-neoforge-2.2.1.jar` |
+| 1.20.1 | [Forge 47.4.29](forge-1.20.1/) | 17 | `aquatic_expansion-1.20.1-forge-2.2.2.jar` |
+| 1.21.1 | [NeoForge 21.1.267](neoforge-1.21.1/) | 21 | `aquatic_expansion-1.21.1-neoforge-2.2.2.jar` |
 
 ## 从源码构建
 
@@ -22,7 +24,7 @@
 - Windows 运行 `.\gradlew.bat build`。
 - Linux 和 macOS 运行 `./gradlew build`。
 
-构建完成后，使用该目录下的 `build/libs/aquatic_expansion-2.2.1.jar`。Forge 另外生成的 `-unobfuscated.jar` 供开发使用。
+构建完成后，使用该目录下的 `build/libs/aquatic_expansion-2.2.2.jar`。Forge 另外生成的 `-unobfuscated.jar` 供开发使用。
 
 ## 许可证
 

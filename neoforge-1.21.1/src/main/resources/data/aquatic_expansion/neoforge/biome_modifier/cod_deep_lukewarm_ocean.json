@@ -1,0 +1,5 @@
+{
+  "type": "aquatic_expansion:cod_spawn_weight",
+  "biomes": "minecraft:deep_lukewarm_ocean",
+  "weight": 3
+}

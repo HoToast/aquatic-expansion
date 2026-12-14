@@ -26,8 +26,8 @@ public final class BurrowingCrabRenderer extends MobRenderer<BurrowingCrab, Burr
 
     @SubscribeEvent
     public static void registerRenderer(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntityTypes.SWIMMING_CRAB.get(), ctx -> new BurrowingCrabRenderer(ctx, "swimming_crab", 1.25F));
-        event.registerEntityRenderer(ModEntityTypes.BROWN_CRAB.get(), ctx -> new BurrowingCrabRenderer(ctx, "brown_crab", 1.5F));
+        event.registerEntityRenderer(ModEntityTypes.SWIMMING_CRAB.get(), ctx -> new BurrowingCrabRenderer(ctx, "swimming_crab", 1.875F));
+        event.registerEntityRenderer(ModEntityTypes.BROWN_CRAB.get(), ctx -> new BurrowingCrabRenderer(ctx, "brown_crab", 2.25F));
     }
 
     @Override

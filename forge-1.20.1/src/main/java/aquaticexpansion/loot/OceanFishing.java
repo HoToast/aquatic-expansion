@@ -3,9 +3,14 @@ package aquaticexpansion.loot;
 import aquaticexpansion.AquaticExpansion;
 import aquaticexpansion.registry.ModEntityTypes;
 import aquaticexpansion.registry.ModItems;
+import aquaticexpansion.worldgen.HairtailSpawns;
+import aquaticexpansion.worldgen.PelagicBiomes;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+import java.util.function.ObjIntConsumer;
 import java.util.function.Supplier;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -19,6 +24,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntry;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryType;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
@@ -52,62 +58,80 @@ public final class OceanFishing {
         CONDITION_TYPES.register(bus);
     }
 
-    static List<WeightedCatch> catchPool(LootContext context) {
+    static List<WeightedCatch> catchPool(LootContext context, List<LootPoolEntry> original) {
         if (!(context.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof FishingHook hook)) {
             return List.of();
         }
         Holder<Biome> biome = context.getLevel().getBiome(hook.blockPosition());
+        List<WeightedCatch> candidates = new ArrayList<>();
+        if (biome.is(PelagicBiomes.PELAGIC_OCEAN)) {
+            // Pelagic fishing previously used the original fish table. Keep its weights and functions.
+            for (LootPoolEntry entry : original) {
+                candidates.add(new WeightedCatch(entry.getWeight(context.getLuck()) * 10, entry::createItemStack));
+            }
+        }
+        forEachRegionalCatch(biome, (species, weight) ->
+                candidates.add(new WeightedCatch(species.catchItem.get(), weight)));
+        return candidates;
+    }
+
+    // Keep the resolved pool and the documentation export on the same selection rules.
+    static void forEachRegionalCatch(Holder<Biome> biome, ObjIntConsumer<Species> add) {
+        if (biome.is(PelagicBiomes.PELAGIC_OCEAN)) {
+            add.accept(Species.HAIRTAIL, Species.HAIRTAIL.scaledWeight(biome));
+            return;
+        }
         boolean frozenRiver = biome.is(Biomes.FROZEN_RIVER);
         if (!isOcean(biome) && !biome.is(Biomes.RIVER) && !frozenRiver) {
-            return List.of();
+            return;
         }
 
-        List<WeightedCatch> candidates = new ArrayList<>();
         for (Species species : Species.values()) {
             if (species == Species.STURGEON && !frozenRiver) {
                 continue;
             }
-            int weight = species.scaledWeight(biome.value());
+            int weight = species.scaledWeight(biome);
             if (weight > 0) {
-                candidates.add(new WeightedCatch(species.catchItem.get(), weight));
+                add.accept(species, weight);
             }
         }
-        return candidates;
     }
 
     static boolean isOcean(Holder<Biome> biome) {
         return biome.unwrapKey().map(OCEANS::contains).orElse(false);
     }
 
-    static ItemStack chooseCatch(List<WeightedCatch> candidates, RandomSource random) {
+    static WeightedCatch chooseCatch(List<WeightedCatch> candidates, RandomSource random) {
         int pick = random.nextInt(candidates.stream().mapToInt(WeightedCatch::weight).sum());
         for (WeightedCatch candidate : candidates) {
             pick -= candidate.weight();
             if (pick < 0) {
-                return new ItemStack(candidate.item());
+                return candidate;
             }
         }
         throw new IllegalStateException("Ocean fishing draw is outside its total weight");
     }
 
-    record WeightedCatch(Item item, int weight) {
+    record WeightedCatch(int weight, BiConsumer<Consumer<ItemStack>, LootContext> drop) {
+        WeightedCatch(Item item, int weight) {
+            this(weight, (output, context) -> output.accept(new ItemStack(item)));
+        }
     }
 
     enum Species {
         COD(() -> EntityType.COD, () -> Items.COD),
         SALMON(() -> EntityType.SALMON, () -> Items.SALMON),
-        TROPICAL_FISH(() -> EntityType.TROPICAL_FISH, () -> Items.TROPICAL_FISH),
+        TROPICAL_FISH(() -> EntityType.TROPICAL_FISH, () -> Items.TROPICAL_FISH, 2),
         PUFFERFISH(() -> EntityType.PUFFERFISH, () -> Items.PUFFERFISH),
         CATFISH(ModEntityTypes.CATFISH, ModItems.RAW_CATFISH),
         STURGEON(ModEntityTypes.STURGEON, ModItems.RAW_STURGEON, 5),
         MACKEREL(ModEntityTypes.MACKEREL, ModItems.RAW_MACKEREL),
         SKIPJACK_TUNA(ModEntityTypes.SKIPJACK_TUNA, ModItems.RAW_SKIPJACK_TUNA),
         CUTTLEFISH(ModEntityTypes.CUTTLEFISH, ModItems.RAW_CUTTLEFISH),
-        MARINE_ANGELFISH(ModEntityTypes.MARINE_ANGELFISH, ModItems.RAW_MARINE_ANGELFISH),
+        MARINE_ANGELFISH(ModEntityTypes.MARINE_ANGELFISH, ModItems.RAW_MARINE_ANGELFISH, 6),
         SEA_BREAM(ModEntityTypes.SEA_BREAM, ModItems.RAW_SEA_BREAM),
         GROUPER(ModEntityTypes.GROUPER, ModItems.RAW_GROUPER),
         BARRACUDA(ModEntityTypes.BARRACUDA, ModItems.RAW_BARRACUDA),
-        ANGLERFISH(ModEntityTypes.ANGLERFISH, ModItems.RAW_ANGLERFISH, 4),
         SEA_URCHIN(ModEntityTypes.SEA_URCHIN, ModItems.RAW_SEA_URCHIN),
         LIONFISH(ModEntityTypes.LIONFISH, ModItems.RAW_LIONFISH),
         HAIRTAIL(ModEntityTypes.HAIRTAIL, ModItems.RAW_HAIRTAIL, 7);
@@ -128,7 +152,11 @@ public final class OceanFishing {
             this.weightTenths = weightTenths;
         }
 
-        int scaledWeight(Biome biome) {
+        int scaledWeight(Holder<Biome> holder) {
+            if (this == HAIRTAIL) {
+                return HairtailSpawns.baseWeight(holder) * weightTenths;
+            }
+            Biome biome = holder.value();
             EntityType<?> type = entityType.get();
             var settings = EntityType.getKey(type).getNamespace().equals("minecraft")
                     ? biome.modifiableBiomeInfo().getOriginalBiomeInfo().mobSpawnSettings()

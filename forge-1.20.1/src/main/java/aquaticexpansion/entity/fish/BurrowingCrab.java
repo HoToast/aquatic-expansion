@@ -205,6 +205,7 @@ public final class BurrowingCrab extends AbstractBreedableMarineFish {
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        tag.putBoolean("CrabSpeedUpdated", true);
         if (digging() && anchor != null) {
             tag.putString("BurrowAction", action().name());
             tag.putLong("BurrowFloor", anchor.asLong());
@@ -214,6 +215,12 @@ public final class BurrowingCrab extends AbstractBreedableMarineFish {
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        var speed = getAttribute(Attributes.MOVEMENT_SPEED);
+        // Older worlds serialized the original base speed. Keep modifiers and custom bases.
+        if (!tag.getBoolean("CrabSpeedUpdated") && speed != null
+                && speed.getBaseValue() == (swimmer() ? 0.115 : 0.09)) {
+            speed.setBaseValue(speed.getBaseValue() / 2);
+        }
         clearActivity();
         for (Action phase : List.of(Action.BURROW, Action.BURIED, Action.EMERGE)) {
             if (tag.contains("BurrowFloor") && tag.getString("BurrowAction").equals(phase.name())) {
@@ -259,7 +266,7 @@ public final class BurrowingCrab extends AbstractBreedableMarineFish {
             if (!swimming && (operation != Operation.MOVE_TO || getNavigation().isDone())) return;
             operation = Operation.WAIT;
             Vec3 delta = (swimming ? swimTarget : new Vec3(wantedX, getY(), wantedZ)).subtract(position());
-            double speed = swimming ? 0.35 : getAttributeValue(Attributes.MOVEMENT_SPEED) * speedModifier;
+            double speed = swimming ? 0.175 : getAttributeValue(Attributes.MOVEMENT_SPEED) * speedModifier;
             if (swimming && fleeTicks > 0) speed *= FLEE_SPEED;
             Vec3 step = delta.normalize().scale(Math.min(speed, delta.length()));
             setYRot(rotlerp(getYRot(), (float)(Math.atan2(delta.z, delta.x) * Mth.RAD_TO_DEG) - 90, 45));

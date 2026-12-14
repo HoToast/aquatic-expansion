@@ -72,24 +72,26 @@ public final class OceanEcologyGameTest {
                 Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN, Biomes.MANGROVE_SWAMP);
         var rows = List.of(
                 new SpawnRow(ModEntityTypes.SEA_BREAM.get(), 3, 5, 3, 6, 6, 8, 8, 3, 3, 0, 0, 4),
-                new SpawnRow(ModEntityTypes.MARINE_ANGELFISH.get(), 1, 2, 9, 9, 6, 0, 0, 0, 0, 0, 0, 3),
-                new SpawnRow(ModEntityTypes.GROUPER.get(), 1, 2, 3, 5, 6, 0, 0, 0, 0, 0, 0, 3),
+                new SpawnRow(ModEntityTypes.MARINE_ANGELFISH.get(), 1, 3, 9, 9, 6, 0, 0, 0, 0, 0, 0, 3),
+                new SpawnRow(ModEntityTypes.GROUPER.get(), 1, 3, 3, 5, 6, 0, 0, 0, 0, 0, 0, 3),
                 new SpawnRow(ModEntityTypes.BLACKTIP_REEF_SHARK.get(), 1, 1, 3, 3, 1, 0, 0, 0, 0, 0, 0, 0),
                 new SpawnRow(ModEntityTypes.TIGER_SHARK.get(), 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0),
                 new SpawnRow(ModEntityTypes.SHORTFIN_MAKO_SHARK.get(), 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0),
                 new SpawnRow(ModEntityTypes.BARRACUDA.get(), 1, 1, 3, 2, 2, 0, 0, 0, 0, 0, 0, 0),
-                new SpawnRow(ModEntityTypes.MACKEREL.get(), 4, 8, 0, 9, 9, 22, 17, 22, 17, 0, 0, 0),
-                new SpawnRow(ModEntityTypes.SKIPJACK_TUNA.get(), 4, 6, 0, 5, 8, 12, 18, 8, 12, 2, 4, 0),
+                new SpawnRow(ModEntityTypes.MACKEREL.get(), 4, 8, 0, 10, 10, 22, 17, 22, 17, 0, 0, 0),
+                new SpawnRow(ModEntityTypes.SKIPJACK_TUNA.get(), 4, 6, 0, 5, 10, 12, 18, 8, 12, 2, 4, 0),
                 new SpawnRow(ModEntityTypes.SAILFISH.get(), 1, 2, 0, 1, 2, 3, 5, 2, 4, 0, 0, 0),
+                new SpawnRow(ModEntityTypes.TUNA.get(), 1, 2, 0, 1, 2, 1, 2, 1, 2, 0, 0, 0),
                 new SpawnRow(ModEntityTypes.ANTARCTIC_TOOTHFISH.get(), 1, 2, 0, 0, 0, 0, 0, 0, 0, 4, 6, 0),
-                new SpawnRow(ModEntityTypes.KING_CRAB.get(), 1, 2, 0, 0, 0, 0, 0, 2, 2, 5, 5, 0),
+                new SpawnRow(ModEntityTypes.KING_CRAB.get(), 1, 2, 0, 0, 0, 0, 0, 2, 4, 8, 8, 0),
                 new SpawnRow(ModEntityTypes.SEA_URCHIN.get(), 4, 8, 12, 12, 12, 12, 12, 12, 12, 0, 0, 0),
                 new SpawnRow(ModEntityTypes.CUTTLEFISH.get(), 1, 2, 6, 6, 4, 4, 2, 2, 2, 0, 0, 2),
                 new SpawnRow(ModEntityTypes.LIONFISH.get(), 1, 1, 3, 2, 0, 0, 0, 0, 0, 0, 0, 1),
                 new SpawnRow(EntityType.PUFFERFISH, 1, 3, 7, 6, 6, 0, 0, 0, 0, 0, 0, 0));
         var vanillaFish = List.of(EntityType.COD, EntityType.SALMON, EntityType.PUFFERFISH, EntityType.TROPICAL_FISH,
                 EntityType.GLOW_SQUID, EntityType.DOLPHIN);
-        var excludedFromVanillaOceans = List.of(ModEntityTypes.HAIRTAIL.get(), ModEntityTypes.ANGLERFISH.get());
+        // Only the position-specific Forge pool may spawn hairtail. Fishing reads the regional weight directly.
+        var excludedFromStaticOceanPools = List.of(ModEntityTypes.HAIRTAIL.get(), ModEntityTypes.ANGLERFISH.get());
         test.assertTrue(ModEntityTypes.GROUPER.get().getCategory() == MobCategory.WATER_AMBIENT,
                 "Grouper left the water ambient category");
         var registry = test.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
@@ -97,10 +99,10 @@ public final class OceanEcologyGameTest {
             int column = order.indexOf(holder.key());
             var biome = holder.value();
             if (holder.key().location().getNamespace().equals("minecraft") && holder.is(BiomeTags.IS_OCEAN)) {
-                for (var type : excludedFromVanillaOceans) {
+                for (var type : excludedFromStaticOceanPools) {
                     var spawns = biome.getMobSettings().getMobs(type.getCategory()).unwrap();
                     test.assertTrue(spawns.stream().noneMatch(entry -> entry.type == type),
-                            "Unexpected " + EntityType.getKey(type) + " spawn in " + holder.key().location());
+                            "Unexpected static " + EntityType.getKey(type) + " spawn in " + holder.key().location());
                 }
             }
             if (holder.is(PelagicBiomes.PELAGIC_OCEAN)) {
@@ -127,6 +129,14 @@ public final class OceanEcologyGameTest {
                 var after = biome.getMobSettings().getMobs(vanilla.getCategory()).unwrap().stream()
                         .filter(entry -> entry.type == vanilla).toList();
                 test.assertTrue(before.size() == after.size(), "Vanilla fish entry count changed");
+                if (vanilla == EntityType.COD
+                        && (holder.is(Biomes.LUKEWARM_OCEAN) || holder.is(Biomes.DEEP_LUKEWARM_OCEAN))) {
+                    int expected = holder.is(Biomes.LUKEWARM_OCEAN) ? 6 : 3;
+                    test.assertTrue(after.size() == 1 && after.get(0).getWeight().asInt() == expected
+                                    && after.get(0).minCount == 3 && after.get(0).maxCount == 6,
+                            "Wrong cod spawn entry in " + holder.key().location());
+                    continue;
+                }
                 if (holder.is(Biomes.MANGROVE_SWAMP) && vanilla == EntityType.TROPICAL_FISH) {
                     test.assertTrue(after.size() == 1 && after.get(0).getWeight().asInt() == 25
                                     && after.get(0).minCount == 8 && after.get(0).maxCount == 8,
@@ -137,7 +147,7 @@ public final class OceanEcologyGameTest {
                 }
                 if (vanilla == EntityType.TROPICAL_FISH
                         && (holder.is(Biomes.LUKEWARM_OCEAN) || holder.is(Biomes.DEEP_LUKEWARM_OCEAN))) {
-                    test.assertTrue(after.size() == 1 && after.get(0).getWeight().asInt() == 30
+                    test.assertTrue(after.size() == 1 && after.get(0).getWeight().asInt() == 25
                                     && after.get(0).minCount == 8 && after.get(0).maxCount == 8,
                             "Wrong tropical fish spawn entry in " + holder.key().location());
                     continue;
@@ -164,6 +174,7 @@ public final class OceanEcologyGameTest {
                 new SpawnRow(EntityType.COD, 3, 6, 10),
                 new SpawnRow(ModEntityTypes.BARRACUDA.get(), 1, 2, 5),
                 new SpawnRow(ModEntityTypes.SAILFISH.get(), 1, 2, 3),
+                new SpawnRow(ModEntityTypes.TUNA.get(), 1, 2, 4),
                 new SpawnRow(ModEntityTypes.CUTTLEFISH.get(), 1, 2, 1),
                 new SpawnRow(ModEntityTypes.SHORTFIN_MAKO_SHARK.get(), 1, 1, 1),
                 new SpawnRow(ModEntityTypes.COELACANTH.get(), 1, 2, 1),

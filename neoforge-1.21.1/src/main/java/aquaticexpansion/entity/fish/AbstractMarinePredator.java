@@ -101,12 +101,22 @@ public abstract class AbstractMarinePredator extends AbstractMarineFish {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         inkAvoidance.save(tag, level().getGameTime());
+        if (predationGoal != null && predationGoal.killCooldownScheduled
+                && predationGoal.nextSearchTick > level().getGameTime()) {
+            tag.putLong("PredationCooldownUntil", predationGoal.nextSearchTick);
+        }
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         inkAvoidance.load(tag, level().getGameTime());
+        if (predationGoal != null && predationKillCooldownTicks() > 0) {
+            long now = level().getGameTime();
+            long until = Math.min(tag.getLong("PredationCooldownUntil"), now + predationKillCooldownTicks());
+            predationGoal.killCooldownScheduled = until > now;
+            predationGoal.nextSearchTick = until > now ? until : 0;
+        }
     }
 
     protected boolean isAllowedPrey(LivingEntity prey) {
@@ -194,6 +204,7 @@ public abstract class AbstractMarinePredator extends AbstractMarineFish {
             if (now < nextSearchTick) {
                 return false;
             }
+            killCooldownScheduled = false;
             nextSearchTick = now + settings.searchIntervalTicks();
             if (getRandom().nextFloat() >= settings.startChance()) {
                 return false;

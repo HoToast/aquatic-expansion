@@ -179,6 +179,10 @@ public final class ModItems {
             () -> fishFood(3, 0.6F));
     public static final DeferredHolder<Item, Item> COOKED_SAILFISH_FILLET = ITEMS.register("cooked_sailfish_fillet",
             () -> fishFood(8, 12.8F));
+    public static final DeferredHolder<Item, Item> RAW_TUNA_STEAK = ITEMS.register("raw_tuna_steak",
+            () -> fishFood(4, 1.6F));
+    public static final DeferredHolder<Item, Item> COOKED_TUNA_STEAK = ITEMS.register("cooked_tuna_steak",
+            () -> fishFood(8, 12.8F));
     public static final DeferredHolder<Item, Item> SAILFISH_FIN = ITEMS.register("sailfish_fin",
             () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> FISH_MAW = ITEMS.register("fish_maw",
@@ -218,7 +222,7 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> RAW_GROUPER = ITEMS.register("raw_grouper",
             () -> nauseatingFishFood(3, 1.2F, 30 * 20));
     public static final DeferredHolder<Item, Item> COOKED_GROUPER = ITEMS.register("cooked_grouper",
-            () -> fishFood(12, 16.0F));
+            () -> fishFood(10, 16.0F));
     public static final DeferredHolder<Item, Item> RAW_GROUPER_FILLET = ITEMS.register("raw_grouper_fillet",
             () -> nauseatingFishFood(2, 0.3F, 10 * 20));
     public static final DeferredHolder<Item, Item> COOKED_GROUPER_FILLET = ITEMS.register("cooked_grouper_fillet",
@@ -285,10 +289,6 @@ public final class ModItems {
     public static final DeferredHolder<Item, DeferredSpawnEggItem> BROWN_CRAB_SPAWN_EGG =
             registerSpawnEgg(ModEntityTypes.BROWN_CRAB, 0x65483A, 0xB88160);
 
-    public static final DeferredHolder<Item, Item> RAW_KING_CRAB_BODY = ITEMS.register("raw_king_crab_body",
-            () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> COOKED_KING_CRAB_BODY = ITEMS.register("cooked_king_crab_body",
-            () -> fishFood(10, 12.8F));
     public static final DeferredHolder<Item, Item> RAW_KING_CRAB_LEG = ITEMS.register("raw_king_crab_leg",
             () -> fishFood(2, 0.4F));
     public static final DeferredHolder<Item, Item> COOKED_KING_CRAB_LEG = ITEMS.register("cooked_king_crab_leg",
@@ -315,6 +315,8 @@ public final class ModItems {
             registerSpawnEgg(ModEntityTypes.COELACANTH, 0x344B68, 0xA4B6C2);
     public static final DeferredHolder<Item, DeferredSpawnEggItem> SAILFISH_SPAWN_EGG =
             registerSpawnEgg(ModEntityTypes.SAILFISH, 0x284972, 0x78A9C8);
+    public static final DeferredHolder<Item, DeferredSpawnEggItem> TUNA_SPAWN_EGG =
+            registerSpawnEgg(ModEntityTypes.TUNA, 0x193657, 0xB6CED8);
     public static final DeferredHolder<Item, DeferredSpawnEggItem> ANTARCTIC_TOOTHFISH_SPAWN_EGG =
             registerSpawnEgg(ModEntityTypes.ANTARCTIC_TOOTHFISH, 0x414644, 0xB7B2A4);
     public static final DeferredHolder<Item, DeferredSpawnEggItem> HAIRTAIL_SPAWN_EGG =
@@ -338,7 +340,7 @@ public final class ModItems {
     public static final DeferredHolder<Item, DeferredSpawnEggItem> LIONFISH_SPAWN_EGG =
             registerSpawnEgg(ModEntityTypes.LIONFISH, 0x914739, 0xF4E2C8);
     public static final DeferredHolder<Item, DeferredSpawnEggItem> KING_CRAB_SPAWN_EGG =
-            registerSpawnEgg(ModEntityTypes.KING_CRAB, 0x743C3C, 0xC47857);
+            registerSpawnEgg(ModEntityTypes.KING_CRAB, 0xB47B54, 0xEFDBB9);
     public static final DeferredHolder<Item, DeferredSpawnEggItem> SEA_URCHIN_SPAWN_EGG =
             registerSpawnEgg(ModEntityTypes.SEA_URCHIN, 0x392C50, 0xA08CAB);
 
@@ -414,6 +416,7 @@ public final class ModItems {
         modEventBus.addListener(ModItems::addCreativeItems);
         modEventBus.addListener(ModItems::registerDispenserBehaviors);
     }
+
 
     private static Map<HarpoonVariant, DeferredHolder<Item, HarpoonItem>> registerHarpoons() {
         var harpoons = new EnumMap<HarpoonVariant, DeferredHolder<Item, HarpoonItem>>(HarpoonVariant.class);
@@ -571,6 +574,8 @@ public final class ModItems {
         output.accept(COOKED_SKIPJACK_TUNA.get().getDefaultInstance());
         output.accept(SAILFISH_FILLET.get().getDefaultInstance());
         output.accept(COOKED_SAILFISH_FILLET.get().getDefaultInstance());
+        output.accept(RAW_TUNA_STEAK.get().getDefaultInstance());
+        output.accept(COOKED_TUNA_STEAK.get().getDefaultInstance());
         output.accept(TOOTHFISH_FILLET.get().getDefaultInstance());
         output.accept(COOKED_TOOTHFISH_FILLET.get().getDefaultInstance());
         output.accept(RAW_HAIRTAIL.get().getDefaultInstance());
@@ -598,7 +603,6 @@ public final class ModItems {
         output.accept(COOKED_BROWN_CRAB.get().getDefaultInstance());
         output.accept(RAW_OYSTER.get());
         output.accept(COOKED_OYSTER.get());
-        output.accept(COOKED_KING_CRAB_BODY.get().getDefaultInstance());
         output.accept(RAW_KING_CRAB_LEG.get().getDefaultInstance());
         output.accept(COOKED_KING_CRAB_LEG.get().getDefaultInstance());
         output.accept(RUM.get());
@@ -610,7 +614,6 @@ public final class ModItems {
         output.accept(RAW_SEA_PLATINUM.get().getDefaultInstance());
         output.accept(SEA_PLATINUM_INGOT.get().getDefaultInstance());
         output.accept(SEA_PLATINUM_NUGGET.get().getDefaultInstance());
-        output.accept(RAW_KING_CRAB_BODY.get().getDefaultInstance());
         output.accept(SHARK_TOOTH.get().getDefaultInstance());
         output.accept(DRAGON_FANG.get().getDefaultInstance());
         output.accept(SEA_DRAKE_HIDE.get().getDefaultInstance());
@@ -633,6 +636,7 @@ public final class ModItems {
         output.accept(SEA_BREAM_SPAWN_EGG.get().getDefaultInstance());
         output.accept(PARROTFISH_SPAWN_EGG.get().getDefaultInstance());
         output.accept(SAILFISH_SPAWN_EGG.get().getDefaultInstance());
+        output.accept(TUNA_SPAWN_EGG.get().getDefaultInstance());
         output.accept(ANTARCTIC_TOOTHFISH_SPAWN_EGG.get().getDefaultInstance());
         output.accept(HAIRTAIL_SPAWN_EGG.get().getDefaultInstance());
         output.accept(MARINE_ANGELFISH_SPAWN_EGG.get().getDefaultInstance());
@@ -689,6 +693,8 @@ public final class ModItems {
             event.accept(COOKED_SKIPJACK_TUNA.get());
             event.accept(SAILFISH_FILLET.get());
             event.accept(COOKED_SAILFISH_FILLET.get());
+            event.accept(RAW_TUNA_STEAK.get());
+            event.accept(COOKED_TUNA_STEAK.get());
             event.accept(TOOTHFISH_FILLET.get());
             event.accept(COOKED_TOOTHFISH_FILLET.get());
             event.accept(RAW_HAIRTAIL.get());
@@ -716,7 +722,6 @@ public final class ModItems {
             event.accept(COOKED_BROWN_CRAB.get());
             event.accept(RAW_OYSTER.get());
             event.accept(COOKED_OYSTER.get());
-            event.accept(COOKED_KING_CRAB_BODY.get());
             event.accept(RAW_KING_CRAB_LEG.get());
             event.accept(COOKED_KING_CRAB_LEG.get());
             event.accept(RAW_SEA_URCHIN.get());
@@ -737,7 +742,6 @@ public final class ModItems {
             event.accept(FLASHLIGHT_FISH.get());
             event.accept(COELACANTH.get());
             event.accept(BOUNCING_JELLYFISH.get());
-            event.accept(RAW_KING_CRAB_BODY.get());
         }
         if (event.getTabKey().equals(CreativeModeTabs.TOOLS_AND_UTILITIES)) {
             event.accept(SEA_PLATINUM_SHOVEL.get());
@@ -808,6 +812,7 @@ public final class ModItems {
             event.accept(SEA_BREAM_SPAWN_EGG.get());
             event.accept(PARROTFISH_SPAWN_EGG.get());
             event.accept(SAILFISH_SPAWN_EGG.get());
+            event.accept(TUNA_SPAWN_EGG.get());
             event.accept(ANTARCTIC_TOOTHFISH_SPAWN_EGG.get());
             event.accept(HAIRTAIL_SPAWN_EGG.get());
             event.accept(MARINE_ANGELFISH_SPAWN_EGG.get());

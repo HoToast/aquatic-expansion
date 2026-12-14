@@ -14,7 +14,6 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 
 record OceanTreasureCondition(OceanFishing.Species species) implements LootItemCondition {
     static final MapCodec<OceanTreasureCondition> CODEC = Codec.STRING.comapFlatMap(value -> switch (value) {
-        case "anglerfish" -> DataResult.success(new OceanTreasureCondition(OceanFishing.Species.ANGLERFISH));
         case "cuttlefish" -> DataResult.success(new OceanTreasureCondition(OceanFishing.Species.CUTTLEFISH));
         default -> DataResult.error(() -> "Unknown ocean fishing treasure species: " + value);
     }, condition -> condition.species.name().toLowerCase(Locale.ROOT)).fieldOf("species");
@@ -36,7 +35,7 @@ record OceanTreasureCondition(OceanFishing.Species species) implements LootItemC
             return false;
         }
         var biome = context.getLevel().getBiome(hook.blockPosition());
-        return OceanFishing.isOcean(biome) && species.scaledWeight(biome.value()) > 0;
+        return OceanFishing.isOcean(biome) && species.scaledWeight(biome) > 0;
     }
 
 }

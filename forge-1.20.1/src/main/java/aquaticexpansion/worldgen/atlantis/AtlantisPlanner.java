@@ -13,8 +13,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 final class AtlantisPlanner {
     enum Scale {
@@ -100,7 +102,59 @@ final class AtlantisPlanner {
                 if (layout.spent == budget) break;
             }
         }
-        return best;
+        return best == null ? null : decorate(best);
+    }
+
+    // Counts are inclusive. Draw from a separate weighted bag, once per type before repeating.
+    private record Ruin(String name, int weight) {}
+    private static final List<Ruin> RUINS = List.of(
+            new Ruin("portico", 24), new Ruin("peristyle", 20), new Ruin("stoa_ruin", 15),
+            new Ruin("high_arcade", 14), new Ruin("tide_gate", 10), new Ruin("split_gate", 8),
+            new Ruin("fallen_shaft", 9));
+
+    private Plan decorate(Plan plan) {
+        int count = switch (scale) {
+            case SMALL -> random.nextIntBetweenInclusive(0, 1);
+            case MEDIUM -> random.nextIntBetweenInclusive(1, 3);
+            case LARGE -> random.nextIntBetweenInclusive(3, 6);
+            case EXTRA_LARGE -> random.nextIntBetweenInclusive(5, 10);
+        };
+        var lots = new ArrayList<>(plan.lots());
+        var bag = new ArrayList<Ruin>();
+        bed.beginDecorations(count);
+        for (int i = 0; i < count; i++) {
+            if (bag.isEmpty()) bag.addAll(RUINS);
+            int roll = random.nextInt(bag.stream().mapToInt(Ruin::weight).sum());
+            int k = 0;
+            while ((roll -= bag.get(k).weight()) >= 0) k++;
+            var module = catalog.module("infrastructure/decorations/" + bag.remove(k).name());
+            // Alternate street gaps with the outward side of a plot. Never expand the city radius.
+            for (int attempt = 0; attempt < 32; attempt++) {
+                var anchor = plan.lots().get(random.nextInt(plan.lots().size())).box();
+                var side = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+                if ((i & 1) == 0 && attempt < 16 && side.getStepX() * (anchor.getCenter().getX() - center.getX())
+                        + side.getStepZ() * (anchor.getCenter().getZ() - center.getZ()) < 0) continue;
+                int radius = (side.getAxis() == Direction.Axis.X ? anchor.getXSpan() : anchor.getZSpan()) / 2;
+                var edge = anchor.getCenter().relative(side, radius + random.nextIntBetweenInclusive(6, 11))
+                        .relative(side.getClockWise(), random.nextIntBetweenInclusive(-7, 7));
+                var proposal = module.connect(new Gate(edge, side, 1), 0);
+                var box = proposal.box();
+                if (!withinCity(box) || lots.stream().anyMatch(other -> conflict(proposal, other, false))) continue;
+                int floor = bed.bed(box.getCenter().getX(), box.getCenter().getZ());
+                if (floor == Integer.MIN_VALUE) continue;
+                var seated = bed.fit(proposal.atY(floor), 3);
+                if (seated != null) {
+                    lots.add(seated);
+                    break;
+                }
+            }
+        }
+        return new Plan(scale, budget, plan.spent(), List.copyOf(lots));
+    }
+
+    private boolean withinCity(BoundingBox b) {
+        return b.minX() >= center.getX() - scale.radius && b.maxX() <= center.getX() + scale.radius
+                && b.minZ() >= center.getZ() - scale.radius && b.maxZ() <= center.getZ() + scale.radius;
     }
 
     private <T> void shuffle(List<T> list) {
@@ -171,9 +225,7 @@ final class AtlantisPlanner {
         }
 
         boolean fits(Lot lot) {
-            var b = lot.box();
-            if (b.minX() < center.getX() - scale.radius || b.maxX() > center.getX() + scale.radius
-                    || b.minZ() < center.getZ() - scale.radius || b.maxZ() > center.getZ() + scale.radius) return false;
+            if (!withinCity(lot.box())) return false;
             for (var placed : lots) if (conflict(lot, placed, false)) return false;
             return true;
         }

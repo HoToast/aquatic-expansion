@@ -8,9 +8,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.client.Minecraft;
@@ -105,7 +103,7 @@ final class TridentFxDraw {
                         double cutoff = Math.min(visibility.cutoffs[p][c - 1], visibility.cutoffs[p][c]);
                         for (int row = 0; row < 2; row++) {
                             if (Math.max(previous[row].lengthSqr(), current[row].lengthSqr()) >= cutoff * cutoff) continue;
-                            waveQuad(wave, vertices, matrices.last(), previous[row], current[row], current[row + 1], previous[row + 1],
+                            waveQuad(vertices, matrices.last(), previous[row], current[row], current[row + 1], previous[row + 1],
                                     u0, u, WAVE_V[row], WAVE_V[row + 1], opacity);
                         }
                     }
@@ -116,66 +114,14 @@ final class TridentFxDraw {
         waveSprites(art, wave, profile, visibility, age, radius, matrices, buffers);
     }
 
-    private static void waveQuad(Wavefront wave, VertexConsumer vertices, PoseStack.Pose pose, Vec3 a, Vec3 b, Vec3 c, Vec3 d,
+    private static void waveQuad(VertexConsumer vertices, PoseStack.Pose pose, Vec3 a, Vec3 b, Vec3 c, Vec3 d,
                                  float u0, float u1, float v0, float v1, float opacity) {
-        int first = sectorMask(wave, a, b, c, d, 1);
-        int second = sectorMask(wave, a, b, c, d, -1);
-        if ((first | second) == 0) return;
         Vec3 normal = b.subtract(a).cross(d.subtract(a)).normalize();
-        if (first == 15 || second == 15) {
-            vertex(vertices, pose, a, u0, v0, 1, opacity, normal);
-            vertex(vertices, pose, b, u1, v0, 1, opacity, normal);
-            vertex(vertices, pose, c, u1, v1, 1, opacity, normal);
-            vertex(vertices, pose, d, u0, v1, 1, opacity, normal);
-            return;
-        }
-
-        var patch = List.of(new WaveVertex(a, u0, v0), new WaveVertex(b, u1, v0),
-                new WaveVertex(c, u1, v1), new WaveVertex(d, u0, v1));
-        if (first != 0) drawWavePolygon(vertices, pose, clipSector(wave, patch, 1, true), opacity, normal);
-        // Draw only the portion of the second half-plane that the first has not covered.
-        if (second != 0) drawWavePolygon(vertices, pose,
-                clipSector(wave, clipSector(wave, patch, 1, false), -1, true), opacity, normal);
+        vertex(vertices, pose, a, u0, v0, 1, opacity, normal);
+        vertex(vertices, pose, b, u1, v0, 1, opacity, normal);
+        vertex(vertices, pose, c, u1, v1, 1, opacity, normal);
+        vertex(vertices, pose, d, u0, v1, 1, opacity, normal);
     }
-
-    private static int sectorMask(Wavefront wave, Vec3 a, Vec3 b, Vec3 c, Vec3 d, int side) {
-        return (wave.sectorEdge(a, side) >= 0 ? 1 : 0) | (wave.sectorEdge(b, side) >= 0 ? 2 : 0)
-                | (wave.sectorEdge(c, side) >= 0 ? 4 : 0) | (wave.sectorEdge(d, side) >= 0 ? 8 : 0);
-    }
-
-    private static List<WaveVertex> clipSector(Wavefront wave, List<WaveVertex> polygon, int side, boolean keepInside) {
-        if (polygon.isEmpty()) return polygon;
-        var clipped = new ArrayList<WaveVertex>(polygon.size() + 1);
-        var previous = polygon.get(polygon.size() - 1);
-        double previousEdge = wave.sectorEdge(previous.position(), side);
-        for (var current : polygon) {
-            double edge = wave.sectorEdge(current.position(), side);
-            if ((edge >= 0) != (previousEdge >= 0)) {
-                double fraction = previousEdge / (previousEdge - edge);
-                clipped.add(new WaveVertex(previous.position().lerp(current.position(), fraction),
-                        Mth.lerp((float) fraction, previous.u(), current.u()), Mth.lerp((float) fraction, previous.v(), current.v())));
-            }
-            if ((edge >= 0) == keepInside) clipped.add(current);
-            previous = current;
-            previousEdge = edge;
-        }
-        return clipped;
-    }
-
-    private static void drawWavePolygon(VertexConsumer vertices, PoseStack.Pose pose, List<WaveVertex> polygon,
-                                        float opacity, Vec3 normal) {
-        for (int i = 1; i + 1 < polygon.size(); i++) {
-            var a = polygon.get(0);
-            var b = polygon.get(i);
-            var c = polygon.get(i + 1);
-            vertex(vertices, pose, a.position(), a.u(), a.v(), 1, opacity, normal);
-            vertex(vertices, pose, b.position(), b.u(), b.v(), 1, opacity, normal);
-            vertex(vertices, pose, c.position(), c.u(), c.v(), 1, opacity, normal);
-            vertex(vertices, pose, c.position(), c.u(), c.v(), 1, opacity, normal);
-        }
-    }
-
-    private record WaveVertex(Vec3 position, float u, float v) {}
 
     private static Vec3 wavePoint(Vec3 local, double radius, double twist, double bend) {
         double length = local.length();
@@ -202,6 +148,7 @@ final class TridentFxDraw {
                     radius * (burst ? 0.8 : 0.94) * (0.84 + 0.14 * phase)));
             if (distance + size * 1.42 >= visibility.particleCutoffs[i]) continue;
             float alpha = (float) (art.particleOpacity().at(age) * profile.opacity() * Math.pow(Math.sin(Math.PI * phase), 0.45));
+            if (!wave.inKnockbackSector(visibility.particleDirections[i])) alpha *= 0.7F;
             sprite(matrices, buffers, art.sprite(profile.particles().get(i % profile.particles().size()), phase),
                     visibility.particleDirections[i].scale(distance), size, alpha, i * 0.47F);
         }
@@ -253,7 +200,7 @@ final class TridentFxDraw {
                 double y = wave.medium() == Wavefront.Medium.SUBMERGED ? Math.sin(i * 2.04) * 0.86
                         : i % 4 == 0 ? 0.74 : 0.07 + (i % 4) * 0.16;
                 particleDirections[i] = new Vec3(Math.cos(theta), y, Math.sin(theta)).normalize();
-                particleCutoffs[i] = wave.inSector(particleDirections[i]) ? limit(wave, particleDirections[i], wave.maximumRadius()) : 0;
+                particleCutoffs[i] = limit(wave, particleDirections[i], wave.maximumRadius());
             }
         }
 

@@ -29,6 +29,7 @@ public final class PelagicDepth {
     private static boolean participates(Entity mob) {
         return mob instanceof Mackerel || mob instanceof SkipjackTuna || mob instanceof Cuttlefish
                 || mob instanceof Barracuda || mob instanceof Sailfish || mob instanceof ShortfinMakoShark
+                || mob instanceof Tuna
                 || mob.getType() == EntityType.COD || mob.getType() == EntityType.DOLPHIN;
     }
 

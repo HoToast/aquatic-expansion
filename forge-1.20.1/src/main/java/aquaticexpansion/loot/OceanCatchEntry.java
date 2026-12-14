@@ -33,14 +33,14 @@ final class OceanCatchEntry extends LootPoolEntryContainer {
         if (!canRun(context)) {
             return false;
         }
-        var candidates = OceanFishing.catchPool(context);
-        if (candidates.isEmpty()) {
-            return expandOriginal(context, output);
-        }
-
         // Replace the four ordinary entries together. Other fish-table entries keep their share.
         List<LootPoolEntry> original = new ArrayList<>();
         boolean expanded = expandOriginal(context, original::add);
+        var candidates = OceanFishing.catchPool(context, original);
+        if (candidates.isEmpty()) {
+            original.forEach(output);
+            return expanded;
+        }
         int weight = original.stream().mapToInt(entry -> entry.getWeight(context.getLuck())).sum();
         if (weight <= 0) {
             return expanded;
@@ -53,7 +53,7 @@ final class OceanCatchEntry extends LootPoolEntryContainer {
 
             @Override
             public void createItemStack(Consumer<ItemStack> consumer, LootContext lootContext) {
-                consumer.accept(OceanFishing.chooseCatch(candidates, lootContext.getRandom()));
+                OceanFishing.chooseCatch(candidates, lootContext.getRandom()).drop().accept(consumer, lootContext);
             }
         });
         return true;
