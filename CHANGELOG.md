@@ -2,6 +2,12 @@
 
 [简体中文版本历史](CHANGELOG_cn.md) · [Full version history in English](CHANGELOG_en.md)
 
+## v2.2.3 · 沉沦城邦 / Sunken Polis
+
+开发中。现有海底遗迹更名为「沉沦城邦」，并更新「失落的过去」的描述。旧存档继续沿用原结构、战利品和进度标识。
+
+In development. The existing underwater ruins are now called Sunken Polis. The description of The Lost Past reflects the new name. Existing worlds keep their structure, loot, and advancement IDs.
+
 ## [v2.2.2 · 蓝鳍金枪鱼与雪蟹 / Bluefin Tuna and Snow Crabs](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.2.2)
 
 蓝鳍金枪鱼加入海洋，带鱼恢复自然生成。用鱼食繁殖青花鱼、鲣鱼和鲑鱼，或潜入加高的亚特兰蒂斯建筑探索七种新遗迹。

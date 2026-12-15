@@ -4,6 +4,10 @@
 
 Versions are listed from newest to oldest. Each entry identifies the loaders supported by the release or tested candidate at the time.
 
+## v2.2.3 · Sunken Polis
+
+- In development. The existing underwater ruins are now called Sunken Polis. The Lost Past now reads “Discover a Sunken Polis.” Existing worlds keep their structure, loot, and advancement IDs.
+
 ## [v2.2.2 · Bluefin Tuna, Snow Crabs, and Atlantis](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.2.2)
 
 **Back up your world before upgrading. Raw and cooked King Crab Bodies will disappear without compensation.**

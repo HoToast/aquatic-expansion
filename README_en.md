@@ -2,7 +2,9 @@
 
 [简体中文](README_cn.md) · English · [Changelog](CHANGELOG_en.md)
 
-Explore the ruins of Atlantis, dive into the Midnight Zone, and raise sea bream in Minecraft Java Edition. Aquatic Expansion adds marine life, ocean biomes, underwater structures, and diving gear.
+Explore the Sunken Polis ruins, dive into the Midnight Zone, and raise sea bream in Minecraft Java Edition. Aquatic Expansion adds marine life, ocean biomes, underwater structures, and diving gear.
+
+In v2.2.3, these underwater ruins are renamed Sunken Polis.
 
 ## Installation
 
