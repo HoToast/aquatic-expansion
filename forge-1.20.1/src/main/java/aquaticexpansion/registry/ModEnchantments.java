@@ -2,18 +2,22 @@ package aquaticexpansion.registry;
 
 import aquaticexpansion.AquaticExpansion;
 import java.util.List;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.EnchantedBookItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -21,6 +25,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public final class ModEnchantments {
+    private static final TagKey<Item> TRIDENT_ENCHANTABLE = TagKey.create(Registries.ITEM,
+            ResourceLocation.withDefaultNamespace("enchantable/trident"));
     private static final DeferredRegister<Enchantment> ENCHANTMENTS =
             DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, AquaticExpansion.MOD_ID);
     private static final ThreadLocal<Boolean> AT_TABLE = new ThreadLocal<>();
@@ -34,6 +40,10 @@ public final class ModEnchantments {
     public static void register(IEventBus bus) {
         ENCHANTMENTS.register(bus);
         bus.addListener(ModEnchantments::showTridentBooks);
+    }
+
+    public static boolean supportsTridentEnchantments(ItemStack stack) {
+        return stack.is(Tags.Items.TOOLS_TRIDENTS) || stack.is(TRIDENT_ENCHANTABLE);
     }
 
     private static void showTridentBooks(BuildCreativeModeTabContentsEvent event) {
@@ -104,7 +114,7 @@ public final class ModEnchantments {
 
         @Override
         public boolean canEnchant(ItemStack stack) {
-            return stack.is(Items.TRIDENT);
+            return supportsTridentEnchantments(stack);
         }
 
         @Override

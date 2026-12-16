@@ -151,18 +151,99 @@ public final class TridentEnchantmentGameTests {
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 160)
-    public static void sevenSpiritsAndEightWavesStackInDryAir(GameTestHelper test) {
-        verifyCombinedDamage(test, 112, 0, Wavefront.Medium.AIR, 27.5F);
+    public static void sevenDirectSpiritsAndTwoWaveHitsStackInDryAir(GameTestHelper test) {
+        verifyCombinedDamage(test, 112, 0, Wavefront.Medium.AIR, 24.5F);
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 160)
-    public static void sevenSpiritsAndEightWavesStackUnderwater(GameTestHelper test) {
-        verifyCombinedDamage(test, 133, 4, Wavefront.Medium.SUBMERGED, 38.5F);
+    public static void sevenDirectSpiritsAndTwoWaveHitsStackUnderwater(GameTestHelper test) {
+        verifyCombinedDamage(test, 133, 4, Wavefront.Medium.SUBMERGED, 29.5F);
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 160)
     public static void thrownAndSpiritTridentsHitAboveThePartiallySubmergedTarget(GameTestHelper test) {
-        verifyCombinedDamage(test, 303, 1, Wavefront.Medium.SURFACE, 38.5F);
+        verifyCombinedDamage(test, 303, 1, Wavefront.Medium.SURFACE, 29.5F);
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void overlappingGhostWavesShareOnlySuccessfulHitsPerTargetAndThrow(GameTestHelper test) {
+        var level = test.getLevel();
+        var center = tickingCenter(test, 30);
+        var left = target(test, center.add(-4, 0, 0));
+        var middle = target(test, center);
+        var right = target(test, center.add(4, 0, 0));
+        var batch = UUID.randomUUID();
+        for (int sign : new int[]{-1, 1}) {
+            var point = center.add(2 * sign, 0, 0);
+            level.setBlock(BlockPos.containing(point).above(5), Blocks.STONE.defaultBlockState(), 2);
+            Wavefront.spawn(level, point, EAST, null, null, batch, 2, true);
+        }
+        test.runAfterDelay(11, () -> {
+            var restored = TridentBatches.load(TridentBatches.get(level).save(new CompoundTag(), level.registryAccess()), level.registryAccess());
+            for (var victim : List.of(left, middle, right)) {
+                near(test, victim.getHealth(), 99.5);
+                test.assertTrue(restored.hasGhostWaveHit(batch, victim.getUUID()), "Lost a ghost hit on reload");
+            }
+            level.setBlock(BlockPos.containing(center).above(5), Blocks.STONE.defaultBlockState(), 2);
+            Wavefront.spawn(level, center, EAST, null, middle, UUID.randomUUID(), 2, true);
+        });
+        test.runAfterDelay(15, () -> {
+            near(test, middle.getHealth(), 99);
+            left.discard();
+            middle.discard();
+            right.discard();
+            test.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void firstAcceptedGhostWaveWinsEvenIfLaterWavesAreStronger(GameTestHelper test) {
+        var level = test.getLevel();
+        var center = tickingCenter(test, 50);
+        var victim = target(test, center);
+        var batch = UUID.randomUUID();
+        var cell = BlockPos.containing(center);
+        level.setBlock(cell.above(5), Blocks.STONE.defaultBlockState(), 2);
+        victim.setInvulnerable(true);
+        Wavefront.spawn(level, center, EAST, null, victim, batch, 2, true);
+        test.runAfterDelay(3, () -> {
+            near(test, victim.getHealth(), 100);
+            test.assertTrue(!TridentBatches.get(level).hasGhostWaveHit(batch, victim.getUUID()), "Rejected hit spent the batch");
+            victim.setInvulnerable(false);
+            Wavefront.spawn(level, center, EAST, null, victim, batch, 2, true);
+        });
+        test.runAfterDelay(6, () -> {
+            near(test, victim.getHealth(), 99.5);
+            level.setBlock(cell, Blocks.WATER.defaultBlockState(), 2);
+            Wavefront.spawn(level, center, EAST, null, victim, batch, 2, true);
+            Wavefront.spawn(level, center, EAST, null, victim, batch, 2, false);
+            level.setBlock(cell, Blocks.AIR.defaultBlockState(), 2);
+        });
+        test.runAfterDelay(10, () -> {
+            near(test, victim.getHealth(), 93.5);
+            victim.discard();
+            test.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void repeatedGhostContactsKeepTheirSeparateImpulses(GameTestHelper test) {
+        var level = test.getLevel();
+        var center = tickingCenter(test, 70);
+        level.setBlock(BlockPos.containing(center).above(5), Blocks.STONE.defaultBlockState(), 2);
+        var victim = target(test, center.add(0.5, -1, 0));
+        victim.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0);
+        var batch = UUID.randomUUID();
+        Wavefront.spawn(level, center, EAST, null, victim, batch, 2, true);
+        Wavefront.spawn(level, center, EAST, null, victim, batch, 2, true);
+        test.runAfterDelay(3, () -> {
+            near(test, victim.getHealth(), 99.5);
+            double cap = TridentParameters.batchKnockbackLimit(2);
+            near(test, TridentBatches.get(level).reserveImpulse(batch, victim.getUUID(), cap, cap),
+                    cap - 2 * TridentParameters.wave(2, true).knockback());
+            victim.discard();
+            test.succeed();
+        });
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 35)

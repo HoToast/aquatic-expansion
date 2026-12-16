@@ -2,7 +2,7 @@
   "description": {
     "translate": "enchantment.aquatic_expansion.wavebreaker"
   },
-  "supported_items": "#minecraft:enchantable/trident",
+  "supported_items": "#aquatic_expansion:tridents",
   "weight": 3,
   "max_level": 2,
   "min_cost": {

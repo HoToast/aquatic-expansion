@@ -1,8 +1,11 @@
 {
+  "key.categories.aquatic_expansion": "海洋生态拓展",
+  "key.aquatic_expansion.reload": "装填／取消装填",
+  "key.aquatic_expansion.bayonet": "刺刀突刺",
   "advancements.aquatic_expansion.root.title": "蔚蓝之下",
   "advancements.aquatic_expansion.root.description": "发现并进入任意海洋群系。",
   "advancements.aquatic_expansion.the_lost_past.title": "失落的过去",
-  "advancements.aquatic_expansion.the_lost_past.description": "发现一处亚特兰蒂斯遗迹。",
+  "advancements.aquatic_expansion.the_lost_past.description": "发现沉沦城邦。",
   "advancements.aquatic_expansion.the_lurker.title": "潜伏者",
   "advancements.aquatic_expansion.the_lurker.description": "获得一把诅咒珊瑚剑。",
   "advancements.aquatic_expansion.shipwreck.title": "海难",

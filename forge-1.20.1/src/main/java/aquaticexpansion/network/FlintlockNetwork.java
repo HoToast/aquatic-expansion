@@ -29,7 +29,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 @Mod.EventBusSubscriber(modid = AquaticExpansion.MOD_ID)
 public final class FlintlockNetwork {
-    private static final String VERSION = "2";
+    private static final String VERSION = "3";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, "flintlock"),
             () -> VERSION, VERSION::equals, VERSION::equals);
@@ -62,11 +62,21 @@ public final class FlintlockNetwork {
                             FlintlockItem.fireSelected(sender);
                         }
                     }).add();
+            CHANNEL.messageBuilder(ReloadRequest.class, 3, NetworkDirection.PLAY_TO_SERVER)
+                    .encoder((packet, buffer) -> {}).decoder(buffer -> new ReloadRequest())
+                    .consumerMainThread((packet, context) -> {
+                        ServerPlayer sender = context.get().getSender();
+                        if (sender != null) FlintlockItem.toggleReload(sender);
+                    }).add();
         });
     }
 
     public static void requestFire() {
         CHANNEL.sendToServer(new FireRequest());
+    }
+
+    public static void requestReload() {
+        CHANNEL.sendToServer(new ReloadRequest());
     }
 
     public static void broadcastShot(LivingEntity shooter, InteractionHand hand, FlintlockType type,
@@ -115,5 +125,8 @@ public final class FlintlockNetwork {
     }
 
     private record FireRequest() {
+    }
+
+    private record ReloadRequest() {
     }
 }

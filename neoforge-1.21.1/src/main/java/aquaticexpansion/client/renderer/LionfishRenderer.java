@@ -4,12 +4,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 
 import aquaticexpansion.AquaticExpansion;
 import aquaticexpansion.client.model.LionfishModel;
-import aquaticexpansion.client.model.LionfishModel.Clip;
-import aquaticexpansion.client.model.ReefFishArt;
 import aquaticexpansion.entity.fish.Lionfish;
 import aquaticexpansion.registry.ModEntityTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
@@ -17,22 +14,13 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 
-@EventBusSubscriber(modid = AquaticExpansion.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = AquaticExpansion.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class LionfishRenderer extends MobRenderer<Lionfish, LionfishModel> {
-    private static final String VARIANT = "default";
-    private static final ModelLayerLocation LAYER = new ModelLayerLocation(
-            ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, Lionfish.ID + "/" + VARIANT), "main");
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
             AquaticExpansion.MOD_ID, "textures/entity/lionfish/default.png");
 
     private LionfishRenderer(EntityRendererProvider.Context context) {
-        super(context, new LionfishModel(context.bakeLayer(LAYER),
-                ReefFishArt.loadAnimations(Lionfish.ID, VARIANT, Clip.class)), 0.3F);
-    }
-
-    @SubscribeEvent
-    public static void registerLayer(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(LAYER, () -> ReefFishArt.loadLayers(Lionfish.ID).get(VARIANT));
+        super(context, new LionfishModel(), 0.3F);
     }
 
     @SubscribeEvent

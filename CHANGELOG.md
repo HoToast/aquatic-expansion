@@ -2,11 +2,15 @@
 
 [简体中文版本历史](CHANGELOG_cn.md) · [Full version history in English](CHANGELOG_en.md)
 
-## v2.2.3 · 沉沦城邦 / Sunken Polis
+## [v2.2.3 · 沉沦城邦 / Sunken Polis](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.2.3)
 
-开发中。现有海底遗迹更名为「沉沦城邦」，并更新「失落的过去」的描述。旧存档继续沿用原结构、战利品和进度标识。
+沉沦城邦的四类普通箱可以开出亚龙皮。六种神仙鱼有了独立的幼体外观。南极犬牙鱼受击后会逃跑。燧发枪改用左键，G 留给其他模组。
 
-In development. The existing underwater ruins are now called Sunken Polis. The description of The Lost Past reflects the new name. Existing worlds keep their structure, loot, and advancement IDs.
+Find Sea Drake Hides in four types of Sunken Polis chests, raise six Angelfish variants with distinct juvenile appearances and watch Antarctic Toothfish flee when hurt. Flintlocks now use left-click, freeing G for other mods.
+
+**联机时请同时更新客户端和服务器。升级前请备份存档。**
+
+**Back up your world and update the server and all clients together.**
 
 ## [v2.2.2 · 蓝鳍金枪鱼与雪蟹 / Bluefin Tuna and Snow Crabs](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.2.2)
 

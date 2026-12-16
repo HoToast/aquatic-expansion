@@ -1,4 +1,4 @@
-# 亚特兰蒂斯遗址模板
+# 沉沦城邦遗址模板
 
 Minecraft Java 1.20.1 通过 `StructureTemplateManager` 读取 32 个独立的压缩 NBT。建筑分为 7 个小型、5 个中型和 5 个大型模板。另有 15 个道路、广场和残垣模块。模板资源与方块注册共用 `aquatic_expansion` 命名空间。
 

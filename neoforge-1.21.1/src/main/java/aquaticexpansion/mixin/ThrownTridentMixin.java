@@ -1,22 +1,17 @@
 package aquaticexpansion.mixin;
 
-import aquaticexpansion.trident.TridentAttacks;
-import aquaticexpansion.trident.TridentGeometry;
 import aquaticexpansion.trident.VanillaTridentAccess;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ThrownTrident.class)
@@ -60,16 +55,6 @@ abstract class ThrownTridentMixin implements VanillaTridentAccess {
     @Override
     public void aquaticExpansion$launchHeading(Vec3 heading) {
         aquaticExpansion$launchHeading = heading;
-    }
-
-    @Inject(method = "onHitEntity", at = @At("HEAD"))
-    private void aquaticExpansion$waveOnEntity(EntityHitResult hit, CallbackInfo callback) {
-        var trident = (ThrownTrident) (Object) this;
-        if (trident.level().isClientSide || aquaticExpansion$spentWave() || TridentAttacks.waveLevel(getWeaponItem()) == 0) return;
-        var start = trident.position();
-        var stop = TridentGeometry.clip(trident.level(), start, start.add(trident.getDeltaMovement()), trident).getLocation();
-        var point = TridentGeometry.bodyHit(hit.getEntity(), start, stop);
-        TridentAttacks.nativeImpact(trident, point, point.y, hit.getEntity());
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))

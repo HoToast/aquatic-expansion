@@ -7,6 +7,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -20,6 +22,13 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 
 public final class ModEnchantments {
+    private static final TagKey<Item> TRIDENTS = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, "tridents"));
+
+    public static boolean supportsTridentEnchantments(ItemStack stack) {
+        return stack.is(TRIDENTS);
+    }
+
     private static final ThreadLocal<Boolean> AT_TABLE = new ThreadLocal<>();
     public static final ResourceKey<Enchantment> WAVEBREAKER = key("wavebreaker");
     public static final ResourceKey<Enchantment> SPIRIT_CONJURATION = key("spirit_conjuration");

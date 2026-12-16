@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:enchantable/trident",
+    {
+      "id": "#c:tools/trident",
+      "required": false
+    },
+    {
+      "id": "#c:tools/tridents",
+      "required": false
+    },
+    {
+      "id": "#forge:tools/tridents",
+      "required": false
+    }
+  ]
+}

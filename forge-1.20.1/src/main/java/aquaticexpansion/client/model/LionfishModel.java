@@ -2,6 +2,8 @@ package aquaticexpansion.client.model;
 
 import aquaticexpansion.entity.fish.AbstractBreedableMarineFish.Motion;
 import aquaticexpansion.entity.fish.Lionfish;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.Map;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.KeyframeAnimations;
@@ -11,25 +13,23 @@ import net.minecraft.client.renderer.RenderType;
 import org.joml.Vector3f;
 
 public final class LionfishModel extends HierarchicalModel<Lionfish> {
-    private final ModelPart root;
-    private final Map<Clip, AnimationDefinition> animations;
+    private final PerFaceFishMesh mesh = PerFaceFishMesh.load(Lionfish.ID);
+    private final Map<Clip, AnimationDefinition> animations = ReefFishArt.loadAnimations(Lionfish.ID, "default", Clip.class);
     private final Vector3f animationVector = new Vector3f();
 
-    public LionfishModel(ModelPart root, Map<Clip, AnimationDefinition> animations) {
+    public LionfishModel() {
         super(RenderType::entityCutout);
-        this.root = root;
-        this.animations = animations;
     }
 
     @Override
     public ModelPart root() {
-        return root;
+        return mesh.pose();
     }
 
     @Override
     public void setupAnim(Lionfish fish, float limbSwing, float limbSwingAmount, float ageInTicks,
                           float netHeadYaw, float headPitch) {
-        root.getAllParts().forEach(ModelPart::resetPose);
+        root().getAllParts().forEach(ModelPart::resetPose);
         if (StrandingAnimations.animate(this, fish, ageInTicks, animationVector)) {
             return;
         }
@@ -51,7 +51,13 @@ public final class LionfishModel extends HierarchicalModel<Lionfish> {
         KeyframeAnimations.animate(this, animation, (long) (ticks * 50.0F), 1.0F, animationVector);
     }
 
-    public enum Clip {
+    @Override
+    public void renderToBuffer(PoseStack stack, VertexConsumer buffer, int light, int overlay,
+                               float red, float green, float blue, float alpha) {
+        mesh.render(stack, buffer, light, overlay, red, green, blue, alpha);
+    }
+
+    private enum Clip {
         IDLE, SWIM, BITE
     }
 }

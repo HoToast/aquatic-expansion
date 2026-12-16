@@ -7,7 +7,6 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.core.Holder;
 
 import aquaticexpansion.AquaticExpansion;
-import java.util.EnumSet;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -16,7 +15,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
@@ -26,12 +24,10 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 
 public final class AntarcticToothfish extends AbstractMarinePredator {
@@ -51,15 +47,15 @@ public final class AntarcticToothfish extends AbstractMarinePredator {
     private static final double BITE_RANGE = 1.8;
     private static final int BITE_INTERVAL = 30;
     private static final int PREDATION_KILL_COOLDOWN_TICKS = 1200;
-    private static final int RETALIATION_TICKS = 60;
+    private static final double FLEE_SPEED = 1.4;
+    private static final int FLEE_TICKS = 100;
     private static final int BELOW_SEA_LEVEL = 5;
     private static final byte BITE_EVENT = 64;
     // Use the grouper's search cadence and recovery, with enough time to swim the pursuit range.
     private static final HuntSettings HUNT = new HuntSettings(PREY, SEARCH_RANGE, 30, 1.0F,
             CHASE_SPEED, BITE_RANGE, 200, 300, 500, CHASE_RANGE);
 
-    @Nullable private Player attacker;
-    private long retaliationUntil;
+    @Nullable private WaterFleeGoal.Threat injury;
     private long nextBiteAt;
     private int clientBiteStartedAt = Integer.MIN_VALUE;
 
@@ -84,7 +80,8 @@ public final class AntarcticToothfish extends AbstractMarinePredator {
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        goalSelector.addGoal(0, new RetaliationGoal());
+        goalSelector.addGoal(0, new WaterFleeGoal(this, CRUISE_SPEED, FLEE_SPEED, this::injuryThreat,
+                fleeing -> setMotion(fleeing ? Motion.FLEE : Motion.SWIM)));
         addPredationGoal(1, HUNT);
         goalSelector.addGoal(2, new RandomSwimmingGoal(this, CRUISE_SPEED, 8) {
             @Override
@@ -97,7 +94,7 @@ public final class AntarcticToothfish extends AbstractMarinePredator {
 
     @Override
     protected boolean isAllowedPrey(LivingEntity prey) {
-        return !(prey instanceof Player);
+        return !(prey instanceof Player) && injuryThreat() == null;
     }
 
     @Override
@@ -126,7 +123,7 @@ public final class AntarcticToothfish extends AbstractMarinePredator {
     @Override
     protected boolean tryBite(Entity target) {
         long now = level().getGameTime();
-        if (now < nextBiteAt) {
+        if (target instanceof Player || now < nextBiteAt) {
             return false;
         }
         nextBiteAt = now + BITE_INTERVAL;
@@ -136,10 +133,9 @@ public final class AntarcticToothfish extends AbstractMarinePredator {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (target instanceof Player && level().getDifficulty() == Difficulty.PEACEFUL) {
+        if (target instanceof Player) {
             return false;
         }
-        // Use an unscaled source so players receive the same difficulty-adjusted bite as fish.
         var type = level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(BITE_DAMAGE);
         var source = new DamageSource(type, this);
         if (!target.hurt(source, (float) getAttributeValue(Attributes.ATTACK_DAMAGE))) {
@@ -166,111 +162,17 @@ public final class AntarcticToothfish extends AbstractMarinePredator {
     @Override
     public boolean hurt(DamageSource damage, float amount) {
         boolean hurt = super.hurt(damage, amount);
-        if (hurt && !level().isClientSide && isAlive() && damage.getEntity() instanceof Player player
-                && validRetaliationTarget(player)) {
-            attacker = player;
-            retaliationUntil = level().getGameTime() + RETALIATION_TICKS;
-            if (getTarget() != player) {
-                setTarget(null);
-                getNavigation().stop();
-            }
+        if (hurt && !level().isClientSide && isAlive() && damage.getEntity() instanceof Player) {
+            injury = new WaterFleeGoal.Threat(PredatorAvoidance.damageOrigin(this, damage),
+                    level().getGameTime() + FLEE_TICKS);
+            setTarget(null);
+            getNavigation().stop();
         }
         return hurt;
     }
 
-    private boolean validRetaliationTarget(Player player) {
-        return isInWater() && player.isInWater() && player.isAlive() && !player.isCreative()
-                && !player.isSpectator() && level().getDifficulty() != Difficulty.PEACEFUL
-                && canAttack(player) && distanceToSqr(player) <= CHASE_RANGE * CHASE_RANGE;
-    }
-
-    private final class RetaliationGoal extends Goal {
-        @Nullable private Player target;
-        @Nullable private Path approach;
-        private long nextPathAt;
-        private boolean finished;
-
-        private RetaliationGoal() {
-            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.TARGET));
-        }
-
-        @Override
-        public boolean canUse() {
-            if (attacker == null || level().getGameTime() >= retaliationUntil
-                    || !validRetaliationTarget(attacker)) {
-                attacker = null;
-                return false;
-            }
-            target = attacker;
-            if (canBite()) {
-                approach = null;
-                return true;
-            }
-            approach = getNavigation().createPath(target, 1);
-            if (approach == null || !approach.canReach()) {
-                attacker = null;
-                return false;
-            }
-            return true;
-        }
-
-        @Override
-        public void start() {
-            finished = false;
-            nextPathAt = level().getGameTime() + 10;
-            setTarget(target);
-            setMotion(Motion.PREDATE);
-            if (approach != null) {
-                getNavigation().moveTo(approach, CHASE_SPEED);
-            }
-        }
-
-        @Override
-        public boolean canContinueToUse() {
-            return !finished && target != null && target == attacker && getTarget() == target
-                    && level().getGameTime() < retaliationUntil && validRetaliationTarget(target);
-        }
-
-        @Override
-        public boolean requiresUpdateEveryTick() {
-            return true;
-        }
-
-        @Override
-        public void tick() {
-            if (!canContinueToUse()) {
-                return;
-            }
-            getLookControl().setLookAt(target);
-            if (canBite()) {
-                getNavigation().stop();
-                tryBite(target);
-                return;
-            }
-            long now = level().getGameTime();
-            if (now >= nextPathAt) {
-                nextPathAt = now + 10;
-                Path path = getNavigation().createPath(target, 1);
-                finished = path == null || !path.canReach() || !getNavigation().moveTo(path, CHASE_SPEED);
-            }
-        }
-
-        @Override
-        public void stop() {
-            if (getTarget() == target) {
-                setTarget(null);
-            }
-            if (attacker == target) {
-                attacker = null;
-            }
-            target = null;
-            approach = null;
-            getNavigation().stop();
-            setMotion(Motion.SWIM);
-        }
-
-        private boolean canBite() {
-            return distanceToSqr(target) <= BITE_RANGE * BITE_RANGE && getSensing().hasLineOfSight(target);
-        }
+    @Nullable
+    private WaterFleeGoal.Threat injuryThreat() {
+        return injury != null && injury.expiresAt() > level().getGameTime() ? injury : null;
     }
 }

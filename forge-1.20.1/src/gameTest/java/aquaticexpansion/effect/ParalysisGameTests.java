@@ -264,7 +264,7 @@ public final class ParalysisGameTests {
             var stack = new ItemStack(gun);
             loadedPlayer.setItemInHand(InteractionHand.MAIN_HAND, stack);
             loadedPlayer.getInventory().add(new ItemStack(ModItems.GRAPESHOT.get(), 8));
-            test.assertTrue(gun.use(level, loadedPlayer, InteractionHand.MAIN_HAND).getResult().consumesAction()
+            test.assertTrue(FlintlockItem.toggleReload(loadedPlayer)
                             && loadedPlayer.isUsingItem(), "Expected to reload " + gun);
             for (int i = 0; i < FlintlockItem.RELOAD_TICKS; i++) {
                 loadedPlayer.tick();
@@ -276,15 +276,19 @@ public final class ParalysisGameTests {
                     gun + " fired or lost its loaded state during paralysis");
         }
 
-        player.removeEffect(ModEffects.PARALYSIS.get());
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.FLINTLOCK_PISTOL.get()));
         player.getInventory().add(new ItemStack(ModItems.GRAPESHOT.get(), 8));
-        player.startUsingItem(InteractionHand.MAIN_HAND);
+        test.assertTrue(!FlintlockItem.toggleReload(player), "Reload key bypassed paralysis");
+        player.removeEffect(ModEffects.PARALYSIS.get());
+        player.setPos(test.absoluteVec(new Vec3(3.5, 15, 5.5)));
+        FlintlockItem.toggleReload(player);
         test.assertTrue(FlintlockItem.isReloading(player), "Expected reload after the bout cleared");
         // Use a fresh player for an immediate second onset rather than bypassing the reapplication guard.
         var reloadPlayer = test.makeMockSurvivalPlayer();
+        reloadPlayer.setPos(player.position());
         reloadPlayer.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.BLUNDERBUSS.get()));
-        reloadPlayer.startUsingItem(InteractionHand.MAIN_HAND);
+        reloadPlayer.getInventory().add(new ItemStack(ModItems.GRAPESHOT.get(), 2));
+        FlintlockItem.toggleReload(reloadPlayer);
         test.assertTrue(FlintlockItem.isReloading(reloadPlayer), "Expected reload to start");
         reloadPlayer.addEffect(effect(160, 1));
         test.assertTrue(!reloadPlayer.isUsingItem() && !FlintlockItem.isLoaded(reloadPlayer.getMainHandItem()),

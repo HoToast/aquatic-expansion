@@ -10,6 +10,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.WeakHashMap;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.KeyframeAnimations;
 import net.minecraft.client.model.HierarchicalModel;
@@ -23,6 +24,8 @@ public final class SeaDrakeModel extends HierarchicalModel<SeaDrake> {
     private static final float BLEND_TICKS = 5.0F;
     private final PerFaceFishMesh mesh = PerFaceFishMesh.load(SeaDrake.ID);
     private final Map<Clip, AnimationDefinition> clips = ReefFishArt.loadAnimations(SeaDrake.ID, "default", Clip.class);
+    private final Map<LandClip, AnimationDefinition> land = ReefFishArt.loadAnimations(SeaDrake.ID, "land", LandClip.class);
+    private final Map<SeaDrake, GroundPose> grounded = new WeakHashMap<>();
     private final Vector3f animationVector = new Vector3f();
     private final ModelPart body = part("body");
     private final ModelPart head = part("head");
@@ -51,9 +54,32 @@ public final class SeaDrakeModel extends HierarchicalModel<SeaDrake> {
     public void setupAnim(SeaDrake drake, float limbSwing, float limbSwingAmount, float ageInTicks,
                           float netHeadYaw, float headPitch) {
         root().getAllParts().forEach(ModelPart::resetPose);
-        if (!drake.isAlive() || !drake.isInWater() || drake.isNoAi()) {
+        if (!drake.isAlive()) {
             return;
         }
+        GroundPose pose = grounded.computeIfAbsent(drake, ignored -> new GroundPose());
+        pose.sample(drake);
+        if (pose.previous > 0 || pose.contact > 0) {
+            float partial = Mth.clamp(ageInTicks - drake.tickCount, 0, 1);
+            float weight = Mth.lerp(partial, pose.previous, pose.contact);
+            if (weight > 0) {
+                float walking = Mth.lerp(partial, pose.lastMove, pose.move);
+                float phase = pose.phase + pose.step * partial;
+                playLand(LandClip.LAND_IDLE, drake.isNoAi() ? 0 : ageInTicks, weight * (1 - walking));
+                playLand(LandClip.LAND_CRAWL, phase, weight * walking);
+                float steering = Mth.lerp(partial, pose.lastTurn, pose.turn);
+                playLand(steering < 0 ? LandClip.LAND_STEER_LEFT : LandClip.LAND_STEER_RIGHT,
+                        phase, weight * walking * Math.abs(steering));
+                // Roll the tail onto its side before lowering the belly.
+                body.y = body.getInitialPose().y + (body.y - body.getInitialPose().y) * weight;
+                for (int i = joints.length - 3; i < joints.length; i++) {
+                    joints[i].zRot *= 2 - weight;
+                }
+                if (!drake.isNoAi()) animate(Clip.SWIM, ageInTicks, 1 - weight);
+                return;
+            }
+        }
+        if (!drake.isInWater() || drake.isNoAi()) return;
         if (drake.attack() == SeaDrake.Attack.TAIL) {
             float swing = SeaDrakeTailSweep.swing(drake.attackTicks(ageInTicks));
             for (int i = 0; i < joints.length; i++) {
@@ -123,6 +149,39 @@ public final class SeaDrakeModel extends HierarchicalModel<SeaDrake> {
     public void renderToBuffer(PoseStack stack, VertexConsumer buffer, int light, int overlay,
                                float red, float green, float blue, float alpha) {
         mesh.render(stack, buffer, light, overlay, red, green, blue, alpha);
+    }
+
+    private enum LandClip { LAND_IDLE, LAND_CRAWL, LAND_STEER_LEFT, LAND_STEER_RIGHT }
+
+    private void playLand(LandClip action, float ticks, float weight) {
+        if (weight > 0) KeyframeAnimations.animate(this, land.get(action), Math.round(ticks * 50), weight, animationVector);
+    }
+
+    // Model instances are shared. Each visible animal needs its own landing and stride phase.
+    private static final class GroundPose {
+        private int tick = -1;
+        private float contact, previous, move, lastMove, turn, lastTurn, phase, step;
+
+        void sample(SeaDrake drake) {
+            if (tick == drake.tickCount) return;
+            boolean dry = !drake.isInWater() && drake.onGround();
+            if (tick < 0 || tick + 1 != drake.tickCount) {
+                contact = dry ? 1 : 0;
+                phase = 17;
+                move = turn = step = 0;
+            }
+            tick = drake.tickCount;
+            previous = contact;
+            contact = Mth.approach(contact, dry ? 1 : 0, 1 / 6.0F);
+            lastMove = move;
+            lastTurn = turn;
+            phase = (phase + step) % 38;
+            double distance = Math.hypot(drake.getX() - drake.xo, drake.getZ() - drake.zo);
+            float speed = dry && !drake.isNoAi() && distance < 0.6 ? (float) distance : 0;
+            move = Mth.approach(move, Mth.clamp(speed / 0.008F, 0, 1), 0.2F);
+            turn = Mth.approach(turn, Mth.clamp(Mth.wrapDegrees(drake.yBodyRot - drake.yBodyRotO) / 6, -1, 1), 0.25F);
+            step = Math.min(1.75F, speed * 76);
+        }
     }
 
     private enum Clip {

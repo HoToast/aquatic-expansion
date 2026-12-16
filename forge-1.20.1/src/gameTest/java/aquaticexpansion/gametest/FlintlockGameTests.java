@@ -101,20 +101,22 @@ public final class FlintlockGameTests {
         var main = new ItemStack(pistol);
         var off = new ItemStack(blunderbuss);
         player.setItemInHand(MAIN, main);
+        player.setItemInHand(OFF, off);
         player.getInventory().setItem(10, new ItemStack(ModItems.GRAPESHOT.get(), 3));
+        test.assertTrue(!pistol.use(test.getLevel(), player, MAIN).getResult().consumesAction()
+                && !player.isUsingItem(), "Use must pass through to the offhand without reloading");
         reload(test, player, MAIN, pistol);
         test.assertTrue(ammo(player) == 2, "Pistol consumes one round on completion");
 
-        player.setItemInHand(MAIN, ItemStack.EMPTY);
-        player.setItemInHand(OFF, off);
         reload(test, player, OFF, blunderbuss);
+        test.assertTrue(!FlintlockItem.toggleReload(player), "Two loaded guns must ignore reload");
         test.assertTrue(ammo(player) == 0, "Blunderbuss consumes two rounds on completion");
         var restored = ItemStack.of(main.save(new CompoundTag()));
         player.setItemInHand(MAIN, restored);
         test.assertTrue(FlintlockItem.isLoaded(main) && FlintlockItem.isLoaded(restored)
                 && FlintlockItem.isLoaded(off), "Both loaded states should persist independently in NBT");
 
-        test.assertTrue(FlintlockItem.fireSelected(player), "Middle click should fire a loaded gun");
+        test.assertTrue(FlintlockItem.fireSelected(player), "Fire input should fire a loaded gun");
         var blasts = nearby(test, player.getEyePosition());
         test.assertTrue(blasts.size() == 4 && !FlintlockItem.isLoaded(restored)
                         && FlintlockItem.isLoaded(off) && ammo(player) == 0,
@@ -164,30 +166,30 @@ public final class FlintlockGameTests {
         var pistol = ModItems.FLINTLOCK_PISTOL.get();
         var first = new ItemStack(pistol);
         player.setItemInHand(OFF, first);
-        test.assertTrue(!pistol.use(test.getLevel(), player, OFF).getResult().consumesAction() && !player.isUsingItem(),
+        test.assertTrue(!FlintlockItem.toggleReload(player) && !player.isUsingItem(),
                 "Empty ammunition must reject reload");
         player.getInventory().add(new ItemStack(ModItems.GRAPESHOT.get(), 4));
-        pistol.use(test.getLevel(), player, OFF);
+        FlintlockItem.toggleReload(player);
         advance(player, 59);
         player.releaseUsingItem();
         assertInterrupted(test, player, first);
-        pistol.use(test.getLevel(), player, OFF);
+        FlintlockItem.toggleReload(player);
         advance(player, 11);
         player.hurt(test.getLevel().damageSources().generic(), 5.0F);
         assertInterrupted(test, player, first);
-        pistol.use(test.getLevel(), player, OFF);
+        FlintlockItem.toggleReload(player);
         advance(player, 10);
         var second = new ItemStack(pistol);
         player.setItemInHand(OFF, second);
         advance(player, 1);
         assertInterrupted(test, player, second);
-        pistol.use(test.getLevel(), player, OFF);
+        FlintlockItem.toggleReload(player);
         advance(player, 20);
         var eye = BlockPos.containing(player.getEyePosition());
         test.getLevel().setBlockAndUpdate(eye, Blocks.WATER.defaultBlockState());
         advance(player, 1);
         assertInterrupted(test, player, second);
-        test.assertTrue(!pistol.use(test.getLevel(), player, OFF).getResult().consumesAction(),
+        test.assertTrue(!FlintlockItem.toggleReload(player),
                 "Submerged eyes must reject starting a reload");
         test.getLevel().setBlockAndUpdate(eye, Blocks.AIR.defaultBlockState());
         player.getInventory().clearContent();
@@ -222,7 +224,7 @@ public final class FlintlockGameTests {
             var stack = new ItemStack(gun);
             player.setItemInHand(MAIN, stack);
             player.getInventory().setItem(2, new ItemStack(ammunition, 4));
-            gun.use(test.getLevel(), player, MAIN);
+            FlintlockItem.toggleReload(player);
             advance(player, 10);
 
             for (int hit = 0; hit < 3; hit++) {
@@ -244,7 +246,7 @@ public final class FlintlockGameTests {
                             && player.getUseItemRemainingTicks() == 0 && !FlintlockItem.isLoaded(stack)
                             && player.getInventory().countItem(ammunition) == 4,
                     gun.type() + " should stop and clear progress at the exact threshold without consuming ammunition");
-            gun.use(test.getLevel(), player, MAIN);
+            FlintlockItem.toggleReload(player);
             advance(player, 1);
             test.assertTrue(FlintlockItem.isReloading(player) && player.getTicksUsingItem() == 1,
                     gun.type() + " should start a new reload at tick one");
@@ -258,7 +260,7 @@ public final class FlintlockGameTests {
         var rifle = ModItems.FLINTLOCK_RIFLE.get();
         player.setItemInHand(MAIN, new ItemStack(rifle));
         player.getInventory().setItem(2, new ItemStack(ModItems.SLUG.get()));
-        rifle.use(test.getLevel(), player, MAIN);
+        FlintlockItem.toggleReload(player);
         advance(player, 10);
 
         player.setAbsorptionAmount(6.0F);
@@ -303,12 +305,12 @@ public final class FlintlockGameTests {
             Items.SHIELD.use(level, player, OFF);
             advance(player, 5);
             test.assertTrue(player.isBlocking() && !FlintlockItem.isReloading(player), "Shield alone must not start reload");
-            test.assertTrue(!pistol.use(level, player, MAIN).getResult().consumesAction() && player.isBlocking()
+            test.assertTrue(!FlintlockItem.toggleReload(player) && player.isBlocking()
                             && !FlintlockItem.isReloading(player) && ammo(player) == 4,
                     "Trying to reload during shield use must preserve blocking and ammunition");
             player.releaseUsingItem();
 
-            pistol.use(level, player, MAIN);
+            FlintlockItem.toggleReload(player);
             advance(player, 10);
             Items.SHIELD.use(level, player, OFF);
             test.assertTrue(FlintlockItem.isReloading(player) && !player.isBlocking() && player.getUsedItemHand() == MAIN
@@ -329,7 +331,7 @@ public final class FlintlockGameTests {
             var unloaded = new ItemStack(pistol);
             player.setItemInHand(MAIN, unloaded);
             player.getInventory().setItem(2, new ItemStack(ModItems.GRAPESHOT.get(), 4));
-            pistol.use(level, player, MAIN);
+            FlintlockItem.toggleReload(player);
             advance(player, 12);
             player.releaseUsingItem();
             Items.SHIELD.use(level, player, OFF);
@@ -351,7 +353,7 @@ public final class FlintlockGameTests {
             player.setItemInHand(MAIN, gun);
             player.setItemInHand(OFF, new ItemStack(Items.SHIELD));
             player.getInventory().setItem(2, new ItemStack(ModItems.GRAPESHOT.get(), 4));
-            pistol.use(level, player, MAIN);
+            FlintlockItem.toggleReload(player);
             advance(player, 12);
             player.setItemInHand(MAIN, new ItemStack(Items.SHIELD));
             test.assertTrue(player.getUseItem() == gun && player.isUsingItem()
@@ -360,7 +362,7 @@ public final class FlintlockGameTests {
             advance(player, 1);
 
             player.setItemInHand(MAIN, gun);
-            pistol.use(level, player, MAIN);
+            FlintlockItem.toggleReload(player);
             advance(player, 59);
             player.getInventory().setItem(2, ItemStack.EMPTY);
             advance(player, 1);
@@ -386,7 +388,7 @@ public final class FlintlockGameTests {
         test.assertTrue(FlintlockItem.fireSelected(player) && nearby(test, player.getEyePosition()).size() == 4
                         && player.getMainHandItem().is(Items.IRON_PICKAXE)
                         && level.getBlockState(test.absolutePos(wall)).is(Blocks.STONE),
-                "A middle click should fire the offhand gun without mining or replacing the pickaxe");
+                "A direct server fire request should use the offhand gun without mining or replacing the pickaxe");
         nearby(test, player.getEyePosition()).forEach(FlintlockPellet::discard);
 
         test.setBlock(wall, Blocks.AIR);
@@ -407,7 +409,7 @@ public final class FlintlockGameTests {
 
         player.setItemInHand(MAIN, new ItemStack(Items.IRON_SWORD));
         player.getCooldowns().removeCooldown(gun);
-        test.assertTrue(FlintlockItem.fireSelected(player), "Middle click should fire the offhand gun at a melee-range target");
+        test.assertTrue(FlintlockItem.fireSelected(player), "Fire input should fire the offhand gun at a melee-range target");
         target.discard();
         nearby(test, player.getEyePosition()).forEach(FlintlockPellet::discard);
         test.succeed();
@@ -567,14 +569,16 @@ public final class FlintlockGameTests {
         player.getInventory().setItem(2, new ItemStack(ModItems.SLUG.get(), 2));
         test.assertTrue(!FlintlockItem.fireSelected(player) && FlintlockItem.isLoaded(pistol),
                 "A rifle in the main hand locks offhand firing");
-        test.assertTrue(rifle.use(level, player, MAIN).getResult().consumesAction(), "Reload starts in the main hand");
+        test.assertTrue(FlintlockItem.toggleReload(player), "Reload starts in the main hand");
         advance(player, 79);
         test.assertTrue(FlintlockItem.isReloading(player) && !FlintlockItem.isAiming(player)
                         && player.getInventory().countItem(ModItems.SLUG.get()) == 2,
                 "No item is spent before tick 80");
         advance(player, 1);
-        test.assertTrue(FlintlockItem.isAiming(player) && player.getInventory().countItem(ModItems.SLUG.get()) == 1,
-                "Held use enters aim when reload completes and spends one slug");
+        test.assertTrue(!player.isUsingItem() && player.getInventory().countItem(ModItems.SLUG.get()) == 1,
+                "Reload must end without forced aim");
+        rifle.use(level, player, MAIN);
+        test.assertTrue(FlintlockItem.isAiming(player), "Held use can start aiming after completion");
         test.assertTrue(FlintlockItem.fireSelected(player) && !FlintlockItem.isAiming(player) && !FlintlockItem.isLoaded(main),
                 "Aim permits one shot and ends when the rifle becomes unloaded");
         var shots = nearby(test, player.getEyePosition());
@@ -622,17 +626,24 @@ public final class FlintlockGameTests {
             player.setItemInHand(MAIN, stack);
             player.getInventory().setItem(2, new ItemStack(ammo, 2));
             rifle.use(level, player, MAIN);
+            advance(player, 81);
+            test.assertTrue(FlintlockItem.isAiming(player) && !FlintlockItem.isLoaded(stack)
+                    && player.getInventory().countItem(ammo) == 2, "Unloaded aim must not reload");
+            FlintlockItem.toggleReload(player);
             advance(player, 79);
-            player.releaseUsingItem();
+            FlintlockItem.toggleReload(player);
             test.assertTrue(!FlintlockItem.isLoaded(stack) && !FlintlockItem.isAiming(player)
-                    && player.getInventory().countItem(ammo) == 2, "Release on tick 79 spends no ammo");
-            rifle.use(level, player, MAIN);
+                    && !player.isUsingItem() && player.getInventory().countItem(ammo) == 2, "Cancel on tick 79 spends no ammo");
+            FlintlockItem.toggleReload(player);
             advance(player, 79);
             test.assertTrue(FlintlockItem.isReloading(player) && !FlintlockItem.isLoaded(stack)
                     && player.getInventory().countItem(ammo) == 2, "The next reload must start over");
             advance(player, 1);
-            test.assertTrue(FlintlockItem.isAiming(player) && player.getInventory().countItem(ammo) == 1,
-                    "Tick 80 consumes one slug and enters aim while the button remains held");
+            test.assertTrue(!player.isUsingItem() && FlintlockItem.isLoaded(stack)
+                    && player.getInventory().countItem(ammo) == 1, "Tick 80 consumes one slug and stops");
+            rifle.use(level, player, MAIN);
+            test.assertTrue(FlintlockItem.isAiming(player) && !FlintlockItem.toggleReload(player)
+                    && FlintlockItem.isAiming(player), "Reload leaves loaded aim alone");
             advance(player, 2);
             test.assertTrue(player.getInventory().countItem(ammo) == 1, "Holding aim must not spend a second slug");
             player.releaseUsingItem();
@@ -1155,7 +1166,7 @@ public final class FlintlockGameTests {
 
     private static void reload(GameTestHelper test, Player player, InteractionHand hand, FlintlockItem gun) {
         int before = ammo(player);
-        test.assertTrue(gun.use(test.getLevel(), player, hand).getResult().consumesAction()
+        test.assertTrue(FlintlockItem.toggleReload(player)
                         && player.getUsedItemHand() == hand, "The chosen hand should start reloading");
         advance(player, 59);
         test.assertTrue(player.isUsingItem() && !FlintlockItem.isLoaded(player.getItemInHand(hand)) && ammo(player) == before,
@@ -1163,9 +1174,8 @@ public final class FlintlockGameTests {
         advance(player, 1);
         test.assertTrue(!FlintlockItem.isReloading(player) && FlintlockItem.isLoaded(player.getItemInHand(hand)),
                 "Tick 60 must complete the reload");
-        test.assertTrue(!FlintlockItem.fireSelected(player),
-                "The same held input must not go on to fire");
-        player.releaseUsingItem();
+        test.assertTrue(!player.isUsingItem() && nearby(test, player.getEyePosition()).isEmpty(),
+                "Completing reload releases the hand without firing");
     }
 
     private static void assertInterrupted(GameTestHelper test, Player player, ItemStack item) {

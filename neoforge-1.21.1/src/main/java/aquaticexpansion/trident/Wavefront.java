@@ -215,14 +215,25 @@ public final class Wavefront extends Entity implements IEntityWithComplexSpawn {
 
     private void contact(ServerLevel level, Entity target, Vec3 point, TridentParameters.WaveStats stats,
                          net.minecraft.world.damagesource.DamageSource source, float damage) {
-        if (!contacted.add(target.getUUID()) || !target.hurt(source, damage) || !target.isAlive()) return;
+        UUID targetId = target.getUUID();
+        if (!contacted.add(targetId)) return;
+        var batches = TridentBatches.get(level);
+        if (ghost && batches.hasGhostWaveHit(batchId, targetId)) {
+            // Later fronts can still push from their own direction, without another hurt call.
+            if (target.isInvulnerableTo(source)
+                    || target instanceof LivingEntity living && living.isDamageSourceBlocked(source)) return;
+        } else {
+            if (!target.hurt(source, damage)) return;
+            if (ghost) batches.recordGhostWaveHit(batchId, targetId);
+            if (!target.isAlive()) return;
+        }
         // TridentDamageMixin suppresses the vanilla hurt impulse for this damage source.
         Vec3 direction = target.getBoundingBox().getCenter().subtract(position());
         if (!inKnockbackSector(direction)) return;
         double resistance = target instanceof LivingEntity living ? living.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) : 0;
         double requested = stats.knockback() * (1 - Math.min(position().distanceTo(point) / stats.radius(), 1))
                 * (1 - Mth.clamp(resistance, 0, 1));
-        double force = TridentBatches.get(level).reserveImpulse(batchId, target.getUUID(), requested,
+        double force = batches.reserveImpulse(batchId, targetId, requested,
                 TridentParameters.batchKnockbackLimit(enchantmentLevel));
         if (force <= 0) return;
         direction = direction.lengthSqr() < 1.0E-6 ? incoming : direction.normalize();

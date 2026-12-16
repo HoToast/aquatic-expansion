@@ -2,7 +2,7 @@
   "description": {
     "translate": "enchantment.aquatic_expansion.spirit_conjuration"
   },
-  "supported_items": "#minecraft:enchantable/trident",
+  "supported_items": "#aquatic_expansion:tridents",
   "weight": 2,
   "max_level": 3,
   "min_cost": {

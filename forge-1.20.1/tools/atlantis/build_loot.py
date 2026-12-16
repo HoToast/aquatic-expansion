@@ -145,10 +145,11 @@ def define_tables():
           treasure=[("nautilus_shell", 1, 2, 30), (tooth, 1, 3, 25), (bone, 1, 2, 20)],
           gear=[(harpoon, 1, 3, 20), (tool, 1, 1, 5)])
 
+    hide_pool = chance([(MOD + ":sea_drake_hide", 3, 6, 30)])
     chest("medium/domus", [("gold_ingot", 3, 6), ("emerald", 3, 6), ("gold_nugget", 6, 15)],
           supply=[("bread", 3, 6, 40), (short, 1, 2, 30), (long, 1, 1, 15)], platinum=[(nugget, 3, 8, 50), (ingot, 1, 2, 20)],
           treasure=[("diamond", 1, 3, 25), ("heart_of_the_sea", 1, 1, 15), (maw, 1, 1, 10)],
-          gear=[(coral, 1, 1, 20), (tool, 1, 1, 15)])
+          gear=[(coral, 1, 1, 20), (tool, 1, 1, 15)], extra=[hide_pool])
     chest("medium/stoa", [("copper_ingot", 5, 12), ("gold_ingot", 2, 5), ("emerald", 3, 8), ("prismarine_shard", 4, 10)],
           supply=[("bread", 2, 5, 35), (short, 1, 2, 35), (long, 1, 1, 15)], platinum=[(nugget, 3, 6, 40), (ingot, 1, 1, 15)],
           treasure=[("nautilus_shell", 1, 3, 45)], gear=[(coral, 1, 1, 15), (tool, 1, 1, 10), (harpoon, 1, 3, 15)])
@@ -163,7 +164,7 @@ def define_tables():
           treasure=[("sponge", 1, 3, 30), ("nautilus_shell", 1, 3, 35), (underwater, 1, 1, 20)])
 
     library = [("book", 3, 8), ("paper", 4, 16), ("gold_ingot", 3, 6), ("emerald", 3, 6)]
-    chest("large/library", library)
+    chest("large/library", library, extra=[hide_pool])
     chest("large/library_core", library, supply=[(long, 1, 1, 20)], platinum=[(nugget, 4, 8, 40), (ingot, 1, 2, 25)],
           treasure=[(general, 1, 1, 30), ("diamond", 1, 4, 30), (advanced, 1, 1, 20)],
           extra=[pool(1, [stack(advanced)])])
@@ -175,7 +176,8 @@ def define_tables():
     chest("large/theatre", [("gold_nugget", 6, 18), ("gold_ingot", 3, 6), ("emerald", 3, 5), ("copper_ingot", 4, 10)],
           supply=[("bread", 2, 5, 50)], platinum=[(nugget, 2, 5, 15)], treasure=[(sherd, 1, 3, 40)])
     arena = [("iron_ingot", 4, 12), ("gold_ingot", 3, 8), ("prismarine_shard", 3, 8)]
-    chest("large/amphitheatre", arena, gear=[("iron_sword", 1, 1, 20), ("@pools/iron_armor", 1, 1, 30), (harpoon, 1, 2, 20)])
+    chest("large/amphitheatre", arena, gear=[("iron_sword", 1, 1, 20), ("@pools/iron_armor", 1, 1, 30), (harpoon, 1, 2, 20)],
+          extra=[hide_pool])
     chest("large/amphitheatre_core", arena, supply=[("bread", 3, 8, 40), (short, 1, 2, 30), (long, 1, 1, 25)],
           platinum=[(nugget, 4, 9, 30), (ingot, 2, 5, 60)], gear=[(coral, 1, 1, 40), ("trident", 1, 1, 25), (platinum_harpoon, 1, 2, 15), (harpoon, 2, 4, 15)],
           extra=[chance([("diamond", 2, 4, 30), (combat, 1, 1, 35), (tooth, 2, 5, 25)], (1, 2))])
@@ -183,7 +185,8 @@ def define_tables():
                           ("prismarine_shard", 4, 10), ("prismarine_crystals", 4, 10), ("copper_ingot", 3, 8)],
           supply=[("bread", 3, 8, 45), (short, 1, 2, 30), (long, 1, 1, 20)], platinum=[(nugget, 4, 9, 50), (ingot, 1, 2, 25)],
           treasure=[("heart_of_the_sea", 1, 1, 20), ("nautilus_shell", 1, 3, 20), ("gold_block", 1, 2, 15),
-                    ("diamond", 1, 3, 20), (advanced, 1, 1, 15)], gear=[(coral, 1, 1, 20), (tool, 1, 1, 15)])
+                    ("diamond", 1, 3, 20), (advanced, 1, 1, 15)], gear=[(coral, 1, 1, 20), (tool, 1, 1, 15)],
+          extra=[hide_pool])
     chest("large/palace_core", [("gold_ingot", 5, 12), ("gold_nugget", 10, 24), ("emerald", 4, 10),
                                ("prismarine_shard", 5, 12), ("prismarine_crystals", 5, 12)],
           supply=[(long, 1, 2, 50), (merfolk, 1, 1, 25)], platinum=[(ingot, 4, 8, 70), (block, 1, 1, 10)],

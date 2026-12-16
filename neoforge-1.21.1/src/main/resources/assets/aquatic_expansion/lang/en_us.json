@@ -1,8 +1,11 @@
 {
+  "key.categories.aquatic_expansion": "Aquatic Expansion",
+  "key.aquatic_expansion.reload": "Reload / Cancel Reload",
+  "key.aquatic_expansion.bayonet": "Bayonet Thrust",
   "advancements.aquatic_expansion.root.title": "Beneath the Blue",
   "advancements.aquatic_expansion.root.description": "Discover and enter any ocean biome.",
   "advancements.aquatic_expansion.the_lost_past.title": "The Lost Past",
-  "advancements.aquatic_expansion.the_lost_past.description": "Discover an Atlantis ruin.",
+  "advancements.aquatic_expansion.the_lost_past.description": "Discover a Sunken Polis.",
   "advancements.aquatic_expansion.the_lurker.title": "The Lurker",
   "advancements.aquatic_expansion.the_lurker.description": "Obtain a Cursed Coral Sword.",
   "advancements.aquatic_expansion.shipwreck.title": "Shipwreck",

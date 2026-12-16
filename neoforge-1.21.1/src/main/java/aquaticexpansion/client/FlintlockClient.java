@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.WeakHashMap;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.ParticleStatus;
 import net.minecraft.client.model.HumanoidModel;
@@ -59,6 +60,8 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
@@ -74,6 +77,15 @@ import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(modid = AquaticExpansion.MOD_ID, value = Dist.CLIENT)
 public final class FlintlockClient {
+    private static final KeyMapping RELOAD = binding("reload", GLFW.GLFW_KEY_R);
+    private static final KeyMapping THRUST = binding("bayonet", GLFW.GLFW_KEY_V);
+    private static boolean waitForUseRelease;
+
+    private static KeyMapping binding(String action, int key) {
+        return new KeyMapping("key.aquatic_expansion." + action, KeyConflictContext.IN_GAME,
+                InputConstants.Type.KEYSYM, key, "key.categories.aquatic_expansion");
+    }
+
     private static final Map<LivingEntity, EnumMap<InteractionHand, Motion>> SHOTS = new WeakHashMap<>();
     private static final Map<LivingEntity, Integer> REGENERATING_UNTIL = new WeakHashMap<>();
     private static final Map<LivingEntity, ItemStack> RELOAD_SOUNDS = new WeakHashMap<>();
@@ -99,6 +111,12 @@ public final class FlintlockClient {
     @EventBusSubscriber(modid = AquaticExpansion.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static final class Registration {
         @SubscribeEvent
+        public static void registerKeys(RegisterKeyMappingsEvent event) {
+            event.register(RELOAD);
+            event.register(THRUST);
+        }
+
+        @SubscribeEvent
         public static void setup(FMLClientSetupEvent event) {
             event.enqueueWork(() -> {
                 for (var gun : new FlintlockItem[] {ModItems.FLINTLOCK_PISTOL.get(),
@@ -110,7 +128,7 @@ public final class FlintlockClient {
                     ItemProperties.register(gun, FlintlockPoses.resource("reload_progress"),
                             (stack, level, actor, seed) -> actor != null && FlintlockItem.isReloading(actor)
                                     && actor.getUseItem() == stack
-                                    ? (float) actor.getTicksUsingItem() / gun.reloadTicks() : 0.0F);
+                                    ? (float) FlintlockItem.reloadProgress(actor) / gun.reloadTicks() : 0.0F);
                 }
             });
         }
@@ -257,71 +275,81 @@ public final class FlintlockClient {
     }
 
     @SubscribeEvent
-    public static void fireOnMiddleClick(InputEvent.MouseButton.Pre event) {
-        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_MIDDLE && event.getAction() == GLFW.GLFW_PRESS
-                && handleFireInput(Minecraft.getInstance())) {
-            // Consume the press before vanilla can queue Pick Block on the same button.
-            event.setCanceled(true);
-        }
-    }
-
-    @SubscribeEvent
-    public static void fireOnGKey(InputEvent.Key event) {
-        if (event.getKey() != GLFW.GLFW_KEY_G || event.getAction() != GLFW.GLFW_PRESS) {
-            return;
-        }
+    public static void discardKeyboardRepeat(InputEvent.Key event) {
+        // KeyboardHandler queues a click for GLFW_REPEAT as well as the initial press.
+        if (event.getAction() != GLFW.GLFW_REPEAT) return;
+        int key = event.getKey();
+        int scan = event.getScanCode();
+        if (RELOAD.matches(key, scan)) RELOAD.consumeClick();
+        if (THRUST.matches(key, scan)) THRUST.consumeClick();
         var client = Minecraft.getInstance();
-        if (!InputConstants.isKeyDown(client.getWindow().getWindow(), GLFW.GLFW_KEY_F3)) {
-            handleFireInput(client);
+        if (client.player != null && usesAttackKey(client.player) && client.options.keyAttack.matches(key, scan)) {
+            client.options.keyAttack.consumeClick();
         }
     }
 
-    private static boolean handleFireInput(Minecraft client) {
+    private static boolean pressed(KeyMapping key) {
+        boolean pressed = false;
+        while (key.consumeClick()) pressed = true;
+        return pressed;
+    }
+
+    private static boolean hasOffhandPistol(LocalPlayer player) {
+        return player.getOffhandItem().getItem() instanceof FlintlockItem gun && !gun.type().rifle();
+    }
+
+    private static boolean usesAttackKey(LocalPlayer player) {
+        var main = player.getMainHandItem();
+        return main.getItem() instanceof FlintlockItem || main.isEmpty() && hasOffhandPistol(player);
+    }
+
+    public static void handleControls(Minecraft client) {
         var player = client.player;
-        if (player == null || player.isSpectator() || client.screen != null || client.getOverlay() != null
-                || !client.mouseHandler.isMouseGrabbed()) {
-            return false;
+        boolean reload = pressed(RELOAD);
+        boolean thrust = pressed(THRUST);
+        if (!client.options.keyUse.isDown() || player == null || !FlintlockItem.holdsRifle(player)) {
+            waitForUseRelease = false;
         }
-        if (!(player.getMainHandItem().getItem() instanceof FlintlockItem)
-                && !(player.getOffhandItem().getItem() instanceof FlintlockItem)) {
-            return false;
+        if (player == null || client.gameMode == null || player.isSpectator() || client.screen != null
+                || client.getOverlay() != null || !client.mouseHandler.isMouseGrabbed()) return;
+        var main = player.getMainHandItem();
+        if (!(main.getItem() instanceof FlintlockItem) && !hasOffhandPistol(player)) return;
+        boolean fire = usesAttackKey(player) && pressed(client.options.keyAttack);
+        if (!player.isAlive() || player.isHandsBusy() || Paralysis.isActive(player)) return;
+        if (InputConstants.isKeyDown(client.getWindow().getWindow(), GLFW.GLFW_KEY_F3)) {
+            reload = thrust = false;
         }
-        if (player.isAlive() && !player.isHandsBusy() && !Paralysis.isActive(player)
-                && (!player.isUsingItem() || FlintlockItem.isAiming(player))) {
+        if (thrust && main.is(ModItems.BAYONET_FLINTLOCK_RIFLE.get())
+                && client.hitResult instanceof EntityHitResult hit) {
+            if (player.isUsingItem()) client.gameMode.releaseUsingItem(player);
+            waitForUseRelease = client.options.keyUse.isDown();
+            client.gameMode.attack(player, hit.getEntity());
+            player.swing(InteractionHand.MAIN_HAND);
+        } else if (reload) {
+            FlintlockNetwork.requestReload();
+        } else if (fire && (!player.isUsingItem() || FlintlockItem.isAiming(player))) {
+            if (FlintlockItem.holdsRifle(player) && FlintlockItem.isLoaded(main)) {
+                waitForUseRelease = client.options.keyUse.isDown();
+            }
             player.connection.send(new ServerboundMovePlayerPacket.Rot(player.getYRot(), player.getXRot(), player.onGround()));
             FlintlockNetwork.requestFire();
         }
-        return true;
     }
 
     @SubscribeEvent
     public static void blockGunMelee(InputEvent.InteractionKeyMappingTriggered event) {
         var client = Minecraft.getInstance();
         var player = client.player;
-        if (event.isUseItem() && event.getHand() == InteractionHand.OFF_HAND && player != null
+        if (event.isUseItem() && (waitForUseRelease || event.getHand() == InteractionHand.OFF_HAND) && player != null
                 && FlintlockItem.holdsRifle(player)) {
             event.setCanceled(true);
             event.setSwingHand(false);
             return;
         }
-        if (event.isAttack() && player != null && !player.isSpectator()
-                && player.getMainHandItem().getItem() instanceof FlintlockItem gun
-                && (gun.type() != FlintlockType.BAYONET_RIFLE || !(client.hitResult instanceof EntityHitResult))) {
+        if (event.isAttack() && player != null && !player.isSpectator() && usesAttackKey(player)) {
             event.setCanceled(true);
             event.setSwingHand(false);
         }
-    }
-
-    public static void attackWhileUsingRifle(Minecraft client) {
-        var player = client.player;
-        if (player == null || client.gameMode == null || player.isSpectator() || !player.isAlive()
-                || !player.isUsingItem() || !player.getMainHandItem().is(ModItems.BAYONET_FLINTLOCK_RIFLE.get())
-                || !(client.hitResult instanceof EntityHitResult hit) || !client.options.keyAttack.consumeClick()) {
-            return;
-        }
-        client.gameMode.releaseUsingItem(player);
-        client.gameMode.attack(player, hit.getEntity());
-        player.swing(InteractionHand.MAIN_HAND);
     }
 
     @SubscribeEvent
@@ -365,7 +393,7 @@ public final class FlintlockClient {
             if (FlintlockItem.isReloading(actor)) {
                 if (actor.getUsedItemHand() != hand) return null;
                 var gun = (FlintlockItem) actor.getUseItem().getItem();
-                float progress = (actor.getTicksUsingItem() + partialTick) / gun.reloadTicks();
+                float progress = (FlintlockItem.reloadProgress(actor) + partialTick) / gun.reloadTicks();
                 var reload = FlintlockPoses.reload(gun.type(), arm, progress);
                 return reload == null ? null : new Visual(hand, arm, reload.pose(), true, -1, null, false, reload);
             }
@@ -453,7 +481,7 @@ public final class FlintlockClient {
         Integer thrust = THRUSTS.get(actor);
         if (FlintlockItem.isReloading(actor)) {
             clip = "reload";
-            float progress = Mth.clamp((actor.getTicksUsingItem() + partialTick) / gun.reloadTicks(), 0F, 1F);
+            float progress = Mth.clamp((FlintlockItem.reloadProgress(actor) + partialTick) / gun.reloadTicks(), 0F, 1F);
             tick = progress * RiflePoses.duration(clip);
         } else if (type == FlintlockType.BAYONET_RIFLE && thrust != null && tick - thrust < RiflePoses.duration("thrust")) {
             clip = "thrust";
@@ -724,6 +752,7 @@ public final class FlintlockClient {
     public static void tick(ClientTickEvent.Post event) {
         var client = Minecraft.getInstance();
         if (client.level == null) {
+            waitForUseRelease = false;
             SHOTS.clear();
             REGENERATING_UNTIL.clear();
             RELOAD_SOUNDS.clear();

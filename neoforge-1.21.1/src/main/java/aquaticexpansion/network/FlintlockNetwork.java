@@ -26,7 +26,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 
 @EventBusSubscriber(modid = AquaticExpansion.MOD_ID)
 public final class FlintlockNetwork {
-    private static final String VERSION = "2";
+    private static final String VERSION = "3";
     private static final Map<ServerPlayer, Integer> LAST_FIRE_REQUEST = new WeakHashMap<>();
 
     private FlintlockNetwork() {
@@ -38,12 +38,19 @@ public final class FlintlockNetwork {
                 (packet, context) -> FlintlockClient.onShot(packet));
         registrar.playToClient(Regeneration.TYPE, StreamCodec.ofMember(Regeneration::write, Regeneration::read),
                 (packet, context) -> FlintlockClient.onRegeneration(packet));
+        registrar.playToServer(ReloadRequest.TYPE, StreamCodec.unit(new ReloadRequest()), (packet, context) -> {
+            if (context.player() instanceof ServerPlayer sender) FlintlockItem.toggleReload(sender);
+        });
         registrar.playToServer(FireRequest.TYPE, StreamCodec.unit(new FireRequest()), (packet, context) -> {
             if (context.player() instanceof ServerPlayer sender
                     && !Objects.equals(LAST_FIRE_REQUEST.put(sender, sender.tickCount), sender.tickCount)) {
                 FlintlockItem.fireSelected(sender);
             }
         });
+    }
+
+    public static void requestReload() {
+        PacketDistributor.sendToServer(new ReloadRequest());
     }
 
     public static void requestFire() {
@@ -108,6 +115,16 @@ public final class FlintlockNetwork {
 
         private static Regeneration read(FriendlyByteBuf buffer) {
             return new Regeneration(buffer.readVarInt(), buffer.readVarInt());
+        }
+    }
+
+    private record ReloadRequest() implements CustomPacketPayload {
+        private static final Type<ReloadRequest> TYPE = new Type<>(
+                ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, "flintlock_reload"));
+
+        @Override
+        public Type<ReloadRequest> type() {
+            return TYPE;
         }
     }
 

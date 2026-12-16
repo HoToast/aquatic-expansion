@@ -31,6 +31,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = AquaticExpansion.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ReefFishRenderer extends MobRenderer<AbstractBreedableMarineFish, ReefFishModel> {
     private static final float STURGEON_HALF_FIN_SPAN = 0.2284F;
+    private static final String JUVENILE = "_juvenile";
     private static final List<String> ANGELFISH_APPEARANCES = Stream.concat(
             MarineAngelfish.VARIANTS.stream(), Stream.of(MarineAngelfish.PATCHOULI_APPEARANCE)).toList();
     private final Map<String, ReefFishModel> models;
@@ -48,7 +49,7 @@ public final class ReefFishRenderer extends MobRenderer<AbstractBreedableMarineF
         this.models = models;
         this.modelScale = modelScale;
         textures = new HashMap<>();
-        for (String variant : variants) {
+        for (String variant : models.keySet()) {
             textures.put(variant, ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID,
                     "textures/entity/" + species + "/" + variant + ".png"));
         }
@@ -69,7 +70,7 @@ public final class ReefFishRenderer extends MobRenderer<AbstractBreedableMarineF
         event.registerEntityRenderer(ModEntityTypes.MARINE_ANGELFISH.get(), context ->
                 new ReefFishRenderer(context, "marine_angelfish", ANGELFISH_APPEARANCES, 0.25F, 0.8075F));
         event.registerEntityRenderer(ModEntityTypes.GROUPER.get(), context ->
-                new ReefFishRenderer(context, "grouper", Grouper.VARIANTS, 0.35F, 0.608F));
+                new ReefFishRenderer(context, "grouper", Grouper.VARIANTS, 0.35F, 0.7F));
         event.registerEntityRenderer(ModEntityTypes.SEA_BREAM.get(), context ->
                 new ReefFishRenderer(context, SeaBream.ID, SeaBream.VARIANTS, 0.24F, 1.0F));
         event.registerEntityRenderer(ModEntityTypes.PARROTFISH.get(), context ->
@@ -98,6 +99,11 @@ public final class ReefFishRenderer extends MobRenderer<AbstractBreedableMarineF
             models.put(variant, usesPerFaceMesh(species, variant)
                     ? ReefFishModel.perFace(species, variant, meshName, animations)
                     : new ReefFishModel(context.bakeLayer(layer(species, variant)), variant, animations));
+            if (species.equals("marine_angelfish") && MarineAngelfish.VARIANTS.contains(variant)) {
+                // Juveniles share the adult animation and stranding keys. getScale() handles age.
+                String juvenile = variant + JUVENILE;
+                models.put(juvenile, ReefFishModel.perFace(species, variant, juvenile, animations));
+            }
         }
         return models;
     }
@@ -143,6 +149,11 @@ public final class ReefFishRenderer extends MobRenderer<AbstractBreedableMarineF
     }
 
     private static String appearanceId(AbstractBreedableMarineFish fish) {
-        return fish instanceof MarineAngelfish angelfish ? angelfish.appearanceId() : fish.variantId();
+        if (fish instanceof MarineAngelfish angelfish) {
+            String appearance = angelfish.appearanceId();
+            return angelfish.isBaby() && MarineAngelfish.VARIANTS.contains(appearance)
+                    ? appearance + JUVENILE : appearance;
+        }
+        return fish.variantId();
     }
 }

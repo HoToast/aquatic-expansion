@@ -23,7 +23,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -97,7 +96,7 @@ public final class TridentEffectClient {
         RELEASED.entrySet().removeIf(entry -> entry.getKey().isRemoved() || !entry.getKey().isUsingItem()
                 || entry.getKey().tickCount >= entry.getValue());
         for (var player : level.players()) {
-            int rank = player.isAlive() && player.isUsingItem() && player.getUseItem().is(Items.TRIDENT)
+            int rank = player.isAlive() && player.isUsingItem()
                     ? TridentAttacks.spiritLevel(player.getUseItem()) : 0;
             var charge = CHARGES.get(player);
             if (rank > 0 && !RELEASED.containsKey(player)) {

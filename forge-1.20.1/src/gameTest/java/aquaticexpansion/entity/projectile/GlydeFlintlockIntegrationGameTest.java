@@ -34,7 +34,7 @@ public final class GlydeFlintlockIntegrationGameTest {
             var ammo = new ItemStack(ModItems.GRAPESHOT.get(), 8);
             player.setItemInHand(InteractionHand.MAIN_HAND, weapon);
             player.getInventory().add(ammo);
-            test.assertTrue(gun.use(level, player, InteractionHand.MAIN_HAND).getResult().consumesAction()
+            test.assertTrue(FlintlockItem.toggleReload(player)
                     && FlintlockItem.isReloading(player), "The dry survival player must start reloading");
             int ammoBefore = player.getInventory().countItem(ModItems.GRAPESHOT.get());
             test.assertTrue(ammoBefore == 8, "Reload start must leave all eight rounds available");

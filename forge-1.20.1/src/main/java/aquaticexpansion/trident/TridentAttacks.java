@@ -13,7 +13,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -23,6 +22,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -31,20 +32,23 @@ public final class TridentAttacks {
     private TridentAttacks() {}
 
     public static int spiritLevel(ItemStack stack) {
-        return Mth.clamp(stack.getEnchantmentLevel(ModEnchantments.SPIRIT_CONJURATION.get()), 0, 3);
+        return ModEnchantments.supportsTridentEnchantments(stack)
+                ? Mth.clamp(stack.getEnchantmentLevel(ModEnchantments.SPIRIT_CONJURATION.get()), 0, 3) : 0;
     }
 
     public static int waveLevel(ItemStack stack) {
-        return Mth.clamp(stack.getEnchantmentLevel(ModEnchantments.WAVEBREAKER.get()), 0, 2);
+        return ModEnchantments.supportsTridentEnchantments(stack)
+                ? Mth.clamp(stack.getEnchantmentLevel(ModEnchantments.WAVEBREAKER.get()), 0, 2) : 0;
     }
 
     public static boolean canChannelInWeather(Level level) {
         return level.isThundering() || level.isRaining();
     }
 
-    public static void startedCharging(Player player) {
-        if (player.level() instanceof ServerLevel level && player.getUseItem().is(Items.TRIDENT)
-                && spiritLevel(player.getUseItem()) > 0) {
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void startedCharging(LivingEntityUseItemEvent.Start event) {
+        if (event.getEntity() instanceof Player player && player.level() instanceof ServerLevel level
+                && spiritLevel(event.getItem()) > 0) {
             level.playSound(null, player, ModSoundEvents.SPIRIT_SUMMON.get(), SoundSource.PLAYERS, 0.75F, 1);
         }
     }
@@ -66,7 +70,8 @@ public final class TridentAttacks {
     }
 
     public static void onRiptide(Player player, ItemStack stack) {
-        if (!(player.level() instanceof ServerLevel level) || !stack.is(Items.TRIDENT)) return;
+        if (!(player.level() instanceof ServerLevel level) || !ModEnchantments.supportsTridentEnchantments(stack)
+                || EnchantmentHelper.getRiptide(stack) <= 0) return;
         int wave = waveLevel(stack);
         int spirit = spiritLevel(stack);
         RiptideWave.end(player);

@@ -4,9 +4,16 @@
 
 Versions are listed from newest to oldest. Each entry identifies the loaders supported by the release or tested candidate at the time.
 
-## v2.2.3 · Sunken Polis
+## [v2.2.3 · Sunken Polis, marine life and controls](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.2.3)
 
-- In development. The existing underwater ruins are now called Sunken Polis. The Lost Past now reads “Discover a Sunken Polis.” Existing worlds keep their structure, loot, and advancement IDs.
+**Back up your world and update the server and all clients together.**
+
+- The underwater ruins formerly called Atlantis are now Sunken Polis. The Lost Past has a new description. Structure, template, loot table and advancement IDs stay the same in existing worlds.
+- Regular chests in the domus, library, amphitheatre and palace each have a 30% chance to contain 3–6 extra Sea Drake Hides. Core chests are unchanged. Drakeskin armor now increases swimming speed by 15% per piece, up to 60% for a full set.
+- Antarctic Toothfish stop hunting and flee for about five seconds when injured by a player. They no longer retaliate against players.
+- Updated Sea Drake, Skeleton Fish, Blacktip Reef Shark and Lionfish models and textures. Sea Drakes now idle, crawl and turn on land. Six Angelfish variants have distinct juvenile appearances. Sea Bream have softer fin edges and Groupers appear larger.
+- Spectral Wavebreaker waves from one throw damage each target at most once. Direct spirit hits and individual wave knockback still apply separately. Wavebreaker and Spirit Conjuration now support tagged tridents that use the shared throwing or Riptide mechanics.
+- Left-click to fire, press R to start or cancel reloading, hold right-click to aim a rifle and press V to use the bayonet. Middle-click picks blocks again. The alternate G binding is temporarily disabled to avoid conflicts with Curios. You can mine with a tool in your main hand or left-click with an empty main hand to use an offhand pistol.
 
 ## [v2.2.2 · Bluefin Tuna, Snow Crabs, and Atlantis](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.2.2)
 

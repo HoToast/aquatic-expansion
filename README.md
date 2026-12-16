@@ -1,22 +1,20 @@
 # Aquatic Expansion · 海洋生态拓展
 
-**[Download v2.2.2 · 下载正式版](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.2.2)**
+**[Download v2.2.3 · 下载正式版](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.2.3)**
 
 Explore the Sunken Polis ruins, dive into the Midnight Zone, and raise sea bream in Minecraft Java Edition. Aquatic Expansion adds marine life, ocean biomes, underwater structures, and diving gear.
 
 探索沉沦城邦，潜入午夜区，或在家里养一群鲷鱼。《海洋生态拓展》为 Minecraft Java 版加入海洋生物、海洋群系、水下遗迹和潜水装备。
 
-[v2.2.3 开发中 · 沉沦城邦 / Sunken Polis in development](CHANGELOG.md)
+## [v2.2.3 · 本次更新 / What’s new](CHANGELOG.md)
 
-## [v2.2.2 · 本次更新 / What’s new](CHANGELOG.md)
+沉沦城邦的四类普通箱可以开出亚龙皮。六种神仙鱼有了独立的幼体外观。南极犬牙鱼受击后会逃跑。燧发枪改用左键，G 留给其他模组。
 
-蓝鳍金枪鱼加入海洋，带鱼恢复自然生成。用鱼食繁殖青花鱼、鲣鱼和鲑鱼，或探索海底城邦的五座加高建筑和七种新遗迹。
+Find Sea Drake Hides in four types of Sunken Polis chests, raise six Angelfish variants with distinct juvenile appearances and watch Antarctic Toothfish flee when hurt. Flintlocks now use left-click, freeing G for other mods.
 
-Bluefin Tuna join the oceans, and Hairtail spawn naturally again. Breed Mackerel, Skipjack Tuna, and Salmon with Fish Food, or explore five taller buildings and seven new decorative ruins in the underwater settlement.
+**联机时请同时更新客户端和服务器。升级前请备份存档。**
 
-**升级前请备份存档。旧版生、熟帝王蟹躯干会消失，不会自动兑换为蟹腿。**
-
-**Back up your world before upgrading. Raw and cooked King Crab Bodies will disappear without compensation.**
+**Back up your world and update the server and all clients together.**
 
 | Language · 语言 | Installation & build · 安装与构建 | Version history · 版本历史 |
 | --- | --- | --- |

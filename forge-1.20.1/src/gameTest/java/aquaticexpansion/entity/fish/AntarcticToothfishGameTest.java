@@ -3,8 +3,11 @@ package aquaticexpansion.entity.fish;
 import aquaticexpansion.AquaticExpansion;
 import aquaticexpansion.registry.ModEntityTypes;
 import aquaticexpansion.registry.ModItems;
+import com.mojang.authlib.GameProfile;
+import java.io.IOException;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -13,6 +16,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Difficulty;
@@ -35,6 +40,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -88,58 +94,80 @@ public final class AntarcticToothfishGameTest {
         test.succeed();
     }
 
-    @GameTest(template = TANK)
-    public static void toothfishRetaliatesOnlyAfterAnAttackAndEnforcesBiteCooldown(GameTestHelper test) {
-        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(1, 2, 1), new BlockPos(12, 7, 7))) {
-            test.setBlock(pos, Blocks.WATER);
-        }
+    @GameTest(template = TANK, timeoutTicks = 170, batch = "toothfish_player_behavior")
+    public static void loadedToothfishIgnoresNearbyPlayersAndSwimsAwayAfterAttack(GameTestHelper test) throws IOException {
+        fillTank(test);
         var level = test.getLevel();
-        var fish = test.spawn(ModEntityTypes.ANTARCTIC_TOOTHFISH.get(), 4.5F, 4, 4.5F);
-        fish.setNoAi(true);
-        fish.setNoGravity(true);
-        var attacker = test.makeMockSurvivalPlayer();
-        attacker.setPos(fish.getX() + 1.4, fish.getY(), fish.getZ());
-        attacker.baseTick();
-        Goal retaliation = fish.goalSelector.getAvailableGoals().stream()
-                .filter(goal -> goal.getPriority() == 0).findFirst().orElseThrow().getGoal();
-        test.runAtTickTime(5, () -> {
-            test.assertTrue(fish.isInWater() && attacker.isInWater() && !retaliation.canUse(),
-                    "An unprovoked toothfish must leave the player alone");
-            var previous = level.getDifficulty();
-            try {
-                level.getServer().setDifficulty(Difficulty.NORMAL, true);
-                test.assertTrue(fish.hurt(level.damageSources().playerAttack(attacker), 1)
-                        && retaliation.canUse(), "Toothfish did not select its underwater attacker");
-                retaliation.start();
-                test.assertTrue(fish.getTarget() == attacker && fish.motion() == AntarcticToothfish.Motion.PREDATE,
-                        "Retaliation should set the chase target and animation state");
-                retaliation.tick();
-                test.assertTrue(attacker.getHealth() == 16, "Normal bite must deal four damage");
-            } finally {
-                level.getServer().setDifficulty(previous, true);
-            }
-        });
-        test.runAtTickTime(34, () ->
-                test.assertTrue(!fish.tryBite(attacker), "A bite was allowed before 30 ticks elapsed"));
+        var pos = Vec3.atBottomCenterOf(test.absolutePos(new BlockPos(4, 4, 4)));
+        CompoundTag saved;
+        // Extracted from the v1.3.4 dedicated-server save used for the upgrade acceptance test.
+        try (var input = AntarcticToothfishGameTest.class.getResourceAsStream("/aquaticexpansion/fixtures/legacy-toothfish.nbt")) {
+            test.assertTrue(input != null, "Missing legacy toothfish fixture");
+            saved = NbtIo.readCompressed(input);
+        }
+        test.assertTrue(saved.getString("id").equals("aquatic_expansion:antarctic_toothfish"),
+                "The existing toothfish registry ID changed");
+        var fish = (AntarcticToothfish) EntityType.loadEntityRecursive(saved, level, entity -> entity);
+        test.assertTrue(fish != null && fish.getUUID().equals(saved.getUUID("UUID"))
+                        && fish.getHealth() == saved.getFloat("Health"),
+                "Loading the existing entity data lost identity or health");
+        fish.moveTo(pos);
+        fish.setDeltaMovement(Vec3.ZERO);
+        fish.getRandom().setSeed(6384);
+        test.assertTrue(level.addFreshEntity(fish), "Could not add the loaded toothfish");
+
+        var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "ToothfishTest"));
+        player.moveTo(pos.x - 1.4, pos.y, pos.z, 0, 0);
+        player.setNoGravity(true);
+        level.addNewPlayer(player);
         test.runAtTickTime(35, () -> {
-            attacker.invulnerableTime = 0;
-            test.assertTrue(fish.tryBite(attacker), "A bite should be allowed at 30 ticks");
-            attacker.setPos(fish.getX() + 25, fish.getY(), fish.getZ());
-            test.assertTrue(!retaliation.canContinueToUse(), "An attacker beyond 24 blocks must be released");
-            retaliation.stop();
-            test.assertTrue(fish.getTarget() == null && fish.motion() == AntarcticToothfish.Motion.SWIM,
-                    "Toothfish should resume swimming after retaliation");
+            test.assertTrue(fish.isInWater() && fish.getTarget() == null && player.getHealth() == 20,
+                    "A nearby player should not trigger hunting or retaliation");
+            fish.moveTo(pos);
+            fish.setDeltaMovement(Vec3.ZERO);
+            player.moveTo(pos.x - 1.4, pos.y, pos.z, 0, 0);
+            test.assertTrue(fish.hurt(level.damageSources().playerAttack(player), 1),
+                    "The player hit should register on the loaded fish");
+            test.assertTrue(fish.getTarget() == null && !fish.tryBite(player) && !fish.doHurtTarget(player),
+                    "Player hits must not enable any toothfish bite against the player");
+        });
+        test.runAtTickTime(65, () -> {
+            test.assertTrue(fish.motion() == AntarcticToothfish.Motion.FLEE
+                            && fish.distanceToSqr(pos.add(-1.4, 0, 0)) > 4
+                            && fish.getTarget() == null && player.getHealth() == 20,
+                    "The fish must swim away from the player without dealing damage");
+        });
+        test.runAtTickTime(140, () -> {
+            test.assertTrue(fish.motion() == AntarcticToothfish.Motion.SWIM && fish.getTarget() == null
+                            && fish.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) == 0.40,
+                    "Toothfish should resume cruising after its escape");
+            player.discard();
             fish.discard();
-            attacker.discard();
+            test.succeed();
+        });
+    }
+
+    @GameTest(template = TANK)
+    public static void toothfishBitesPreyEveryThirtyTicks(GameTestHelper test) {
+        var level = test.getLevel();
+        var fish = ModEntityTypes.ANTARCTIC_TOOTHFISH.get().create(level);
+        var prey = EntityType.SALMON.create(level);
+        prey.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);
+        prey.setHealth(20);
+        test.runAtTickTime(5, () -> test.assertTrue(fish.tryBite(prey), "The first bite should hit prey"));
+        test.runAtTickTime(34, () -> {
+            prey.invulnerableTime = 0;
+            test.assertTrue(!fish.tryBite(prey), "A bite was allowed before 30 ticks elapsed");
+        });
+        test.runAtTickTime(35, () -> {
+            test.assertTrue(fish.tryBite(prey), "A bite should be allowed at 30 ticks");
             test.succeed();
         });
     }
 
     @GameTest(template = TANK, timeoutTicks = 1750)
-    public static void toothfishWaitsSixtySecondsAfterKillingPreyButStillRetaliates(GameTestHelper test) {
-        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(1, 2, 1), new BlockPos(12, 7, 7))) {
-            test.setBlock(pos, Blocks.WATER);
-        }
+    public static void toothfishWaitsSixtySecondsAfterKillingPreyAndCanStillFlee(GameTestHelper test) {
+        fillTank(test);
         var level = test.getLevel();
         var fish = test.spawn(ModEntityTypes.ANTARCTIC_TOOTHFISH.get(), 4.5F, 4, 4.5F);
         fish.setNoAi(true);
@@ -156,7 +184,7 @@ public final class AntarcticToothfishGameTest {
         nextPrey.setPersistenceRequired();
         Goal hunt = fish.goalSelector.getAvailableGoals().stream()
                 .filter(goal -> goal.getPriority() == 1).findFirst().orElseThrow().getGoal();
-        Goal retaliation = fish.goalSelector.getAvailableGoals().stream()
+        Goal flee = fish.goalSelector.getAvailableGoals().stream()
                 .filter(goal -> goal.getPriority() == 0).findFirst().orElseThrow().getGoal();
 
         test.runAtTickTime(2, () ->
@@ -188,19 +216,13 @@ public final class AntarcticToothfishGameTest {
             var attacker = test.makeMockSurvivalPlayer();
             attacker.setPos(fish.getX() - 1.4, fish.getY(), fish.getZ());
             attacker.baseTick();
-            var previous = level.getDifficulty();
-            try {
-                level.getServer().setDifficulty(Difficulty.NORMAL, true);
-                test.assertTrue(!hunt.canUse() && fish.hurt(level.damageSources().playerAttack(attacker), 1)
-                        && retaliation.canUse(), "The hunt cooldown must not block retaliation");
-                retaliation.start();
-                retaliation.tick();
-                test.assertTrue(attacker.getHealth() == 16, "Retaliation should still deal its normal damage");
-                retaliation.stop();
-            } finally {
-                level.getServer().setDifficulty(previous, true);
-                attacker.discard();
-            }
+            test.assertTrue(!hunt.canUse() && fish.hurt(level.damageSources().playerAttack(attacker), 1)
+                    && flee.canUse(), "The hunt cooldown must not block escape");
+            flee.start();
+            test.assertTrue(fish.motion() == AntarcticToothfish.Motion.FLEE && fish.getTarget() == null
+                    && attacker.getHealth() == 20, "The fish should flee without biting the player");
+            flee.stop();
+            attacker.discard();
         });
         test.runAtTickTime(1731, () ->
                 test.assertTrue(!hunt.canUse(), "The hunt must remain blocked through the 1199th tick after a kill"));
@@ -239,8 +261,10 @@ public final class AntarcticToothfishGameTest {
             int damage = 3;
             for (Difficulty difficulty : List.of(Difficulty.EASY, Difficulty.NORMAL, Difficulty.HARD)) {
                 level.getServer().setDifficulty(difficulty, true);
-                var player = test.makeMockSurvivalPlayer();
-                test.assertTrue(fish.doHurtTarget(player) && player.getHealth() == 20 - damage,
+                var prey = EntityType.COD.create(level);
+                prey.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);
+                prey.setHealth(20);
+                test.assertTrue(fish.doHurtTarget(prey) && prey.getHealth() == 20 - damage,
                         "Incorrect bite damage at " + difficulty);
                 damage++;
             }
@@ -277,6 +301,12 @@ public final class AntarcticToothfishGameTest {
             }
         }
         test.succeed();
+    }
+
+    private static void fillTank(GameTestHelper test) {
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(1, 2, 1), new BlockPos(12, 7, 7))) {
+            test.setBlock(pos, Blocks.WATER);
+        }
     }
 
     private static void checkFood(GameTestHelper test, Item item, int nutrition, float saturation) {

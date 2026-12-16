@@ -71,15 +71,24 @@ public final class FlintlockItem extends Item {
         return stack.hasTag() && stack.getTag().getBoolean(LOADED);
     }
 
+    // Transient player data, never written to the held item or copied when upgrading it.
+    public interface ReloadState {
+        long aquaticExpansion$reloadStart();
+        void aquaticExpansion$reloadStart(long tick);
+    }
+
     public static boolean isReloading(LivingEntity entity) {
         ItemStack stack = entity.getUseItem();
-        if (!entity.isUsingItem() || !(stack.getItem() instanceof FlintlockItem gun)
-                || gun.type.ammo() == 0 || isLoaded(stack)) {
-            return false;
-        }
-        // Pistol use can outlive the reload timer or briefly refer to a stack that has left the used hand.
-        return gun.type.rifle() || entity.getUseItemRemainingTicks() > 0
+        return entity instanceof ReloadState state && state.aquaticExpansion$reloadStart() >= 0
+                && entity.isUsingItem() && stack.getItem() instanceof FlintlockItem gun
+                && gun.type.ammo() > 0 && !isLoaded(stack)
                 && entity.getItemInHand(entity.getUsedItemHand()) == stack;
+    }
+
+    public static int reloadProgress(LivingEntity entity) {
+        // Aim -> reload can change the action without changing the synchronized active hand.
+        if (!(entity instanceof ReloadState state) || state.aquaticExpansion$reloadStart() < 0) return 0;
+        return (int) Math.max(0, entity.level().getGameTime() - state.aquaticExpansion$reloadStart());
     }
 
     public static boolean holdsRifle(LivingEntity entity) {
@@ -92,7 +101,7 @@ public final class FlintlockItem extends Item {
     }
 
     public static boolean isAiming(LivingEntity entity) {
-        return isUsingRifle(entity) && isLoaded(entity.getUseItem()) && !underwater(entity);
+        return isUsingRifle(entity) && !isReloading(entity) && !underwater(entity);
     }
 
     public int reloadTicks() {
@@ -102,17 +111,38 @@ public final class FlintlockItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (type.rifle() && hand != InteractionHand.MAIN_HAND) {
+        if (!type.rifle() || player.isUsingItem()) return InteractionResultHolder.pass(stack);
+        if (hand != InteractionHand.MAIN_HAND || underwater(player) || Paralysis.isActive(player)) {
             return InteractionResultHolder.fail(stack);
         }
-        if (type.ammo() == 0 || !type.rifle() && isLoaded(stack) || player.isUsingItem()) {
-            return InteractionResultHolder.pass(stack);
-        }
-        if (underwater(player) || (!isLoaded(stack) && !player.getAbilities().instabuild && ammoCount(player) < type.ammo())) {
-            return misfire(level, player, hand, stack);
-        }
+        ((ReloadState) player).aquaticExpansion$reloadStart(-1);
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(stack);
+    }
+
+    public static boolean toggleReload(Player player) {
+        if (player.level().isClientSide || !player.isAlive() || player.isSpectator() || Paralysis.isActive(player)) return false;
+        if (isReloading(player)) {
+            player.stopUsingItem();
+            return true;
+        }
+        if (player.isUsingItem() && !isAiming(player)) return false;
+        boolean attempted = false;
+        for (InteractionHand hand : InteractionHand.values()) {
+            if (hand == InteractionHand.OFF_HAND && holdsRifle(player)) break;
+            ItemStack stack = player.getItemInHand(hand);
+            if (!(stack.getItem() instanceof FlintlockItem gun) || gun.type.ammo() == 0 || isLoaded(stack)
+                    || gun.type.rifle() && hand != InteractionHand.MAIN_HAND) continue;
+            attempted = true;
+            if (underwater(player) || !player.getAbilities().instabuild && gun.ammoCount(player) < gun.type.ammo()) continue;
+            if (player.isUsingItem()) player.stopUsingItem();
+            player.startUsingItem(hand);
+            if (player.getUseItem() != stack) return false;
+            ((ReloadState) player).aquaticExpansion$reloadStart(player.level().getGameTime());
+            return true;
+        }
+        if (attempted) failSound(player.level(), player);
+        return false;
     }
 
     public static boolean fireSelected(Player player) {
@@ -230,7 +260,7 @@ public final class FlintlockItem extends Item {
             entity.stopUsingItem();
             return;
         }
-        if (isLoaded(stack)) {
+        if (!isReloading(entity)) {
             if (type.rifle()) entity.setSprinting(false);
             return;
         }
@@ -238,17 +268,19 @@ public final class FlintlockItem extends Item {
         if (remaining == completion && !level.isClientSide && entity instanceof Player player && player.isAlive()) {
             if (!player.getAbilities().instabuild && !consumeAmmo(player, type.ammo())) {
                 failSound(level, player);
-                if (type.rifle()) entity.stopUsingItem();
+                entity.stopUsingItem();
                 return;
             }
             stack.getOrCreateTag().putBoolean(LOADED, true);
             player.getInventory().setChanged();
+            // A held use key starts a fresh aim through vanilla input on the next tick.
+            player.stopUsingItem();
         }
     }
 
     @Override
     public boolean useOnRelease(ItemStack stack) {
-        // Keep the held input latched after a reload so it cannot also fire the loaded weapon.
+        // Completion and cancellation are handled explicitly, not by finishUsingItem.
         return type.ammo() > 0;
     }
 
@@ -303,8 +335,12 @@ public final class FlintlockItem extends Item {
     }
 
     @SubscribeEvent
-    public static void interruptOffhandUseWhenEquippingRifle(TickEvent.PlayerTickEvent event) {
+    public static void updateGunUse(TickEvent.PlayerTickEvent event) {
         Player player = event.player;
+        if (event.phase == TickEvent.Phase.END && !player.level().isClientSide && !player.isUsingItem()
+                && player instanceof ReloadState state && state.aquaticExpansion$reloadStart() >= 0) {
+            state.aquaticExpansion$reloadStart(-1);
+        }
         if (event.phase == TickEvent.Phase.START && player.isUsingItem()
                 && player.getUsedItemHand() == InteractionHand.OFF_HAND && holdsRifle(player)) {
             player.stopUsingItem();
@@ -316,13 +352,6 @@ public final class FlintlockItem extends Item {
             level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
                     ModSoundEvents.FLINTLOCK_MISFIRE.get(), SoundSource.PLAYERS, 0.9F, 1.0F);
         }
-    }
-
-    private static InteractionResultHolder<ItemStack> misfire(Level level, Player player, InteractionHand hand, ItemStack stack) {
-        failSound(level, player);
-        // When dual wielding, a main-hand misfire is the outcome of this click.
-        return hand == InteractionHand.MAIN_HAND && player.getOffhandItem().getItem() instanceof FlintlockItem
-                ? InteractionResultHolder.consume(stack) : InteractionResultHolder.fail(stack);
     }
 
     public static void interruptReloadOnDamage(LivingEntity player, float postArmorDamage) {

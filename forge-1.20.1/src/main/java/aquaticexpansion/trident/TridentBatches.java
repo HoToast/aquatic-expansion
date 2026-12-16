@@ -38,6 +38,16 @@ public final class TridentBatches extends SavedData {
         }
     }
 
+    boolean hasGhostWaveHit(UUID id, UUID target) {
+        var batch = batches.get(id);
+        return batch != null && batch.ghostWaveHits.contains(target);
+    }
+
+    void recordGhostWaveHit(UUID id, UUID target) {
+        var batch = batches.get(id);
+        if (batch != null && batch.ghostWaveHits.add(target)) setDirty();
+    }
+
     double reserveImpulse(UUID id, UUID target, double requested, double limit) {
         var batch = batches.get(id);
         if (batch == null || requested <= 0) return 0;
@@ -89,7 +99,7 @@ public final class TridentBatches extends SavedData {
         });
     }
 
-    private static TridentBatches load(CompoundTag root) {
+    static TridentBatches load(CompoundTag root) {
         var data = new TridentBatches();
         for (Tag value : root.getList("Batches", Tag.TAG_COMPOUND)) {
             var tag = (CompoundTag) value;
@@ -98,6 +108,7 @@ public final class TridentBatches extends SavedData {
             batch.expiry = tag.getLong("Expiry");
             batch.lightning = tag.getBoolean("Lightning");
             for (var member : tag.getList("Members", Tag.TAG_INT_ARRAY)) batch.members.add(NbtUtils.loadUUID(member));
+            for (var hit : tag.getList("GhostWaveHits", Tag.TAG_INT_ARRAY)) batch.ghostWaveHits.add(NbtUtils.loadUUID(hit));
             for (Tag entry : tag.getList("Impulses", Tag.TAG_COMPOUND)) {
                 var impulse = (CompoundTag) entry;
                 if (impulse.hasUUID("Target")) batch.impulses.put(impulse.getUUID("Target"), impulse.getDouble("Used"));
@@ -119,6 +130,9 @@ public final class TridentBatches extends SavedData {
             var members = new ListTag();
             batch.members.forEach(id -> members.add(NbtUtils.createUUID(id)));
             tag.put("Members", members);
+            var ghostWaveHits = new ListTag();
+            batch.ghostWaveHits.forEach(id -> ghostWaveHits.add(NbtUtils.createUUID(id)));
+            tag.put("GhostWaveHits", ghostWaveHits);
             var impulses = new ListTag();
             batch.impulses.forEach((id, used) -> {
                 var impulse = new CompoundTag();
@@ -135,6 +149,7 @@ public final class TridentBatches extends SavedData {
 
     private static final class Batch {
         private final Set<UUID> members = new HashSet<>();
+        private final Set<UUID> ghostWaveHits = new HashSet<>();
         private final Map<UUID, Double> impulses = new HashMap<>();
         private long expiry;
         private long nextWaveSound;

@@ -206,7 +206,7 @@ public final class DrakeEquipmentGameTest {
             var piece = gear.get(i);
             player.setItemSlot(piece.getEquipmentSlot(), piece.getDefaultInstance());
             player.doTick();
-            double expected = 1 + 0.1 * (i + 1);
+            double expected = 1 + 0.15 * (i + 1);
             double attribute = player.getAttributeValue(ForgeMod.SWIM_SPEED.get());
             double ratio = swim(player, start) / base;
             test.assertTrue(Math.abs(attribute - expected) < 0.00001 && Math.abs(ratio - expected) < 0.018,
@@ -230,14 +230,14 @@ public final class DrakeEquipmentGameTest {
         player.setItemSlot(EquipmentSlot.FEET, iron);
         player.doTick();
         double existingBoosts = swim(player, start);
-        test.assertTrue(existingBoosts > base && Math.abs(allBoosts / existingBoosts - 1.4) < 0.02
+        test.assertTrue(existingBoosts > base && Math.abs(allBoosts / existingBoosts - 1.6) < 0.02
                         && player.getAttributeValue(ForgeMod.SWIM_SPEED.get()) == 1.0,
                 "Swim bonus did not multiply existing effects or failed to clear on removal");
         for (var piece : gear) {
             player.setItemSlot(piece.getEquipmentSlot(), piece.getDefaultInstance());
         }
         player.doTick();
-        test.assertTrue(Math.abs(player.getAttributeValue(ForgeMod.SWIM_SPEED.get()) - 1.4) < 0.00001, "Equipping twice stacked the armor");
+        test.assertTrue(Math.abs(player.getAttributeValue(ForgeMod.SWIM_SPEED.get()) - 1.6) < 0.00001, "Equipping twice stacked the armor");
         test.succeed();
     }
 

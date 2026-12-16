@@ -11,7 +11,7 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraftforge.common.ForgeMod;
 
 public final class DrakeskinArmorItem extends ArmorItem {
-    private static final double SWIM_BONUS_PER_PIECE = 0.10;
+    private static final double SWIM_BONUS_PER_PIECE = 0.15;
 
     private final Multimap<Attribute, AttributeModifier> attributes;
 

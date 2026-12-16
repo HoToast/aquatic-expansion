@@ -9,7 +9,7 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
 public final class DrakeskinArmorItem extends ArmorItem {
-    private static final double SWIM_BONUS_PER_PIECE = 0.10;
+    private static final double SWIM_BONUS_PER_PIECE = 0.15;
 
     public DrakeskinArmorItem(Type type) {
         super(DrakeskinArmorMaterial.INSTANCE, type, new Properties().durability(DrakeskinArmorMaterial.durability(type)));
