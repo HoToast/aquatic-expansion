@@ -1,6 +1,8 @@
 package aquaticexpansion.advancement;
 
 import aquaticexpansion.AquaticExpansion;
+import aquaticexpansion.mako.MakoBlast;
+import aquaticexpansion.registry.ModBlocks;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -17,6 +19,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -28,6 +31,9 @@ public final class OceanAdvancements {
     private static final TaggedLocation LOCATION = new TaggedLocation();
     private static final CombatTrigger UNSCOPED_RIFLE_KILL = new CombatTrigger("unscoped_rifle_kill");
     private static final CombatTrigger SEA_DRAKE_HUNT = new CombatTrigger("sea_drake_harpoon_hunt");
+    private static final CombatTrigger MAKO_ACTIVATED = new CombatTrigger("mako_activated");
+    private static final CombatTrigger MAKO_DRILLED_ORE = new CombatTrigger("mako_drilled_ore");
+    private static final CombatTrigger MAKO_BANZAI = new CombatTrigger("mako_banzai");
 
     private OceanAdvancements() {}
 
@@ -36,6 +42,9 @@ public final class OceanAdvancements {
             CriteriaTriggers.register(LOCATION);
             CriteriaTriggers.register(UNSCOPED_RIFLE_KILL);
             CriteriaTriggers.register(SEA_DRAKE_HUNT);
+            CriteriaTriggers.register(MAKO_ACTIVATED);
+            CriteriaTriggers.register(MAKO_DRILLED_ORE);
+            CriteriaTriggers.register(MAKO_BANZAI);
         });
     }
 
@@ -44,6 +53,28 @@ public final class OceanAdvancements {
         if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayer player) {
             LOCATION.check(player);
         }
+    }
+
+    public static void makoActivated(ServerPlayer pilot) {
+        MAKO_ACTIVATED.complete(pilot);
+    }
+
+    public static void makoDrilled(ServerPlayer pilot, BlockState mined) {
+        if (mined.is(ModBlocks.SEA_PLATINUM_ORE.get()) || mined.is(ModBlocks.DEEPSLATE_SEA_PLATINUM_ORE.get())
+                || mined.is(ModBlocks.COMBUSTIBLE_ICE_ORE.get()) || mined.is(ModBlocks.DEEPSLATE_COMBUSTIBLE_ICE_ORE.get())) {
+            MAKO_DRILLED_ORE.complete(pilot);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onMakoBlast(MakoBlast.Resolved event) {
+        // One report per hull. A pilot killed in this blast remains eligible until respawn.
+        if (event.result.hostiles() < 6) return;
+        event.result.driver().ifPresent(id -> {
+            if (event.level.getPlayerByUUID(id) instanceof ServerPlayer pilot) {
+                MAKO_BANZAI.complete(pilot);
+            }
+        });
     }
 
     public static void unscopedRifleKill(ServerPlayer player) {

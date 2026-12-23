@@ -14,10 +14,12 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ClickType;
@@ -38,6 +40,7 @@ import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.Holder;
@@ -46,6 +49,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -53,6 +57,38 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class SeaPlatinumEquipmentGameTests {
     private static final String TEMPLATE = SeaPlatinumGameTests.TEMPLATE;
+
+    @GameTest(template = TEMPLATE, batch = "sea_platinum_tool_tier")
+    public static void seaPlatinumPickaxeHarvestsNetheriteTierBlocks(GameTestHelper test) {
+        var level = test.getLevel();
+        var player = FakePlayerFactory.getMinecraft(level);
+        var oldHand = player.getMainHandItem();
+        var relativePos = new BlockPos(2, 2, 2);
+        var pos = test.absolutePos(relativePos);
+        var area = new AABB(pos).inflate(0.5);
+        try {
+            // Only GameTest resources add this block to the netherite-tier requirement.
+            for (Item tool : List.of(Items.DIAMOND_PICKAXE, Items.NETHERITE_PICKAXE,
+                    ModItems.SEA_PLATINUM_PICKAXE.get(), ModItems.SEA_PLATINUM_SHOVEL.get())) {
+                boolean shouldDrop = tool == Items.NETHERITE_PICKAXE || tool == ModItems.SEA_PLATINUM_PICKAXE.get();
+                test.setBlock(relativePos, Blocks.NETHERITE_BLOCK);
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(tool));
+                test.assertTrue(player.gameMode.destroyBlock(pos), "Failed to break the test block with " + tool);
+                var drops = level.getEntitiesOfClass(ItemEntity.class, area);
+                boolean correctDrops = shouldDrop
+                        ? drops.size() == 1 && drops.get(0).getItem().is(Items.NETHERITE_BLOCK)
+                                && drops.get(0).getItem().getCount() == 1
+                        : drops.isEmpty();
+                var actual = drops.stream().map(ItemEntity::getItem).toList();
+                drops.forEach(Entity::discard);
+                test.assertTrue(correctDrops, tool + " should drop " + (shouldDrop ? "one netherite block" : "nothing")
+                        + " at " + pos + ", found " + actual);
+            }
+        } finally {
+            player.setItemInHand(InteractionHand.MAIN_HAND, oldHand);
+        }
+        test.succeed();
+    }
 
     @GameTest(template = TEMPLATE)
     public static void toolTierAndCombatAttributes(GameTestHelper helper) {
@@ -67,10 +103,10 @@ public final class SeaPlatinumEquipmentGameTests {
     private static void assertTool(GameTestHelper helper, TieredItem tool, Item vanilla, double attack, double speed) {
         var tier = tool.getTier();
         helper.assertTrue(tool.getClass() == vanilla.getClass()
-                        && tier.getIncorrectBlocksForDrops().equals(BlockTags.INCORRECT_FOR_DIAMOND_TOOL)
+                        && tier.getIncorrectBlocksForDrops().equals(BlockTags.INCORRECT_FOR_NETHERITE_TOOL)
                         && tier.getSpeed() == 9.0F && tier.getAttackDamageBonus() == 4.0F
                         && new ItemStack(tool).getMaxDamage() == 1327 && tool.getEnchantmentValue() == 12,
-                "Incorrect diamond-level tool stats on " + tool);
+                "Incorrect netherite-level tool stats on " + tool);
 
         var player = helper.makeMockPlayer(GameType.SURVIVAL);
         var modifiers = modifiers(new ItemStack(tool), EquipmentSlot.MAINHAND);

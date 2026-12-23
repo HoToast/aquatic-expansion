@@ -1,0 +1,6 @@
+{
+  "type": "aquatic_expansion:squid_spawn_weight",
+  "biomes": "minecraft:warm_ocean",
+  "weight": 3,
+  "min_count": 1
+}

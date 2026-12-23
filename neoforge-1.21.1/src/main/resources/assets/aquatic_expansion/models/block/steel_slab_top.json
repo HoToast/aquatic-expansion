@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "side": "aquatic_expansion:block/steel_block",
+    "top": "aquatic_expansion:block/steel_block",
+    "bottom": "aquatic_expansion:block/steel_block",
+    "particle": "aquatic_expansion:block/steel_block"
+  }
+}

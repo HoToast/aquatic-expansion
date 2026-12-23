@@ -257,6 +257,10 @@ public final class CatfishGameTest {
             int z = i / 3 * 5;
             Block floor = grounds.get(i);
             tank(test, new BlockPos(x, 1, z), 5, 5, 4, floor);
+            // Keep falling terrain out of the four water layers during the 1,100-tick observation.
+            for (var roof : BlockPos.betweenClosed(x + 1, 7, z + 1, x + 4, 7, z + 4)) {
+                test.setBlock(roof, Blocks.GLASS);
+            }
             Catfish fish = test.spawn(ModEntityTypes.CATFISH.get(), x + 2.5F, i == 0 ? 4.3F : 3.08F, z + 2.5F);
             fish.setPersistenceRequired();
             fish.getRandom().setSeed(81723L + i);
@@ -294,6 +298,10 @@ public final class CatfishGameTest {
                 int z = i / 3 * 5;
                 for (var floor : BlockPos.betweenClosed(x + 1, 2, z + 1, x + 4, 2, z + 4)) {
                     test.assertTrue(test.getBlockState(floor).is(sample.floor), "Catfish altered " + floor);
+                    for (int dy = 1; dy <= 4; dy++) {
+                        test.assertTrue(test.getBlockState(floor.above(dy)).is(Blocks.WATER),
+                                "Obstructed forage tank at " + floor.above(dy));
+                    }
                 }
                 if (sample.floor == Blocks.STONE) {
                     test.assertTrue(sample.starts == 0 && sample.pulses.isEmpty(), "Catfish foraged on stone");

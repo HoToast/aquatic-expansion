@@ -4,8 +4,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 
 import aquaticexpansion.AquaticExpansion;
 import aquaticexpansion.client.model.ReefFishArt;
+import aquaticexpansion.client.model.SteelHarpoonModel;
 import aquaticexpansion.entity.projectile.HarpoonProjectile;
 import aquaticexpansion.item.HarpoonVariant;
+import aquaticexpansion.mako.SteelHarpoon;
 import aquaticexpansion.registry.ModEntityTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -73,6 +75,7 @@ public final class HarpoonRenderer extends EntityRenderer<HarpoonProjectile> {
     @SubscribeEvent
     public static void registerRenderer(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntityTypes.HARPOON.get(), HarpoonRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.STEEL_HARPOON.get(), SteelRenderer::new);
     }
 
     static ResourceLocation texture(HarpoonVariant variant) {
@@ -83,5 +86,31 @@ public final class HarpoonRenderer extends EntityRenderer<HarpoonProjectile> {
     static ModelLayerLocation layer(HarpoonVariant variant) {
         return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID,
                 "harpoon/" + variant.id()), "main");
+    }
+
+    private static final class SteelRenderer extends EntityRenderer<SteelHarpoon> {
+        private final SteelHarpoonModel shaft = new SteelHarpoonModel();
+
+        SteelRenderer(EntityRendererProvider.Context context) {
+            super(context);
+        }
+
+        @Override public ResourceLocation getTextureLocation(SteelHarpoon bolt) {
+            return SteelHarpoonModel.TEXTURE;
+        }
+
+        @Override public void render(SteelHarpoon bolt, float yaw, float partial, PoseStack pose,
+                                     MultiBufferSource buffers, int light) {
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(180 + Mth.rotLerp(partial, bolt.yRotO, bolt.getYRot())));
+            pose.mulPose(Axis.XP.rotationDegrees(Mth.rotLerp(partial, bolt.xRotO, bolt.getXRot())));
+            pose.scale(-1, -1, 1);
+            // Align the steel point with the projectile position, tail trailing behind.
+            pose.mulPose(Axis.XP.rotationDegrees(90));
+            pose.mulPose(Axis.YP.rotationDegrees(68));
+            shaft.render(pose, buffers.getBuffer(RenderType.entityCutout(getTextureLocation(bolt))), light, OverlayTexture.NO_OVERLAY);
+            pose.popPose();
+            super.render(bolt, yaw, partial, pose, buffers, light);
+        }
     }
 }

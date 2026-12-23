@@ -136,6 +136,36 @@
         }
       }
     },
+    "leopard_shark": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:leopard_shark_bucket"
+          ]
+        }
+      }
+    },
+    "spotted_jellyfish": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:spotted_jellyfish_bucket"
+          ]
+        }
+      }
+    },
+    "immortal_jellyfish": {
+      "trigger": "minecraft:filled_bucket",
+      "conditions": {
+        "item": {
+          "items": [
+            "aquatic_expansion:immortal_jellyfish_bucket"
+          ]
+        }
+      }
+    },
     "cuttlefish": {
       "trigger": "minecraft:filled_bucket",
       "conditions": {
@@ -257,6 +287,18 @@
     ],
     [
       "blacktip_reef_shark",
+      "completed_catalog"
+    ],
+    [
+      "leopard_shark",
+      "completed_catalog"
+    ],
+    [
+      "spotted_jellyfish",
+      "completed_catalog"
+    ],
+    [
+      "immortal_jellyfish",
       "completed_catalog"
     ],
     [

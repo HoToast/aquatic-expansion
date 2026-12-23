@@ -3,6 +3,30 @@
   "values": [
     "aquatic_expansion:white_sandstone_slab",
     "aquatic_expansion:cut_white_sandstone_slab",
-    "aquatic_expansion:smooth_white_sandstone_slab"
+    "aquatic_expansion:smooth_white_sandstone_slab",
+    "aquatic_expansion:steel_slab",
+    "aquatic_expansion:exposed_steel_slab",
+    "aquatic_expansion:weathered_steel_slab",
+    "aquatic_expansion:oxidized_steel_slab",
+    "aquatic_expansion:waxed_steel_slab",
+    "aquatic_expansion:waxed_exposed_steel_slab",
+    "aquatic_expansion:waxed_weathered_steel_slab",
+    "aquatic_expansion:waxed_oxidized_steel_slab",
+    "aquatic_expansion:riveted_steel_slab",
+    "aquatic_expansion:exposed_riveted_steel_slab",
+    "aquatic_expansion:weathered_riveted_steel_slab",
+    "aquatic_expansion:oxidized_riveted_steel_slab",
+    "aquatic_expansion:waxed_riveted_steel_slab",
+    "aquatic_expansion:waxed_exposed_riveted_steel_slab",
+    "aquatic_expansion:waxed_weathered_riveted_steel_slab",
+    "aquatic_expansion:waxed_oxidized_riveted_steel_slab",
+    "aquatic_expansion:steel_plate_slab",
+    "aquatic_expansion:exposed_steel_plate_slab",
+    "aquatic_expansion:weathered_steel_plate_slab",
+    "aquatic_expansion:oxidized_steel_plate_slab",
+    "aquatic_expansion:waxed_steel_plate_slab",
+    "aquatic_expansion:waxed_exposed_steel_plate_slab",
+    "aquatic_expansion:waxed_weathered_steel_plate_slab",
+    "aquatic_expansion:waxed_oxidized_steel_plate_slab"
   ]
 }

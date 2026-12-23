@@ -42,6 +42,7 @@ public final class ResearchStationStructure extends Structure {
     private static final ResourceLocation INTACT = ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, "research_station/intact");
     private static final int VANILLA_DEEP_DIVISOR = 8;
     private static final int VANILLA_SHALLOW_DIVISOR = 512;
+    private static final int MAX_MIDNIGHT_RELIEF = 8;
     private static final int MAX_SHALLOW_FOUNDATION_RECESS = 6;
     private final List<ResourceLocation> templatePool;
 
@@ -98,6 +99,22 @@ public final class ResearchStationStructure extends Structure {
             if (highestOrigin > maxSubmergedOrigin + allowedRecess) return Optional.empty();
         }
 
+        // The coarse survey can miss a narrow crest between two samples. Use the cached
+        // terrain profile for the entire footing only after the normal site checks pass.
+        if (midnight && context.biomeSource() instanceof PelagicBiomes.Source source
+                && source.aquaticExpansion$region() != null) {
+            var terrain = source.aquaticExpansion$region().terrain();
+            int highestBed = Integer.MIN_VALUE;
+            for (var local : ResearchStationPiece.footprint(envelope).columns()) {
+                var at = corner.offset(local.rotate(rotation));
+                int bed = terrain.column(at.getX(), at.getZ()).floor();
+                highestBed = Math.max(highestBed, bed);
+                lowestBed = Math.min(lowestBed, bed);
+                if (highestBed - lowestBed > MAX_MIDNIGHT_RELIEF) return Optional.empty();
+                highestOrigin = Math.max(highestOrigin, bed + 1 - local.getY());
+                if (highestOrigin > maxSubmergedOrigin) return Optional.empty();
+            }
+        }
         var origin = corner.atY(Math.min(highestOrigin, maxSubmergedOrigin));
         // Only shallow sites may use the side of a slope. Both variants share the
         // same doorway, so use the intact doors even when placing a flooded ruin.

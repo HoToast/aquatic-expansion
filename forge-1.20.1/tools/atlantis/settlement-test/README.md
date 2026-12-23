@@ -16,7 +16,7 @@ $env:ORG_GRADLE_PROJECT_mod_version = '2.2.0'
 - `discover` 用原版结构集布点和普通主世界噪声生成器建立起点。`full` 挑选四种规模各一个自然起点生成到 FULL 区块，并执行原版定位命令。其他种子请依次运行这两个模式。
 - `extra_large_full` 使用同一种子的发现结果，只加载并核验其中使用建筑值最高的超大型遗迹。
 - `reverse` 用全新存档反序请求区块。`concurrent` 用第三个存档从两端同时请求重合的 FULL 区块。`reload` 重开正序存档。三者都与 `full` 的建筑布局、结构方块及容器校验值比较。脚本的第三个参数可指定一组新的存档名，同组测试请保持相同。
-- `interactive` 启动本机专服，默认地址为 `127.0.0.1:25568`。开发服 OP 可运行 `/atlantis_preview large 48 <x> <z>` 跟踪真实海床的规划结果。附加 `place` 才会在已加载范围实际放置。正式模组可使用 `/locate structure aquatic_expansion:atlantis_ruins`。
+- `interactive` 启动本机专服，默认地址为 `127.0.0.1:25568`。开发服 OP 可运行 `/atlantis_preview large 48 <x> <z>` 跟踪真实海床的规划结果。附加 `place` 才会在已加载范围实际放置。正式模组可使用 `/locate structure aquatic_expansion:sunken_polis`。
 
 ### 双客户端
 

@@ -1,6 +1,9 @@
 package aquaticexpansion.registry;
 
 import aquaticexpansion.AquaticExpansion;
+import aquaticexpansion.block.CombustibleIceOreBlock;
+import aquaticexpansion.block.NavalMineBlock;
+import aquaticexpansion.industry.MachineBlock;
 import aquaticexpansion.block.NetFenceBlock;
 import aquaticexpansion.block.OysterClusterBlock;
 import aquaticexpansion.block.SeaFanBlock;
@@ -33,9 +36,21 @@ public final class ModBlocks {
             BLOCKS.register("deepslate_sea_platinum_ore",
                     () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE)
                             .strength(4.5F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+    public static final RegistryObject<Block> COMBUSTIBLE_ICE_ORE = BLOCKS.register("combustible_ice_ore",
+            () -> new CombustibleIceOreBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+                    .strength(3.0F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final RegistryObject<Block> DEEPSLATE_COMBUSTIBLE_ICE_ORE = BLOCKS.register("deepslate_combustible_ice_ore",
+            () -> new CombustibleIceOreBlock(BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE)
+                    .strength(4.5F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
     public static final RegistryObject<Block> SEA_PLATINUM_BLOCK = BLOCKS.register("sea_platinum_block",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
                     .strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final RegistryObject<Block> OIL_REFINERY = BLOCKS.register("oil_refinery", MachineBlock::new);
+    public static final RegistryObject<Block> AIR_COMPRESSOR = BLOCKS.register("air_compressor", MachineBlock::new);
+    public static final RegistryObject<Block> NAVAL_MINE = BLOCKS.register("naval_mine",
+            () -> new NavalMineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .strength(2.0F, 6.0F).requiresCorrectToolForDrops().noOcclusion().sound(SoundType.METAL)
+                    .pushReaction(PushReaction.BLOCK)));
     public static final RegistryObject<Block> NET_FENCE = BLOCKS.register("net_fence",
             () -> new NetFenceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
                     .strength(0.8F, 1.0F).sound(SoundType.WOOL).noOcclusion()));
@@ -111,6 +126,8 @@ public final class ModBlocks {
 
     private ModBlocks() {
     }
+
+    static final List<RegistryObject<Block>> STEEL_FAMILY = SteelBlocks.register(BLOCKS);
 
     public static void register(IEventBus modEventBus) {
         BLOCKS.register(modEventBus);

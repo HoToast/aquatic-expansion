@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "aquatic_expansion:block/weathered_steel_slab"
+    },
+    "type=double": {
+      "model": "aquatic_expansion:block/weathered_steel"
+    },
+    "type=top": {
+      "model": "aquatic_expansion:block/weathered_steel_slab_top"
+    }
+  }
+}

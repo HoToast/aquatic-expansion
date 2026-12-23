@@ -10,14 +10,21 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.PalettedContainer;
 
-final class TestBiomes {
+public final class TestBiomes {
     private TestBiomes() {}
 
-    @SuppressWarnings("unchecked")
     static void setBiome(ServerLevel level, BlockPos pos, ResourceKey<Biome> key, List<Runnable> undo) {
+        setRegion(level, pos, pos, key, undo);
+    }
+
+    // Block biome lookup may select a neighboring quart, even across chunk boundaries.
+    @SuppressWarnings("unchecked")
+    public static void setRegion(ServerLevel level, BlockPos min, BlockPos max, ResourceKey<Biome> key, List<Runnable> undo) {
         var biome = level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(key);
-        int qx = QuartPos.fromBlock(pos.getX()), qy = QuartPos.fromBlock(pos.getY()), qz = QuartPos.fromBlock(pos.getZ());
-        for (int x = qx - 1; x <= qx + 1; x++) for (int y = qy - 1; y <= qy + 1; y++) for (int z = qz - 1; z <= qz + 1; z++) {
+        for (var cell : BlockPos.betweenClosed(QuartPos.fromBlock(min.getX()) - 1, QuartPos.fromBlock(min.getY()) - 1,
+                QuartPos.fromBlock(min.getZ()) - 1, QuartPos.fromBlock(max.getX()) + 1, QuartPos.fromBlock(max.getY()) + 1,
+                QuartPos.fromBlock(max.getZ()) + 1)) {
+            int x = cell.getX(), y = cell.getY(), z = cell.getZ();
             var chunk = level.getChunk(QuartPos.toSection(x), QuartPos.toSection(z));
             var section = chunk.getSection(chunk.getSectionIndex(QuartPos.toBlock(y)));
             var biomes = (PalettedContainer<Holder<Biome>>) section.getBiomes();

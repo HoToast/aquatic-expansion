@@ -90,8 +90,8 @@ public final class ResearchStationGameTest {
         var sites = List.of(
                 new Site(1958, -2530, "abandoned", Rotation.NONE, new BlockPos(27, 14, 6)),
                 new Site(220, -91, "abandoned_crown", Rotation.CLOCKWISE_180, new BlockPos(31, 17, 13)),
-                new Site(-570, 35, "abandoned_gallery", Rotation.CLOCKWISE_90, new BlockPos(15, 8, 17)),
-                new Site(-659, -2987, "abandoned_windows", Rotation.COUNTERCLOCKWISE_90, new BlockPos(26, 3, 2)),
+                new Site(242, 81, "abandoned_gallery", Rotation.COUNTERCLOCKWISE_90, new BlockPos(15, 8, 17)),
+                new Site(656, 656, "abandoned_windows", Rotation.NONE, new BlockPos(26, 3, 2)),
                 new Site(1765, -609, "abandoned_shear", Rotation.CLOCKWISE_180, new BlockPos(42, 8, 14)),
                 new Site(-1767, -909, "abandoned_ribcage", Rotation.CLOCKWISE_90, new BlockPos(30, 10, 2)));
         var level = test.getLevel();
@@ -124,6 +124,10 @@ public final class ResearchStationGameTest {
     public static void midnightAndDeepStationOdds(GameTestHelper test) {
         long seed = 42;
         var world = NaturalStations.forSeed(test.getLevel(), seed);
+        // A ridge now crosses this formerly level midnight site.
+        var steep = world.generate(new ChunkPos(-659, -2987));
+        test.assertTrue(steep.getAllStarts().values().stream().noneMatch(StructureStart::isValid),
+                "Neither station variant should cut through a ridge");
         // This natural midnight site used to produce a window-breached ruin at the 50% rate.
         var oldSite = world.generate(new ChunkPos(924, -287));
         test.assertTrue(oldSite.getAllStarts().values().stream().noneMatch(StructureStart::isValid),

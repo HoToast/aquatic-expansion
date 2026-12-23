@@ -1,5 +1,6 @@
 package aquaticexpansion.entity.fish;
 
+import aquaticexpansion.mako.MakoMelee;
 import net.minecraft.server.level.ServerLevel;
 
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -175,11 +176,11 @@ public final class SleeperShark extends AbstractSharkEntity {
     @Override
     protected boolean isWithinPredationBiteRange(LivingEntity target, double reach) {
         AABB a = getBoundingBox();
-        AABB b = target.getBoundingBox();
+        AABB b = MakoMelee.box(target);
         double dx = Math.max(0, Math.max(a.minX - b.maxX, b.minX - a.maxX));
         double dy = Math.max(0, Math.max(a.minY - b.maxY, b.minY - a.maxY));
         double dz = Math.max(0, Math.max(a.minZ - b.maxZ, b.minZ - a.maxZ));
-        return dx * dx + dy * dy + dz * dz <= reach * reach;
+        return dx * dx + dy * dy + dz * dz <= reach * reach && MakoMelee.clearContact(this, target);
     }
 
     @Override

@@ -195,7 +195,7 @@ public final class TridentEnchantmentGameTests {
     @GameTest(template = TEMPLATE)
     public static void firstAcceptedGhostWaveWinsEvenIfLaterWavesAreStronger(GameTestHelper test) {
         var level = test.getLevel();
-        var center = origin(test, 155).add(0, 0, 26);
+        var center = activeOrigin(test, 155);
         var victim = target(test, center);
         var batch = UUID.randomUUID();
         var cell = BlockPos.containing(center);
@@ -656,7 +656,7 @@ public final class TridentEnchantmentGameTests {
 
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void loyaltyBlockImpactFiresOneWaveAndStillReturns(GameTestHelper test) {
-        Vec3 start = origin(test, 106).add(0, 0, 31);
+        Vec3 start = activeOrigin(test, 106);
         var player = player(test, start);
         var level = test.getLevel();
         var wall = BlockPos.containing(start).offset(4, 0, 0);
@@ -667,7 +667,9 @@ public final class TridentEnchantmentGameTests {
         stack.enchant(Enchantments.LOYALTY, 3);
         fire(test, player, stack, 10);
         var area = new AABB(start, start).inflate(12);
-        var arrow = level.getEntitiesOfClass(ThrownTrident.class, area).get(0);
+        var shots = level.getEntitiesOfClass(ThrownTrident.class, area);
+        test.assertTrue(shots.size() == 1, "Expected one loyalty trident at " + start + ", found " + shots.size());
+        var arrow = shots.get(0);
         test.runAfterDelay(11, () -> {
             var waves = level.getEntitiesOfClass(Wavefront.class, area);
             test.assertTrue(waves.size() == 1 && arrow.isNoPhysics(), "Loyalty failed to return or triggered more than one wave");
@@ -680,7 +682,7 @@ public final class TridentEnchantmentGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 35)
     public static void riptideContactsLivingTargetsBeforeTheWall(GameTestHelper test) {
         var level = test.getLevel();
-        Vec3 start = origin(test, 126).add(0, 0, 31);
+        Vec3 start = activeOrigin(test, 126);
         var block = BlockPos.containing(start);
         for (var pos : BlockPos.betweenClosed(block.offset(-1, 0, -2), block.offset(7, 0, 2))) {
             level.setBlock(pos, Blocks.WATER.defaultBlockState(), 2);
@@ -1039,6 +1041,14 @@ public final class TridentEnchantmentGameTests {
         target.setHealth(100);
         test.getLevel().addFreshEntity(target);
         return target;
+    }
+
+    // Separate these cases by height. Horizontal offsets can leave the ticking test chunks.
+    private static Vec3 activeOrigin(GameTestHelper test, int y) {
+        Vec3 point = origin(test, y);
+        test.assertTrue(test.getLevel().isPositionEntityTicking(BlockPos.containing(point)),
+                "Inactive trident test origin " + point);
+        return point;
     }
 
     private static Vec3 origin(GameTestHelper test, int y) {

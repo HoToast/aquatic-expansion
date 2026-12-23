@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "group": "combustible_ice",
+  "ingredient": {
+    "item": "aquatic_expansion:combustible_ice_ore"
+  },
+  "result": "aquatic_expansion:combustible_ice",
+  "experience": 1.0,
+  "cookingtime": 200
+}

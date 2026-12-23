@@ -4,6 +4,17 @@
 
 Versions are listed from newest to oldest. Each entry identifies the loaders supported by the release or tested candidate at the time.
 
+## [v2.3.0 · Deep-sea Exploration and Industry](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.3.0)
+
+Pilot the MAKO-01 across the reworked Midnight Zone. Search submarine wrecks for blueprints, stock up on fuel and oxygen, and steer clear of anchored mines.
+
+- **Mechs and industry** — Equip each arm independently with a drill, hydraulic claw, alloy blade or autocannon. Fit thrusters and armor, then refill tanks at the Oil Refinery and Air Compressor. Mine Combustible Ice and build with 80 steel variants, including weathered and waxed finishes. Sea Platinum veins are richer and tools now harvest at Netherite tier.
+- **Deep-sea exploration** — Find ridges, depressions and magma vents with downward bubble columns. Each eligible pelagic region has an 80% chance of passing its selection roll. Explore six submarine wreck layouts and abandoned minefields. Look for MAKO-01 blueprints in submarine control rooms and deep-sea research stations. Naval mines give a one-second warning and leave terrain intact.
+- **Marine life** — Meet the Ghost Shark, Leopard Shark, Spotted Jellyfish, Immortal Jellyfish, Lion’s Mane Jellyfish and Giant Phantom Jellyfish. Predator diets, giant grouper and vanilla squid spawning, and sea bream saturation have changed. Marine Biologist now requires catching 22 species in buckets. Existing progress and completed advancements carry over.
+- **Art and animation** — Updated five groupers, three parrotfish, the giant grouper, bluefin tuna, humphead wrasse, shortfin mako and anglerfish. Refined sea bream scale, swimming pitch and bioluminescent details. The MAKO-01 has a modeled cockpit, moving arms, lights and new sounds.
+
+**Back up your world and update the server and all clients together.** New terrain generates in new chunks. Elevation may change abruptly at old chunk borders. Existing Sunken Polis structure references migrate on load. Update custom commands and data packs from `aquatic_expansion:atlantis_ruins` to `aquatic_expansion:sunken_polis` and check related tags.
+
 ## [v2.2.3 · Sunken Polis, marine life and controls](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.2.3)
 
 **Back up your world and update the server and all clients together.**

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BFB",
+    "SAS",
+    " R "
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:iron_block"
+    },
+    "F": {
+      "item": "minecraft:dispenser"
+    },
+    "S": {
+      "item": "aquatic_expansion:sea_platinum_ingot"
+    },
+    "A": {
+      "item": "aquatic_expansion:mako_01_standard_arm"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "aquatic_expansion:mako_01_autocannon_arm",
+    "count": 1
+  }
+}

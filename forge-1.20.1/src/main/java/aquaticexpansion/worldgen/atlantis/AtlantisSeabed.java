@@ -26,7 +26,7 @@ final class AtlantisSeabed {
     private static final int GRID = 8;
     private int maxSamples = 700;
     static final TagKey<Biome> BIOMES = TagKey.create(Registries.BIOME,
-            ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, "has_structure/atlantis_ruins"));
+            ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, "has_structure/sunken_polis"));
     private final GenerationContext context;
     private final Long2IntOpenHashMap heights = new Long2IntOpenHashMap();
     private final Long2ByteOpenHashMap biomes = new Long2ByteOpenHashMap();

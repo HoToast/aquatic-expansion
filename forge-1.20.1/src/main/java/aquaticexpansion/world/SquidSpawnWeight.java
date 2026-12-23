@@ -3,6 +3,7 @@ package aquaticexpansion.world;
 import aquaticexpansion.AquaticExpansion;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.world.entity.EntityType;
@@ -14,10 +15,11 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
-public record SquidSpawnWeight(HolderSet<Biome> biomes, int weight) implements BiomeModifier {
+public record SquidSpawnWeight(HolderSet<Biome> biomes, int weight, Optional<Integer> minCount) implements BiomeModifier {
     private static final Codec<SquidSpawnWeight> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Biome.LIST_CODEC.fieldOf("biomes").forGetter(SquidSpawnWeight::biomes),
-            Codec.intRange(1, Integer.MAX_VALUE).fieldOf("weight").forGetter(SquidSpawnWeight::weight)
+            Codec.intRange(1, Integer.MAX_VALUE).fieldOf("weight").forGetter(SquidSpawnWeight::weight),
+            Codec.intRange(1, Integer.MAX_VALUE).optionalFieldOf("min_count").forGetter(SquidSpawnWeight::minCount)
     ).apply(instance, SquidSpawnWeight::new));
     private static final DeferredRegister<Codec<? extends BiomeModifier>> SERIALIZERS =
             DeferredRegister.create(ForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, AquaticExpansion.MOD_ID);
@@ -33,7 +35,7 @@ public record SquidSpawnWeight(HolderSet<Biome> biomes, int weight) implements B
             return;
         }
 
-        // Keep the first entry's pack size and replace its weight after the usual Forge add/remove phases.
+        // Adjust the first squid entry after the usual biome modifier add/remove phases.
         var entries = builder.getMobSpawnSettings().getSpawner(EntityType.SQUID.getCategory()).listIterator();
         boolean found = false;
         while (entries.hasNext()) {
@@ -42,7 +44,8 @@ public record SquidSpawnWeight(HolderSet<Biome> biomes, int weight) implements B
                 if (found) {
                     entries.remove();
                 } else {
-                    entries.set(new SpawnerData(spawn.type, weight, spawn.minCount, spawn.maxCount));
+                    int min = Math.min(minCount.orElse(spawn.minCount), spawn.maxCount);
+                    entries.set(new SpawnerData(spawn.type, weight, min, spawn.maxCount));
                     found = true;
                 }
             }

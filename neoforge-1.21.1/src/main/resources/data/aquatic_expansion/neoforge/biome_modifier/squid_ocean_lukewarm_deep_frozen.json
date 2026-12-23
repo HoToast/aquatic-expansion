@@ -1,0 +1,9 @@
+{
+  "type": "aquatic_expansion:squid_spawn_weight",
+  "biomes": [
+    "minecraft:ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_frozen_ocean"
+  ],
+  "weight": 4
+}

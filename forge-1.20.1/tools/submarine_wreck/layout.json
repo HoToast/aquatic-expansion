@@ -1,0 +1,414 @@
+[
+  {
+    "id": "aquatic_expansion:submarine_wreck/sunken",
+    "size_xyz": [
+      11,
+      18,
+      54
+    ],
+    "solid": 2168,
+    "connected_parts": [
+      2168
+    ],
+    "fixtures": {
+      "core": [
+        3,
+        3,
+        20
+      ],
+      "storage_1": [
+        3,
+        3,
+        7
+      ],
+      "storage_2": [
+        7,
+        3,
+        11
+      ],
+      "air_compressor": [
+        7,
+        3,
+        27
+      ],
+      "oil_refinery": [
+        3,
+        3,
+        37
+      ],
+      "industrial": [
+        7,
+        3,
+        38
+      ]
+    },
+    "counts": {
+      "aquatic_expansion:air_compressor": 1,
+      "aquatic_expansion:exposed_steel": 107,
+      "aquatic_expansion:exposed_steel_plate": 71,
+      "aquatic_expansion:exposed_steel_plate_slab": 11,
+      "aquatic_expansion:exposed_steel_plate_stairs": 19,
+      "aquatic_expansion:oil_refinery": 1,
+      "aquatic_expansion:oxidized_steel": 176,
+      "aquatic_expansion:oxidized_steel_plate": 439,
+      "aquatic_expansion:oxidized_steel_plate_slab": 7,
+      "aquatic_expansion:oxidized_steel_plate_stairs": 156,
+      "aquatic_expansion:weathered_steel": 273,
+      "aquatic_expansion:weathered_steel_plate": 536,
+      "aquatic_expansion:weathered_steel_plate_slab": 58,
+      "aquatic_expansion:weathered_steel_plate_stairs": 167,
+      "minecraft:chest": 4,
+      "minecraft:glass": 22,
+      "minecraft:iron_bars": 71,
+      "minecraft:iron_door": 6,
+      "minecraft:lightning_rod": 6,
+      "minecraft:observer": 9,
+      "minecraft:piston": 22,
+      "minecraft:redstone_lamp": 6,
+      "minecraft:water": 830
+    }
+  },
+  {
+    "id": "aquatic_expansion:submarine_wreck/breached",
+    "size_xyz": [
+      11,
+      13,
+      46
+    ],
+    "solid": 1670,
+    "connected_parts": [
+      1670
+    ],
+    "fixtures": {
+      "core": [
+        3,
+        3,
+        16
+      ],
+      "storage_1": [
+        3,
+        3,
+        7
+      ],
+      "air_compressor": [
+        3,
+        3,
+        24
+      ],
+      "oil_refinery": [
+        7,
+        3,
+        33
+      ],
+      "industrial": [
+        3,
+        3,
+        34
+      ]
+    },
+    "counts": {
+      "aquatic_expansion:air_compressor": 1,
+      "aquatic_expansion:exposed_steel": 93,
+      "aquatic_expansion:exposed_steel_plate": 77,
+      "aquatic_expansion:exposed_steel_plate_slab": 5,
+      "aquatic_expansion:exposed_steel_plate_stairs": 11,
+      "aquatic_expansion:oil_refinery": 1,
+      "aquatic_expansion:oxidized_steel": 166,
+      "aquatic_expansion:oxidized_steel_plate": 294,
+      "aquatic_expansion:oxidized_steel_plate_stairs": 88,
+      "aquatic_expansion:weathered_steel": 233,
+      "aquatic_expansion:weathered_steel_plate": 430,
+      "aquatic_expansion:weathered_steel_plate_slab": 55,
+      "aquatic_expansion:weathered_steel_plate_stairs": 95,
+      "minecraft:chest": 3,
+      "minecraft:glass": 14,
+      "minecraft:iron_bars": 60,
+      "minecraft:iron_door": 6,
+      "minecraft:lightning_rod": 5,
+      "minecraft:observer": 7,
+      "minecraft:piston": 20,
+      "minecraft:redstone_lamp": 6,
+      "minecraft:water": 717
+    }
+  },
+  {
+    "id": "aquatic_expansion:submarine_wreck/severed",
+    "size_xyz": [
+      13,
+      21,
+      64
+    ],
+    "solid": 3016,
+    "connected_parts": [
+      1850,
+      1166
+    ],
+    "fixtures": {
+      "core": [
+        3,
+        4,
+        21
+      ],
+      "storage_1": [
+        7,
+        4,
+        8
+      ],
+      "storage_2": [
+        3,
+        4,
+        11
+      ],
+      "storage_3": [
+        7,
+        4,
+        27
+      ],
+      "air_compressor": [
+        9,
+        3,
+        41
+      ],
+      "oil_refinery": [
+        5,
+        3,
+        49
+      ],
+      "industrial": [
+        9,
+        3,
+        50
+      ]
+    },
+    "counts": {
+      "aquatic_expansion:air_compressor": 1,
+      "aquatic_expansion:exposed_steel": 154,
+      "aquatic_expansion:exposed_steel_plate": 80,
+      "aquatic_expansion:exposed_steel_plate_slab": 18,
+      "aquatic_expansion:exposed_steel_plate_stairs": 21,
+      "aquatic_expansion:oil_refinery": 1,
+      "aquatic_expansion:oxidized_steel": 341,
+      "aquatic_expansion:oxidized_steel_plate": 577,
+      "aquatic_expansion:oxidized_steel_plate_stairs": 189,
+      "aquatic_expansion:weathered_steel": 389,
+      "aquatic_expansion:weathered_steel_plate": 815,
+      "aquatic_expansion:weathered_steel_plate_slab": 60,
+      "aquatic_expansion:weathered_steel_plate_stairs": 189,
+      "minecraft:chest": 5,
+      "minecraft:glass": 27,
+      "minecraft:iron_bars": 90,
+      "minecraft:iron_door": 6,
+      "minecraft:lightning_rod": 6,
+      "minecraft:observer": 11,
+      "minecraft:piston": 29,
+      "minecraft:redstone_lamp": 7,
+      "minecraft:water": 1166
+    }
+  },
+  {
+    "id": "aquatic_expansion:submarine_wreck/sunken_rolled",
+    "size_xyz": [
+      18,
+      10,
+      54
+    ],
+    "solid": 2141,
+    "connected_parts": [
+      2141
+    ],
+    "fixtures": {
+      "core": [
+        3,
+        5,
+        20
+      ],
+      "storage_1": [
+        3,
+        5,
+        7
+      ],
+      "storage_2": [
+        3,
+        2,
+        11
+      ],
+      "air_compressor": [
+        3,
+        2,
+        27
+      ],
+      "oil_refinery": [
+        3,
+        5,
+        37
+      ],
+      "industrial": [
+        3,
+        2,
+        38
+      ]
+    },
+    "counts": {
+      "aquatic_expansion:air_compressor": 1,
+      "aquatic_expansion:exposed_steel": 105,
+      "aquatic_expansion:exposed_steel_plate": 71,
+      "aquatic_expansion:exposed_steel_plate_slab": 9,
+      "aquatic_expansion:exposed_steel_plate_stairs": 19,
+      "aquatic_expansion:oil_refinery": 1,
+      "aquatic_expansion:oxidized_steel": 176,
+      "aquatic_expansion:oxidized_steel_plate": 436,
+      "aquatic_expansion:oxidized_steel_plate_slab": 7,
+      "aquatic_expansion:oxidized_steel_plate_stairs": 156,
+      "aquatic_expansion:weathered_steel": 269,
+      "aquatic_expansion:weathered_steel_plate": 535,
+      "aquatic_expansion:weathered_steel_plate_slab": 45,
+      "aquatic_expansion:weathered_steel_plate_stairs": 167,
+      "minecraft:chest": 4,
+      "minecraft:glass": 22,
+      "minecraft:iron_bars": 69,
+      "minecraft:iron_door": 6,
+      "minecraft:lightning_rod": 6,
+      "minecraft:observer": 9,
+      "minecraft:piston": 22,
+      "minecraft:redstone_lamp": 6,
+      "minecraft:water": 834
+    }
+  },
+  {
+    "id": "aquatic_expansion:submarine_wreck/breached_rolled",
+    "size_xyz": [
+      13,
+      10,
+      46
+    ],
+    "solid": 1649,
+    "connected_parts": [
+      1649
+    ],
+    "fixtures": {
+      "core": [
+        9,
+        2,
+        16
+      ],
+      "storage_1": [
+        9,
+        2,
+        7
+      ],
+      "air_compressor": [
+        9,
+        2,
+        24
+      ],
+      "oil_refinery": [
+        9,
+        5,
+        33
+      ],
+      "industrial": [
+        9,
+        2,
+        34
+      ]
+    },
+    "counts": {
+      "aquatic_expansion:air_compressor": 1,
+      "aquatic_expansion:exposed_steel": 93,
+      "aquatic_expansion:exposed_steel_plate": 73,
+      "aquatic_expansion:exposed_steel_plate_slab": 2,
+      "aquatic_expansion:exposed_steel_plate_stairs": 11,
+      "aquatic_expansion:oil_refinery": 1,
+      "aquatic_expansion:oxidized_steel": 166,
+      "aquatic_expansion:oxidized_steel_plate": 293,
+      "aquatic_expansion:oxidized_steel_plate_stairs": 88,
+      "aquatic_expansion:weathered_steel": 230,
+      "aquatic_expansion:weathered_steel_plate": 433,
+      "aquatic_expansion:weathered_steel_plate_slab": 42,
+      "aquatic_expansion:weathered_steel_plate_stairs": 95,
+      "minecraft:chest": 3,
+      "minecraft:glass": 14,
+      "minecraft:iron_bars": 60,
+      "minecraft:iron_door": 6,
+      "minecraft:lightning_rod": 5,
+      "minecraft:observer": 7,
+      "minecraft:piston": 20,
+      "minecraft:redstone_lamp": 6,
+      "minecraft:water": 716
+    }
+  },
+  {
+    "id": "aquatic_expansion:submarine_wreck/severed_rolled",
+    "size_xyz": [
+      21,
+      11,
+      64
+    ],
+    "solid": 3004,
+    "connected_parts": [
+      1836,
+      1168
+    ],
+    "fixtures": {
+      "core": [
+        4,
+        6,
+        21
+      ],
+      "storage_1": [
+        4,
+        3,
+        8
+      ],
+      "storage_2": [
+        4,
+        6,
+        11
+      ],
+      "storage_3": [
+        4,
+        3,
+        27
+      ],
+      "air_compressor": [
+        3,
+        3,
+        41
+      ],
+      "oil_refinery": [
+        3,
+        6,
+        49
+      ],
+      "industrial": [
+        3,
+        3,
+        50
+      ]
+    },
+    "counts": {
+      "aquatic_expansion:air_compressor": 1,
+      "aquatic_expansion:exposed_steel": 154,
+      "aquatic_expansion:exposed_steel_plate": 80,
+      "aquatic_expansion:exposed_steel_plate_slab": 18,
+      "aquatic_expansion:exposed_steel_plate_stairs": 21,
+      "aquatic_expansion:oil_refinery": 1,
+      "aquatic_expansion:oxidized_steel": 341,
+      "aquatic_expansion:oxidized_steel_plate": 565,
+      "aquatic_expansion:oxidized_steel_plate_stairs": 189,
+      "aquatic_expansion:weathered_steel": 386,
+      "aquatic_expansion:weathered_steel_plate": 820,
+      "aquatic_expansion:weathered_steel_plate_slab": 60,
+      "aquatic_expansion:weathered_steel_plate_stairs": 189,
+      "minecraft:chest": 5,
+      "minecraft:glass": 27,
+      "minecraft:iron_bars": 88,
+      "minecraft:iron_door": 6,
+      "minecraft:lightning_rod": 6,
+      "minecraft:observer": 11,
+      "minecraft:piston": 29,
+      "minecraft:redstone_lamp": 7,
+      "minecraft:water": 1178
+    }
+  }
+]

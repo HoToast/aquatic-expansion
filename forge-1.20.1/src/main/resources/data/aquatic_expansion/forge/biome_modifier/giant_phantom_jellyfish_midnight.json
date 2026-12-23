@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#aquatic_expansion:midnight_jellyfish_habitat",
+  "spawners": {
+    "type": "aquatic_expansion:giant_phantom_jellyfish",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

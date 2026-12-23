@@ -10,10 +10,12 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ClickType;
@@ -34,9 +36,11 @@ import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.TierSortingRegistry;
+import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -45,6 +49,38 @@ import net.minecraftforge.registries.ForgeRegistries;
 @PrefixGameTestTemplate(false)
 public final class SeaPlatinumEquipmentGameTests {
     private static final String TEMPLATE = SeaPlatinumGameTests.TEMPLATE;
+
+    @GameTest(template = TEMPLATE, batch = "sea_platinum_tool_tier")
+    public static void seaPlatinumPickaxeHarvestsNetheriteTierBlocks(GameTestHelper test) {
+        var level = test.getLevel();
+        var player = FakePlayerFactory.getMinecraft(level);
+        var oldHand = player.getMainHandItem();
+        var relativePos = new BlockPos(2, 2, 2);
+        var pos = test.absolutePos(relativePos);
+        var area = new AABB(pos).inflate(0.5);
+        try {
+            // Only GameTest resources add this block to the netherite-tier requirement.
+            for (Item tool : List.of(Items.DIAMOND_PICKAXE, Items.NETHERITE_PICKAXE,
+                    ModItems.SEA_PLATINUM_PICKAXE.get(), ModItems.SEA_PLATINUM_SHOVEL.get())) {
+                boolean shouldDrop = tool == Items.NETHERITE_PICKAXE || tool == ModItems.SEA_PLATINUM_PICKAXE.get();
+                test.setBlock(relativePos, Blocks.NETHERITE_BLOCK);
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(tool));
+                test.assertTrue(player.gameMode.destroyBlock(pos), "Failed to break the test block with " + tool);
+                var drops = level.getEntitiesOfClass(ItemEntity.class, area);
+                boolean correctDrops = shouldDrop
+                        ? drops.size() == 1 && drops.get(0).getItem().is(Items.NETHERITE_BLOCK)
+                                && drops.get(0).getItem().getCount() == 1
+                        : drops.isEmpty();
+                var actual = drops.stream().map(ItemEntity::getItem).toList();
+                drops.forEach(Entity::discard);
+                test.assertTrue(correctDrops, tool + " should drop " + (shouldDrop ? "one netherite block" : "nothing")
+                        + " at " + pos + ", found " + actual);
+            }
+        } finally {
+            player.setItemInHand(InteractionHand.MAIN_HAND, oldHand);
+        }
+        test.succeed();
+    }
 
     @GameTest(template = TEMPLATE)
     public static void toolTierAndCombatAttributes(GameTestHelper helper) {
@@ -63,10 +99,10 @@ public final class SeaPlatinumEquipmentGameTests {
                 "Expected the vanilla tool type and registered Forge tier on " + tool);
         var sortedTiers = TierSortingRegistry.getSortedTiers();
         int tierIndex = sortedTiers.indexOf(tier);
-        helper.assertTrue(sortedTiers.indexOf(Tiers.DIAMOND) < tierIndex
-                        && tierIndex < sortedTiers.indexOf(Tiers.NETHERITE),
-                "Forge must allow diamond harvest tags and reject netherite harvest tags");
-        helper.assertTrue(tier.getLevel() == 3 && tier.getSpeed() == 9.0F && tier.getAttackDamageBonus() == 4.0F
+        helper.assertTrue(sortedTiers.indexOf(Tiers.NETHERITE) < tierIndex,
+                "Forge must allow netherite harvest tags");
+        helper.assertTrue(tier.getLevel() == Tiers.NETHERITE.getLevel()
+                        && tier.getSpeed() == 9.0F && tier.getAttackDamageBonus() == 4.0F
                         && tool.getMaxDamage() == 1327 && tool.getEnchantmentValue() == 12,
                 "Incorrect tier stats on " + tool);
 

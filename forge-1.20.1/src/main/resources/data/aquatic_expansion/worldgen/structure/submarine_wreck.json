@@ -1,0 +1,15 @@
+{
+  "type": "aquatic_expansion:submarine_wreck",
+  "biomes": "#aquatic_expansion:has_structure/submarine_wreck",
+  "step": "top_layer_modification",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "templates": [
+    "aquatic_expansion:submarine_wreck/sunken",
+    "aquatic_expansion:submarine_wreck/sunken_rolled",
+    "aquatic_expansion:submarine_wreck/breached",
+    "aquatic_expansion:submarine_wreck/breached_rolled",
+    "aquatic_expansion:submarine_wreck/severed",
+    "aquatic_expansion:submarine_wreck/severed_rolled"
+  ]
+}

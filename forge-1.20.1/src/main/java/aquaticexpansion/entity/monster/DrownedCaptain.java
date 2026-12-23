@@ -1,5 +1,6 @@
 package aquaticexpansion.entity.monster;
 
+import aquaticexpansion.mako.MakoMelee;
 import aquaticexpansion.config.DrownedCaptainConfig;
 import aquaticexpansion.entity.projectile.FlintlockCombat;
 import aquaticexpansion.registry.ModItems;
@@ -113,11 +114,12 @@ public final class DrownedCaptain extends AbstractShipwreckDrowned {
 
     private boolean withinCutlassReach(Entity target) {
         AABB attacker = getBoundingBox();
-        AABB victim = target.getBoundingBox();
+        AABB victim = MakoMelee.box(target);
         double x = axisGap(attacker.minX, attacker.maxX, victim.minX, victim.maxX);
         double y = axisGap(attacker.minY, attacker.maxY, victim.minY, victim.maxY);
         double z = axisGap(attacker.minZ, attacker.maxZ, victim.minZ, victim.maxZ);
-        return x * x + y * y + z * z <= CUTLASS_REACH * CUTLASS_REACH;
+        return x * x + y * y + z * z <= CUTLASS_REACH * CUTLASS_REACH
+                && MakoMelee.clearContact(this, target);
     }
 
     private static double axisGap(double minA, double maxA, double minB, double maxB) {

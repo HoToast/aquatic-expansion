@@ -111,7 +111,8 @@ public final class PelagicBiomeRecovery {
                 int x = left + i % 4, z = top + i / 4;
                 var column = terrain.column(x, z);
                 if (column.influence() == 0) continue;
-                int bed = column.floor();
+                // This migration identifies pre-relief saves by their original carved floor.
+                int bed = column.basin();
                 var material = chunk.getBlockState(pos.set(x, bed, z));
                 if ((material.is(BlockTags.BASE_STONE_OVERWORLD) || material.is(BlockTags.SAND)
                         || material.is(Blocks.MUD) || material.is(Blocks.GRAVEL))

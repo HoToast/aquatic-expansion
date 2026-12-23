@@ -2,6 +2,7 @@ package aquaticexpansion.worldgen;
 
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 
+import aquaticexpansion.AquaticExpansion;
 import aquaticexpansion.mixin.StructureTemplateAccess;
 import aquaticexpansion.registry.ModStructures;
 import com.google.common.cache.CacheBuilder;
@@ -23,6 +24,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
@@ -31,13 +33,17 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.TemplateStructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 public final class ResearchStationPiece extends TemplateStructurePiece {
@@ -59,7 +65,34 @@ public final class ResearchStationPiece extends TemplateStructurePiece {
     }
 
     static StructurePlaceSettings settings(Rotation rotation) {
-        return new StructurePlaceSettings().setRotation(rotation).setIgnoreEntities(true).setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING).setKnownShape(true);
+        var settings = new StructurePlaceSettings().setRotation(rotation).setIgnoreEntities(true)
+                .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING).setKnownShape(true);
+        if (rotation != Rotation.NONE) settings.addProcessor(MachineFacing.INSTANCE);
+        return settings;
+    }
+
+    // MachineBlock inherits the identity rotation. Only rotate the station's two supply machines.
+    public static final class MachineFacing extends StructureProcessor {
+        public static final MachineFacing INSTANCE = new MachineFacing();
+
+        private MachineFacing() {}
+
+        @Override
+        public StructureBlockInfo processBlock(LevelReader level, BlockPos origin, BlockPos pivot,
+                StructureBlockInfo local, StructureBlockInfo block, StructurePlaceSettings settings) {
+            var tag = block.nbt();
+            if (tag == null || !(AquaticExpansion.MOD_ID + ":supply_machine").equals(tag.getString("id"))) return block;
+            var facing = BlockStateProperties.HORIZONTAL_FACING;
+            var state = block.state();
+            if (!state.hasProperty(facing)) return block;
+            return new StructureBlockInfo(block.pos(), state.setValue(facing,
+                    settings.getRotation().rotate(state.getValue(facing))), tag);
+        }
+
+        @Override
+        protected StructureProcessorType<?> getType() {
+            return ModStructures.STATION_MACHINE_FACING.get();
+        }
     }
 
     @Override

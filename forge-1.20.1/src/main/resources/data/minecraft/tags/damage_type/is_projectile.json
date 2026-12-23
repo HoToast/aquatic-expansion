@@ -1,4 +1,7 @@
 {
   "replace": false,
-  "values": ["aquatic_expansion:spirit_trident"]
+  "values": [
+    "aquatic_expansion:spirit_trident",
+    "aquatic_expansion:steel_harpoon"
+  ]
 }

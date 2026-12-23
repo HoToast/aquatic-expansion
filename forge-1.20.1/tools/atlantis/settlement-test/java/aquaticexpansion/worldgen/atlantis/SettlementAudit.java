@@ -46,7 +46,7 @@ import net.minecraftforge.fml.common.Mod;
 /** Opt-in test server; no commands, overrides or test hooks are registered in the release artifact. */
 @Mod.EventBusSubscriber(modid="aquatic_expansion")
 public final class SettlementAudit {
-    static final ResourceLocation ID = ResourceLocation.parse("aquatic_expansion:atlantis_ruins");
+    static final ResourceLocation ID = ResourceLocation.parse("aquatic_expansion:sunken_polis");
     private static final Path OUT = Path.of(System.getProperty("atlantis.result"));
     static final com.google.gson.Gson JSON = new GsonBuilder().setPrettyPrinting().create();
     private static boolean running;

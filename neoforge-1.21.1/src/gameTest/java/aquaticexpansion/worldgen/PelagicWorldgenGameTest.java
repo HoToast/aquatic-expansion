@@ -67,7 +67,7 @@ public final class PelagicWorldgenGameTest {
             PelagicBiomeRecovery.recoverPalette(chunk, region, level);
             helper.assertTrue(chunk.getNoiseBiome(qx, 0, qz) == nativeOcean,
                     "The seed or a single matching block cannot authorize rewriting an old palette");
-            int bx = x + offset, bz = z + offset, bed = region.terrain().column(bx, bz).floor();
+            int bx = x + offset, bz = z + offset, bed = region.terrain().column(bx, bz).basin();
             chunk.getSection(chunk.getSectionIndex(bed)).setBlockState(bx & 15, bed & 15, bz & 15, Blocks.MUD.defaultBlockState());
             chunk.getSection(chunk.getSectionIndex(bed + 1)).setBlockState(bx & 15, (bed + 1) & 15, bz & 15, Blocks.WATER.defaultBlockState());
         }
@@ -93,6 +93,7 @@ public final class PelagicWorldgenGameTest {
             var registries = level.registryAccess();
             var settings = registries.registryOrThrow(Registries.NOISE_SETTINGS).getHolderOrThrow(NoiseGeneratorSettings.OVERWORLD);
             var state = RandomState.create(settings.value(), registries.lookupOrThrow(Registries.NOISE), seed);
+            checkRegionRoll(helper, seed, ((PelagicBiomes.Source) source).aquaticExpansion$region());
             var sampler = state.sampler();
             var upper = source.findClosestBiome3d(new BlockPos(0, 64, 0), 24576, 128, 64,
                     b -> b.is(PelagicBiomes.PELAGIC_OCEAN), sampler, level);
@@ -107,13 +108,22 @@ public final class PelagicWorldgenGameTest {
             for (MobCategory category : MobCategory.values()) {
                 var spawns = lower.getSecond().value().getMobSettings().getMobs(category).unwrap();
                 if (category == MobCategory.WATER_AMBIENT) {
-                    helper.assertTrue(spawns.size() == 5
+                    helper.assertTrue(spawns.size() == 6
                                     && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.FLASHLIGHT_FISH.get())
                                     && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.ANGLERFISH.get())
                                     && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.GIANT_GROUPER.get())
                                     && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.COELACANTH.get())
-                                    && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.SLEEPER_SHARK.get()),
+                                    && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.SLEEPER_SHARK.get())
+                                    && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.CHIMAERA.get()
+                                            && entry.getWeight().asInt() == 3 && entry.minCount == 1 && entry.maxCount == 2),
                             "Unexpected midnight water ambient pool");
+                } else if (category == MobCategory.WATER_CREATURE) {
+                    helper.assertTrue(spawns.size() == 2
+                                    && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.IMMORTAL_JELLYFISH.get()
+                                            && entry.getWeight().asInt() == 5 && entry.minCount == 2 && entry.maxCount == 5)
+                                    && spawns.stream().anyMatch(entry -> entry.type == ModEntityTypes.GIANT_PHANTOM_JELLYFISH.get()
+                                            && entry.getWeight().asInt() == 1 && entry.minCount == 1 && entry.maxCount == 1),
+                            "Unexpected midnight jellyfish pool");
                 } else if (category == MobCategory.MONSTER) {
                     helper.assertTrue(spawns.size() == 2 && spawns.stream().anyMatch(entry ->
                                     entry.type == ModEntityTypes.SEA_DRAKE.get() && entry.getWeight().asInt() == 3
@@ -138,6 +148,20 @@ public final class PelagicWorldgenGameTest {
             checkPalettes(helper, seed, edge, source, sampler);
         }
         helper.succeed();
+    }
+
+    private static void checkRegionRoll(GameTestHelper helper, long seed, PelagicRegion region) {
+        int accepted = 0;
+        for (int x = -64; x < 64; x++) {
+            for (int z = -64; z < 64; z++) {
+                boolean pass = region.passesRegionRoll(x, z);
+                helper.assertTrue(pass == region.passesRegionRoll(x, z), "Inconsistent pelagic region roll");
+                if (pass) accepted++;
+            }
+        }
+        double rate = accepted / (128.0 * 128);
+        LogUtils.getLogger().info("Pelagic region roll seed={} accepted={}/16384", seed, accepted);
+        helper.assertTrue(rate > 0.78 && rate < 0.82, "Unexpected pelagic pass rate for seed " + seed);
     }
 
     static MultiNoiseBiomeSource normalSource(ServerLevel level, long seed, boolean bind) {

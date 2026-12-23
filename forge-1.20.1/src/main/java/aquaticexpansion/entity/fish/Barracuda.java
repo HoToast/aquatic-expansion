@@ -1,5 +1,6 @@
 package aquaticexpansion.entity.fish;
 
+import aquaticexpansion.mako.MakoMelee;
 import aquaticexpansion.AquaticExpansion;
 import java.util.Comparator;
 import java.util.EnumSet;
@@ -240,7 +241,8 @@ public final class Barracuda extends AbstractMarineFish {
     }
 
     private boolean withinBiteRange(LivingEntity target) {
-        return target.getBoundingBox().distanceToSqr(getBoundingBox().getCenter()) <= BITE_RANGE * BITE_RANGE;
+        return MakoMelee.box(target).distanceToSqr(getBoundingBox().getCenter()) <= BITE_RANGE * BITE_RANGE
+                && MakoMelee.clearContact(this, target);
     }
 
     private enum AttackKind {

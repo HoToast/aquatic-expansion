@@ -129,8 +129,8 @@ public final class SeaBreamGameTest {
         var predators = BuiltInRegistries.ENTITY_TYPE.getTags().filter(pair -> pair.getFirst().location().getPath()
                 .endsWith("_prey") && type.is(pair.getFirst())).map(pair -> pair.getFirst().location().getPath())
                 .collect(Collectors.toSet());
-        test.assertTrue(predators.equals(Set.of("giant_grouper_prey", "blacktip_reef_shark_prey", "tiger_shark_prey",
-                "barracuda_prey", "tuna_prey")), "Unexpected predator tags: " + predators);
+        test.assertTrue(predators.equals(Set.of("giant_grouper_prey", "tiger_shark_prey", "barracuda_prey",
+                "sailfish_prey", "tuna_prey")), "Unexpected predator tags: " + predators);
         var counts = new HashMap<String, Integer>();
         fish.getRandom().setSeed(221L);
         for (int i = 0; i < 10000; i++) {
@@ -220,8 +220,8 @@ public final class SeaBreamGameTest {
             stats.setSaturation(0);
             new ItemStack(item).finishUsingItem(test.getLevel(), player);
             test.assertTrue(stats.getFoodLevel() == (cooked ? 16 : 12)
-                    && Math.abs(stats.getSaturationLevel() - (cooked ? 7.2F : 0.4F)) < 0.001F
-                    && Math.abs(item.components().get(net.minecraft.core.component.DataComponents.FOOD).saturation() - (cooked ? 7.2F : 0.4F)) < 0.001F
+                    && Math.abs(stats.getSaturationLevel() - (cooked ? 9.6F : 0.8F)) < 0.001F
+                    && Math.abs(item.components().get(net.minecraft.core.component.DataComponents.FOOD).saturation() - (cooked ? 9.6F : 0.8F)) < 0.001F
                     && player.getActiveEffects().isEmpty() && item.getDefaultInstance().getMaxStackSize() == 64,
                     "Incorrect fish food properties: " + item);
         }

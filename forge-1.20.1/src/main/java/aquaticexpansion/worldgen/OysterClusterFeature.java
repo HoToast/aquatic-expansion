@@ -122,7 +122,7 @@ public final class OysterClusterFeature extends Feature<OysterClusterFeature.Con
     private static boolean inStructure(WorldGenLevel level, BlockPos pos) {
         var manager = level.getLevel().structureManager();
         if (level instanceof WorldGenRegion region) manager = manager.forWorldGenRegion(region);
-        for (var start : manager.startsForStructure(new ChunkPos(pos), structure -> true)) {
+        for (var start : manager.startsForStructure(new ChunkPos(pos), structure -> !(structure instanceof AbandonedMinefieldStructure))) {
             if (manager.structureHasPieceAt(pos, start)) return true;
         }
         return false;

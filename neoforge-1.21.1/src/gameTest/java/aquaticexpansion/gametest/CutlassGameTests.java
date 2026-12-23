@@ -275,7 +275,9 @@ public final class CutlassGameTests {
 
     @GameTest(template = TEMPLATE)
     public static void cutlassEnchantingDurabilityAndMending(GameTestHelper test) {
-        var player = test.makeMockServerPlayerInLevel();
+        // Inventory and XP only. A logged-in player changes despawn checks for later batches.
+        var player = TestSupport.survivalPlayer(test.getLevel());
+        test.assertTrue(!test.getLevel().players().contains(player), "Cutlass fixture must stay out of the player list");
         for (CutlassSpec spec : cutlasses()) {
             var stack = new ItemStack(spec.item());
             test.assertTrue(TestSupport.enchantment(test.getLevel(), Enchantments.SHARPNESS).value().isPrimaryItem(stack)

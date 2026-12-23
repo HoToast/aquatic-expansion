@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "aquatic_expansion:submarine_wreck",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 16,
+    "salt": 28461319,
+    "frequency": 0.5
+  }
+}

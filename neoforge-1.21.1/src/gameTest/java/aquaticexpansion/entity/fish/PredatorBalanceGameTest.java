@@ -170,6 +170,7 @@ public final class PredatorBalanceGameTest {
         var cod = still(test.spawn(EntityType.COD, 14.5F, 2, 4.5F));
         var tropical = still(test.spawn(EntityType.TROPICAL_FISH, 8.5F, 2, 4.5F));
         var excluded = still(test.spawn(ModEntityTypes.MARINE_ANGELFISH.get(), 4.5F, 2, 4.5F));
+        var bream = still(test.spawn(ModEntityTypes.SEA_BREAM.get(), 5.5F, 2, 4.5F));
         var level = test.getLevel();
         var type = ModEntityTypes.GROUPER.get();
         int seaLevel = level.getSeaLevel();
@@ -191,6 +192,8 @@ public final class PredatorBalanceGameTest {
         test.runAtTickTime(4, () -> {
             test.assertTrue(eligiblePrey(grouper, cod) && eligiblePrey(grouper, tropical)
                             && !eligiblePrey(grouper, excluded), "Unexpected prey on the original diet or outside it");
+            test.assertTrue(bream.isInWater() && !eligiblePrey(grouper, bream),
+                    "Grouper must ignore nearby sea bream in water");
             cod.setPos(cod.getX() + 1, cod.getY(), cod.getZ());
             test.assertTrue(!eligiblePrey(grouper, cod), "Prey beyond twelve blocks was accepted");
             test.succeed();
@@ -208,11 +211,13 @@ public final class PredatorBalanceGameTest {
             blacktip.discard();
         });
         test.runAtTickTime(5, () -> {
+            target.discard();
             var tiger = still(test.spawn(ModEntityTypes.TIGER_SHARK.get(), 2.5F, 4, 4.5F));
+            var bluefin = still(test.spawn(ModEntityTypes.TUNA.get(), 27.5F, 4, 4.5F));
             test.runAtTickTime(8, () -> {
                 checkLegacyNavigationRange(test, tiger, 24, 26);
-                checkSharkRange(test, tiger, target, goal(tiger, 2));
-                checkTigerProbe(test, tiger, target);
+                checkSharkRange(test, tiger, bluefin, goal(tiger, 2));
+                checkTigerProbe(test, tiger, bluefin);
             });
         });
     }
@@ -343,7 +348,6 @@ public final class PredatorBalanceGameTest {
         var preyTypes = BuiltInRegistries.ENTITY_TYPE.getTag(preyTag).orElseThrow().stream()
                 .map(holder -> holder.value()).collect(Collectors.toSet());
         test.assertTrue(preyTypes.equals(Set.of(EntityType.COD, EntityType.TROPICAL_FISH,
-                ModEntityTypes.SEA_BREAM.get(),
                 ModEntityTypes.CUTTLEFISH.get(), ModEntityTypes.MACKEREL.get(), ModEntityTypes.SWIMMING_CRAB.get())), "Unexpected reef shark diet");
         test.assertTrue(Math.abs(shark.getBbWidth() - 1.35F) < 1e-6 && Math.abs(shark.getBbHeight() - 0.90F) < 1e-6
                         && shark.getMaxHealth() == 18 && test.getLevel().noCollision(shark),
@@ -368,7 +372,7 @@ public final class PredatorBalanceGameTest {
     @GameTest(template = TANK)
     public static void angelfishTagsResolveTheExistingEntityAndRawFish(GameTestHelper test) {
         var angelfish = ModEntityTypes.MARINE_ANGELFISH.get();
-        for (String tag : List.of("angelfish", "tiger_shark_prey", "giant_grouper_prey")) {
+        for (String tag : List.of("angelfish", "tiger_shark_prey", "giant_grouper_prey", "barracuda_prey")) {
             test.assertTrue(angelfish.is(TagKey.create(Registries.ENTITY_TYPE,
                     ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, tag))), "Missing angelfish from " + tag);
         }

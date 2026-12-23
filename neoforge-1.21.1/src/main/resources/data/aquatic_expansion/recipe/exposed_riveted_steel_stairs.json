@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "B  ",
+    "BB ",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "aquatic_expansion:exposed_riveted_steel"
+    }
+  },
+  "result": {
+    "id": "aquatic_expansion:exposed_riveted_steel_stairs",
+    "count": 4
+  }
+}

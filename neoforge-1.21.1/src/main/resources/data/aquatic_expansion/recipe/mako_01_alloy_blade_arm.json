@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " SS",
+    " S ",
+    "IAI"
+  ],
+  "key": {
+    "S": {
+      "item": "aquatic_expansion:sea_platinum_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "A": {
+      "item": "aquatic_expansion:mako_01_standard_arm"
+    }
+  },
+  "result": {
+    "id": "aquatic_expansion:mako_01_alloy_blade_arm",
+    "count": 1
+  }
+}

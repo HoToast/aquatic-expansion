@@ -72,7 +72,7 @@ public final class ReefFishRenderer extends MobRenderer<AbstractBreedableMarineF
         event.registerEntityRenderer(ModEntityTypes.GROUPER.get(), context ->
                 new ReefFishRenderer(context, "grouper", Grouper.VARIANTS, 0.35F, 0.7F));
         event.registerEntityRenderer(ModEntityTypes.SEA_BREAM.get(), context ->
-                new ReefFishRenderer(context, SeaBream.ID, SeaBream.VARIANTS, 0.24F, 1.0F));
+                new ReefFishRenderer(context, SeaBream.ID, SeaBream.VARIANTS, 0.24F, 1.2F));
         event.registerEntityRenderer(ModEntityTypes.PARROTFISH.get(), context ->
                 new ReefFishRenderer(context, Parrotfish.ID, Parrotfish.VARIANTS, 0.23F, 1.0F));
         event.registerEntityRenderer(ModEntityTypes.STURGEON.get(), context ->

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "ICI",
+    "IBI"
+  ],
+  "key": {
+    "I": {
+      "item": "aquatic_expansion:sea_platinum_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "aquatic_expansion:control_core"
+    },
+    "B": {
+      "item": "aquatic_expansion:sea_platinum_block"
+    }
+  },
+  "result": {
+    "id": "aquatic_expansion:mako_01_chassis",
+    "count": 1
+  }
+}

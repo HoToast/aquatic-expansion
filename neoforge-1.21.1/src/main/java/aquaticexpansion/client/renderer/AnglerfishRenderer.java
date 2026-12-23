@@ -6,8 +6,14 @@ import aquaticexpansion.AquaticExpansion;
 import aquaticexpansion.client.model.AnglerfishModel;
 import aquaticexpansion.entity.fish.Anglerfish;
 import aquaticexpansion.registry.ModEntityTypes;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -17,9 +23,24 @@ import net.neoforged.bus.api.SubscribeEvent;
 public final class AnglerfishRenderer extends MobRenderer<Anglerfish, AnglerfishModel> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
             AquaticExpansion.MOD_ID, "textures/entity/anglerfish/default.png");
+    private static final RenderType EYES_AND_LURE = RenderType.entityCutout(ResourceLocation.fromNamespaceAndPath(
+            AquaticExpansion.MOD_ID, "textures/entity/anglerfish/emissive.png"));
 
     private AnglerfishRenderer(EntityRendererProvider.Context context) {
         super(context, new AnglerfishModel(), 0.3F);
+        addLayer(new RenderLayer<>(this) {
+            @Override
+            public void render(PoseStack stack, MultiBufferSource buffers, int light, Anglerfish fish,
+                               float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks,
+                               float netHeadYaw, float headPitch) {
+                if (fish.isInvisible() || LightTexture.block(light) == 15) {
+                    return;
+                }
+                int organLight = LightTexture.pack(15, LightTexture.sky(light));
+                getParentModel().renderToBuffer(stack, buffers.getBuffer(EYES_AND_LURE), organLight,
+                        LivingEntityRenderer.getOverlayCoords(fish, 0.0F), -1);
+            }
+        });
     }
 
     @SubscribeEvent

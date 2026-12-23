@@ -417,8 +417,12 @@ public final class OceanFishingGameTest {
 
     private static void verifyReel(GameTestHelper test, ResourceKey<Biome> biome, Item specialCatch) {
         var level = test.getLevel();
-        BlockPos pos = test.absolutePos(new BlockPos(2, 12, 2));
-        BlockPos playerPos = pos.offset(0, 0, 8);
+        // Vanilla adds 0.5 to the player's Z when creating XP. Keep both query boxes inside one ticking chunk.
+        var anchor = test.absolutePos(new BlockPos(2, 12, 2));
+        BlockPos pos = level.getChunkAt(anchor).getPos().getMiddleBlockPosition(anchor.getY()).north(4);
+        BlockPos playerPos = pos.south(8);
+        test.assertTrue(level.isPositionEntityTicking(pos) && level.isPositionEntityTicking(playerPos.south()),
+                "Inactive fishing fixture at " + pos + ", player=" + playerPos);
         var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "ocean_fishing_test"));
         player.moveTo(Vec3.atBottomCenterOf(playerPos));
         var tool = new ItemStack(Items.FISHING_ROD);
@@ -439,8 +443,12 @@ public final class OceanFishingGameTest {
                 var xp = level.getEntitiesOfClass(ExperienceOrb.class, xpBox);
                 test.assertTrue(tool.getDamageValue() == previousDamage + 1
                         && hook.isRemoved() && player.fishing == null, "A successful reel changed rod durability or hook cleanup");
-                test.assertTrue(drops.size() == 1 && expectedStackSize(drops.get(0).getItem()) && xp.size() == 1
-                        && xp.get(0).getValue() >= 1 && xp.get(0).getValue() <= 6, "Reeling added duplicate rewards or changed XP");
+                test.assertTrue(drops.size() == 1 && expectedStackSize(drops.get(0).getItem()),
+                        "Unexpected item reward at " + pos + ", reel=" + i + ", drops="
+                                + drops.stream().map(ItemEntity::getItem).toList());
+                test.assertTrue(xp.size() == 1 && xp.get(0).getValue() >= 1 && xp.get(0).getValue() <= 6,
+                        "Expected one XP orb worth 1-6 at " + playerPos + ", reel=" + i + ", values="
+                                + xp.stream().map(ExperienceOrb::getValue).toList());
                 var stack = drops.get(0).getItem();
                 if (stack.is(specialCatch)) {
                     special++;

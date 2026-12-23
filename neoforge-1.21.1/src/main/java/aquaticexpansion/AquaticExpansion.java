@@ -2,6 +2,7 @@ package aquaticexpansion;
 
 import aquaticexpansion.advancement.OceanAdvancements;
 import aquaticexpansion.config.DrownedCaptainConfig;
+import aquaticexpansion.config.MakoClientConfig;
 import aquaticexpansion.config.ReefFishConfig;
 import aquaticexpansion.config.WaterAmbientCapConfig;
 import aquaticexpansion.item.CutlassItem;
@@ -14,7 +15,10 @@ import aquaticexpansion.network.CallOfTheDeepNetwork;
 import aquaticexpansion.network.FlintlockNetwork;
 import aquaticexpansion.network.ParalysisNetwork;
 import aquaticexpansion.recipe.OrderedShapedRecipe;
+import aquaticexpansion.registry.ModBlockEntities;
 import aquaticexpansion.registry.ModBlocks;
+import aquaticexpansion.industry.MachineMenu;
+import aquaticexpansion.mako.MakoMenu;
 import aquaticexpansion.registry.ModEffects;
 import aquaticexpansion.registry.ModEnchantments;
 import aquaticexpansion.registry.ModEntityTypes;
@@ -41,6 +45,9 @@ public final class AquaticExpansion {
 
     public AquaticExpansion(IEventBus modBus, ModContainer container) {
         ModBlocks.register(modBus);
+        ModBlockEntities.register(modBus);
+        MachineMenu.register(modBus);
+        MakoMenu.register(modBus);
         ModFeatures.register(modBus);
         ModStructures.register(modBus);
         DrakeskinArmorMaterial.register(modBus);
@@ -65,6 +72,7 @@ public final class AquaticExpansion {
         container.registerConfig(ModConfig.Type.SERVER, DrownedCaptainConfig.SPEC, MOD_ID + "-drowned-captain.toml");
         NeoForge.EVENT_BUS.addListener(AquaticExpansion::scaleTropicalFishBounds);
         container.registerConfig(ModConfig.Type.COMMON, ReefFishConfig.SPEC);
+        container.registerConfig(ModConfig.Type.CLIENT, MakoClientConfig.SPEC, MOD_ID + "-mako-client.toml");
         container.registerConfig(ModConfig.Type.SERVER, WaterAmbientCapConfig.SPEC);
     }
 

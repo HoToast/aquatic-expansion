@@ -11,13 +11,18 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.level.chunk.ImposterProtoChunk;
+import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.OreFeature;
@@ -44,7 +49,7 @@ public final class SeaPlatinumOreFeature extends Feature<OreConfiguration> {
         }
 
         RandomSource random = context.random();
-        int targetSize = random.nextIntBetweenInclusive(MIN_VEIN_SIZE, config.size);
+        int targetSize = rollVeinSize(random, config.size);
         Map<BlockPos, BlockState> vein = new LinkedHashMap<>();
         List<BlockPos> frontier = new ArrayList<>();
         Set<BlockPos> visited = new HashSet<>();
@@ -74,13 +79,35 @@ public final class SeaPlatinumOreFeature extends Feature<OreConfiguration> {
         return true;
     }
 
+    private static int rollVeinSize(RandomSource random, int maxSize) {
+        if (maxSize == MIN_VEIN_SIZE) {
+            return MIN_VEIN_SIZE;
+        }
+        // With a cap of 7, roll the original 2–6 and grow by one in four out of five cases.
+        // This gives a mean of 4.8 while retaining both two-block pockets and the configured cap.
+        int base = random.nextIntBetweenInclusive(MIN_VEIN_SIZE, maxSize - 1);
+        return base + (random.nextInt(5) < 4 ? 1 : 0);
+    }
+
     private static BlockState replacement(WorldGenLevel level, RandomSource random, OreConfiguration config,
             BlockPos pos) {
         if (pos.getY() < MIN_Y || pos.getY() > MAX_Y || level.isOutsideBuildHeight(pos)
                 || !level.ensureCanWrite(pos) || !level.getBiome(pos).is(OCEANS)) {
             return null;
         }
+        // A new vein can cross into a previously saved neighbor at the edge of a world.
+        if (level instanceof WorldGenRegion region) {
+            var chunk = region.getChunk(pos.getX() >> 4, pos.getZ() >> 4, ChunkStatus.CARVERS, false);
+            if (!(chunk instanceof ProtoChunk) || chunk instanceof ImposterProtoChunk || chunk.isUpgrading()) {
+                return null;
+            }
+        }
         BlockState existing = level.getBlockState(pos);
+        // Keep tag extensions from making an existing ore eligible for replacement.
+        if (!existing.is(Blocks.STONE) && !existing.is(Blocks.GRANITE) && !existing.is(Blocks.DIORITE)
+                && !existing.is(Blocks.ANDESITE) && !existing.is(Blocks.DEEPSLATE) && !existing.is(Blocks.TUFF)) {
+            return null;
+        }
         BlockPos.MutableBlockPos cursor = pos.mutable();
         for (OreConfiguration.TargetBlockState target : config.targetStates) {
             if (OreFeature.canPlaceOre(existing, level::getBlockState, random, config, target, cursor)) {

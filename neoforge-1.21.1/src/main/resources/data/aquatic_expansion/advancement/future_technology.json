@@ -1,0 +1,37 @@
+{
+  "parent": "aquatic_expansion:thalassophobia",
+  "display": {
+    "icon": {
+      "id": "aquatic_expansion:mako_01_blueprint"
+    },
+    "title": {
+      "translate": "advancements.aquatic_expansion.future_technology.title"
+    },
+    "description": {
+      "translate": "advancements.aquatic_expansion.future_technology.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "aquatic_expansion:mako_01_blueprint"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

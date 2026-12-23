@@ -1,5 +1,6 @@
 package aquaticexpansion.entity.fish;
 
+import aquaticexpansion.mako.MakoMelee;
 import aquaticexpansion.AquaticExpansion;
 import aquaticexpansion.worldgen.PelagicBiomes;
 import java.util.Arrays;
@@ -184,7 +185,7 @@ public final class SeaDrake extends AbstractMarinePredator implements Enemy {
 
     @Override
     protected boolean isWithinPredationBiteRange(LivingEntity target, double reach) {
-        return target.getBoundingBox().distanceToSqr(bodyPivot()) <= reach * reach;
+        return MakoMelee.box(target).distanceToSqr(bodyPivot()) <= reach * reach;
     }
 
     @Override
@@ -200,7 +201,7 @@ public final class SeaDrake extends AbstractMarinePredator implements Enemy {
             return false;
         }
         getNavigation().stop();
-        Vec3 toward = prey.getBoundingBox().getCenter().subtract(bodyPivot());
+        Vec3 toward = MakoMelee.box(prey).getCenter().subtract(bodyPivot());
         float yaw = (float) (Mth.atan2(-toward.x, toward.z) * Mth.RAD_TO_DEG);
         float pitch = (float) (Mth.atan2(-toward.y, toward.horizontalDistance()) * Mth.RAD_TO_DEG);
         setYRot(Mth.approachDegrees(getYRot(), yaw, STEER_YAW));
@@ -277,8 +278,8 @@ public final class SeaDrake extends AbstractMarinePredator implements Enemy {
     private boolean mouthTouches(LivingEntity victim) {
         Vec3 forward = Vec3.directionFromRotation(Mth.clamp(getXRot(), -MAX_SWIM_PITCH, MAX_SWIM_PITCH), getYRot());
         Vec3 mouth = bodyPivot().add(forward.scale(SNOUT_DISTANCE));
-        return touches(victim.getBoundingBox().inflate(BITE_PADDING), bodyPivot().add(forward.scale(0.8)), mouth)
-                && getSensing().hasLineOfSight(victim);
+        return touches(MakoMelee.box(victim).inflate(BITE_PADDING), bodyPivot().add(forward.scale(0.8)), mouth)
+                && getSensing().hasLineOfSight(victim) && MakoMelee.clearContact(this, victim);
     }
 
     private List<LivingEntity> nearbyOpponents() {
@@ -287,7 +288,7 @@ public final class SeaDrake extends AbstractMarinePredator implements Enemy {
     }
 
     private boolean behindWithinTailRange(LivingEntity victim) {
-        Vec3 direction = victim.getBoundingBox().getCenter().subtract(bodyPivot());
+        Vec3 direction = MakoMelee.box(victim).getCenter().subtract(bodyPivot());
         Vec3 forward = Vec3.directionFromRotation(getXRot(), getYRot());
         return direction.dot(forward) < -0.7 && direction.lengthSqr() <= TAIL_RANGE * TAIL_RANGE
                 && getSensing().hasLineOfSight(victim);
@@ -305,7 +306,7 @@ public final class SeaDrake extends AbstractMarinePredator implements Enemy {
                 if (tailHits.contains(victim.getUUID()) || !getSensing().hasLineOfSight(victim)) {
                     continue;
                 }
-                AABB hitbox = victim.getBoundingBox().inflate(TAIL_PADDING);
+                AABB hitbox = MakoMelee.box(victim).inflate(TAIL_PADDING);
                 for (int point = 1; point < segments.length; point++) {
                     if (!touches(hitbox, segments[point - 1], segments[point])
                             || !clearSweepLine(segments[point])) {

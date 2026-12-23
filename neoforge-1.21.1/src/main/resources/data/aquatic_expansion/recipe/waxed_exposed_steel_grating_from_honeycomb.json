@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "aquatic_expansion:exposed_steel_grating"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "result": {
+    "id": "aquatic_expansion:waxed_exposed_steel_grating",
+    "count": 1
+  }
+}

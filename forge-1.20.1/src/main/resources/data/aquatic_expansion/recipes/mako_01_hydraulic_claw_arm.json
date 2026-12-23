@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "CAC",
+    " P "
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "A": {
+      "item": "aquatic_expansion:mako_01_standard_arm"
+    }
+  },
+  "result": {
+    "item": "aquatic_expansion:mako_01_hydraulic_claw_arm",
+    "count": 1
+  }
+}

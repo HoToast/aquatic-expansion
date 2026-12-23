@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "aquatic_expansion:exposed_riveted_steel"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "result": {
+    "id": "aquatic_expansion:waxed_exposed_riveted_steel",
+    "count": 1
+  }
+}

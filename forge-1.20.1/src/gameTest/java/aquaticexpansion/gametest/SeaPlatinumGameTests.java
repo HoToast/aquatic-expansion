@@ -9,6 +9,7 @@ import com.google.gson.JsonObject;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -80,12 +81,19 @@ public final class SeaPlatinumGameTests {
                         || entry.getValue().getCategory() == ModMobCategories.WATER_BENTHIC)
                         && entry.getKey().location().getNamespace().equals(AquaticExpansion.MOD_ID))
                 .map(entry -> entry.getKey().location().getPath()).collect(Collectors.toSet());
-        helper.assertTrue(nativeMobs.equals(Set.of("mackerel", "hairtail", "marine_angelfish", "grouper",
-                "blacktip_reef_shark", "tiger_shark", "barracuda", "cuttlefish", "anglerfish", "lionfish",
+        Set<String> expectedMobs = Set.of("mackerel", "hairtail", "marine_angelfish", "grouper",
+                "blacktip_reef_shark", "leopard_shark",
+                "spotted_jellyfish", "immortal_jellyfish", "lions_mane_jellyfish", "giant_phantom_jellyfish",
+                "tiger_shark", "barracuda", "cuttlefish", "anglerfish", "lionfish",
                 "king_crab", "sea_urchin", "skipjack_tuna", "sailfish", "antarctic_toothfish",
                 "shortfin_mako_shark", "humphead_wrasse", "flashlight_fish", "giant_grouper", "coelacanth", "sleeper_shark", "swimming_crab", "brown_crab",
-                "parrotfish", "catfish", "sturgeon")),
-                "Unexpected native mob registry: " + nativeMobs);
+                "parrotfish", "catfish", "sturgeon", "sea_bream", "tuna", "chimaera");
+        var missing = new TreeSet<>(expectedMobs);
+        missing.removeAll(nativeMobs);
+        var unexpected = new TreeSet<>(nativeMobs);
+        unexpected.removeAll(expectedMobs);
+        helper.assertTrue(nativeMobs.equals(expectedMobs),
+                "Unexpected native mob registry: missing=" + missing + ", unexpected=" + unexpected);
         for (String name : nativeMobs) {
             var type = ForgeRegistries.ENTITY_TYPES.getValue(id(name));
             helper.assertTrue(ForgeRegistries.ITEMS.getValue(id(name + "_spawn_egg")) instanceof SpawnEggItem egg

@@ -19,7 +19,7 @@
     "completed": {
       "trigger": "aquatic_expansion:tagged_location",
       "conditions": {
-        "structure_tag": "aquatic_expansion:atlantis_ruins"
+        "structure_tag": "aquatic_expansion:sunken_polis"
       }
     }
   },

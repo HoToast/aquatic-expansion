@@ -206,6 +206,10 @@ public final class PelagicFishGameTest {
     @GameTest(template = TANK, timeoutTicks = 140)
     public static void tunaInjuryAlertsOnlyItsOwnSchoolForOneHundredTicks(GameTestHelper test) {
         fillTank(test);
+        // A breaching fish suspends its water-only flee goal even with an active school alarm.
+        for (var roof : BlockPos.betweenClosed(0, 7, 0, 12, 7, 8)) {
+            test.setBlock(roof, Blocks.GLASS);
+        }
         var level = test.getLevel();
         var type = ModEntityTypes.SKIPJACK_TUNA.get();
         var leader = test.spawn(type, 5.5F, 3, 3.0F);
@@ -219,8 +223,22 @@ public final class PelagicFishGameTest {
                 && leader.getMaxSpawnClusterSize() == 6, "Incorrect school identity or size limit");
         test.runAtTickTime(4, () -> test.assertTrue(leader.hurt(level.damageSources().generic(), 1.0F),
                 "Tuna did not take the test hit"));
-        test.runAtTickTime(50, () -> test.assertTrue(leader.isFleeing() && member.isFleeing() && !outsider.isFleeing(),
-                "Only the injured fish's own school should flee"));
+        test.runAtTickTime(50, () -> {
+            test.assertTrue(leader.isInWater() && member.isInWater() && outsider.isInWater(),
+                    "All three skipjack must be submerged when checking flight");
+            test.assertTrue(leader.isFleeing() && member.isFleeing() && !outsider.isFleeing(),
+                    "Only the injured fish's own school should flee");
+        });
+        test.runAtTickTime(103, () -> {
+            var alarms = SchoolThreats.get(level);
+            long now = level.getGameTime();
+            test.assertTrue(alarms.activeThreat(member.schoolId(), now) != null
+                            && alarms.activeThreat(outsider.schoolId(), now) == null,
+                    "Only the injured school should still be alerted after 99 ticks");
+        });
+        test.runAtTickTime(104, () -> test.assertTrue(
+                SchoolThreats.get(level).activeThreat(member.schoolId(), level.getGameTime()) == null,
+                "The school alarm must expire exactly 100 ticks after injury"));
         test.runAtTickTime(112, () -> {
             test.assertTrue(!leader.isFleeing() && !member.isFleeing() && !outsider.isFleeing(),
                     "The original alarm was rearmed or failed to expire");

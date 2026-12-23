@@ -1,0 +1,6 @@
+{
+  "parent": "aquatic_expansion:block/air_compressor",
+  "textures": {
+    "north": "aquatic_expansion:block/air_compressor_front_working"
+  }
+}

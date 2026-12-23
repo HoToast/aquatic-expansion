@@ -59,7 +59,8 @@ public final class GiantGrouperGameTest {
         for (var biome : biomes.holders().toList()) {
             var spawns = biome.value().getMobSettings().getMobs(type.getCategory()).unwrap().stream()
                     .filter(entry -> entry.type == type).toList();
-            int weight = biome.is(PelagicBiomes.MIDNIGHT_ZONE) ? 3 : biome.is(Biomes.DEEP_LUKEWARM_OCEAN) ? 1 : 0;
+            int weight = biome.is(PelagicBiomes.MIDNIGHT_ZONE) ? 3
+                    : biome.is(Biomes.DEEP_LUKEWARM_OCEAN) || biome.is(Biomes.DEEP_OCEAN) ? 1 : 0;
             test.assertTrue(weight == 0 ? spawns.isEmpty() : spawns.size() == 1
                             && spawns.get(0).getWeight().asInt() == weight
                             && spawns.get(0).minCount == 1 && spawns.get(0).maxCount == 1,
@@ -94,9 +95,15 @@ public final class GiantGrouperGameTest {
                 test.assertTrue(SpawnPlacements.checkSpawnRules(type, level, reason, maximum, RandomSource.create(0))
                                 && !SpawnPlacements.checkSpawnRules(type, level, reason, maximum.above(), RandomSource.create(0)),
                         "Giant grouper must spawn at Y=52 but not at Y=53 for " + reason);
-                test.assertTrue(!SpawnPlacements.checkSpawnRules(type, level, reason, maximum, RandomSource.create(4096)),
-                        "A failed deep lukewarm ocean roll must cancel this spawn");
+                test.assertTrue(SpawnPlacements.checkSpawnRules(type, level, reason, maximum, RandomSource.create(4096)),
+                        "Deep lukewarm ocean should also pass for the seed that failed the old roll");
             }
+            chunk.fillBiomesFromNoise((x, y, z, sampler) -> biomes.getHolderOrThrow(Biomes.DEEP_OCEAN),
+                    level.getChunkSource().randomState().sampler());
+            test.assertTrue(SpawnPlacements.checkSpawnRules(type, level, MobSpawnType.NATURAL, maximum, RandomSource.create(4096))
+                            && !SpawnPlacements.checkSpawnRules(type, level, MobSpawnType.NATURAL,
+                                    maximum.above(), RandomSource.create(4096)),
+                    "Deep ocean should use the same Y=52 natural spawn ceiling");
             for (var reason : List.of(MobSpawnType.SPAWN_EGG, MobSpawnType.COMMAND)) {
                 test.assertTrue(SpawnPlacements.checkSpawnRules(type, level, reason, maximum.above(), RandomSource.create(4096)),
                         "Natural height limit leaked into " + reason);

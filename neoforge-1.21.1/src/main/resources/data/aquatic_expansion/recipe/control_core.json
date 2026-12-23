@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TCT",
+    "LBL",
+    "PWP"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:redstone_torch"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "L": {
+      "item": "minecraft:lever"
+    },
+    "B": {
+      "item": "aquatic_expansion:mako_01_blueprint"
+    },
+    "P": {
+      "tag": "minecraft:buttons"
+    },
+    "W": [
+      {
+        "item": "minecraft:light_weighted_pressure_plate"
+      },
+      {
+        "item": "minecraft:heavy_weighted_pressure_plate"
+      }
+    ]
+  },
+  "result": {
+    "id": "aquatic_expansion:control_core",
+    "count": 1
+  }
+}

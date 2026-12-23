@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "aquatic_expansion:sunken_polis",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 30,
+    "separation": 16,
+    "salt": 22371539,
+    "spread_type": "linear"
+  }
+}

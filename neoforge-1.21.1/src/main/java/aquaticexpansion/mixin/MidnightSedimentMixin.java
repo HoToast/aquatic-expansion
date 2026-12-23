@@ -12,6 +12,7 @@ import net.minecraft.util.StaticCache2D;
 
 import net.minecraft.server.level.GenerationChunkHolder;
 
+import aquaticexpansion.worldgen.CombustibleIceVeins;
 import aquaticexpansion.worldgen.DeepSeaDecorations;
 import aquaticexpansion.worldgen.MidnightSediment;
 import aquaticexpansion.worldgen.PelagicBiomes;
@@ -53,6 +54,7 @@ public abstract class MidnightSedimentMixin {
             var biomes = level.getBiomeManager().withDifferentSource((qx, qy, qz) ->
                     chunks.get(4 + ((qx >> 2) - origin.x) + 3 * ((qz >> 2) - origin.z)).getNoiseBiome(qx, qy, qz));
             DeepSeaDecorations.generate(level, center, biomes, generator.getSeaLevel());
+            CombustibleIceVeins.generate(level, center, chunks, generator.getSeaLevel());
         }
     }
 }

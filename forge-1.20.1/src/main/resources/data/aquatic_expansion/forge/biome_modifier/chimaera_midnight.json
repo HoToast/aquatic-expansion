@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#aquatic_expansion:chimaera_midnight_habitat",
+  "spawners": {
+    "type": "aquatic_expansion:chimaera",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

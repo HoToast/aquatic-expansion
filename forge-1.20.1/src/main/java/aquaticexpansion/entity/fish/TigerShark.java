@@ -1,5 +1,6 @@
 package aquaticexpansion.entity.fish;
 
+import aquaticexpansion.mako.MakoMelee;
 import aquaticexpansion.AquaticExpansion;
 import java.util.Collections;
 import java.util.Comparator;
@@ -469,7 +470,8 @@ public final class TigerShark extends AbstractSharkEntity {
         }
 
         private boolean canBite(Entity target) {
-            return target.getBoundingBox().distanceToSqr(getBoundingBox().getCenter()) <= 1.4 * 1.4
+            return MakoMelee.box(target).distanceToSqr(getBoundingBox().getCenter()) <= 1.4 * 1.4
+                    && MakoMelee.clearContact(TigerShark.this, target)
                     && getSensing().hasLineOfSight(target);
         }
 

@@ -136,7 +136,7 @@ public final class OceanAdvancementGameTests {
                     "Biome and loot alone must not mark a structure as discovered");
 
             // Exercise the real chunk-reference lookup with registered structures and small fixture pieces.
-            for (String[] entry : new String[][]{{"aquatic_expansion:atlantis_ruins", "the_lost_past"},
+            for (String[] entry : new String[][]{{"aquatic_expansion:sunken_polis", "the_lost_past"},
                     {"minecraft:shipwreck_beached", "shipwreck"}}) {
                 var level = player.serverLevel();
                 var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
@@ -200,7 +200,7 @@ public final class OceanAdvancementGameTests {
             }
             test.assertTrue(progress.isDone() && player.totalExperience - xp == 100,
                     "Actual bucket interactions must award all 14 varieties and 100 XP");
-            test.assertTrue(progress(player, "marine_biologist").getPercent() == 3F / 19F
+            test.assertTrue(progress(player, "marine_biologist").getPercent() == 3F / 22F
                     && progress(other, "ornamental_fish_trade").getPercent() == 0,
                     "Catalog must count types once and keep players' records separate");
             test.succeed();
@@ -229,7 +229,7 @@ public final class OceanAdvancementGameTests {
             capture(test, player, crab);
             var bucket = ItemStack.of(player.getMainHandItem().save(new CompoundTag()));
             test.assertTrue(bucket.is(ModItems.KING_CRAB_BUCKET.get()) && bucket.getMaxStackSize() == 1
-                    && catalog.getCriterion("king_crab").isDone() && catalog.getPercent() == 1F / 19F
+                    && catalog.getCriterion("king_crab").isDone() && catalog.getPercent() == 1F / 22F
                     && progress(player, "ornamental_fish_trade").getPercent() == 0, "Wrong snow crab capture credit");
             var pos = test.absolutePos(new BlockPos(2, 3, 2));
             ModItems.KING_CRAB_BUCKET.get().checkExtraContent(player, level, bucket, pos);
@@ -240,6 +240,49 @@ public final class OceanAdvancementGameTests {
                     && restored.getHealth() == 10.5F && restored.getName().getString().equals("Snow"),
                     "Snow crab lost bucket data or persistence");
             restored.discard();
+            {
+                var shark = ModEntityTypes.LEOPARD_SHARK.get().create(level);
+                shark.setCustomName(Component.literal("Saddles"));
+                shark.setHealth(10.5F);
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.FISH_FOOD.get()));
+                test.assertTrue(!shark.interact(player, InteractionHand.MAIN_HAND).consumesAction()
+                        && player.getMainHandItem().getCount() == 1, "Leopard shark accepted breeding food");
+                capture(test, player, shark);
+                var sharkBucket = ItemStack.of(player.getMainHandItem().save(new CompoundTag()));
+                test.assertTrue(sharkBucket.is(ModItems.LEOPARD_SHARK_BUCKET.get()) && sharkBucket.getMaxStackSize() == 1
+                        && catalog.getCriterion("leopard_shark").isDone() && catalog.getPercent() == 2F / 22F
+                        && progress(player, "ornamental_fish_trade").getPercent() == 0, "Wrong leopard shark capture credit");
+                var sharkPos = test.absolutePos(new BlockPos(2, 3, 2));
+                ModItems.LEOPARD_SHARK_BUCKET.get().checkExtraContent(player, level, sharkBucket, sharkPos);
+                var releasedSharks = level.getEntities(ModEntityTypes.LEOPARD_SHARK.get(), new AABB(sharkPos).inflate(1), mob -> true);
+                test.assertTrue(releasedSharks.size() == 1, "Expected one released leopard shark");
+                var restoredShark = releasedSharks.get(0);
+                test.assertTrue(restoredShark.fromBucket() && restoredShark.requiresCustomPersistence() && !restoredShark.removeWhenFarAway(100000)
+                        && restoredShark.getHealth() == 10.5F && restoredShark.getName().getString().equals("Saddles"),
+                        "Leopard shark lost bucket data or persistence");
+                restoredShark.discard();
+            }
+            for (var entry : List.of(ModEntityTypes.SPOTTED_JELLYFISH, ModEntityTypes.IMMORTAL_JELLYFISH)) {
+                var jelly = entry.get().create(level);
+                String id = jelly.species().id;
+                jelly.setCustomName(Component.literal(id));
+                jelly.setHealth(2.5F);
+                capture(test, player, jelly);
+                var filled = ItemStack.of(player.getMainHandItem().save(new CompoundTag()));
+                test.assertTrue(filled.getMaxStackSize() == 1 && catalog.getCriterion(id).isDone()
+                                && jelly.isRemoved(), "Capture failed for " + id);
+                ((net.minecraft.world.item.MobBucketItem) filled.getItem()).checkExtraContent(player, level, filled, pos);
+                var group = level.getEntities(entry.get(), new AABB(pos).inflate(1), mob -> true);
+                test.assertTrue(group.size() == 1, "Expected one released " + id);
+                var original = group.get(0);
+                var saved = original.saveWithoutId(new CompoundTag());
+                original.discard();
+                var loaded = entry.get().create(level);
+                loaded.load(saved);
+                test.assertTrue(loaded.requiresCustomPersistence() && !loaded.removeWhenFarAway(100000)
+                        && loaded.getHealth() == 2.5F && loaded.getName().getString().equals(id),
+                        "Lost jellyfish data on reload " + id);
+            }
             int xp = player.totalExperience;
             for (var type : List.of(ModEntityTypes.CATFISH, ModEntityTypes.STURGEON, ModEntityTypes.PARROTFISH,
                     ModEntityTypes.MACKEREL, ModEntityTypes.SKIPJACK_TUNA, ModEntityTypes.FLASHLIGHT_FISH,
@@ -251,7 +294,7 @@ public final class OceanAdvancementGameTests {
             }
             capture(test, player, ModEntityTypes.SEA_URCHIN.get().create(level));
             var progress = progress(player, "marine_biologist");
-            test.assertTrue(!progress.isDone() && progress.getPercent() == 18F / 19F,
+            test.assertTrue(!progress.isDone() && progress.getPercent() == 21F / 22F,
                     "A new collection still needs a sea bream");
             float ornamental = progress(player, "ornamental_fish_trade").getPercent();
             for (String variant : SeaBream.VARIANTS) {
@@ -264,16 +307,71 @@ public final class OceanAdvancementGameTests {
             player.getAdvancements().revoke(advancement, "sea_bream");
             test.assertTrue(progress.isDone() && progress.getCriterion("completed_catalog").isDone()
                     && player.totalExperience - xp == 300 && !progress(player, "ornamental_fish_trade").isDone(),
-                    "All 19 types, including a Sea Urchin, must award 300 XP independently of the parent");
+                    "All 22 types, including a Sea Urchin, must award 300 XP independently of the parent");
             var source = player.createCommandSourceStack().withPermission(4).withSuppressedOutput();
             player.server.getCommands().performPrefixedCommand(source,
                     "advancement revoke @s only " + advancement.getId());
             test.assertTrue(progress.getPercent() == 0, "Full vanilla revoke must clear the collection");
             capture(test, player, ModEntityTypes.SEA_URCHIN.get().create(level));
-            test.assertTrue(progress.getPercent() == 1F / 19F, "Capture must count again after revocation");
+            test.assertTrue(progress.getPercent() == 1F / 22F, "Capture must count again after revocation");
             test.succeed();
         } finally {
             closePlayer(player);
+        }
+    }
+
+    @GameTest(template = TEMPLATE, batch = BATCH)
+    public static void competingJellyfishCaptures(GameTestHelper test) {
+        var first = testPlayer(test);
+        var second = testPlayer(test);
+        try {
+            for (var entry : List.of(ModEntityTypes.SPOTTED_JELLYFISH, ModEntityTypes.IMMORTAL_JELLYFISH)) {
+                var jelly = entry.get().create(test.getLevel());
+                jelly.setPos(first.position());
+                test.getLevel().addFreshEntity(jelly);
+                first.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+                second.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+                jelly.interact(first, InteractionHand.MAIN_HAND);
+                jelly.interact(second, InteractionHand.MAIN_HAND);
+                test.assertTrue(jelly.isRemoved() && first.getMainHandItem().getItem() instanceof net.minecraft.world.item.MobBucketItem
+                        && second.getMainHandItem().is(Items.WATER_BUCKET)
+                        && !progress(second, "marine_biologist").getCriterion(jelly.species().id).isDone(),
+                        "Repeated capture duplicated " + jelly.species().id);
+            }
+            test.succeed();
+        } finally {
+            closePlayer(first);
+            closePlayer(second);
+        }
+    }
+
+    @GameTest(template = TEMPLATE, batch = BATCH)
+    public static void oneSharkFillsOnlyOnePlayersBucket(GameTestHelper test) {
+        var first = testPlayer(test);
+        var second = testPlayer(test);
+        try {
+            var level = test.getLevel();
+            var shark = ModEntityTypes.LEOPARD_SHARK.get().create(level);
+            shark.moveTo(first.position().x, first.position().y, first.position().z, 0, 0);
+            level.addFreshEntity(shark);
+            for (int slot = 0; slot < 36; slot++) {
+                first.getInventory().setItem(slot, new ItemStack(Items.COBBLESTONE, 64));
+            }
+            first.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+            second.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+            test.assertTrue(shark.interact(first, InteractionHand.MAIN_HAND).consumesAction()
+                    && shark.isRemoved() && first.getMainHandItem().is(ModItems.LEOPARD_SHARK_BUCKET.get()),
+                    "First capture with full inventory failed");
+            shark.interact(second, InteractionHand.MAIN_HAND);
+            shark.interact(first, InteractionHand.MAIN_HAND);
+            test.assertTrue(first.getInventory().countItem(ModItems.LEOPARD_SHARK_BUCKET.get()) == 1
+                    && second.getMainHandItem().is(Items.WATER_BUCKET)
+                    && !progress(second, "marine_biologist").getCriterion("leopard_shark").isDone(),
+                    "Repeated interaction duplicated the shark or granted credit twice");
+            test.succeed();
+        } finally {
+            closePlayer(first);
+            closePlayer(second);
         }
     }
 

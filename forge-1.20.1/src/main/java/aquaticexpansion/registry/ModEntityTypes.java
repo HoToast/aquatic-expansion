@@ -1,15 +1,22 @@
 package aquaticexpansion.registry;
 
 import aquaticexpansion.AquaticExpansion;
+import aquaticexpansion.mako.MakoEntity;
+import aquaticexpansion.mako.SteelHarpoon;
 import aquaticexpansion.entity.fish.Anglerfish;
 import aquaticexpansion.entity.fish.AntarcticToothfish;
 import aquaticexpansion.entity.fish.Barracuda;
 import aquaticexpansion.entity.fish.BlacktipReefShark;
+import aquaticexpansion.entity.fish.BucketJellyfish;
+import aquaticexpansion.entity.fish.Jellyfish;
+import aquaticexpansion.entity.fish.Jellyfish.Species;
+import aquaticexpansion.entity.fish.LeopardShark;
 import aquaticexpansion.entity.fish.Catfish;
 import aquaticexpansion.entity.fish.Coelacanth;
 import aquaticexpansion.entity.fish.Cuttlefish;
 import aquaticexpansion.entity.fish.FlashlightFish;
 import aquaticexpansion.entity.fish.GiantGrouper;
+import aquaticexpansion.entity.fish.Chimaera;
 import aquaticexpansion.entity.fish.Grouper;
 import aquaticexpansion.entity.fish.Hairtail;
 import aquaticexpansion.entity.fish.HumpheadWrasse;
@@ -144,6 +151,10 @@ public final class ModEntityTypes {
             "grouper", () -> EntityType.Builder.of(Grouper::new, MobCategory.WATER_AMBIENT)
                     .sized(1.0F, 0.5625F).clientTrackingRange(4)
                     .build(AquaticExpansion.MOD_ID + ":grouper"));
+    public static final RegistryObject<EntityType<Chimaera>> CHIMAERA = ENTITY_TYPES.register(
+            Chimaera.ID, () -> EntityType.Builder.of(Chimaera::new, MobCategory.WATER_AMBIENT)
+                    .sized(Chimaera.WIDTH, Chimaera.HEIGHT).clientTrackingRange(8)
+                    .build(AquaticExpansion.MOD_ID + ":" + Chimaera.ID));
     public static final RegistryObject<EntityType<GiantGrouper>> GIANT_GROUPER = ENTITY_TYPES.register(
             GiantGrouper.ID, () -> EntityType.Builder.of(GiantGrouper::new, MobCategory.WATER_AMBIENT)
                     .sized(GiantGrouper.WIDTH, GiantGrouper.HEIGHT).clientTrackingRange(8)
@@ -156,6 +167,30 @@ public final class ModEntityTypes {
             BlacktipReefShark.ID, () -> EntityType.Builder.of(BlacktipReefShark::new, MobCategory.WATER_CREATURE)
                     .sized(BlacktipReefShark.WIDTH, BlacktipReefShark.HEIGHT).clientTrackingRange(8)
                     .build(AquaticExpansion.MOD_ID + ":" + BlacktipReefShark.ID));
+    public static final RegistryObject<EntityType<LeopardShark>> LEOPARD_SHARK = ENTITY_TYPES.register(
+            LeopardShark.ID, () -> EntityType.Builder.of(LeopardShark::new, MobCategory.WATER_CREATURE)
+                    .sized(LeopardShark.WIDTH, LeopardShark.HEIGHT).clientTrackingRange(8)
+                    .build(AquaticExpansion.MOD_ID + ":" + LeopardShark.ID));
+    public static final RegistryObject<EntityType<Jellyfish>> SPOTTED_JELLYFISH = ENTITY_TYPES.register(
+            Species.SPOTTED.id, () -> EntityType.Builder.<Jellyfish>of(
+                    (type, level) -> new BucketJellyfish(type, level, Species.SPOTTED), MobCategory.WATER_CREATURE)
+                    .sized(Species.SPOTTED.width, Species.SPOTTED.height).clientTrackingRange(8)
+                    .build(AquaticExpansion.MOD_ID + ":" + Species.SPOTTED.id));
+    public static final RegistryObject<EntityType<Jellyfish>> IMMORTAL_JELLYFISH = ENTITY_TYPES.register(
+            Species.IMMORTAL.id, () -> EntityType.Builder.<Jellyfish>of(
+                    (type, level) -> new BucketJellyfish(type, level, Species.IMMORTAL), MobCategory.WATER_CREATURE)
+                    .sized(Species.IMMORTAL.width, Species.IMMORTAL.height).clientTrackingRange(8)
+                    .build(AquaticExpansion.MOD_ID + ":" + Species.IMMORTAL.id));
+    public static final RegistryObject<EntityType<Jellyfish>> LIONS_MANE_JELLYFISH = ENTITY_TYPES.register(
+            Species.LIONS_MANE.id, () -> EntityType.Builder.<Jellyfish>of(
+                    (type, level) -> new Jellyfish(type, level, Species.LIONS_MANE), MobCategory.WATER_CREATURE)
+                    .sized(Species.LIONS_MANE.width, Species.LIONS_MANE.height).clientTrackingRange(8)
+                    .build(AquaticExpansion.MOD_ID + ":" + Species.LIONS_MANE.id));
+    public static final RegistryObject<EntityType<Jellyfish>> GIANT_PHANTOM_JELLYFISH = ENTITY_TYPES.register(
+            Species.GIANT_PHANTOM.id, () -> EntityType.Builder.<Jellyfish>of(
+                    (type, level) -> new Jellyfish(type, level, Species.GIANT_PHANTOM), MobCategory.WATER_CREATURE)
+                    .sized(Species.GIANT_PHANTOM.width, Species.GIANT_PHANTOM.height).clientTrackingRange(8)
+                    .build(AquaticExpansion.MOD_ID + ":" + Species.GIANT_PHANTOM.id));
     public static final RegistryObject<EntityType<TigerShark>> TIGER_SHARK = ENTITY_TYPES.register(
             TigerShark.ID, () -> EntityType.Builder.of(TigerShark::new, MobCategory.WATER_CREATURE)
                     .sized(TigerShark.WIDTH, TigerShark.HEIGHT).clientTrackingRange(8)
@@ -207,6 +242,10 @@ public final class ModEntityTypes {
                     .sized(SeaUrchin.WIDTH, SeaUrchin.HEIGHT).clientTrackingRange(4)
                     .build(AquaticExpansion.MOD_ID + ":" + SeaUrchin.ID));
 
+    public static final RegistryObject<EntityType<SteelHarpoon>> STEEL_HARPOON = ENTITY_TYPES.register(
+            "steel_harpoon", () -> EntityType.Builder.<SteelHarpoon>of(SteelHarpoon::new, MobCategory.MISC)
+                    .sized(.16F, .16F).clientTrackingRange(8).updateInterval(1)
+                    .build(AquaticExpansion.MOD_ID + ":steel_harpoon"));
     public static final RegistryObject<EntityType<HarpoonProjectile>> HARPOON = ENTITY_TYPES.register(
             HarpoonProjectile.ID, () -> EntityType.Builder.<HarpoonProjectile>of(HarpoonProjectile::new, MobCategory.MISC)
                     .sized(EntityType.TRIDENT.getWidth(), EntityType.TRIDENT.getHeight())
@@ -257,6 +296,10 @@ public final class ModEntityTypes {
             registerPellet(FlintlockPellet.BARNACLE_ID, 0.105F);
 
     public static final RegistryObject<EntityType<FlintlockPellet>> SLUG_PROJECTILE = registerPellet("slug_projectile", 0.088F);
+    public static final RegistryObject<EntityType<MakoEntity>> MAKO = ENTITY_TYPES.register("mako_01",
+            () -> EntityType.Builder.<MakoEntity>of(MakoEntity::new, MobCategory.MISC)
+                    .sized(2.0F, 4.0F).clientTrackingRange(12).updateInterval(1)
+                    .build(AquaticExpansion.MOD_ID + ":mako_01"));
     public static final RegistryObject<EntityType<SpiritTrident>> SPIRIT_TRIDENT = ENTITY_TYPES.register("spirit_trident",
             () -> EntityType.Builder.<SpiritTrident>of(SpiritTrident::new, MobCategory.MISC)
                     .sized(0.22F, 0.22F).clientTrackingRange(8).updateInterval(1)
@@ -303,8 +346,14 @@ public final class ModEntityTypes {
         event.put(PARROTFISH.get(), Parrotfish.createAttributes().build());
         event.put(GROUPER.get(), Grouper.createAttributes().build());
         event.put(GIANT_GROUPER.get(), GiantGrouper.createAttributes().build());
+        event.put(CHIMAERA.get(), Chimaera.createAttributes().build());
         event.put(HUMPHEAD_WRASSE.get(), HumpheadWrasse.createAttributes().build());
         event.put(BLACKTIP_REEF_SHARK.get(), BlacktipReefShark.createAttributes().build());
+        event.put(LEOPARD_SHARK.get(), LeopardShark.createAttributes().build());
+        event.put(SPOTTED_JELLYFISH.get(), Species.SPOTTED.attributes());
+        event.put(IMMORTAL_JELLYFISH.get(), Species.IMMORTAL.attributes());
+        event.put(LIONS_MANE_JELLYFISH.get(), Species.LIONS_MANE.attributes());
+        event.put(GIANT_PHANTOM_JELLYFISH.get(), Species.GIANT_PHANTOM.attributes());
         event.put(TIGER_SHARK.get(), TigerShark.createAttributes().build());
         event.put(SHORTFIN_MAKO_SHARK.get(), ShortfinMakoShark.createAttributes().build());
         event.put(SLEEPER_SHARK.get(), SleeperShark.createAttributes().build());
@@ -385,8 +434,26 @@ public final class ModEntityTypes {
         event.register(GIANT_GROUPER.get(), SpawnPlacements.Type.IN_WATER,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GiantGrouper::checkSpawnRules,
                 SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(CHIMAERA.get(), SpawnPlacements.Type.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Chimaera::checkSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BLACKTIP_REEF_SHARK.get(), SpawnPlacements.Type.IN_WATER,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlacktipReefShark::checkSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(LEOPARD_SHARK.get(), SpawnPlacements.Type.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, LeopardShark::checkSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(SPOTTED_JELLYFISH.get(), SpawnPlacements.Type.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Species.SPOTTED::checkSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(IMMORTAL_JELLYFISH.get(), SpawnPlacements.Type.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Species.IMMORTAL::checkSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(LIONS_MANE_JELLYFISH.get(), SpawnPlacements.Type.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Species.LIONS_MANE::checkSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(GIANT_PHANTOM_JELLYFISH.get(), SpawnPlacements.Type.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Species.GIANT_PHANTOM::checkSpawnRules,
                 SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(SLEEPER_SHARK.get(), SpawnPlacements.Type.IN_WATER,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SleeperShark::checkSpawnRules,

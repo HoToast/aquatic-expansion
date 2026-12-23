@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "aquatic_expansion:oxidized_riveted_steel"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "result": {
+    "id": "aquatic_expansion:waxed_oxidized_riveted_steel",
+    "count": 1
+  }
+}

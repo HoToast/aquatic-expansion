@@ -16,6 +16,10 @@ public final class ModSoundEvents {
     private static final DeferredRegister<SoundEvent> SOUNDS =
             DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, AquaticExpansion.MOD_ID);
     private static final Map<ResourceLocation, FishSounds> FISH_SOUNDS = new HashMap<>();
+    public static final RegistryObject<SoundEvent> REFINERY = registerSound("block.oil_refinery.run");
+    public static final RegistryObject<SoundEvent> COMPRESSOR = registerSound("block.air_compressor.run");
+    public static final RegistryObject<SoundEvent> NAVAL_MINE_WARNING = registerSound("block.naval_mine.warning");
+    public static final RegistryObject<SoundEvent> NAVAL_MINE_EXPLODE = registerSound("block.naval_mine.explode");
     public static final RegistryObject<SoundEvent> CUTTLEFISH_AMBIENT = registerSound("entity.cuttlefish.ambient");
     public static final RegistryObject<SoundEvent> CUTTLEFISH_HURT = registerSound("entity.cuttlefish.hurt");
     public static final RegistryObject<SoundEvent> CUTTLEFISH_DEATH = registerSound("entity.cuttlefish.death");
@@ -31,6 +35,7 @@ public final class ModSoundEvents {
         registerFish(ModEntityTypes.GROUPER.getId());
         registerFish(ModEntityTypes.HUMPHEAD_WRASSE.getId());
         registerFish(ModEntityTypes.BLACKTIP_REEF_SHARK.getId());
+        registerFish(ModEntityTypes.LEOPARD_SHARK.getId());
         registerFish(ModEntityTypes.TIGER_SHARK.getId());
         registerFish(ModEntityTypes.SHORTFIN_MAKO_SHARK.getId());
         registerFish(ModEntityTypes.MACKEREL.getId());
@@ -49,6 +54,10 @@ public final class ModSoundEvents {
     public static final RegistryObject<SoundEvent> CALL_OF_THE_DEEP = registerSound("event.call_of_the_deep");
     public static final RegistryObject<SoundEvent> FLINTLOCK_RELOAD = registerSound("item.flintlock.reload");
     public static final RegistryObject<SoundEvent> FLINTLOCK_MISFIRE = registerSound("item.flintlock.misfire");
+    public static final RegistryObject<SoundEvent> MAKO_HURT = registerSound("entity.mako_01.hurt");
+    public static final RegistryObject<SoundEvent> MAKO_HEAVY_HIT = registerSound("entity.mako_01.heavy_hit");
+    public static final RegistryObject<SoundEvent> MAKO_STEP = registerSound("entity.mako_01.step");
+    public static final RegistryObject<SoundEvent> MAKO_SEABED_STEP = registerSound("entity.mako_01.step_underwater");
     public static final RegistryObject<SoundEvent> FLINTLOCK_FIRE = registerSound("item.flintlock.fire");
     public static final RegistryObject<SoundEvent> FLINTLOCK_RIFLE_FIRE = registerSound("item.flintlock_rifle.fire");
     public static final RegistryObject<SoundEvent> BLUNDERBUSS_FIRE = registerSound("item.blunderbuss.fire");

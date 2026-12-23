@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "#east",
+    "down": "aquatic_expansion:block/mako_machine_bottom",
+    "up": "aquatic_expansion:block/air_compressor_top",
+    "north": "aquatic_expansion:block/air_compressor_front",
+    "south": "aquatic_expansion:block/air_compressor_back",
+    "west": "aquatic_expansion:block/air_compressor_side",
+    "east": "aquatic_expansion:block/air_compressor_side"
+  }
+}

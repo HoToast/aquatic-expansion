@@ -1,7 +1,9 @@
 package aquaticexpansion.client.renderer;
 
 import aquaticexpansion.AquaticExpansion;
+import aquaticexpansion.client.model.SteelHarpoonModel;
 import aquaticexpansion.item.HarpoonItem;
+import aquaticexpansion.item.SteelHarpoonItem;
 import aquaticexpansion.item.HarpoonVariant;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -31,6 +33,10 @@ public final class HarpoonItemRenderer extends BlockEntityWithoutLevelRenderer {
     private static final ResourceLocation IN_HAND = ResourceLocation.fromNamespaceAndPath(
             AquaticExpansion.MOD_ID, "item/harpoon_in_hand");
 
+    private static final ResourceLocation STEEL_IN_HAND = ResourceLocation.fromNamespaceAndPath(
+            AquaticExpansion.MOD_ID, "item/steel_harpoon_in_hand");
+
+    private SteelHarpoonModel steel;
     private final Map<HarpoonVariant, ModelPart> models = new EnumMap<>(HarpoonVariant.class);
     private final Map<HarpoonVariant, RenderType> renderTypes = new EnumMap<>(HarpoonVariant.class);
 
@@ -52,11 +58,27 @@ public final class HarpoonItemRenderer extends BlockEntityWithoutLevelRenderer {
     @Override
     public void onResourceManagerReload(ResourceManager manager) {
         models.clear();
+        steel = null;
     }
 
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext display,
                              PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        if (stack.getItem() instanceof SteelHarpoonItem) {
+            if (steel == null) steel = new SteelHarpoonModel();
+            pose.pushPose();
+            pose.translate(.5, .5, .5);
+            pose.mulPose(Axis.XP.rotationDegrees(180));
+            // Present the polished bevel instead of looking edge-on at the two barbs.
+            if (display.firstPerson()) {
+                pose.mulPose(Axis.YP.rotationDegrees(display == ItemDisplayContext.FIRST_PERSON_LEFT_HAND ? 65 : -65));
+            }
+            pose.translate(0, -9.25 / 16, 0);
+            steel.render(pose, ItemRenderer.getFoilBufferDirect(buffers,
+                    RenderType.entityCutout(SteelHarpoonModel.TEXTURE), false, stack.hasFoil()), light, overlay);
+            pose.popPose();
+            return;
+        }
         if (!(stack.getItem() instanceof HarpoonItem harpoon)) {
             return;
         }
@@ -81,32 +103,39 @@ public final class HarpoonItemRenderer extends BlockEntityWithoutLevelRenderer {
 
     @SubscribeEvent
     public static void registerHandModel(ModelEvent.RegisterAdditional event) {
+        event.register(STEEL_IN_HAND);
         event.register(IN_HAND);
     }
 
     @SubscribeEvent
     public static void selectHandModel(ModelEvent.ModifyBakingResult event) {
+        BakedModel ammo = event.getModels().get(STEEL_IN_HAND);
+        if (ammo != null) selectHandModel(event, ammo, "steel_harpoon");
         BakedModel inHand = event.getModels().get(IN_HAND);
         if (inHand == null) {
             return;
         }
         for (HarpoonVariant variant : HarpoonVariant.values()) {
-            var key = new ModelResourceLocation(
-                    ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, variant.itemId()), "inventory");
-            BakedModel icon = event.getModels().get(key);
-            if (icon != null) {
-                event.getModels().put(key, new BakedModelWrapper<>(icon) {
-                    @Override
-                    public BakedModel applyTransform(ItemDisplayContext context, PoseStack pose, boolean leftHand) {
-                        return switch (context) {
-                            case FIRST_PERSON_LEFT_HAND, FIRST_PERSON_RIGHT_HAND,
-                                    THIRD_PERSON_LEFT_HAND, THIRD_PERSON_RIGHT_HAND ->
-                                    inHand.applyTransform(context, pose, leftHand);
-                            default -> super.applyTransform(context, pose, leftHand);
-                        };
-                    }
-                });
-            }
+            selectHandModel(event, inHand, variant.itemId());
+        }
+    }
+
+    private static void selectHandModel(ModelEvent.ModifyBakingResult event, BakedModel inHand, String id) {
+        var key = new ModelResourceLocation(
+                ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, id), "inventory");
+        BakedModel icon = event.getModels().get(key);
+        if (icon != null) {
+            event.getModels().put(key, new BakedModelWrapper<>(icon) {
+                @Override
+                public BakedModel applyTransform(ItemDisplayContext context, PoseStack pose, boolean leftHand) {
+                    return switch (context) {
+                        case FIRST_PERSON_LEFT_HAND, FIRST_PERSON_RIGHT_HAND,
+                                THIRD_PERSON_LEFT_HAND, THIRD_PERSON_RIGHT_HAND ->
+                                inHand.applyTransform(context, pose, leftHand);
+                        default -> super.applyTransform(context, pose, leftHand);
+                    };
+                }
+            });
         }
     }
 }

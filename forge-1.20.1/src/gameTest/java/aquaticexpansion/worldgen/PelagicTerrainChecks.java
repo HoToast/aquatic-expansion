@@ -21,6 +21,7 @@ final class PelagicTerrainChecks {
         var level = helper.getLevel();
         helper.assertTrue(layered.getSeaLevel() == 63 && layered.getMinY() == -64, "World height changed");
         var core = new ArrayList<ColumnPos>();
+        int hills = 0, ridges = 0, fields = 0;
         int total = 0, min = 320, max = -64, checks = 0, withinBand = 0, sedimentCandidates = 0;
         long sumX = 0, sumZ = 0;
         for (int z = origin.getZ() - 320; z <= origin.getZ() + 320; z += 8) {
@@ -36,7 +37,7 @@ final class PelagicTerrainChecks {
                 }
                 if (core.size() % 13 == 0) {
                     var old = vanilla.getBaseColumn(x, z, level, state);
-                    for (int y = -64; y < bed - 5; y++) {
+                    for (int y = -64; y < profile.basin() - 5; y++) {
                         helper.assertTrue(column.getBlock(y) == old.getBlock(y), "Changed underlying cave or rock at " + new BlockPos(x, y, z));
                         checks++;
                     }
@@ -45,14 +46,25 @@ final class PelagicTerrainChecks {
                 }
                 core.add(new ColumnPos(x, z));
                 if (terrain.depositsMud(x, z, profile.influence())) sedimentCandidates++;
-                if (bed >= -44 && bed <= -36) withinBand++;
+                int basin = profile.basin();
+                int lift = bed - basin;
+                helper.assertTrue(lift >= 0 && lift <= 44 && bed <= -2, "Relief out of range");
+                for (int y = basin + 1; y <= bed; y++)
+                    helper.assertTrue(column.getBlock(y).blocksMotion(), "Void inside uplift");
+                if (profile.ridge() && lift >= 15) ridges++;
+                if (!profile.ridge() && lift >= 8 && lift <= 20) hills++;
+                if (terrain.landforms.surface(x, z, profile, 0) == net.minecraft.world.level.block.Blocks.MAGMA_BLOCK)
+                    fields++;
+                if (basin >= -44 && basin <= -36) withinBand++;
                 sumX += x; sumZ += z;
-                total += bed; min = Math.min(min, bed); max = Math.max(max, bed);
+                total += basin; min = Math.min(min, basin); max = Math.max(max, basin);
             }
         }
         helper.assertTrue(core.size() >= 12, "Insufficient core samples for " + seed);
         helper.assertTrue(sedimentCandidates > 0.55 * core.size() && sedimentCandidates < 0.90 * core.size(),
                 "Sediment field lost its mix of mud and exposed rock for seed " + seed);
+        LogUtils.getLogger().info("Relief seed={} hills={} ridges={} potential vents={}", seed, hills, ridges, fields);
+        helper.assertTrue(hills > 0 && ridges > 0 && fields > 0, "Missing relief for seed " + seed);
         double mean = (double) total / core.size();
         double midX = (double) sumX / core.size(), midZ = (double) sumZ / core.size();
         var center = core.stream().min(java.util.Comparator.comparingDouble(p -> Math.hypot(p.x() - midX, p.z() - midZ))).orElseThrow();
@@ -61,9 +73,9 @@ final class PelagicTerrainChecks {
         helper.assertTrue(Math.abs(mean + 40) <= 2 && min >= -48 && min <= -45 && max - min >= 7
                 && withinBand >= 0.80 * core.size(), "Core relief for seed " + seed);
         ColumnPos lowest = center;
-        int lowestY = min + 1;
+        int lowestY = Integer.MAX_VALUE;
         for (var p : core) {
-            if (terrain.column(p.x(), p.z()).floor() > min + 2) continue;
+            if (terrain.column(p.x(), p.z()).basin() > min + 2) continue;
             for (int dz = -5; dz <= 5; dz++) {
                 for (int dx = -5; dx <= 5; dx++) {
                     var profile = terrain.column(p.x() + dx, p.z() + dz);

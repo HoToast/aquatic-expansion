@@ -1,5 +1,6 @@
 package aquaticexpansion.entity.fish;
 
+import aquaticexpansion.mako.MakoMelee;
 import net.minecraft.server.level.ServerLevel;
 
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -171,7 +172,8 @@ public final class ShortfinMakoShark extends AbstractSharkEntity {
     }
 
     private boolean withinBiteRange(LivingEntity target) {
-        return distanceToSqr(target) <= BITE_RANGE * BITE_RANGE && getSensing().hasLineOfSight(target);
+        return MakoMelee.distanceSqr(this, target) <= BITE_RANGE * BITE_RANGE
+                && getSensing().hasLineOfSight(target) && MakoMelee.clearContact(this, target);
     }
 
     private final class RetaliateGoal extends Goal {

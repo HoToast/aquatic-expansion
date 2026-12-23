@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "aquatic_expansion:block/weathered_steel_plate",
+    "top": "aquatic_expansion:block/weathered_steel_plate_top",
+    "bottom": "aquatic_expansion:block/weathered_steel_plate",
+    "particle": "aquatic_expansion:block/weathered_steel_plate"
+  }
+}

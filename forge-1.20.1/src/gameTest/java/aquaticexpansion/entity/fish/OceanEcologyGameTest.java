@@ -178,6 +178,7 @@ public final class OceanEcologyGameTest {
                 new SpawnRow(ModEntityTypes.CUTTLEFISH.get(), 1, 2, 1),
                 new SpawnRow(ModEntityTypes.SHORTFIN_MAKO_SHARK.get(), 1, 1, 1),
                 new SpawnRow(ModEntityTypes.COELACANTH.get(), 1, 2, 1),
+                new SpawnRow(ModEntityTypes.CHIMAERA.get(), 1, 2, 1),
                 new SpawnRow(EntityType.DOLPHIN, 1, 2, 1),
                 new SpawnRow(ModEntityTypes.SKELETON_FISH.get(), 1, 3, 3));
         int count = 0;
@@ -195,9 +196,13 @@ public final class OceanEcologyGameTest {
 
     @GameTest(template = TANK)
     public static void squidWeightsPreserveVanillaPacksAndOtherBiomes(GameTestHelper test) {
-        var targets = Map.of(
-                Biomes.WARM_OCEAN, 5, Biomes.LUKEWARM_OCEAN, 5, Biomes.DEEP_LUKEWARM_OCEAN, 4,
-                Biomes.RIVER, 1, Biomes.FROZEN_RIVER, 1);
+        var targets = Map.ofEntries(
+                Map.entry(Biomes.OCEAN, 4), Map.entry(Biomes.DEEP_OCEAN, 5),
+                Map.entry(Biomes.LUKEWARM_OCEAN, 4), Map.entry(Biomes.DEEP_LUKEWARM_OCEAN, 5),
+                Map.entry(Biomes.WARM_OCEAN, 3), Map.entry(Biomes.COLD_OCEAN, 5),
+                Map.entry(Biomes.DEEP_COLD_OCEAN, 6), Map.entry(Biomes.FROZEN_OCEAN, 3),
+                Map.entry(Biomes.DEEP_FROZEN_OCEAN, 4), Map.entry(Biomes.RIVER, 1),
+                Map.entry(Biomes.FROZEN_RIVER, 1));
         var category = EntityType.SQUID.getCategory();
         test.assertTrue(category == MobCategory.WATER_CREATURE, "Vanilla squid left the water creature category");
         var registry = test.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
@@ -211,12 +216,24 @@ public final class OceanEcologyGameTest {
             String name = holder.key().location().toString();
             test.assertTrue(weight == null ? before.size() == after.size() : before.size() == 1 && after.size() == 1,
                     "Missing, unexpected or duplicate squid entry in " + name);
+            for (var neighbor : List.of(EntityType.DOLPHIN, EntityType.GLOW_SQUID)) {
+                var neighborCategory = neighbor.getCategory();
+                var originalEntries = biome.modifiableBiomeInfo().getOriginalBiomeInfo().mobSpawnSettings()
+                        .getMobs(neighborCategory).unwrap().stream().filter(spawn -> spawn.type == neighbor).toList();
+                var adjustedEntries = biome.getMobSettings().getMobs(neighborCategory).unwrap().stream()
+                        .filter(spawn -> spawn.type == neighbor).toList();
+                test.assertTrue(originalEntries.equals(adjustedEntries),
+                        "Unexpected spawn change for " + neighbor + " in " + name);
+            }
             for (int i = 0; i < before.size(); i++) {
                 var original = before.get(i);
                 var adjusted = after.get(i);
                 int expected = weight == null ? original.getWeight().asInt() : weight;
+                boolean warmOcean = holder.is(Biomes.WARM_OCEAN);
+                int expectedMin = warmOcean ? 1 : original.minCount;
+                int expectedMax = warmOcean ? 4 : original.maxCount;
                 test.assertTrue(adjusted.getWeight().asInt() == expected
-                                && adjusted.minCount == original.minCount && adjusted.maxCount == original.maxCount,
+                                && adjusted.minCount == expectedMin && adjusted.maxCount == expectedMax,
                         "Unexpected squid weight or pack size in " + name);
             }
         }

@@ -1,10 +1,14 @@
 package aquaticexpansion.registry;
 
 import aquaticexpansion.AquaticExpansion;
+import aquaticexpansion.worldgen.AbandonedMinefieldPiece;
+import aquaticexpansion.worldgen.AbandonedMinefieldStructure;
 import aquaticexpansion.worldgen.CoastalCampGround;
 import aquaticexpansion.worldgen.CoastalCampStructure;
 import aquaticexpansion.worldgen.ResearchStationPiece;
 import aquaticexpansion.worldgen.ResearchStationStructure;
+import aquaticexpansion.worldgen.SubmarineWreckStructure;
+import aquaticexpansion.worldgen.SubmarineOutfitting;
 import aquaticexpansion.worldgen.WhaleFallStructure;
 import aquaticexpansion.worldgen.WhaleFallSeating;
 import aquaticexpansion.worldgen.atlantis.AtlantisPiece;
@@ -30,6 +34,8 @@ public final class ModStructures {
             PROCESSORS.register("whale_fall_seating", () -> () -> Codec.unit(WhaleFallSeating.INSTANCE));
     public static final RegistryObject<StructureProcessorType<CoastalCampGround>> COASTAL_CAMP_GROUND =
             PROCESSORS.register("coastal_camp_ground", () -> () -> Codec.unit(CoastalCampGround.INSTANCE));
+    public static final RegistryObject<StructureProcessorType<ResearchStationPiece.MachineFacing>> STATION_MACHINE_FACING =
+            PROCESSORS.register("station_machine_facing", () -> () -> Codec.unit(ResearchStationPiece.MachineFacing.INSTANCE));
 
     public static final RegistryObject<StructureType<ResearchStationStructure>> RESEARCH_STATION =
             TYPES.register("research_station", () -> () -> ResearchStationStructure.CODEC);
@@ -39,12 +45,22 @@ public final class ModStructures {
             TYPES.register("coastal_camp", () -> () -> CoastalCampStructure.CODEC);
     public static final RegistryObject<StructurePieceType> RESEARCH_STATION_PIECE =
             PIECES.register("research_station", () -> (context, tag) -> new ResearchStationPiece(context.structureTemplateManager(), tag));
-    public static final RegistryObject<StructureType<AtlantisStructure>> ATLANTIS =
-            TYPES.register("atlantis_ruins", () -> () -> AtlantisStructure.CODEC);
+    public static final RegistryObject<StructureType<AtlantisStructure>> SUNKEN_POLIS =
+            TYPES.register("sunken_polis", () -> () -> AtlantisStructure.CODEC);
     public static final RegistryObject<StructurePieceType> ATLANTIS_MODULE =
             PIECES.register("atlantis_module", () -> (context, tag) -> new AtlantisPiece(context.structureTemplateManager(), tag));
     public static final RegistryObject<StructureProcessorType<AtlantisPiece.Flooding>> ATLANTIS_FLOODING =
             PROCESSORS.register("atlantis_flooding", () -> () -> Codec.unit(AtlantisPiece.Flooding.INSTANCE));
+
+    public static final RegistryObject<StructureType<AbandonedMinefieldStructure>> ABANDONED_MINEFIELD =
+            TYPES.register("abandoned_minefield", () -> () -> AbandonedMinefieldStructure.CODEC);
+    public static final RegistryObject<StructurePieceType> ABANDONED_MINEFIELD_PIECE =
+            PIECES.register("abandoned_minefield", () -> (context, tag) -> new AbandonedMinefieldPiece(tag));
+
+    public static final RegistryObject<StructureProcessorType<SubmarineOutfitting>> SUBMARINE_OUTFITTING =
+            PROCESSORS.register("submarine_outfitting", () -> () -> Codec.unit(SubmarineOutfitting.INSTANCE));
+    public static final RegistryObject<StructureType<SubmarineWreckStructure>> SUBMARINE_WRECK =
+            TYPES.register("submarine_wreck", () -> () -> SubmarineWreckStructure.CODEC);
 
     private ModStructures() {}
 

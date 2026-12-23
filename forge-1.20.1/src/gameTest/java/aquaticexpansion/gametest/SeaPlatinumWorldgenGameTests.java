@@ -54,8 +54,8 @@ public final class SeaPlatinumWorldgenGameTests {
         var random = RandomSource.create(98120);
         var modifiers = placed.value().placement();
         var origin = new BlockPos(0, 0, 0);
-        helper.assertTrue(modifiers.get(0).getPositions(context, random, origin).count() == 5,
-                "Count modifier must emit five attempts");
+        helper.assertTrue(modifiers.get(0).getPositions(context, random, origin).count() == 6,
+                "Count modifier must emit six attempts");
 
         int[] samples = new int[87];
         for (int attempt = 0; attempt < 20_000; attempt++) {
@@ -100,11 +100,32 @@ public final class SeaPlatinumWorldgenGameTests {
                 var fixture = new OreVolume(level, pos -> pos.getX() < 0 ? plains : ocean,
                         pos -> rock.defaultBlockState());
                 boolean placedVein = configured.place(fixture.level(), generator, random, new BlockPos(0, y, 0));
-                helper.assertTrue(placedVein && fixture.written.size() >= 2 && fixture.written.size() <= 6,
-                        "Expected 2–6 replacements when rock is available");
+                helper.assertTrue(placedVein && fixture.written.size() >= 2 && fixture.written.size() <= 7,
+                        "Expected 2–7 replacements when rock is available");
                 fixture.written.forEach((pos, state) -> helper.assertTrue(pos.getX() >= 0 && pos.getY() >= -54
                         && pos.getY() <= 32 && state.is(ore), "Out-of-range, non-ocean or wrong ore at " + pos));
             }
+        }
+
+        var solid = new OreVolume(level, pos -> ocean, pos -> Blocks.STONE.defaultBlockState());
+        int[] sizes = new int[8];
+        int total = 0;
+        for (int i = 0; i < 4096; i++) {
+            solid.written.clear();
+            configured.place(solid.level(), generator, random, BlockPos.ZERO);
+            int size = solid.written.size();
+            helper.assertTrue(size >= 2 && size <= 7, "Unexpected vein size " + size);
+            sizes[size]++;
+            total += size;
+        }
+        double mean = total / 4096.0;
+        helper.assertTrue(Math.abs(mean - 4.8) < 0.08 && sizes[2] > 0 && sizes[7] > 0,
+                "Expected a 4.8 mean with both endpoints present, got " + mean);
+        for (Block ore : List.of(Blocks.DIAMOND_ORE, Blocks.DEEPSLATE_IRON_ORE, ModBlocks.SEA_PLATINUM_ORE.get())) {
+            var occupied = new OreVolume(level, pos -> ocean,
+                    pos -> (pos.equals(BlockPos.ZERO) ? ore : Blocks.STONE).defaultBlockState());
+            helper.assertTrue(!configured.place(occupied.level(), generator, random, BlockPos.ZERO)
+                    && occupied.written.isEmpty(), "Existing ore must survive: " + ore);
         }
 
         var nonOcean = new OreVolume(level, pos -> plains, pos -> Blocks.STONE.defaultBlockState());

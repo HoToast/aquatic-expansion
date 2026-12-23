@@ -3,6 +3,13 @@ package aquaticexpansion.registry;
 import net.minecraft.world.item.DiggerItem;
 
 import aquaticexpansion.AquaticExpansion;
+import aquaticexpansion.mako.MakoAttachment;
+import aquaticexpansion.mako.ChassisItem;
+import aquaticexpansion.mako.MakoArmItem;
+import aquaticexpansion.mako.MakoArmAction;
+import aquaticexpansion.industry.CombustibleIceItem;
+import aquaticexpansion.industry.Supply;
+import aquaticexpansion.industry.TankItem;
 import aquaticexpansion.entity.fish.Grouper;
 import aquaticexpansion.entity.fish.MarineAngelfish;
 import aquaticexpansion.entity.fish.SeaBream;
@@ -15,6 +22,7 @@ import aquaticexpansion.item.FlintlockItem;
 import aquaticexpansion.item.FlintlockType;
 import aquaticexpansion.item.HarpoonCrossbowItem;
 import aquaticexpansion.item.HarpoonItem;
+import aquaticexpansion.item.SteelHarpoonItem;
 import aquaticexpansion.item.HarpoonVariant;
 import aquaticexpansion.item.MarineFishSpawnEggItem;
 import aquaticexpansion.item.ParrotfishBucketItem;
@@ -65,13 +73,48 @@ public final class ModItems {
     private static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, AquaticExpansion.MOD_ID);
 
+    public static final DeferredHolder<Item, BlockItem> COMBUSTIBLE_ICE_ORE = registerBlockItem(ModBlocks.COMBUSTIBLE_ICE_ORE);
+    public static final DeferredHolder<Item, BlockItem> DEEPSLATE_COMBUSTIBLE_ICE_ORE =
+            registerBlockItem(ModBlocks.DEEPSLATE_COMBUSTIBLE_ICE_ORE);
     public static final DeferredHolder<Item, BlockItem> SEA_PLATINUM_ORE = registerBlockItem(ModBlocks.SEA_PLATINUM_ORE);
     public static final DeferredHolder<Item, BlockItem> DEEPSLATE_SEA_PLATINUM_ORE =
             registerBlockItem(ModBlocks.DEEPSLATE_SEA_PLATINUM_ORE);
     public static final DeferredHolder<Item, BlockItem> SEA_PLATINUM_BLOCK = registerBlockItem(ModBlocks.SEA_PLATINUM_BLOCK);
+    public static final DeferredHolder<Item, BlockItem> OIL_REFINERY = ITEMS.register("oil_refinery",
+            () -> new BlockItem(ModBlocks.OIL_REFINERY.get(), new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, BlockItem> AIR_COMPRESSOR = registerBlockItem(ModBlocks.AIR_COMPRESSOR);
+    public static final DeferredHolder<Item, Item> MAKO_BLUEPRINT = ITEMS.register("mako_01_blueprint",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> CONTROL_CORE = ITEMS.register("control_core",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> MAKO_CHASSIS = ITEMS.register("mako_01_chassis", ChassisItem::new);
+    public static final DeferredHolder<Item, Item> MAKO_STANDARD_ARM = ITEMS.register(
+            "mako_01_standard_arm", () -> new MakoArmItem("standard", false, MakoArmAction.PUNCH));
+    public static final DeferredHolder<Item, Item> MAKO_HYDRAULIC_CLAW_ARM = ITEMS.register(
+            "mako_01_hydraulic_claw_arm", () -> new MakoArmItem("hydraulic_claw", false, MakoArmAction.INTERACT));
+    public static final DeferredHolder<Item, Item> MAKO_DRILL_ARM = ITEMS.register(
+            "mako_01_drill_arm", () -> new MakoArmItem("drill", false, MakoArmAction.DRILL_START, MakoArmAction.DRILL_LOOP, MakoArmAction.DRILL_STOP));
+    public static final DeferredHolder<Item, Item> MAKO_ALLOY_BLADE_ARM = ITEMS.register(
+            "mako_01_alloy_blade_arm", () -> new MakoArmItem("alloy_blade", false, MakoArmAction.SLASH));
+    public static final DeferredHolder<Item, Item> MAKO_TURBO_THRUSTER = ITEMS.register(
+            "mako_01_turbo_thruster", MakoAttachment.Turbo::new);
+    public static final DeferredHolder<Item, Item> MAKO_ARMOR_PLATING = ITEMS.register(
+            "mako_01_armor_plating", () -> new MakoAttachment.Plating(false));
+    public static final DeferredHolder<Item, Item> MAKO_FIREPROOF_ARMOR_PLATING = ITEMS.register(
+            "mako_01_fireproof_armor_plating", () -> new MakoAttachment.Plating(true));
+    public static final DeferredHolder<Item, Item> MAKO_AUTOCANNON_ARM = ITEMS.register(
+            "mako_01_autocannon_arm", () -> new MakoArmItem("autocannon", true, MakoArmAction.FIRE_RECOIL));
+    public static final DeferredHolder<Item, Item> STEEL_HARPOON = ITEMS.register(
+            "steel_harpoon", SteelHarpoonItem::new);
+    public static final DeferredHolder<Item, Item> FUEL_TANK = ITEMS.register("fuel_tank", () -> new TankItem(Supply.FUEL));
+    public static final DeferredHolder<Item, Item> OXYGEN_TANK = ITEMS.register("oxygen_tank", () -> new TankItem(Supply.OXYGEN));
+    public static final DeferredHolder<Item, Item> COMBUSTIBLE_ICE = ITEMS.register("combustible_ice", CombustibleIceItem::new);
+    public static final DeferredHolder<Item, BlockItem> NAVAL_MINE = registerBlockItem(ModBlocks.NAVAL_MINE);
     public static final DeferredHolder<Item, BlockItem> NET_FENCE = registerBlockItem(ModBlocks.NET_FENCE);
     private static final List<DeferredHolder<Item, BlockItem>> WHITE_SAND_FAMILY =
             ModBlocks.WHITE_SAND_FAMILY.stream().map(ModItems::registerBlockItem).toList();
+    private static final List<DeferredHolder<Item, BlockItem>> STEEL_FAMILY =
+            ModBlocks.STEEL_FAMILY.stream().map(ModItems::registerBlockItem).toList();
     public static final DeferredHolder<Item, Item> RAW_SEA_PLATINUM = ITEMS.register("raw_sea_platinum",
             () -> new Item(new Item.Properties()));
     private static final List<DeferredHolder<Item, BlockItem>> DEEP_SEA_DECORATIONS =
@@ -145,9 +188,9 @@ public final class ModItems {
     public static final DeferredHolder<Item, DeferredSpawnEggItem> STURGEON_SPAWN_EGG =
             registerSpawnEgg(ModEntityTypes.STURGEON, 0x626C65, 0xD1CEBA);
     public static final DeferredHolder<Item, Item> RAW_SEA_BREAM = ITEMS.register("raw_sea_bream",
-            () -> fishFood(2, 0.4F));
+            () -> fishFood(2, 0.8F));
     public static final DeferredHolder<Item, Item> COOKED_SEA_BREAM = ITEMS.register("cooked_sea_bream",
-            () -> fishFood(6, 6 * 0.6F * 2));
+            () -> fishFood(6, 6 * 0.8F * 2));
     public static final DeferredHolder<Item, Item> FISH_FOOD = ITEMS.register("fish_food",
             () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, MobBucketItem> SEA_BREAM_BUCKET = ITEMS.register("sea_bream_bucket",
@@ -233,6 +276,12 @@ public final class ModItems {
 
     public static final DeferredHolder<Item, MobBucketItem> BLACKTIP_REEF_SHARK_BUCKET = ITEMS.register(
             "blacktip_reef_shark_bucket", () -> new MobBucketItem(ModEntityTypes.BLACKTIP_REEF_SHARK.get(), Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, MobBucketItem> LEOPARD_SHARK_BUCKET = ITEMS.register(
+            "leopard_shark_bucket", () -> new MobBucketItem(ModEntityTypes.LEOPARD_SHARK.get(), Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, MobBucketItem> SPOTTED_JELLYFISH_BUCKET = ITEMS.register(
+            "spotted_jellyfish_bucket", () -> new MobBucketItem(ModEntityTypes.SPOTTED_JELLYFISH.get(), Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, MobBucketItem> IMMORTAL_JELLYFISH_BUCKET = ITEMS.register(
+            "immortal_jellyfish_bucket", () -> new MobBucketItem(ModEntityTypes.IMMORTAL_JELLYFISH.get(), Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1)));
 
     public static final DeferredHolder<Item, Item> RAW_SHARK_STEAK = ITEMS.register("raw_shark_steak",
             () -> fishFood(2, 0.4F));
@@ -327,8 +376,20 @@ public final class ModItems {
             registerSpawnEgg(ModEntityTypes.GROUPER, 0x94523A, 0xDFB46B);
     public static final DeferredHolder<Item, DeferredSpawnEggItem> GIANT_GROUPER_SPAWN_EGG =
             registerSpawnEgg(ModEntityTypes.GIANT_GROUPER, 0x514C43, 0x9BA48B);
+    public static final DeferredHolder<Item, DeferredSpawnEggItem> CHIMAERA_SPAWN_EGG =
+            registerSpawnEgg(ModEntityTypes.CHIMAERA, 0x455957, 0xAAC7BF);
     public static final DeferredHolder<Item, DeferredSpawnEggItem> BLACKTIP_REEF_SHARK_SPAWN_EGG =
             registerSpawnEgg(ModEntityTypes.BLACKTIP_REEF_SHARK, 0xA7B0B4, 0x262B2E);
+    public static final DeferredHolder<Item, DeferredSpawnEggItem> LEOPARD_SHARK_SPAWN_EGG =
+            registerSpawnEgg(ModEntityTypes.LEOPARD_SHARK, 0xABA69B, 0x453E3A);
+    public static final DeferredHolder<Item, DeferredSpawnEggItem> SPOTTED_JELLYFISH_SPAWN_EGG =
+            registerSpawnEgg(ModEntityTypes.SPOTTED_JELLYFISH, 0xF5C66B, 0xFFFBE5);
+    public static final DeferredHolder<Item, DeferredSpawnEggItem> IMMORTAL_JELLYFISH_SPAWN_EGG =
+            registerSpawnEgg(ModEntityTypes.IMMORTAL_JELLYFISH, 0xBCDFEA, 0xC34A43);
+    public static final DeferredHolder<Item, DeferredSpawnEggItem> LIONS_MANE_JELLYFISH_SPAWN_EGG =
+            registerSpawnEgg(ModEntityTypes.LIONS_MANE_JELLYFISH, 0xF89A41, 0x8F3024);
+    public static final DeferredHolder<Item, DeferredSpawnEggItem> GIANT_PHANTOM_JELLYFISH_SPAWN_EGG =
+            registerSpawnEgg(ModEntityTypes.GIANT_PHANTOM_JELLYFISH, 0x891F34, 0x3A0D29);
     public static final DeferredHolder<Item, DeferredSpawnEggItem> TIGER_SHARK_SPAWN_EGG =
             registerSpawnEgg(ModEntityTypes.TIGER_SHARK, 0xA58B71, 0x543C31);
     public static final DeferredHolder<Item, DeferredSpawnEggItem> BARRACUDA_SPAWN_EGG =
@@ -484,14 +545,37 @@ public final class ModItems {
 
     private static void displayAquaticExpansionItems(CreativeModeTab.ItemDisplayParameters parameters,
                                                       CreativeModeTab.Output output) {
+        // Industrial supplies
+        output.accept(MAKO_BLUEPRINT.get());
+        output.accept(CONTROL_CORE.get());
+        output.accept(MAKO_CHASSIS.get());
+        output.accept(MAKO_STANDARD_ARM.get());
+        output.accept(MAKO_HYDRAULIC_CLAW_ARM.get());
+        output.accept(MAKO_DRILL_ARM.get());
+        output.accept(MAKO_ALLOY_BLADE_ARM.get());
+        output.accept(MAKO_AUTOCANNON_ARM.get());
+        output.accept(MAKO_TURBO_THRUSTER.get());
+        output.accept(MAKO_ARMOR_PLATING.get());
+        output.accept(MAKO_FIREPROOF_ARMOR_PLATING.get());
+        output.accept(STEEL_HARPOON.get());
+        output.accept(OIL_REFINERY.get());
+        output.accept(AIR_COMPRESSOR.get());
+        output.accept(FUEL_TANK.get());
+        output.accept(OXYGEN_TANK.get());
+        output.accept(COMBUSTIBLE_ICE.get());
+
         // Building blocks
+        output.accept(NAVAL_MINE.get());
         output.accept(NET_FENCE.get().getDefaultInstance());
         WHITE_SAND_FAMILY.forEach(item -> output.accept(item.get()));
+        STEEL_FAMILY.forEach(item -> output.accept(item.get()));
         output.accept(SEA_PLATINUM_BLOCK.get().getDefaultInstance());
 
         // Natural blocks
         output.accept(SEA_PLATINUM_ORE.get().getDefaultInstance());
         output.accept(DEEPSLATE_SEA_PLATINUM_ORE.get().getDefaultInstance());
+        output.accept(COMBUSTIBLE_ICE_ORE.get());
+        output.accept(DEEPSLATE_COMBUSTIBLE_ICE_ORE.get());
         DEEP_SEA_DECORATIONS.forEach(item -> output.accept(item.get()));
 
         // Tools and utilities
@@ -505,6 +589,9 @@ public final class ModItems {
         output.accept(MARINE_ANGELFISH_BUCKET.get().getDefaultInstance());
         output.accept(GROUPER_BUCKET.get().getDefaultInstance());
         output.accept(BLACKTIP_REEF_SHARK_BUCKET.get().getDefaultInstance());
+        output.accept(LEOPARD_SHARK_BUCKET.get().getDefaultInstance());
+        output.accept(SPOTTED_JELLYFISH_BUCKET.get().getDefaultInstance());
+        output.accept(IMMORTAL_JELLYFISH_BUCKET.get().getDefaultInstance());
         output.accept(LIONFISH_BUCKET.get().getDefaultInstance());
         output.accept(ANGLERFISH_BUCKET.get().getDefaultInstance());
         output.accept(CUTTLEFISH_BUCKET.get().getDefaultInstance());
@@ -642,6 +729,7 @@ public final class ModItems {
         output.accept(MARINE_ANGELFISH_SPAWN_EGG.get().getDefaultInstance());
         output.accept(GROUPER_SPAWN_EGG.get().getDefaultInstance());
         output.accept(GIANT_GROUPER_SPAWN_EGG.get().getDefaultInstance());
+        output.accept(CHIMAERA_SPAWN_EGG.get().getDefaultInstance());
         output.accept(CUTTLEFISH_SPAWN_EGG.get().getDefaultInstance());
         output.accept(ANGLERFISH_SPAWN_EGG.get().getDefaultInstance());
         output.accept(SWIMMING_CRAB_SPAWN_EGG.get().getDefaultInstance());
@@ -650,6 +738,11 @@ public final class ModItems {
         output.accept(SEA_URCHIN_SPAWN_EGG.get().getDefaultInstance());
         output.accept(LIONFISH_SPAWN_EGG.get().getDefaultInstance());
         output.accept(BLACKTIP_REEF_SHARK_SPAWN_EGG.get().getDefaultInstance());
+        output.accept(LEOPARD_SHARK_SPAWN_EGG.get().getDefaultInstance());
+        output.accept(SPOTTED_JELLYFISH_SPAWN_EGG.get().getDefaultInstance());
+        output.accept(IMMORTAL_JELLYFISH_SPAWN_EGG.get().getDefaultInstance());
+        output.accept(LIONS_MANE_JELLYFISH_SPAWN_EGG.get().getDefaultInstance());
+        output.accept(GIANT_PHANTOM_JELLYFISH_SPAWN_EGG.get().getDefaultInstance());
         output.accept(TIGER_SHARK_SPAWN_EGG.get().getDefaultInstance());
         output.accept(BARRACUDA_SPAWN_EGG.get().getDefaultInstance());
         output.accept(HUMPHEAD_WRASSE_SPAWN_EGG.get().getDefaultInstance());
@@ -667,6 +760,8 @@ public final class ModItems {
         if (event.getTabKey().equals(CreativeModeTabs.NATURAL_BLOCKS)) {
             event.accept(SEA_PLATINUM_ORE.get());
             event.accept(DEEPSLATE_SEA_PLATINUM_ORE.get());
+            event.accept(COMBUSTIBLE_ICE_ORE.get());
+            event.accept(DEEPSLATE_COMBUSTIBLE_ICE_ORE.get());
             DEEP_SEA_DECORATIONS.forEach(item -> event.accept(item.get()));
             event.accept(RAW_OYSTER.get());
         }
@@ -674,6 +769,10 @@ public final class ModItems {
             event.accept(SEA_PLATINUM_BLOCK.get());
             event.accept(NET_FENCE.get());
             WHITE_SAND_FAMILY.forEach(item -> event.accept(item.get()));
+            STEEL_FAMILY.forEach(item -> event.accept(item.get()));
+        }
+        if (event.getTabKey().equals(CreativeModeTabs.REDSTONE_BLOCKS)) {
+            event.accept(NAVAL_MINE.get());
         }
         if (event.getTabKey().equals(CreativeModeTabs.FOOD_AND_DRINKS)) {
             event.accept(COOKED_TROPICAL_FISH.get());
@@ -760,6 +859,9 @@ public final class ModItems {
             event.accept(MARINE_ANGELFISH_BUCKET.get());
             event.accept(GROUPER_BUCKET.get());
             event.accept(BLACKTIP_REEF_SHARK_BUCKET.get());
+            event.accept(LEOPARD_SHARK_BUCKET.get());
+            event.accept(SPOTTED_JELLYFISH_BUCKET.get());
+            event.accept(IMMORTAL_JELLYFISH_BUCKET.get());
             event.accept(CUTTLEFISH_BUCKET.get());
             event.accept(ANGLERFISH_BUCKET.get());
             event.accept(LIONFISH_BUCKET.get());
@@ -818,7 +920,13 @@ public final class ModItems {
             event.accept(MARINE_ANGELFISH_SPAWN_EGG.get());
             event.accept(GROUPER_SPAWN_EGG.get());
             event.accept(GIANT_GROUPER_SPAWN_EGG.get());
+            event.accept(CHIMAERA_SPAWN_EGG.get());
             event.accept(BLACKTIP_REEF_SHARK_SPAWN_EGG.get());
+            event.accept(LEOPARD_SHARK_SPAWN_EGG.get());
+            event.accept(SPOTTED_JELLYFISH_SPAWN_EGG.get());
+            event.accept(IMMORTAL_JELLYFISH_SPAWN_EGG.get());
+            event.accept(LIONS_MANE_JELLYFISH_SPAWN_EGG.get());
+            event.accept(GIANT_PHANTOM_JELLYFISH_SPAWN_EGG.get());
             event.accept(TIGER_SHARK_SPAWN_EGG.get());
             event.accept(BARRACUDA_SPAWN_EGG.get());
             event.accept(CUTTLEFISH_SPAWN_EGG.get());

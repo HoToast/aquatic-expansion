@@ -16,6 +16,7 @@ public final class PelagicAquifer implements Aquifer {
     private final int left, top, width, seaLevel;
     private final BlockState water;
     private final PelagicTerrain.Column[] columns;
+    private final BlockState[] ridgeRocks;
     private boolean schedule;
 
     public PelagicAquifer(Aquifer original, PelagicTerrain terrain, int left, int top, int width, NoiseGeneratorSettings settings) {
@@ -27,6 +28,7 @@ public final class PelagicAquifer implements Aquifer {
         this.seaLevel = settings.seaLevel();
         this.water = settings.defaultFluid();
         this.columns = new PelagicTerrain.Column[width * width];
+        this.ridgeRocks = new BlockState[columns.length];
     }
 
     private PelagicTerrain.Column column(int x, int z) {
@@ -35,6 +37,14 @@ public final class PelagicAquifer implements Aquifer {
         int index = dz * width + dx;
         if (columns[index] == null) columns[index] = terrain.column(x, z);
         return columns[index];
+    }
+
+    private BlockState ridgeRock(int x, int z) {
+        int dx = x - left, dz = z - top;
+        if (dx < 0 || dz < 0 || dx >= width || dz >= width) return terrain.landforms.ridgeRock(x, z).defaultBlockState();
+        int index = dz * width + dx;
+        if (ridgeRocks[index] == null) ridgeRocks[index] = terrain.landforms.ridgeRock(x, z).defaultBlockState();
+        return ridgeRocks[index];
     }
 
     public int surfaceRuleEstimate(int x, int z, int originalEstimate) {
@@ -66,14 +76,29 @@ public final class PelagicAquifer implements Aquifer {
                     schedule = depth == -1 && c.influence() <= 0.4;
                     return y < seaLevel ? water : Blocks.AIR.defaultBlockState();
                 }
+                // Fill the entire new relief above the original basin, including where the
+                // vanilla density would leave caves. Preserve the old rock contact below it.
+                if (y > c.basin()) {
+                    schedule = false;
+                    return c.ridge() ? ridgeRock(context.blockX(), context.blockZ())
+                            : Blocks.DEEPSLATE.defaultBlockState();
+                }
+                depth = c.basin() - y;
                 // A thin rock roof where the mature basin intersects a noise cave. Deeper rock, ores and voids
                 // retain their original density. Configured carvers can still open and flood a cave mouth.
                 if (depth < 4 && c.influence() > 0.4 && context instanceof NoiseChunk
-                        && depth < (c.influence() - 0.4) * 7) {
+                        && (depth < (c.influence() - 0.4) * 7
+                            || (c.basin() < 0 && terrain.inMidnightFootprint(context.blockX(), context.blockZ())))) {
                     schedule = false;
                     return null;
                 }
                 if (!(context instanceof NoiseChunk) && depth <= 4 && c.influence() > 0.4 && density <= 0 && y < seaLevel) {
+                    // Preserve two layers of rock under shallow flooded notches. A carver
+                    // cutting through the whole roof otherwise strands air under source water.
+                    if (depth >= 2 && y < 0 && terrain.inMidnightFootprint(context.blockX(), context.blockZ())) {
+                        schedule = false;
+                        return Blocks.DEEPSLATE.defaultBlockState();
+                    }
                     schedule = true;
                     return water;
                 }

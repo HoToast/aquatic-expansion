@@ -1,0 +1,21 @@
+{
+  "parent": "builtin/entity",
+  "gui_light": "front",
+  "textures": {
+    "particle": "aquatic_expansion:item/steel_harpoon"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [0, 60, 0]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [0, 60, 0]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, -90, 25]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, 90, -25]
+    }
+  }
+}

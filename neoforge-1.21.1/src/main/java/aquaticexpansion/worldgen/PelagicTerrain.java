@@ -30,6 +30,7 @@ public final class PelagicTerrain {
     private static final Tile EMPTY = new Tile(null, null);
 
     private final PelagicRegion region;
+    final MidnightRelief landforms;
     private final SimplexNoise relief, detail, pockets, slope, sediment;
     private final RandomState state;
     private final NoiseBasedChunkGenerator original;
@@ -47,6 +48,7 @@ public final class PelagicTerrain {
         var noise = settings.value().noiseSettings();
         this.height = LevelHeightAccessor.create(noise.minY(), noise.height());
         var random = state.getOrCreateRandomFactory(ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, "pelagic_seabed"));
+        this.landforms = new MidnightRelief(random);
         this.relief = new SimplexNoise(random.fromHashOf("relief"));
         this.detail = new SimplexNoise(random.fromHashOf("detail"));
         this.pockets = new SimplexNoise(random.fromHashOf("pockets"));
@@ -178,7 +180,9 @@ public final class PelagicTerrain {
             // A high outer envelope intersects the actual irregular vanilla rock before the slope descends.
             floor = Mth.lerp(w, natural + 9 * (1 - w) * (1 - w), floor);
         }
-        return new Column(w, (int) Math.round(floor));
+        int bed = (int) Math.round(floor);
+        if (w <= 0.75 || bed >= -2 || !inMidnightFootprint(x, z)) return new Column(w, bed, bed, false);
+        return landforms.shape(x, z, w, bed);
     }
 
     private record Tile(double[] weights, int[] reference) {}
@@ -195,8 +199,8 @@ public final class PelagicTerrain {
         return field > Mth.lerp(foot, 0.94, -0.28) && inMidnightFootprint(x, z);
     }
 
-    public record Column(double influence, int floor) {
-        static final Column OUTSIDE = new Column(0, Integer.MAX_VALUE);
+    public record Column(double influence, int floor, int basin, boolean ridge) {
+        static final Column OUTSIDE = new Column(0, Integer.MAX_VALUE, Integer.MAX_VALUE, false);
     }
 
     public interface NoiseAccess {

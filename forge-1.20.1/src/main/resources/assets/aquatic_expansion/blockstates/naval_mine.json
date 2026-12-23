@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "warning=false": {
+      "model": "aquatic_expansion:block/naval_mine"
+    },
+    "warning=true": {
+      "model": "aquatic_expansion:block/naval_mine_warning"
+    }
+  }
+}

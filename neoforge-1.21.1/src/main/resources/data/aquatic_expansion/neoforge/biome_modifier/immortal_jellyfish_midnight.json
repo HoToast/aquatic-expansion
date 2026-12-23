@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#aquatic_expansion:midnight_jellyfish_habitat",
+  "spawners": {
+    "type": "aquatic_expansion:immortal_jellyfish",
+    "weight": 5,
+    "minCount": 2,
+    "maxCount": 5
+  }
+}

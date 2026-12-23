@@ -59,14 +59,16 @@ public final class FlintlockNetwork {
                     .consumerMainThread((packet, context) -> {
                         ServerPlayer sender = context.get().getSender();
                         if (sender != null && !Objects.equals(LAST_FIRE_REQUEST.put(sender, sender.tickCount), sender.tickCount)) {
-                            FlintlockItem.fireSelected(sender);
+                            if (!(sender.getVehicle() instanceof aquaticexpansion.mako.MakoEntity)) FlintlockItem.fireSelected(sender);
                         }
                     }).add();
             CHANNEL.messageBuilder(ReloadRequest.class, 3, NetworkDirection.PLAY_TO_SERVER)
                     .encoder((packet, buffer) -> {}).decoder(buffer -> new ReloadRequest())
                     .consumerMainThread((packet, context) -> {
                         ServerPlayer sender = context.get().getSender();
-                        if (sender != null) FlintlockItem.toggleReload(sender);
+                        if (sender != null) {
+                            if (!(sender.getVehicle() instanceof aquaticexpansion.mako.MakoEntity)) FlintlockItem.toggleReload(sender);
+                        }
                     }).add();
         });
     }

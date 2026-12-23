@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "side": "aquatic_expansion:block/weathered_riveted_steel_cut",
+    "top": "aquatic_expansion:block/weathered_riveted_steel",
+    "bottom": "aquatic_expansion:block/weathered_riveted_steel",
+    "particle": "aquatic_expansion:block/weathered_riveted_steel"
+  }
+}

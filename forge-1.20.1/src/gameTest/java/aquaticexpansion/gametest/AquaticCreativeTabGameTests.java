@@ -91,9 +91,11 @@ public final class AquaticCreativeTabGameTests {
                 ModBlocks.MEANDER_CARVED_WHITE_SANDSTONE.get().asItem(), ModBlocks.WAVE_CARVED_WHITE_SANDSTONE.get().asItem(),
                 ModBlocks.WHITE_SANDSTONE_STAIRS.get().asItem(), ModBlocks.SMOOTH_WHITE_SANDSTONE_STAIRS.get().asItem(),
                 ModBlocks.WHITE_SANDSTONE_SLAB.get().asItem(), ModBlocks.CUT_WHITE_SANDSTONE_SLAB.get().asItem(),
-                ModBlocks.SMOOTH_WHITE_SANDSTONE_SLAB.get().asItem(), ModBlocks.WHITE_SANDSTONE_WALL.get().asItem(),
-                ModItems.SEA_PLATINUM_BLOCK.get(),
+                ModBlocks.SMOOTH_WHITE_SANDSTONE_SLAB.get().asItem(), ModBlocks.WHITE_SANDSTONE_WALL.get().asItem());
+        assertSteelFamily(test, items);
+        assertRun(test, items, ModItems.SEA_PLATINUM_BLOCK.get(),
                 ModItems.SEA_PLATINUM_ORE.get(), ModItems.DEEPSLATE_SEA_PLATINUM_ORE.get(),
+                ModItems.COMBUSTIBLE_ICE_ORE.get(), ModItems.DEEPSLATE_COMBUSTIBLE_ICE_ORE.get(),
                 ModBlocks.RED_DEEP_SEA_FAN.get().asItem(), ModBlocks.ORANGE_DEEP_SEA_FAN.get().asItem(),
                 ModBlocks.MAGENTA_DEEP_SEA_FAN.get().asItem(), ModBlocks.YELLOW_DEEP_SEA_FAN.get().asItem(),
                 ModBlocks.DEAD_RED_DEEP_SEA_FAN.get().asItem(), ModBlocks.DEAD_ORANGE_DEEP_SEA_FAN.get().asItem(),
@@ -103,7 +105,8 @@ public final class AquaticCreativeTabGameTests {
                 ModItems.SEA_PLATINUM_AXE.get(), ModItems.SEA_PLATINUM_HOE.get(),
                 ModItems.MACKEREL_BUCKET.get(), ModItems.SKIPJACK_TUNA_BUCKET.get(), ModItems.HAIRTAIL_BUCKET.get(),
                 ModItems.MARINE_ANGELFISH_BUCKET.get(),
-                ModItems.GROUPER_BUCKET.get(), ModItems.BLACKTIP_REEF_SHARK_BUCKET.get(),
+                ModItems.GROUPER_BUCKET.get(), ModItems.BLACKTIP_REEF_SHARK_BUCKET.get(), ModItems.LEOPARD_SHARK_BUCKET.get(),
+                ModItems.SPOTTED_JELLYFISH_BUCKET.get(), ModItems.IMMORTAL_JELLYFISH_BUCKET.get(),
                 ModItems.LIONFISH_BUCKET.get(), ModItems.ANGLERFISH_BUCKET.get(),
                 ModItems.CUTTLEFISH_BUCKET.get(), ModItems.SWIMMING_CRAB_BUCKET.get(),
                 ModItems.BROWN_CRAB_BUCKET.get(), ModItems.KING_CRAB_BUCKET.get(), ModItems.SEA_URCHIN_BUCKET.get());
@@ -174,6 +177,29 @@ public final class AquaticCreativeTabGameTests {
         var tabId = ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, AquaticExpansion.MOD_ID);
         CreativeModeTab tab = BuiltInRegistries.CREATIVE_MODE_TAB.get(tabId);
         return List.copyOf(tab.getDisplayItems());
+    }
+
+    // Check the documented order independently of the registry's insertion order.
+    private static void assertSteelFamily(GameTestHelper test, List<ItemStack> items) {
+        int cursor = indexOf(items, ModBlocks.WHITE_SANDSTONE_WALL.get().asItem()) + 1;
+        int end = indexOf(items, ModItems.SEA_PLATINUM_BLOCK.get());
+        test.assertTrue(end == cursor + 80, "Expected 80 steel variants between white sandstone and sea platinum");
+        for (String family : List.of("steel", "riveted_steel", "steel_plate", "steel_grating")) {
+            var shapes = family.equals("steel_grating") ? List.of("") : List.of("", "_stairs", "_slab");
+            for (String shape : shapes) {
+                for (String wax : List.of("", "waxed_")) {
+                    for (String stage : List.of("", "exposed_", "weathered_", "oxidized_")) {
+                        String suffix = shape.isEmpty() && stage.isEmpty() ? "_block" : shape;
+                        String path = wax + stage + family + suffix;
+                        var id = BuiltInRegistries.ITEM.getKey(items.get(cursor).getItem());
+                        test.assertTrue(id.equals(ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, path)),
+                                "Creative slot " + cursor + " expected " + path + " but got " + id);
+                        cursor++;
+                    }
+                }
+            }
+        }
+        test.assertTrue(cursor == end, "Steel family must be contiguous");
     }
 
     private static void assertRun(GameTestHelper test, List<ItemStack> stacks, Item... expected) {

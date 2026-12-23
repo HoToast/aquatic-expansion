@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "side": "aquatic_expansion:block/exposed_steel_plate",
+    "top": "aquatic_expansion:block/exposed_steel_plate_top",
+    "bottom": "aquatic_expansion:block/exposed_steel_plate_top",
+    "particle": "aquatic_expansion:block/exposed_steel_plate"
+  }
+}

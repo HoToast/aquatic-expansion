@@ -39,12 +39,14 @@ public final class FlintlockNetwork {
         registrar.playToClient(Regeneration.TYPE, StreamCodec.ofMember(Regeneration::write, Regeneration::read),
                 (packet, context) -> FlintlockClient.onRegeneration(packet));
         registrar.playToServer(ReloadRequest.TYPE, StreamCodec.unit(new ReloadRequest()), (packet, context) -> {
-            if (context.player() instanceof ServerPlayer sender) FlintlockItem.toggleReload(sender);
+            if (context.player() instanceof ServerPlayer sender) {
+                if (!(sender.getVehicle() instanceof aquaticexpansion.mako.MakoEntity)) FlintlockItem.toggleReload(sender);
+            }
         });
         registrar.playToServer(FireRequest.TYPE, StreamCodec.unit(new FireRequest()), (packet, context) -> {
             if (context.player() instanceof ServerPlayer sender
                     && !Objects.equals(LAST_FIRE_REQUEST.put(sender, sender.tickCount), sender.tickCount)) {
-                FlintlockItem.fireSelected(sender);
+                if (!(sender.getVehicle() instanceof aquaticexpansion.mako.MakoEntity)) FlintlockItem.fireSelected(sender);
             }
         });
     }

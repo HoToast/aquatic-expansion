@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "ONO",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "aquatic_expansion:sea_platinum_ingot"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    }
+  },
+  "result": {
+    "id": "aquatic_expansion:mako_01_fireproof_armor_plating",
+    "count": 1
+  }
+}

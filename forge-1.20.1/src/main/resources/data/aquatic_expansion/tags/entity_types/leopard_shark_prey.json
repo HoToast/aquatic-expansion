@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "aquatic_expansion:mackerel",
+    "minecraft:tropical_fish",
+    "aquatic_expansion:swimming_crab",
+    "aquatic_expansion:brown_crab",
+    "aquatic_expansion:sea_urchin"
+  ]
+}

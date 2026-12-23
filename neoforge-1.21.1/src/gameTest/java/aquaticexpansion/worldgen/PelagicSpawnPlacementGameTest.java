@@ -3,6 +3,7 @@ package aquaticexpansion.worldgen;
 import net.minecraft.world.entity.SpawnPlacements;
 
 import aquaticexpansion.AquaticExpansion;
+import aquaticexpansion.gametest.TestBiomes;
 import aquaticexpansion.registry.ModEntityTypes;
 import com.mojang.authlib.GameProfile;
 import java.util.ArrayList;
@@ -118,13 +119,10 @@ public final class PelagicSpawnPlacementGameTest {
     @GameTest(template = "sea_platinum_test", batch = "compact_natural_schools")
     public static void naturalSchoolMembersSpawnInDistinctCellsNearTheirPack(GameTestHelper test) {
         var level = test.getLevel();
-        var chunk = level.getChunkAt(test.absolutePos(BlockPos.ZERO).offset(160, 0, 0));
+        var chunk = level.getChunkAt(test.absolutePos(BlockPos.ZERO));
         var center = chunk.getPos().getMiddleBlockPosition(45);
-        var originalBiome = level.getBiome(center);
-        var registry = level.registryAccess().registryOrThrow(Registries.BIOME);
-        var upper = registry.getHolderOrThrow(PelagicBiomes.PELAGIC_OCEAN);
-        var lower = registry.getHolderOrThrow(PelagicBiomes.MIDNIGHT_ZONE);
-        var sampler = level.getChunkSource().randomState().sampler();
+        test.assertTrue(level.isPositionEntityTicking(center), "School sampling needs a ticking chunk at " + center);
+        var undo = new ArrayList<Runnable>();
         var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "SchoolSpawnTest"));
         var types = List.of(ModEntityTypes.MACKEREL.get(), ModEntityTypes.SKIPJACK_TUNA.get(),
                 ModEntityTypes.FLASHLIGHT_FISH.get());
@@ -133,7 +131,9 @@ public final class PelagicSpawnPlacementGameTest {
         player.moveTo(center.getX() + 39.5, center.getY(), center.getZ() + 0.5, 0, 0);
         level.addNewPlayer(player);
         try {
-            chunk.fillBiomesFromNoise((x, y, z, climate) -> y >= 0 ? upper : lower, sampler);
+            TestBiomes.setRegion(level, center.offset(-7, -1, -7), center.offset(7, 1, 7), PelagicBiomes.PELAGIC_OCEAN, undo);
+            var deep = center.atY(-20);
+            TestBiomes.setRegion(level, deep.offset(-7, -1, -7), deep.offset(7, 1, 7), PelagicBiomes.MIDNIGHT_ZONE, undo);
             for (var type : types) {
                 var origin = center.atY(type == ModEntityTypes.FLASHLIGHT_FISH.get() ? -20 : 45);
                 player.moveTo(origin.getX() + 39.5, origin.getY(), origin.getZ() + 0.5, 0, 0);
@@ -154,8 +154,8 @@ public final class PelagicSpawnPlacementGameTest {
                     var schools = new HashMap<UUID, List<BlockPos>>();
                     for (Mob fish : spawned) {
                         BlockPos cell = fish.blockPosition();
-                        test.assertTrue(cells.add(cell) && cell.getY() == origin.getY(),
-                                "Two fish shared a spawn cell or the pack changed depth");
+                        test.assertTrue(cells.add(cell), "Duplicate spawn cell for " + type + " at " + cell + ", attempt=" + attempt);
+                        test.assertTrue(cell.getY() == origin.getY(), "Changed pack depth for " + type + " at " + cell + ", origin=" + origin);
                         var nbt = fish.saveWithoutId(new CompoundTag());
                         schools.computeIfAbsent(nbt.getUUID("School"), id -> new ArrayList<>()).add(cell);
                     }
@@ -176,7 +176,7 @@ public final class PelagicSpawnPlacementGameTest {
             spawned.forEach(Mob::discard);
             originalBlocks.forEach((pos, state) -> level.setBlock(pos, state, 2));
             level.removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
-            chunk.fillBiomesFromNoise((x, y, z, climate) -> originalBiome, sampler);
+            for (int i = undo.size() - 1; i >= 0; i--) undo.get(i).run();
         }
         test.succeed();
     }

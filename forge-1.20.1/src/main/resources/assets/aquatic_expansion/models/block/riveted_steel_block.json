@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "aquatic_expansion:block/riveted_steel_block"
+  }
+}

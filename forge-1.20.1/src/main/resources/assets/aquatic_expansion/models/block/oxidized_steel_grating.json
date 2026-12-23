@@ -1,0 +1,9 @@
+{
+  "textures": {
+    "particle": "aquatic_expansion:block/oxidized_steel_grating",
+    "side": "aquatic_expansion:block/oxidized_steel_grating",
+    "top": "aquatic_expansion:block/oxidized_steel_grating_top"
+  },
+  "parent": "aquatic_expansion:block/steel_grating_block",
+  "render_type": "minecraft:cutout"
+}

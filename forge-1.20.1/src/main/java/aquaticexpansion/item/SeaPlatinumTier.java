@@ -10,10 +10,10 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.common.TierSortingRegistry;
 
 public final class SeaPlatinumTier implements Tier {
-    // Satisfy diamond harvest tags without satisfying netherite harvest tags.
+    // Sort after netherite so its required-tool tag also accepts sea platinum.
     public static final Tier INSTANCE = TierSortingRegistry.registerTier(new SeaPlatinumTier(),
             ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, "sea_platinum"),
-            List.of(Tiers.DIAMOND), List.of(Tiers.NETHERITE));
+            List.of(Tiers.NETHERITE), List.of());
 
     private SeaPlatinumTier() {
     }
@@ -35,7 +35,7 @@ public final class SeaPlatinumTier implements Tier {
 
     @Override
     public int getLevel() {
-        return Tiers.DIAMOND.getLevel();
+        return Tiers.NETHERITE.getLevel();
     }
 
     @Override

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "STS",
+    "PHP",
+    "K K"
+  ],
+  "key": {
+    "S": {
+      "item": "aquatic_expansion:sea_platinum_ingot"
+    },
+    "T": {
+      "item": "minecraft:redstone_block"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "H": {
+      "item": "minecraft:blast_furnace"
+    },
+    "K": {
+      "item": "minecraft:copper_block"
+    }
+  },
+  "result": {
+    "item": "aquatic_expansion:mako_01_turbo_thruster",
+    "count": 1
+  }
+}

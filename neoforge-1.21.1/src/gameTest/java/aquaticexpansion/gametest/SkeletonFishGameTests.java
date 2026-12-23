@@ -82,8 +82,32 @@ public final class SkeletonFishGameTests {
         var absolute = test.absolutePos(wet);
         var undo = new ArrayList<Runnable>();
         TestBiomes.setBiome(level, absolute, Biomes.FROZEN_OCEAN, undo);
-        test.runAfterDelay(15, () -> {
-            test.assertTrue(spawnAllowed(level, absolute, MobSpawnType.NATURAL), "Sea level minus six must admit dark frozen ocean spawns");
+        // Light propagation is asynchronous. Check the actual fixture before testing any spawn rule.
+        test.runAfterDelay(15, () -> verifyPlacement(test, wet, undo, false, 30));
+    }
+
+    private static void verifyPlacement(GameTestHelper test, BlockPos wet, List<Runnable> undo, boolean lit, int remaining) {
+        var level = test.getLevel();
+        var absolute = test.absolutePos(wet);
+        boolean pending = level.getBrightness(LightLayer.SKY, absolute) != 0
+                || (level.getBrightness(LightLayer.BLOCK, absolute) > 0) != lit;
+        if (pending && remaining > 0) {
+            test.runAfterDelay(1, () -> verifyPlacement(test, wet, undo, lit, remaining - 1));
+            return;
+        }
+        boolean nextPhase = false;
+        try {
+            test.assertTrue(!pending, "Lighting did not settle, expected lit=" + lit + ", " + spawnConditions(level, absolute));
+            if (lit) {
+                test.assertTrue(!spawnAllowed(level, absolute, MobSpawnType.NATURAL), "Lit ocean water must reject a natural spawn");
+                for (var reason : List.of(MobSpawnType.STRUCTURE, MobSpawnType.SPAWN_EGG, MobSpawnType.COMMAND)) {
+                    test.assertTrue(spawnAllowed(level, absolute.above(), reason), reason + " must bypass natural-only depth, light and chance");
+                }
+                test.succeed();
+                return;
+            }
+            test.assertTrue(spawnAllowed(level, absolute, MobSpawnType.NATURAL),
+                    "Sea level minus six must admit dark frozen ocean spawns: " + spawnConditions(level, absolute));
             test.assertTrue(!spawnAllowed(level, absolute.above(), MobSpawnType.NATURAL), "Sea level minus five must reject natural spawns");
             test.setBlock(wet.below(), Blocks.STONE);
             test.assertTrue(!spawnAllowed(level, absolute, MobSpawnType.NATURAL), "The water column must extend one block below the spawn");
@@ -114,19 +138,13 @@ public final class SkeletonFishGameTests {
             }
             test.assertTrue(!spawnAllowed(level, test.absolutePos(wet.above(3)), MobSpawnType.NATURAL), "Dry cells must reject a spawn");
             test.setBlock(wet.east(), Blocks.GLOWSTONE);
-        });
-        test.runAfterDelay(30, () -> {
-            try {
-                test.assertTrue(level.getBrightness(LightLayer.BLOCK, absolute) > 0 && !spawnAllowed(level, absolute, MobSpawnType.NATURAL),
-                        "Lit ocean water must reject a natural spawn");
-                for (var reason : List.of(MobSpawnType.STRUCTURE, MobSpawnType.SPAWN_EGG, MobSpawnType.COMMAND)) {
-                    test.assertTrue(spawnAllowed(level, absolute.above(), reason), reason + " must bypass natural-only depth, light and chance");
-                }
-                test.succeed();
-            } finally {
+            test.runAfterDelay(15, () -> verifyPlacement(test, wet, undo, true, 30));
+            nextPhase = true;
+        } finally {
+            if (!nextPhase) {
                 for (int i = undo.size() - 1; i >= 0; i--) undo.get(i).run();
             }
-        });
+        }
     }
 
     private static boolean spawnAllowed(ServerLevel level, BlockPos pos, MobSpawnType reason) {
@@ -139,42 +157,67 @@ public final class SkeletonFishGameTests {
 
     @GameTest(template = ROOM, batch = "skeleton_fish_natural_spawner", timeoutTicks = 270)
     public static void naturalSkeletonFishKeepPatrollingOutsideDespawnResetRange(GameTestHelper test) {
+        checkIdlePatrol(test, true);
+    }
+
+    @GameTest(template = ROOM, batch = "skeleton_fish_idle_patrol", timeoutTicks = 270)
+    public static void idleSkeletonFishRestartPatrolWithoutSpawnLottery(GameTestHelper test) {
+        checkIdlePatrol(test, false);
+    }
+
+    private static void checkIdlePatrol(GameTestHelper test, boolean natural) {
         var level = test.getLevel();
         var chunk = level.getChunkAt(test.absolutePos(BlockPos.ZERO));
         var center = chunk.getPos().getMiddleBlockPosition(level.getSeaLevel() - 10);
         var patrolTank = center.atY(175);
-        var ticket=net.minecraft.server.level.TicketType.PORTAL;
-        level.getChunkSource().addRegionTicket(ticket,chunk.getPos(),2,center);
+        var ticket = net.minecraft.server.level.TicketType.PORTAL;
+        level.getChunkSource().addRegionTicket(ticket, chunk.getPos(), 2, center);
         var undo = new ArrayList<Runnable>();
         var spawned = new ArrayList<SkeletonFish>();
         var observer = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "SkeletonFishSpawn"));
         observer.setPos(Vec3.atCenterOf(center.east(42)));
         var patrolStart = new Vec3[1];
         var farthestFromStart = new double[1];
-        var naturalSpawn = new boolean[1];
         var stateAtPatrolStart = new String[1];
-        TestBiomes.setBiome(level, center, Biomes.WARM_OCEAN, undo);
-        fillPatrolTank(level, center);
-        fillPatrolTank(level, patrolTank);
-        test.runAfterDelay(25, () -> {
+        var setupFailure = new String[1];
+        if (natural) {
+            TestBiomes.setRegion(level, center.offset(-4, 0, -4), center.offset(4, 0, 4), Biomes.WARM_OCEAN, undo);
+            fillPatrolTank(level, center, 2);
+        }
+        // Leave at least 100 idle ticks before the fixed tick-150 observation.
+        test.onEachTick(() -> {
+            long tick = test.getTick();
+            if (tick < 25 || tick > 48 || !spawned.isEmpty() || setupFailure[0] != null) return;
+            if (natural && tick < 48 && level.getBrightness(LightLayer.SKY, center) != 0) return;
             level.players().add(observer);
             var type = ModEntityTypes.SKELETON_FISH.get();
-            for (int i = 0; i < 16000 && spawned.isEmpty(); i++) {
-                NaturalSpawner.spawnCategoryForPosition(MobCategory.MONSTER, level, chunk, center,
-                        (candidate, pos, unused) -> candidate == type && pos.distManhattan(center) <= 4,
-                        (mob, unused) -> spawned.add((SkeletonFish) mob));
+            if (!level.isPositionEntityTicking(center)) {
+                setupFailure[0] = "Patrol chunk is not ticking at " + center;
+                return;
             }
-            naturalSpawn[0] = !spawned.isEmpty() && spawned.stream().allMatch(fish -> fish.isAddedToLevel()
-                    && !fish.isPersistenceRequired() && fish.getBlockY() < level.getSeaLevel() - 5);
+            if (natural) {
+                setupFailure[0] = sampleNaturalPack(level, chunk, center, spawned);
+                if (setupFailure[0] != null) return;
+            }
+            fillPatrolTank(level, patrolTank, 6);
+            if (!natural) {
+                var subject = type.create(level);
+                if (subject != null) {
+                    subject.setPos(Vec3.atCenterOf(patrolTank));
+                    if (level.addFreshEntity(subject)) spawned.add(subject);
+                }
+            }
+            if (spawned.isEmpty() || !spawned.stream().allMatch(fish -> fish.isAddedToLevel()
+                    && !fish.isPersistenceRequired() && (!natural || fish.getBlockY() < level.getSeaLevel() - 5))) {
+                setupFailure[0] = "Expected an eligible nonpersistent fish, natural=" + natural + ", fish=" + spawned;
+                return;
+            }
             for (int i = 1; i < spawned.size(); i++) spawned.get(i).discard();
-            if (naturalSpawn[0]) {
-                // Move the naturally spawned subject into a known, isolated volume to exercise its idle navigation.
-                spawned.get(0).setPos(Vec3.atCenterOf(patrolTank));
-                observer.setPos(Vec3.atCenterOf(patrolTank.east(42)));
-            }
+            spawned.get(0).setPos(Vec3.atCenterOf(patrolTank));
+            observer.setPos(Vec3.atCenterOf(patrolTank.east(42)));
         });
         test.runAfterDelay(150, () -> {
-            if (!naturalSpawn[0]) return;
+            if (setupFailure[0] != null) return;
             var fish = spawned.get(0);
             stateAtPatrolStart[0] = "ticks=" + fish.tickCount + ", idle=" + fish.getNoActionTime()
                     + ", alive=" + fish.isAlive() + ", inWater=" + fish.isInWater() + ", target=" + fish.getTarget()
@@ -182,7 +225,9 @@ public final class SkeletonFishGameTests {
             if (!fish.isAlive() || !fish.isInWater() || fish.getTarget() != null || fish.getNoActionTime() < 100) return;
             // Discard any earlier route and drift so the fish must start a new cruise with the despawn timer running.
             fish.getNavigation().stop();
+            fish.setPos(Vec3.atCenterOf(patrolTank));
             fish.setDeltaMovement(Vec3.ZERO);
+            fish.getRandom().setSeed(42L);
             patrolStart[0] = fish.position();
         });
         test.onEachTick(() -> {
@@ -192,12 +237,12 @@ public final class SkeletonFishGameTests {
         });
         test.runAfterDelay(250, () -> {
             try {
-                test.assertTrue(naturalSpawn[0], "The actual monster spawner must insert eligible nonpersistent skeleton fish");
+                test.assertTrue(setupFailure[0] == null, "Patrol setup failed: " + setupFailure[0]);
                 var fish = spawned.get(0);
-                test.assertTrue(patrolStart[0] != null, "Natural fish did not reach the patrol check: " + stateAtPatrolStart[0]);
+                test.assertTrue(patrolStart[0] != null, "Fish did not reach the patrol check: " + stateAtPatrolStart[0]);
                 test.assertTrue(fish.isAlive() && fish.getTarget() == null && fish.getNoActionTime() >= 100
                         && farthestFromStart[0] > 1.0,
-                        "Natural fish must begin a new patrol after 100 idle ticks. Farthest squared distance: "
+                        "Fish must begin a new patrol after 100 idle ticks. Farthest squared distance: "
                                 + farthestFromStart[0] + ", noActionTime: " + fish.getNoActionTime());
                 test.succeed();
             } finally {
@@ -209,10 +254,41 @@ public final class SkeletonFishGameTests {
         });
     }
 
-    private static void fillPatrolTank(ServerLevel level, BlockPos center) {
-        for (var pos : BlockPos.betweenClosed(center.offset(-6, -2, -6), center.offset(6, 2, 6))) {
+    private static String sampleNaturalPack(ServerLevel level, net.minecraft.world.level.chunk.LevelChunk chunk,
+                                            BlockPos center, List<SkeletonFish> spawned) {
+        if (level.getBrightness(LightLayer.SKY, center) != 0 || level.getBrightness(LightLayer.BLOCK, center) != 0) {
+            return "Natural tank is not dark: " + spawnConditions(level, center);
+        }
+        // This checks real insertion, not frequency. Frequency is tested separately against 8,000 seeded rolls.
+        // A 16,000-draw warm-ocean sample sometimes never reaches the skeleton fish callback.
+        final int sampleLimit = 128_000;
+        int attempts = 0;
+        int[] candidates = {0};
+        var type = ModEntityTypes.SKELETON_FISH.get();
+        while (attempts < sampleLimit && spawned.isEmpty()) {
+            attempts++;
+            NaturalSpawner.spawnCategoryForPosition(MobCategory.MONSTER, level, chunk, center,
+                    (candidate, pos, unused) -> {
+                        if (candidate != type || pos.distManhattan(center) > 4) return false;
+                        candidates[0]++;
+                        return true;
+                    }, (mob, unused) -> spawned.add((SkeletonFish) mob));
+        }
+        LogUtils.getLogger().info("SKELETON_FISH_NATURAL attempts={} candidates={} spawned={} {}", attempts,
+                candidates[0], spawned.size(), spawnConditions(level, center));
+        return spawned.isEmpty() ? "No natural skeleton fish in " + attempts + " samples, candidates="
+                + candidates[0] + ", " + spawnConditions(level, center) : null;
+    }
+
+    private static String spawnConditions(ServerLevel level, BlockPos pos) {
+        return pos + ", biome=" + level.getBiome(pos).unwrapKey() + ", difficulty=" + level.getDifficulty()
+                + ", sky=" + level.getBrightness(LightLayer.SKY, pos) + ", block=" + level.getBrightness(LightLayer.BLOCK, pos);
+    }
+
+    private static void fillPatrolTank(ServerLevel level, BlockPos center, int halfHeight) {
+        for (var pos : BlockPos.betweenClosed(center.offset(-6, -halfHeight, -6), center.offset(6, halfHeight, 6))) {
             boolean shell = Math.abs(pos.getX() - center.getX()) == 6 || Math.abs(pos.getZ() - center.getZ()) == 6
-                    || Math.abs(pos.getY() - center.getY()) == 2;
+                    || Math.abs(pos.getY() - center.getY()) == halfHeight;
             level.setBlockAndUpdate(pos, (shell ? Blocks.STONE : Blocks.WATER).defaultBlockState());
         }
     }
@@ -243,7 +319,9 @@ public final class SkeletonFishGameTests {
         var level = test.getLevel();
         for (var pos : BlockPos.betweenClosed(1, 2, 2, 13, 5, 6)) test.setBlock(pos, Blocks.WATER);
         var fish = test.spawn(ModEntityTypes.SKELETON_FISH.get(), 2.5F, 2.0F, 4.5F);
-        var drowned = test.spawn(EntityType.DROWNED, 3.5F, 2.0F, 4.5F);
+        fish.getRandom().setSeed(42L);
+        // Keep the non-target nearby but out of the bite corridor.
+        var drowned = test.spawn(EntityType.DROWNED, 3.5F, 2.0F, 3.0F);
         drowned.setNoAi(true);
         var target = new BiteTarget(level, fish);
         target.setPos(test.absoluteVec(new Vec3(8.5, 3.0, 4.5)));

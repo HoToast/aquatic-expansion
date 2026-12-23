@@ -1,0 +1,28 @@
+{
+  "parent": "aquatic_expansion:apex_predator",
+  "display": {
+    "icon": {
+      "item": "aquatic_expansion:mako_01_drill_arm"
+    },
+    "title": {
+      "translate": "advancements.aquatic_expansion.deep_sea_operations.title"
+    },
+    "description": {
+      "translate": "advancements.aquatic_expansion.deep_sea_operations.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "aquatic_expansion:mako_drilled_ore"
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

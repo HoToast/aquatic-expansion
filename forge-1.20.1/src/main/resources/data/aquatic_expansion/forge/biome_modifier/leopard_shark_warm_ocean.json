@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "minecraft:warm_ocean"
+  ],
+  "spawners": {
+    "type": "aquatic_expansion:leopard_shark",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

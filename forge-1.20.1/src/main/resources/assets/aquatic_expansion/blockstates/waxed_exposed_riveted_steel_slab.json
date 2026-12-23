@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "aquatic_expansion:block/exposed_riveted_steel_slab"
+    },
+    "type=double": {
+      "model": "aquatic_expansion:block/exposed_riveted_steel"
+    },
+    "type=top": {
+      "model": "aquatic_expansion:block/exposed_riveted_steel_slab_top"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "aquatic_expansion:future_technology",
+  "display": {
+    "icon": {
+      "item": "aquatic_expansion:mako_01_chassis"
+    },
+    "title": {
+      "translate": "advancements.aquatic_expansion.apex_predator.title"
+    },
+    "description": {
+      "translate": "advancements.aquatic_expansion.apex_predator.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "completed": {
+      "trigger": "aquatic_expansion:mako_activated"
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

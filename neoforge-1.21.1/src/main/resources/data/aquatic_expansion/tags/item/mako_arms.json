@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "aquatic_expansion:mako_01_standard_arm",
+    "aquatic_expansion:mako_01_hydraulic_claw_arm",
+    "aquatic_expansion:mako_01_drill_arm",
+    "aquatic_expansion:mako_01_alloy_blade_arm",
+    "aquatic_expansion:mako_01_autocannon_arm"
+  ]
+}

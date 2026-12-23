@@ -23,6 +23,7 @@ import net.minecraft.world.level.levelgen.RandomState;
 /** Seed-local horizontal footprint, shared by both layers. All distances except the contains arguments are blocks. */
 public final class PelagicRegion {
     public static final int OFFSHORE_DISTANCE_BLOCKS = 256;
+    private static final int REGION_PASS_PERCENT = 80;
     private static final int CELL = 192;
     private static final int MIN_RADIUS = 96;
     private static final int PROBE_STEP = 48;
@@ -244,10 +245,14 @@ public final class PelagicRegion {
             return EMPTY;
         }
         // Use a separate positional draw, shared by both biome layers and terrain, after the geographic checks.
-        if (!random.at(ColumnPos.getX(cell), 1, ColumnPos.getZ(cell)).nextBoolean()) {
+        if (!passesRegionRoll(ColumnPos.getX(cell), ColumnPos.getZ(cell))) {
             return EMPTY;
         }
         return new Disk(candidate.x, candidate.z, radius);
+    }
+
+    boolean passesRegionRoll(int cellX, int cellZ) {
+        return random.at(cellX, 1, cellZ).nextInt(100) < REGION_PASS_PERCENT;
     }
 
     private int shallowMask(long chunk) {

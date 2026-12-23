@@ -3,7 +3,10 @@ package aquaticexpansion.worldgen.atlantis;
 import aquaticexpansion.AquaticExpansion;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -14,7 +17,15 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.chunk.ProtoChunk;
+import net.minecraft.world.level.chunk.UpgradeData;
+import net.minecraft.world.level.chunk.storage.ChunkSerializer;
+import net.minecraft.world.level.chunk.storage.RegionStorageInfo;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.StructureCheck;
+import net.minecraft.world.level.levelgen.structure.StructureCheckResult;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -89,11 +100,62 @@ public final class AtlantisRevisionGameTest {
                 var missing = new AtlantisPiece(manager, future);
                 test.assertTrue(!missing.available() && missing.createTag(context).equals(future), "Unknown revision overwritten");
             }
+            if (legacy == 0) checkSavedStructureId(test, restored);
             legacy++;
         }
         test.assertTrue(legacy == 20 && samples.isEmpty(), "Missing historic building");
         System.out.println("AE_REVISIONS current=" + checked + " legacy=" + legacy);
         test.succeed();
+    }
+
+    private static void checkSavedStructureId(GameTestHelper test, AtlantisPiece piece) {
+        var level = test.getLevel();
+        var access = level.registryAccess();
+        var id = ResourceLocation.parse("aquatic_expansion:sunken_polis");
+        String legacy = "aquatic_expansion:atlantis_ruins";
+        var registry = access.registryOrThrow(Registries.STRUCTURE);
+        var structure = registry.get(id);
+        var set = access.registryOrThrow(Registries.STRUCTURE_SET).get(id);
+        test.assertTrue(structure instanceof AtlantisStructure && registry.get(ResourceLocation.parse(legacy)) == null
+                && id.equals(BuiltInRegistries.STRUCTURE_TYPE.getKey(structure.type()))
+                && set != null && set.structures().size() == 1 && set.structures().get(0).structure().value() == structure,
+                "Wrong Sunken Polis registry or placement");
+
+        // Serialize an isolated protochunk with an archived piece, then reproduce the old on-disk keys.
+        var pos = new ChunkPos(piece.getBoundingBox().getCenter());
+        var chunk = new ProtoChunk(pos, UpgradeData.EMPTY, level, access.registryOrThrow(Registries.BIOME), null);
+        chunk.setStartForStructure(structure, new StructureStart(structure, pos, 1, new PiecesContainer(List.of(piece))));
+        chunk.addReferenceForStructure(structure, pos.toLong());
+        var original = ChunkSerializer.write(level, chunk);
+        var sample = original.copy();
+        var starts = sample.getCompound("structures").getCompound("starts");
+        var refs = sample.getCompound("structures").getCompound("References");
+        var start = starts.getCompound(id.toString());
+        start.putString("id", legacy);
+        starts.put(legacy, start);
+        starts.remove(id.toString());
+        refs.putLongArray(legacy, refs.getLongArray(id.toString()));
+        refs.remove(id.toString());
+
+        // Exercise the partial NBT scan used by /locate without loading or generating a world chunk.
+        var generator = level.getChunkSource().getGenerator();
+        var check = new StructureCheck((where, visitor) -> {
+            sample.copy().acceptAsRoot(visitor);
+            return CompletableFuture.completedFuture(null);
+        }, access, level.getStructureManager(), level.dimension(), generator, level.getChunkSource().randomState(),
+                level, generator.getBiomeSource(), level.getSeed(), level.getServer().getFixerUpper());
+        test.assertTrue(check.checkStart(pos, structure, set.placement(), false) == StructureCheckResult.START_PRESENT,
+                "Unloaded legacy start not found");
+
+        var storage = new RegionStorageInfo("test", level.dimension(), "chunk");
+        var loaded = ChunkSerializer.read(level, level.getPoiManager(), storage, pos, sample);
+        var saved = ChunkSerializer.write(level, loaded);
+        test.assertTrue(original.getCompound("structures").equals(saved.getCompound("structures")),
+                "Structure key migration changed the saved pieces or references");
+        var reloaded = ChunkSerializer.read(level, level.getPoiManager(), storage, pos, saved);
+        test.assertTrue(reloaded.getStartForStructure(structure).isValid()
+                && reloaded.getReferencesForStructure(structure).contains(pos.toLong()), "Lost Sunken Polis on reload");
+        System.out.println("AE_SUNKEN_POLIS registry, index, chunk migration and reload passed");
     }
 
     @GameTest(template = "sea_platinum_test", batch = "atlantis_slices", timeoutTicks = 200)

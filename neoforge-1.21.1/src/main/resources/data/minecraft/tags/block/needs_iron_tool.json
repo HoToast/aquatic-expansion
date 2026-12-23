@@ -1,8 +1,11 @@
 {
   "replace": false,
   "values": [
+    "aquatic_expansion:combustible_ice_ore",
+    "aquatic_expansion:deepslate_combustible_ice_ore",
     "aquatic_expansion:sea_platinum_ore",
     "aquatic_expansion:deepslate_sea_platinum_ore",
-    "aquatic_expansion:sea_platinum_block"
+    "aquatic_expansion:sea_platinum_block",
+    "#aquatic_expansion:steel_building_blocks"
   ]
 }

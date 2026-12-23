@@ -1,4 +1,24 @@
 {
+  "block.oil_refinery.run": {
+    "subtitle": "subtitles.aquatic_expansion.block.oil_refinery.run",
+    "sounds": [
+      "aquatic_expansion:block/oil_refinery/run"
+    ]
+  },
+  "block.air_compressor.run": {
+    "subtitle": "subtitles.aquatic_expansion.block.air_compressor.run",
+    "sounds": [
+      "aquatic_expansion:block/air_compressor/run"
+    ]
+  },
+  "block.naval_mine.warning": {
+    "subtitle": "subtitles.aquatic_expansion.block.naval_mine.warning",
+    "sounds": ["aquatic_expansion:block/naval_mine/warning"]
+  },
+  "block.naval_mine.explode": {
+    "subtitle": "subtitles.aquatic_expansion.block.naval_mine.explode",
+    "sounds": ["aquatic_expansion:block/naval_mine/explode"]
+  },
   "entity.tuna.hurt": {
     "subtitle": "subtitles.entity.tuna.hurt",
     "sounds": [
@@ -250,6 +270,42 @@
   },
   "entity.blacktip_reef_shark.swim": {
     "subtitle": "subtitles.entity.aquatic_expansion.blacktip_reef_shark.swim",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fish.swim",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.leopard_shark.hurt": {
+    "subtitle": "subtitles.entity.aquatic_expansion.leopard_shark.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.leopard_shark.death": {
+    "subtitle": "subtitles.entity.aquatic_expansion.leopard_shark.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.leopard_shark.flop": {
+    "subtitle": "subtitles.entity.aquatic_expansion.leopard_shark.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.leopard_shark.swim": {
+    "subtitle": "subtitles.entity.aquatic_expansion.leopard_shark.swim",
     "sounds": [
       {
         "name": "minecraft:entity.fish.swim",
@@ -644,6 +700,38 @@
   "effect.spirit_summon": { "subtitle": "subtitles.aquatic_expansion.spirit_summon", "sounds": ["aquatic_expansion:trident/spirit_summon"] },
   "effect.spirit_release": { "subtitle": "subtitles.aquatic_expansion.spirit_release", "sounds": ["aquatic_expansion:trident/spirit_release"] },
   "effect.spirit_dissolve": { "subtitle": "subtitles.aquatic_expansion.spirit_dissolve", "sounds": ["aquatic_expansion:trident/spirit_dissolve"] },
+  "entity.mako_01.hurt": {
+    "subtitle": "subtitles.aquatic_expansion.mako_01.hurt",
+    "sounds": [
+      "aquatic_expansion:mako_01/hurt1",
+      "aquatic_expansion:mako_01/hurt2",
+      "aquatic_expansion:mako_01/hurt3"
+    ]
+  },
+  "entity.mako_01.heavy_hit": {
+    "subtitle": "subtitles.aquatic_expansion.mako_01.heavy_hit",
+    "sounds": [
+      "aquatic_expansion:mako_01/heavy_hit1",
+      "aquatic_expansion:mako_01/heavy_hit2",
+      "aquatic_expansion:mako_01/heavy_hit3"
+    ]
+  },
+  "entity.mako_01.step": {
+    "subtitle": "subtitles.aquatic_expansion.mako_01.step",
+    "sounds": [
+      "aquatic_expansion:mako_01/step1",
+      "aquatic_expansion:mako_01/step2",
+      "aquatic_expansion:mako_01/step3"
+    ]
+  },
+  "entity.mako_01.step_underwater": {
+    "subtitle": "subtitles.aquatic_expansion.mako_01.step_underwater",
+    "sounds": [
+      "aquatic_expansion:mako_01/step_underwater1",
+      "aquatic_expansion:mako_01/step_underwater2",
+      "aquatic_expansion:mako_01/step_underwater3"
+    ]
+  },
   "entity.sailfish.swim": {
     "subtitle": "subtitles.entity.sailfish.swim",
     "sounds": [

@@ -212,7 +212,7 @@ final class LiveSettlementAudit {
                 }
             }
             var source=level.getServer().createCommandSourceStack().withPosition(Vec3.atCenterOf(at.getWorldPosition()));
-            level.getServer().getCommands().getDispatcher().execute("locate structure aquatic_expansion:atlantis_ruins",source);
+            level.getServer().getCommands().getDispatcher().execute("locate structure aquatic_expansion:sunken_polis",source);
             row.addProperty("biome",expected.get("biome").getAsString());row.addProperty("chunks",chunks.size());
             row.addProperty("full_chunk_ms",total);row.add("chunk_ms",times);row.addProperty("examined_blocks",examined);
             row.addProperty("waterlogged",waterlogged);row.addProperty("block_entities",fixtures);row.addProperty("wet_landmarks",wetMarkers);

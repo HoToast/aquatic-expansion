@@ -1,6 +1,7 @@
 package aquaticexpansion;
 
 import aquaticexpansion.advancement.OceanAdvancements;
+import aquaticexpansion.config.MakoClientConfig;
 import aquaticexpansion.config.ReefFishConfig;
 import aquaticexpansion.config.DrownedCaptainConfig;
 import aquaticexpansion.config.WaterAmbientCapConfig;
@@ -10,7 +11,10 @@ import aquaticexpansion.network.CallOfTheDeepNetwork;
 import aquaticexpansion.network.FlintlockNetwork;
 import aquaticexpansion.network.ParalysisNetwork;
 import aquaticexpansion.recipe.OrderedShapedRecipe;
+import aquaticexpansion.registry.ModBlockEntities;
 import aquaticexpansion.registry.ModBlocks;
+import aquaticexpansion.industry.MachineMenu;
+import aquaticexpansion.mako.MakoMenu;
 import aquaticexpansion.registry.ModEffects;
 import aquaticexpansion.registry.ModEnchantments;
 import aquaticexpansion.registry.ModEntityTypes;
@@ -44,6 +48,9 @@ public final class AquaticExpansion {
         IEventBus modEventBus = context.getModEventBus();
         modEventBus.addListener(OceanAdvancements::setup);
         ModBlocks.register(modEventBus);
+        ModBlockEntities.register(modEventBus);
+        MachineMenu.register(modEventBus);
+        MakoMenu.register(modEventBus);
         ModFeatures.register(modEventBus);
         ModStructures.register(modEventBus);
         ModEntityTypes.register(modEventBus);
@@ -62,6 +69,7 @@ public final class AquaticExpansion {
         SquidSpawnWeight.register(modEventBus);
         MinecraftForge.EVENT_BUS.addListener(AquaticExpansion::scaleTropicalFishBounds);
         context.registerConfig(ModConfig.Type.COMMON, ReefFishConfig.SPEC);
+        context.registerConfig(ModConfig.Type.CLIENT, MakoClientConfig.SPEC, MOD_ID + "-mako-client.toml");
         modEventBus.addListener(WaterAmbientCapConfig::onConfigChanged);
         context.registerConfig(ModConfig.Type.SERVER, WaterAmbientCapConfig.SPEC);
         context.registerConfig(ModConfig.Type.SERVER, DrownedCaptainConfig.SPEC, MOD_ID + "-drowned-captain.toml");

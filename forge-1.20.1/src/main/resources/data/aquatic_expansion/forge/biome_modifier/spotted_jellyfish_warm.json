@@ -1,0 +1,14 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "minecraft:warm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean"
+  ],
+  "spawners": {
+    "type": "aquatic_expansion:spotted_jellyfish",
+    "weight": 5,
+    "minCount": 2,
+    "maxCount": 5
+  }
+}

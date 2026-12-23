@@ -93,5 +93,5 @@ public final class AtlantisStructure extends Structure {
     }
 
     @Override
-    public StructureType<?> type() { return ModStructures.ATLANTIS.get(); }
+    public StructureType<?> type() { return ModStructures.SUNKEN_POLIS.get(); }
 }

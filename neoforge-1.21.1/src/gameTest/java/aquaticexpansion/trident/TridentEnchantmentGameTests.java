@@ -425,7 +425,8 @@ public final class TridentEnchantmentGameTests {
     @GameTest(template = TEMPLATE)
     public static void overheadSocketStaysAboveTheHeadAndStopsUnderTheCeiling(GameTestHelper test) {
         var level = test.getLevel();
-        var start = origin(test, 93).add(0, 0, 31);
+        var start = origin(test, 93);
+        test.assertTrue(level.isPositionEntityTicking(BlockPos.containing(start)), "Inactive ceiling test at " + start);
         var owner = player(test, start);
         int slot = TridentParameters.spiritSlot(2, TridentParameters.spiritCount(1));
         owner.moveTo(start.x + 1, start.y, start.z + 1, 30, -85);
@@ -445,7 +446,8 @@ public final class TridentEnchantmentGameTests {
         var area = new AABB(start, start).inflate(5);
         var ghosts = level.getEntitiesOfClass(SpiritTrident.class, area);
         var blocked = ghosts.stream().filter(SpiritTrident::impacting).toList();
-        test.assertTrue(ghosts.size() == 3 && blocked.size() == 1, "Only the overhead spirit should be stopped by the ceiling");
+        test.assertTrue(ghosts.size() == 3 && blocked.size() == 1,
+                "Only the overhead spirit should be stopped by the ceiling, total=" + ghosts.size() + ", blocked=" + blocked.size());
         near(test, blocked.get(0).getY(), ceiling.getY() - TridentParameters.FACE_EPSILON);
         test.assertTrue(blocked.get(0).getDeltaMovement().equals(Vec3.ZERO)
                 && level.getEntitiesOfClass(Wavefront.class, area).isEmpty(), "A blocked socket launched or triggered a wave");

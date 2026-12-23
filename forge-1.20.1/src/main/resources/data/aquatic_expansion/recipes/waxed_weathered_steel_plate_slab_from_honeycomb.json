@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "aquatic_expansion:weathered_steel_plate_slab"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "result": {
+    "item": "aquatic_expansion:waxed_weathered_steel_plate_slab",
+    "count": 1
+  }
+}

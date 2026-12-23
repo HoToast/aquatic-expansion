@@ -160,20 +160,29 @@ public final class WaterAmbientSpawnGameTest {
                     "An exhausted player-local cap must stop added positions");
             observer.clear();
 
-            var belowCaps = spawnState(chunk, localCap(pos, player, 0), 578, 0);
-            var open = profile(level, () -> {
-                for (int i = 0; i < 120; i++) {
-                    runPass(level, chunk, belowCaps);
+            // One large pack can consume the entire cap before the other position succeeds.
+            // Check every population, and require both paths to contribute to the same population.
+            int sharedSamples = 0;
+            for (int sample = 0; sample < 8; sample++) {
+                var belowCaps = spawnState(chunk, localCap(pos, player, 0), 578, 0);
+                var open = profile(level, () -> {
+                    for (int i = 0; i < 120; i++) {
+                        runPass(level, chunk, belowCaps);
+                    }
+                });
+                int counted = belowCaps.getMobCategoryCounts().getInt(CATEGORY);
+                long inserted = observer.liveCount();
+                LOGGER.info("WATER_AMBIENT deep cold ocean, sample {}: {}, total global {}, entities inserted {}",
+                        sample, open, counted, inserted);
+                test.assertTrue(counted == open.baseSpawns + open.extraSpawns && inserted == counted && counted <= 50,
+                        "Every inserted fish must count exactly once and respect the local cap in sample " + sample);
+                if (open.extraSpawns > 0 && open.baseSpawns > 0) {
+                    sharedSamples++;
                 }
-            });
-            LOGGER.info("WATER_AMBIENT deep cold ocean, below both caps: {}, total global {}, entities inserted {}",
-                    open, belowCaps.getMobCategoryCounts().getInt(CATEGORY), observer.liveCount());
-            test.assertTrue(open.extraSpawns > 0 && open.baseSpawns > 0
-                            && belowCaps.getMobCategoryCounts().getInt(CATEGORY) == open.baseSpawns + open.extraSpawns
-                            && observer.liveCount() == open.baseSpawns + open.extraSpawns,
-                    "Both positions must insert and count fish through the vanilla pipeline");
+                observer.clear();
+            }
+            test.assertTrue(sharedSamples > 0, "Both positions must insert and count fish through the vanilla pipeline");
 
-            observer.clear();
             var canceledState = spawnState(chunk, localCap(pos, player, 0), 289, 0);
             var canceller = new CancelNaturalFish(level);
             MinecraftForge.EVENT_BUS.register(canceller);

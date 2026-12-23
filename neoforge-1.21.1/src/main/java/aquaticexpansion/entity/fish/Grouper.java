@@ -175,7 +175,6 @@ public final class Grouper extends AbstractBreedableMarineFish {
         EntityType<?> type = entity.getType();
         return (type == EntityType.COD || type == EntityType.TROPICAL_FISH
                 || type == ModEntityTypes.CUTTLEFISH.get() || type == ModEntityTypes.MACKEREL.get()
-                || type == ModEntityTypes.SEA_BREAM.get()
                 || type == ModEntityTypes.SWIMMING_CRAB.get()) && BurrowingCrab.visibleTo(this, entity)
                 && entity.isAlive() && entity.isInWater() && distanceToSqr(entity) <= DETECT_DISTANCE * DETECT_DISTANCE
                 && !inkAvoidance.isAvoided(entity.getUUID(), level().getGameTime());

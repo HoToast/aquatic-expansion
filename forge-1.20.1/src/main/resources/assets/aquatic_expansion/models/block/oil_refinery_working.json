@@ -1,0 +1,6 @@
+{
+  "parent": "aquatic_expansion:block/oil_refinery",
+  "textures": {
+    "north": "aquatic_expansion:block/oil_refinery_front_working"
+  }
+}

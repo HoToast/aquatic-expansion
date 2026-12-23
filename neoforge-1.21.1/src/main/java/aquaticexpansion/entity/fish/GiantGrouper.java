@@ -101,8 +101,8 @@ public final class GiantGrouper extends AbstractMarineFish {
             return true;
         }
         var biome = level.getBiome(pos);
-        if (biome.is(Biomes.DEEP_LUKEWARM_OCEAN)) {
-            return random.nextBoolean();
+        if (biome.is(Biomes.DEEP_LUKEWARM_OCEAN) || biome.is(Biomes.DEEP_OCEAN)) {
+            return true;
         }
         return pos.getY() < 0 && biome.is(PelagicBiomes.MIDNIGHT_ZONE);
     }

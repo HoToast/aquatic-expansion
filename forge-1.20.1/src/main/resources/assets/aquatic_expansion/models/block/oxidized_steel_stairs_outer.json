@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "side": "aquatic_expansion:block/oxidized_steel",
+    "top": "aquatic_expansion:block/oxidized_steel",
+    "bottom": "aquatic_expansion:block/oxidized_steel",
+    "particle": "aquatic_expansion:block/oxidized_steel"
+  }
+}

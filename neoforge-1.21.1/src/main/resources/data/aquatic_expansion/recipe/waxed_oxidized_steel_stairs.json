@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "B  ",
+    "BB ",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "aquatic_expansion:waxed_oxidized_steel"
+    }
+  },
+  "result": {
+    "id": "aquatic_expansion:waxed_oxidized_steel_stairs",
+    "count": 4
+  }
+}

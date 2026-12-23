@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "aquatic_expansion:oxidized_steel_stairs"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "result": {
+    "item": "aquatic_expansion:waxed_oxidized_steel_stairs",
+    "count": 1
+  }
+}

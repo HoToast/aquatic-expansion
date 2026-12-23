@@ -1,6 +1,7 @@
 package aquaticexpansion.entity.fish;
 
 import aquaticexpansion.AquaticExpansion;
+import aquaticexpansion.gametest.TestBiomes;
 import aquaticexpansion.mixin.NaturalSpawnStateAccess;
 import aquaticexpansion.registry.ModEntityTypes;
 import aquaticexpansion.registry.ModMobCategories;
@@ -137,9 +138,9 @@ public final class WaterBenthicGameTest {
         var server = level.getServer();
         var difficulty = level.getDifficulty();
         var origin = chunk.getPos().getMiddleBlockPosition(51);
-        var oldBiome = level.getBiome(origin);
-        var biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
-        var sampler = level.getChunkSource().randomState().sampler();
+        var min = origin.offset(-8, -75, -8);
+        var max = origin.offset(7, 10, 7);
+        var undo = new ArrayList<Runnable>();
         var zone = new AABB(origin).inflate(39, 120, 39);
         var preexisting = Set.copyOf(level.getEntitiesOfClass(Mob.class, zone));
         var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "BenthicCapTest"));
@@ -147,11 +148,13 @@ public final class WaterBenthicGameTest {
         level.addNewPlayer(player);
         try {
             server.setDifficulty(Difficulty.PEACEFUL, true);
-            for (var pos : BlockPos.betweenClosed(origin.offset(-8, -75, -8), origin.offset(7, 10, 7))) {
+            for (var pos : BlockPos.betweenClosed(min, max)) {
                 level.setBlock(pos, (Math.floorMod(pos.getY(), 3) == 2 ? Blocks.STONE : Blocks.WATER).defaultBlockState(), 2);
             }
             for (var fixture : List.of(Biomes.WARM_OCEAN, Biomes.FROZEN_OCEAN)) {
-                chunk.fillBiomesFromNoise((x, y, z, climate) -> biomes.getHolderOrThrow(fixture), sampler);
+                TestBiomes.setRegion(level, min, max, fixture, undo);
+                var edge = origin.offset(5, 3, -8);
+                test.assertTrue(level.getBiome(edge).is(fixture), "Unexpected biome at shelf edge " + edge);
                 var type = fixture == Biomes.WARM_OCEAN ? ModEntityTypes.SEA_URCHIN.get() : ModEntityTypes.KING_CRAB.get();
                 var state = state(test, chunk, 289, 50, 14);
                 test.assertTrue(!canSpawn(state, AMBIENT, chunk) && canSpawn(state, BENTHIC, chunk)
@@ -177,6 +180,7 @@ public final class WaterBenthicGameTest {
                                 && mobs.size() == 1 && mobs.get(0).isAddedToWorld() && zone.contains(mobs.get(0).position())
                                 && (mobs.get(0).getType() == type || mobs.get(0).getType() ==
                                 (fixture == Biomes.WARM_OCEAN ? ModEntityTypes.SWIMMING_CRAB.get() : ModEntityTypes.BROWN_CRAB.get()))
+                                && level.getBiome(mobs.get(0).blockPosition()).is(fixture)
                                 && SeabedNavigation.hasSeabed(level, mobs.get(0).blockPosition()),
                         "Expected one benthic spawn in " + fixture.location() + " after " + passes
                                 + " passes, counts=" + state.getMobCategoryCounts() + ", nearby="
@@ -190,7 +194,7 @@ public final class WaterBenthicGameTest {
                 mobs.forEach(Mob::discard);
             }
 
-            chunk.fillBiomesFromNoise((x, y, z, climate) -> biomes.getHolderOrThrow(Biomes.WARM_OCEAN), sampler);
+            TestBiomes.setRegion(level, min, max, Biomes.WARM_OCEAN, undo);
             // Ordinary fish require water on both vertical neighbors. The two-block benthic
             // shelves above deliberately exercise a different placement predicate.
             for (var pos : BlockPos.betweenClosed(origin.offset(-8, -2, -8), origin.offset(7, 8, 7))) {
@@ -218,7 +222,7 @@ public final class WaterBenthicGameTest {
         } finally {
             level.getEntitiesOfClass(Mob.class, zone, mob -> !preexisting.contains(mob)).forEach(Mob::discard);
             level.removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
-            chunk.fillBiomesFromNoise((x, y, z, climate) -> oldBiome, sampler);
+            for (int i = undo.size() - 1; i >= 0; i--) undo.get(i).run();
             server.setDifficulty(difficulty, true);
         }
         test.succeed();

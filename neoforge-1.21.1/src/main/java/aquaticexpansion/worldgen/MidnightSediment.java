@@ -11,6 +11,7 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.ticks.ScheduledTick;
 
 public final class MidnightSediment {
     private MidnightSediment() {}
@@ -23,41 +24,61 @@ public final class MidnightSediment {
         int left = chunk.getMinBlockX(), top = chunk.getMinBlockZ();
         if (!(center instanceof ProtoChunk) || center.isUpgrading() || !terrain.affects(left, top, 16)) return;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        boolean nearMinefield = neighbors.stream().anyMatch(n ->
+                n.getAllReferences().keySet().stream().anyMatch(AbandonedMinefieldStructure.class::isInstance));
         List<BoundingBox> structures = null;
         for (int z = top; z < top + 16; z++) {
             for (int x = left; x < left + 16; x++) {
                 var profile = terrain.column(x, z);
                 int y = profile.floor();
-                if (y >= 0 || !terrain.depositsMud(x, z, profile.influence())
-                        || center.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z) != y) continue;
-                if (!center.getBlockState(pos.set(x, y + 1, z)).is(Blocks.WATER)
-                        || !center.getBlockState(pos.setY(seaLevel - 1)).is(Blocks.WATER)) continue;
+                if (y >= 0 || profile.influence() <= 0.75 || !terrain.inMidnightFootprint(x, z)) continue;
+                int surface = center.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
+                if (surface != y) continue; // Also skips occupied mine and anchor columns.
+                var water = center.getBlockState(pos.set(x, y + 1, z));
+                if (!water.is(Blocks.WATER) || !water.getFluidState().isSource()
+                        || !center.getBlockState(pos.set(x, seaLevel - 1, z)).is(Blocks.WATER)) continue;
                 // A gravel seam above a cave can fall when the new chunk starts ticking.
                 var support = center.getBlockState(pos.setY(y - 1));
                 if (support.getBlock() instanceof FallingBlock || !support.isFaceSturdy(center, pos, Direction.UP)) continue;
                 var rock = center.getBlockState(pos.setY(y));
-                if (!rock.is(Blocks.DEEPSLATE) && !rock.is(Blocks.TUFF) && !rock.is(Blocks.STONE)) continue;
-                if (steep(neighbors, chunk, x, z, y)) continue;
+                if (!rock.is(Blocks.DEEPSLATE) && !rock.is(Blocks.TUFF) && !rock.is(Blocks.STONE)
+                        && !rock.is(Blocks.BASALT) && !rock.is(Blocks.SMOOTH_BASALT)) continue;
+                int grade = slope(neighbors, chunk, x, z, y, nearMinefield);
+                var material = terrain.landforms.surface(x, z, profile, grade);
+                if (material == null) {
+                    if (grade > 2 || !terrain.depositsMud(x, z, profile.influence())) continue;
+                    material = Blocks.MUD;
+                }
+                if (rock.is(material)) continue;
                 if (structures == null) {
                     structures = center.getAllReferences().isEmpty() ? List.of() :
-                            level.structureManager().startsForStructure(chunk, s -> true).stream()
+                            level.structureManager().startsForStructure(chunk, s -> !(s instanceof AbandonedMinefieldStructure)).stream()
                                     .flatMap(start -> start.getPieces().stream())
                                     .map(piece -> piece.getBoundingBox()).toList();
                 }
                 if (structures.isEmpty() || structures.stream().noneMatch(box -> box.isInside(pos))) {
-                    center.setBlockState(pos, Blocks.MUD.defaultBlockState(), false);
+                    center.setBlockState(pos, material.defaultBlockState(), false);
+                    if (material == Blocks.MAGMA_BLOCK) {
+                        // ProtoChunk placement does not invoke MagmaBlock.onPlace.
+                        center.getBlockTicks().schedule(new ScheduledTick<>(material, pos.immutable(), 0L, 0L));
+                    }
                 }
             }
         }
     }
 
-    private static boolean steep(List<ChunkAccess> chunks, ChunkPos center, int x, int z, int y) {
-        return Math.abs(floor(chunks, center, x - 2, z) - y) > 2 || Math.abs(floor(chunks, center, x + 2, z) - y) > 2
-                || Math.abs(floor(chunks, center, x, z - 2) - y) > 2 || Math.abs(floor(chunks, center, x, z + 2) - y) > 2;
+    private static int slope(List<ChunkAccess> chunks, ChunkPos center, int x, int z, int y, boolean nearMinefield) {
+        int dx = Math.max(Math.abs(floor(chunks, center, x - 2, z, nearMinefield) - y),
+                Math.abs(floor(chunks, center, x + 2, z, nearMinefield) - y));
+        int dz = Math.max(Math.abs(floor(chunks, center, x, z - 2, nearMinefield) - y),
+                Math.abs(floor(chunks, center, x, z + 2, nearMinefield) - y));
+        return Math.max(dx, dz);
     }
 
-    private static int floor(List<ChunkAccess> chunks, ChunkPos center, int x, int z) {
+    private static int floor(List<ChunkAccess> chunks, ChunkPos center, int x, int z, boolean nearMinefield) {
         int dx = (x >> 4) - center.x, dz = (z >> 4) - center.z;
-        return chunks.get(4 + dx + 3 * dz).getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
+        ChunkAccess chunk = chunks.get(4 + dx + 3 * dz);
+        int surface = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
+        return nearMinefield ? AbandonedMinefieldPiece.floorBelowMine(chunk, x, z, surface) : surface;
     }
 }
