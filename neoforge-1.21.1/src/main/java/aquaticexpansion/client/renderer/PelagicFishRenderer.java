@@ -23,6 +23,8 @@ import net.neoforged.fml.common.Mod;
 
 @EventBusSubscriber(modid = AquaticExpansion.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class PelagicFishRenderer extends MobRenderer<AbstractMarineFish, PelagicFishModel> {
+    private static final ModelLayerLocation SAILFISH_LAYER = new ModelLayerLocation(
+            ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, Sailfish.ID), "main");
     private final ResourceLocation texture;
 
     private PelagicFishRenderer(EntityRendererProvider.Context context, String species, float shadow) {
@@ -36,19 +38,14 @@ public final class PelagicFishRenderer extends MobRenderer<AbstractMarineFish, P
         if (PelagicFishModel.TUNA_ART.equals(species)) {
             clips.putAll(ReefFishArt.loadAnimations(species, "turn", PelagicFishModel.Clip.class));
         }
-        return SkipjackTuna.ID.equals(species) || PelagicFishModel.TUNA_ART.equals(species)
-                ? PelagicFishModel.perFace(species, clips) : new PelagicFishModel(context.bakeLayer(layer(species)), clips);
-    }
-
-    private static ModelLayerLocation layer(String species) {
-        return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, species), "main");
+        return Sailfish.ID.equals(species)
+                ? new PelagicFishModel(context.bakeLayer(SAILFISH_LAYER), clips)
+                : PelagicFishModel.perFace(species, clips);
     }
 
     @SubscribeEvent
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        for (String species : new String[] {Sailfish.ID, AntarcticToothfish.ID}) {
-            event.registerLayerDefinition(layer(species), () -> ReefFishArt.loadLayers(species).get("default"));
-        }
+        event.registerLayerDefinition(SAILFISH_LAYER, () -> ReefFishArt.loadLayers(Sailfish.ID).get("default"));
     }
 
     @SubscribeEvent

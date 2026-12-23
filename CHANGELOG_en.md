@@ -6,6 +6,8 @@ Versions are listed from newest to oldest. Each entry identifies the loaders sup
 
 ## [v2.3.0 · Deep-sea Exploration and Industry](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.3.0)
 
+**December 23 update · still v2.3.0** — The Creative tab now lists full fuel tanks (10,000 FU) and oxygen tanks (12,000 OU) next to their empty counterparts. The Antarctic Toothfish has a new model and texture and rests closer to the ground when stranded. Replace the original JAR if you installed the first build.
+
 Pilot the MAKO-01 across the reworked Midnight Zone. Search submarine wrecks for blueprints, stock up on fuel and oxygen, and steer clear of anchored mines.
 
 - **Mechs and industry** — Equip each arm independently with a drill, hydraulic claw, alloy blade or autocannon. Fit thrusters and armor, then refill tanks at the Oil Refinery and Air Compressor. Mine Combustible Ice and build with 80 steel variants, including weathered and waxed finishes. Sea Platinum veins are richer and tools now harvest at Netherite tier.

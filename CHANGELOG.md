@@ -4,6 +4,10 @@
 
 ## [v2.3.0 · 深海探索与工业作业 / Deep-sea Exploration and Industry](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.3.0)
 
+**12 月 23 日同版本补丁**　创造栏新增满载燃料罐（10,000 FU）和满载氧气罐（12,000 OU），分别排在对应空罐旁。重制南极犬牙鱼模型与贴图，修正搁浅时的贴地姿态。已安装首发包的玩家请替换原 JAR。
+
+**December 23 update · still v2.3.0** — The Creative tab now lists full fuel tanks (10,000 FU) and oxygen tanks (12,000 OU) next to their empty counterparts. The Antarctic Toothfish has a new model and texture and rests closer to the ground when stranded. Replace the original JAR if you installed the first build.
+
 驾驶灰鲭鲨号 MAKO-01 探索重制后的午夜区，在潜艇遗骸里寻找蓝图，带足氧气和燃料，避开锚链上的水雷。
 
 Pilot the MAKO-01 across the reworked Midnight Zone. Search submarine wrecks for blueprints, stock up on fuel and oxygen, and steer clear of anchored mines.

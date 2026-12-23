@@ -585,7 +585,9 @@ public final class ModItems {
         output.accept(OIL_REFINERY.get());
         output.accept(AIR_COMPRESSOR.get());
         output.accept(FUEL_TANK.get());
+        output.accept(Supply.FUEL.createFullTank());
         output.accept(OXYGEN_TANK.get());
+        output.accept(Supply.OXYGEN.createFullTank());
         output.accept(COMBUSTIBLE_ICE.get());
 
         // Building blocks

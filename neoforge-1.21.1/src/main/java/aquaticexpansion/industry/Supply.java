@@ -3,11 +3,12 @@ package aquaticexpansion.industry;
 import aquaticexpansion.registry.ModItems;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.CustomData;
 
-/** Server-side transfers for portable tanks. Quantities are always whole FU or OU. */
+/** Contents and server-side transfers for portable tanks. Quantities are always whole FU or OU. */
 public enum Supply {
     FUEL(10_000, 0xffad32, "fuel"),
     OXYGEN(12_000, 0x44d5eb, "oxygen");
@@ -24,8 +25,18 @@ public enum Supply {
         this.label = "gui.aquatic_expansion." + label;
     }
 
+    public ItemStack createFullTank() {
+        ItemStack stack = tankItem().getDefaultInstance();
+        write(stack, TANK_KEY, capacity);
+        return stack;
+    }
+
     public boolean accepts(ItemStack stack) {
-        return stack.getCount() == 1 && stack.is(this == FUEL ? ModItems.FUEL_TANK.get() : ModItems.OXYGEN_TANK.get());
+        return stack.getCount() == 1 && stack.is(tankItem());
+    }
+
+    private Item tankItem() {
+        return this == FUEL ? ModItems.FUEL_TANK.get() : ModItems.OXYGEN_TANK.get();
     }
 
     public int amount(ItemStack stack) {

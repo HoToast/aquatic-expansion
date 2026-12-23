@@ -1,6 +1,7 @@
 package aquaticexpansion.gametest;
 
 import aquaticexpansion.AquaticExpansion;
+import aquaticexpansion.industry.Supply;
 import aquaticexpansion.item.HarpoonVariant;
 import aquaticexpansion.item.SeaUrchinBucketItem;
 import aquaticexpansion.registry.ModBlocks;
@@ -53,6 +54,7 @@ public final class AquaticCreativeTabGameTests {
             long expected = switch (id.getPath()) {
                 case "creative_tab_icon" -> 0;
                 case "sea_urchin_bucket" -> SeaUrchinBucketItem.CAPACITY;
+                case "fuel_tank", "oxygen_tank" -> 2;
                 default -> 1;
             };
             test.assertTrue(items.stream().filter(stack -> stack.is(item)).count() == expected,
@@ -74,7 +76,9 @@ public final class AquaticCreativeTabGameTests {
             test.assertTrue(ItemStack.isSameItemSameTags(items.get(bucketStart + count - 1),
                     ModItems.SEA_URCHIN_BUCKET.get().filledWith(count)), "Sea urchin bucket order changed");
         }
-        test.assertTrue(items.size() == registered.size() - 1 + bucketVariants - 1 + potions.size() * forms.size(),
+        assertTankVariants(test, items, ModItems.FUEL_TANK.get(), Supply.FUEL);
+        assertTankVariants(test, items, ModItems.OXYGEN_TANK.get(), Supply.OXYGEN);
+        test.assertTrue(items.size() == registered.size() - 1 + bucketVariants - 1 + 2 + potions.size() * forms.size(),
                 "Unexpected entries from outside the mod item and potion lists");
         var searchTab = BuiltInRegistries.CREATIVE_MODE_TAB.get(CreativeModeTabs.SEARCH);
         test.assertTrue(items.stream().allMatch(stack -> searchTab.contains(stack)),
@@ -170,6 +174,16 @@ public final class AquaticCreativeTabGameTests {
                 && regular + potionCount == splash && splash + potionCount == lingering
                 && lingering + potionCount == ingredients, "Combat, food or potion order changed");
         test.succeed();
+    }
+
+    private static void assertTankVariants(GameTestHelper test, List<ItemStack> items, Item tank, Supply supply) {
+        int first = indexOf(items, tank);
+        test.assertTrue(first >= 0 && first + 1 < items.size() && items.get(first + 1).is(tank),
+                "Empty and full variants must be adjacent for " + tank);
+        int emptyAmount = supply.amount(items.get(first));
+        int fullAmount = supply.amount(items.get(first + 1));
+        test.assertTrue(emptyAmount == 0 && fullAmount == supply.capacity,
+                "Expected 0 and " + supply.capacity + " for " + tank + ", got " + emptyAmount + " and " + fullAmount);
     }
 
     private static List<ItemStack> contents(GameTestHelper test) {
