@@ -25,6 +25,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -34,6 +35,7 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.NaturalSpawner;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -238,6 +240,8 @@ public final class SkeletonFishGameTests {
             try {
                 test.assertTrue(setupFailure[0] == null, "Patrol setup failed: " + setupFailure[0]);
                 var fish = spawned.get(0);
+                float waterMalus = fish.getPathfindingMalus(BlockPathTypes.WATER);
+                test.assertTrue(waterMalus == 0.0F, "Patrol must accept open water, WATER malus: " + waterMalus);
                 test.assertTrue(patrolStart[0] != null, "Fish did not reach the patrol check: " + stateAtPatrolStart[0]);
                 test.assertTrue(fish.isAlive() && fish.getTarget() == null && fish.getNoActionTime() >= 100
                         && farthestFromStart[0] > 1.0,
@@ -289,6 +293,44 @@ public final class SkeletonFishGameTests {
                     || Math.abs(pos.getY() - center.getY()) == halfHeight;
             level.setBlockAndUpdate(pos, (shell ? Blocks.STONE : Blocks.WATER).defaultBlockState());
         }
+    }
+
+    @GameTest(template = ROOM, batch = "skeleton_fish_vertical_patrol", timeoutTicks = 160)
+    public static void skeletonFishReachPatrolNodesAboveAndBelow(GameTestHelper test) {
+        for (var pos : BlockPos.betweenClosed(1, 1, 1, 14, 7, 7)) test.setBlock(pos, Blocks.WATER);
+        var rising = test.spawn(ModEntityTypes.SKELETON_FISH.get(), 4.5F, 2.0F, 4.5F);
+        var diving = test.spawn(ModEntityTypes.SKELETON_FISH.get(), 10.5F, 6.0F, 4.5F);
+        // Fix the destinations while exercising the normal navigator, controls and water movement.
+        for (var fish : List.of(rising, diving)) fish.removeAllGoals(goal -> goal instanceof RandomStrollGoal);
+        var upper = test.absolutePos(new BlockPos(5, 6, 4));
+        var lower = test.absolutePos(new BlockPos(11, 2, 4));
+        test.runAfterDelay(3, () -> {
+            startPatrolPath(test, rising, upper);
+            startPatrolPath(test, diving, lower);
+        });
+        test.runAfterDelay(140, () -> {
+            try {
+                checkPatrolArrival(test, rising, upper);
+                checkPatrolArrival(test, diving, lower);
+                test.succeed();
+            } finally {
+                rising.discard();
+                diving.discard();
+            }
+        });
+    }
+
+    private static void startPatrolPath(GameTestHelper test, SkeletonFish fish, BlockPos waypoint) {
+        var path = fish.getNavigation().createPath(waypoint, 0);
+        test.assertTrue(path != null && path.canReach() && fish.getNavigation().moveTo(path, 1.0),
+                "No patrol path from " + fish.position() + " to " + waypoint);
+    }
+
+    private static void checkPatrolArrival(GameTestHelper test, SkeletonFish fish, BlockPos waypoint) {
+        test.assertTrue(fish.isAlive() && fish.isInWater() && fish.getTarget() == null
+                        && fish.getNavigation().isDone() && Math.abs(fish.getY() - waypoint.getY()) < 1.0,
+                "Expected patrol arrival at " + waypoint + ", position=" + fish.position()
+                        + ", path=" + fish.getNavigation().getPath() + ", pitch=" + fish.getXRot());
     }
 
     @GameTest(template = ROOM, batch = "skeleton_fish_undead")

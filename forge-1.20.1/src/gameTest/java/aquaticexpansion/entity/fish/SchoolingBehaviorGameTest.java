@@ -259,6 +259,10 @@ public final class SchoolingBehaviorGameTest {
     }
 
     private static void fillTank(GameTestHelper test) {
+        // Catch falling gravel above the fixture. Leave the surface and the air gap at y=9 intact.
+        for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(1, 10, 1), new BlockPos(37, 10, 7))) {
+            test.setBlock(pos, Blocks.GLASS);
+        }
         for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(0, 1, 0), new BlockPos(38, 8, 8))) {
             boolean solid = pos.getX() == 0 || pos.getX() == 38 || pos.getZ() == 0 || pos.getZ() == 8 || pos.getY() == 1;
             test.setBlock(pos, solid ? Blocks.STONE : Blocks.WATER);

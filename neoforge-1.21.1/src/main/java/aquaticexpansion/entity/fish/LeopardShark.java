@@ -183,6 +183,11 @@ public final class LeopardShark extends AbstractSharkEntity implements Bucketabl
     }
 
     @Override
+    protected int predationKillCooldownTicks() {
+        return 40 * 20;
+    }
+
+    @Override
     protected int predationBiteLimit() {
         return Integer.MAX_VALUE;
     }

@@ -1,16 +1,16 @@
 # Aquatic Expansion · 海洋生态拓展
 
-**[Download v2.3.0 · 下载正式版](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.3.0)**
+**[Download v2.3.1 · 下载正式版](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.3.1)**
 
 Explore the Sunken Polis ruins, dive into the Midnight Zone, and raise sea bream in Minecraft Java Edition. Aquatic Expansion adds marine life, ocean biomes, underwater structures, and diving gear.
 
 探索沉沦城邦，潜入午夜区，或在家里养一群鲷鱼。《海洋生态拓展》为 Minecraft Java 版加入海洋生物、海洋群系、水下遗迹和潜水装备。
 
-## [v2.3.0 · 本次更新 / What’s new](CHANGELOG.md)
+## [v2.3.1 · 本次更新 / What’s new](CHANGELOG.md)
 
-驾驶灰鲭鲨号 MAKO-01 探索重制后的午夜区，在潜艇遗骸里寻找蓝图，带足氧气和燃料，避开锚链上的水雷。
+修复骷髅鱼在开阔水域静止、在高低不同的目标点附近绕圈的问题。青花鱼群绕过障碍时能更快跟上领鱼。七种捕食者成功捕猎后会等待更久，成年马鞍神仙的体型、尾鳍和鞍状花纹也有调整。
 
-Pilot the MAKO-01 across the reworked Midnight Zone. Search submarine wrecks for blueprints, stock up on fuel and oxygen, and steer clear of anchored mines.
+Skeleton Fish now patrol open water and swim up or down to reach their destinations without circling in place. Mackerel now catch up with their school more quickly after swimming around obstacles. Seven predators wait longer after a successful hunt, and adult Majestic Angelfish have a larger body, a broader tail and a redrawn saddle pattern.
 
 **联机时请同时更新客户端和服务器。升级前请备份存档。**
 

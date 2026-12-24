@@ -310,12 +310,17 @@ final class SchoolingBehavior {
                 return;
             }
             BlockPos waypoint = BlockPos.containing(target);
+            // A rotating formation can put the slot inside a wall or above the surface.
+            // Use this path budget to follow the leader through water instead of idling until the retry.
+            if (!isWaterWaypoint(waypoint)) {
+                waypoint = leader.blockPosition();
+            }
             Path current = navigation.getPath();
             navigation.setSpeedModifier(followSpeed(detourGap(leader, gap, current), group.cruisePace(), slotError, moving));
             if (!navigation.isDone() && destination != null && destination.distSqr(waypoint) <= 1.0) {
                 return;
             }
-            if (fish.level().hasChunkAt(waypoint) && fish.level().getFluidState(waypoint).is(FluidTags.WATER)) {
+            if (isWaterWaypoint(waypoint)) {
                 Path path = navigation.createPath(waypoint, 0);
                 if (safeRoute(path, waypoint) && navigation.moveToFormation(path,
                         followSpeed(detourGap(leader, gap, path), group.cruisePace(), slotError, moving))) {
@@ -327,6 +332,10 @@ final class SchoolingBehavior {
             // Alternate with the leader's position if a slot falls in a wall or above the water.
             blocked = !blocked;
             nextPath = now + BLOCKED_PATH_INTERVAL;
+        }
+
+        private boolean isWaterWaypoint(BlockPos pos) {
+            return fish.level().hasChunkAt(pos) && fish.level().getFluidState(pos).is(FluidTags.WATER);
         }
 
         private double detourGap(AbstractSchoolingMarineFish leader, double gap, @Nullable Path path) {

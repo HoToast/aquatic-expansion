@@ -28,7 +28,7 @@ public final class HumpheadWrasse extends AbstractMarinePredator {
     private static final double FLEE_SPEED = 1.25;
     private static final double BITE_RANGE = 1.8;
     private static final int FLEE_TICKS = 60;
-    private static final int KILL_COOLDOWN = 600;
+    private static final int KILL_COOLDOWN = 60 * 20;
     private static final int BITE_WINDUP = 5;
     private static final byte BITE_EVENT = 64;
     private static final byte CANCEL_BITE_EVENT = 65;

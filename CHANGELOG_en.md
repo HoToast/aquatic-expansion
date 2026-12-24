@@ -4,6 +4,13 @@
 
 Versions are listed from newest to oldest. Each entry identifies the loaders supported by the release or tested candidate at the time.
 
+## [v2.3.1 · Patrols, Predation and Majestic Angelfish](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.3.1)
+
+Skeleton Fish now patrol open water and swim up or down to reach their destinations without circling in place. Mackerel now catch up with their school more quickly after swimming around obstacles. Seven predators wait longer after a successful hunt, and adult Majestic Angelfish have a larger body, a broader tail and a redrawn saddle pattern.
+
+- After a kill, Groupers and Humphead Wrasse wait 60 seconds, Giant Groupers and Anglerfish wait 30 seconds, and Leopard Sharks, Sleeper Sharks and Coelacanths wait 40 seconds. Buckets preserve up to 60 seconds of remaining Grouper cooldown. Misses and bite intervals are unchanged.
+- Adult Majestic Angelfish have a 15% larger body and an additional 12% increase in tail size. Juveniles, other variants and hitboxes are unchanged.
+
 ## [v2.3.0 · Deep-sea Exploration and Industry](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.3.0)
 
 **December 23 update · still v2.3.0** — The Creative tab now lists full fuel tanks (10,000 FU) and oxygen tanks (12,000 OU) next to their empty counterparts. The Antarctic Toothfish has a new model and texture and rests closer to the ground when stranded. Replace the original JAR if you installed the first build.

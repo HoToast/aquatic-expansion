@@ -59,6 +59,7 @@ public final class GiantGrouper extends AbstractMarineFish {
     private static final int SUCTION_LAST_TICK = 10;
     private static final int SUCTION_COOLDOWN = 50;
     private static final int HUNT_COOLDOWN = 200;
+    private static final int KILL_COOLDOWN = 30 * 20;
     private static final int RETALIATION_TICKS = 180;
     private static final TagKey<EntityType<?>> PREY = TagKey.create(Registries.ENTITY_TYPE,
             ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, ID + "_prey"));
@@ -226,7 +227,7 @@ public final class GiantGrouper extends AbstractMarineFish {
                         ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() == HitResult.Type.MISS;
     }
 
-    private void bite(LivingEntity target) {
+    private boolean bite(LivingEntity target) {
         double damage = getAttributeValue(Attributes.ATTACK_DAMAGE) + switch (level().getDifficulty()) {
             case EASY -> -2;
             case HARD -> 2;
@@ -236,7 +237,9 @@ public final class GiantGrouper extends AbstractMarineFish {
         if (target.hurt(new DamageSource(type, this), (float) damage)) {
             doEnchantDamageEffects(this, target);
             setLastHurtMob(target);
+            return target.isDeadOrDying();
         }
+        return false;
     }
 
     public enum Motion { IDLE, SWIM, CHASE, BITE, SUCTION }
@@ -324,7 +327,9 @@ public final class GiantGrouper extends AbstractMarineFish {
             switch (combatMotion) {
                 case BITE -> {
                     if (elapsed == BITE_HIT_TICK && withinBite(target)) {
-                        bite(target);
+                        if (bite(target) && !retaliation) {
+                            huntReadyAt = now + KILL_COOLDOWN;
+                        }
                     }
                     if (elapsed >= BITE_TICKS) {
                         combatMotion = Motion.CHASE;
@@ -404,7 +409,7 @@ public final class GiantGrouper extends AbstractMarineFish {
                 attacker = null;
             }
             if (!retaliation) {
-                huntReadyAt = level().getGameTime() + HUNT_COOLDOWN;
+                huntReadyAt = Math.max(huntReadyAt, level().getGameTime() + HUNT_COOLDOWN);
             }
             target = null;
             getNavigation().stop();

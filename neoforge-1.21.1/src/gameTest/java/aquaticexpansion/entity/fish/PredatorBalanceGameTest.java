@@ -160,7 +160,13 @@ public final class PredatorBalanceGameTest {
         hunt.stop();
         var saved = grouper.saveWithoutId(new CompoundTag());
         long cooldown = saved.getLong("NextHuntAt") - test.getLevel().getGameTime();
-        test.assertTrue(cooldown >= 300 && cooldown <= 500 && !hunt.canUse(), "A completed strike must keep its 15–25 second cooldown");
+        test.assertTrue(cooldown == 1200 && !hunt.canUse(), "Expected 1200 ticks after a kill, got " + cooldown);
+        var bucket = grouper.getBucketItemStack();
+        grouper.saveToBucketTag(bucket);
+        var released = ModEntityTypes.GROUPER.get().create(test.getLevel());
+        released.loadFromBucketTag(bucket.get(DataComponents.BUCKET_ENTITY_DATA).copyTag());
+        long remaining = released.saveWithoutId(new CompoundTag()).getLong("NextHuntAt") - test.getLevel().getGameTime();
+        test.assertTrue(remaining == 1200, "Bucket truncated the kill cooldown to " + remaining);
     }
 
     @GameTest(template = TANK)

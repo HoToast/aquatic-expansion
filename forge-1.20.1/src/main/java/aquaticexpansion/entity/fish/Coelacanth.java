@@ -42,6 +42,7 @@ public final class Coelacanth extends AbstractBucketableMarineFish {
     private static final int BITE_HIT_TICK = 7;
     private static final int BITE_TICKS = 14;
     private static final int SEARCH_INTERVAL = 20;
+    private static final int KILL_COOLDOWN = 40 * 20;
     private static final int PATH_INTERVAL = 12;
     private static final int MAX_HUNT_TICKS = 120;
     private static final double MAX_HUNT_RISE = 6.0;
@@ -211,7 +212,7 @@ public final class Coelacanth extends AbstractBucketableMarineFish {
                 && getSensing().hasLineOfSight(prey);
     }
 
-    private void bite(FlashlightFish prey) {
+    private boolean bite(FlashlightFish prey) {
         float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE) + switch (level().getDifficulty()) {
             case EASY -> -1;
             case HARD -> 1;
@@ -220,7 +221,9 @@ public final class Coelacanth extends AbstractBucketableMarineFish {
         if (prey.hurt(damageSources().mobAttack(this), damage)) {
             setLastHurtMob(prey);
             doEnchantDamageEffects(this, prey);
+            return prey.isDeadOrDying();
         }
+        return false;
     }
 
     public enum Motion { IDLE, SWIM, CHASE, BITE, FLEE }
@@ -292,8 +295,8 @@ public final class Coelacanth extends AbstractBucketableMarineFish {
                 if (hitPending && elapsed >= BITE_HIT_TICK) {
                     hitPending = false;
                     if (canReachPrey) {
-                        bite(prey);
-                        if (!prey.isAlive()) {
+                        if (bite(prey)) {
+                            nextSearchAt = now + KILL_COOLDOWN;
                             setTarget(null);
                         }
                     }
@@ -343,7 +346,7 @@ public final class Coelacanth extends AbstractBucketableMarineFish {
             getNavigation().stop();
             prey = null;
             huntMotion = null;
-            nextSearchAt = level().getGameTime() + SEARCH_INTERVAL;
+            nextSearchAt = Math.max(nextSearchAt, level().getGameTime() + SEARCH_INTERVAL);
         }
     }
 }

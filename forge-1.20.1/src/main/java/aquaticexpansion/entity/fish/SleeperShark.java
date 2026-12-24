@@ -180,6 +180,11 @@ public final class SleeperShark extends AbstractSharkEntity {
     }
 
     @Override
+    protected int predationKillCooldownTicks() {
+        return 40 * 20;
+    }
+
+    @Override
     protected int predationBiteLimit() {
         return Integer.MAX_VALUE;
     }

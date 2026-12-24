@@ -27,6 +27,7 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.behavior.BehaviorUtils;
+import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
@@ -39,6 +40,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 
 public final class SkeletonFish extends Monster {
@@ -61,7 +63,16 @@ public final class SkeletonFish extends Monster {
 
     public SkeletonFish(EntityType<? extends SkeletonFish> type, Level level) {
         super(type, level);
+        // Random swimming rejects destinations with a nonzero pathfinding malus.
+        setPathfindingMalus(PathType.WATER, 0.0F);
         moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.02F, 0.0F, false);
+        lookControl = new LookControl(this) {
+            @Override
+            protected boolean resetXRotOnTick() {
+                // Keep the swim controller's pitch between ticks while following a patrol path.
+                return !mob.isInWater() || mob.getNavigation().isDone() || mob.getTarget() != null || isLookingAtTarget();
+            }
+        };
         xpReward = 5;
     }
 

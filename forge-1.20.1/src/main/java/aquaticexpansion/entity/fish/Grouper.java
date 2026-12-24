@@ -37,6 +37,7 @@ public final class Grouper extends AbstractBreedableMarineFish {
             ResourceLocation.fromNamespaceAndPath(AquaticExpansion.MOD_ID, "fish_meat_breeding"));
     private static final int MIN_HUNT_COOLDOWN = 15 * 20;
     private static final int MAX_HUNT_COOLDOWN = 25 * 20;
+    private static final int KILL_COOLDOWN = 60 * 20;
     private static final int APPROACH_TICKS = 40;
     private static final int APPROACH_REPATH_TICKS = 8;
     private static final int STRIKE_TICKS = 16;
@@ -148,7 +149,7 @@ public final class Grouper extends AbstractBreedableMarineFish {
         super.saveToBucketTag(bucket);
         CompoundTag tag = bucket.getOrCreateTag();
         long now = level().getGameTime();
-        tag.putInt("HuntCooldown", (int) Math.max(0, Math.min(MAX_HUNT_COOLDOWN, nextHuntAt - now)));
+        tag.putInt("HuntCooldown", (int) Math.max(0, Math.min(KILL_COOLDOWN, nextHuntAt - now)));
         inkAvoidance.save(tag, now);
     }
 
@@ -157,7 +158,7 @@ public final class Grouper extends AbstractBreedableMarineFish {
         super.loadFromBucketTag(tag);
         long now = level().getGameTime();
         nextHuntAt = tag.contains("HuntCooldown") ? now
-                + Math.max(0, Math.min(MAX_HUNT_COOLDOWN, tag.getInt("HuntCooldown"))) : 0;
+                + Math.max(0, Math.min(KILL_COOLDOWN, tag.getInt("HuntCooldown"))) : 0;
         inkAvoidance.load(tag, now);
     }
 
@@ -267,7 +268,10 @@ public final class Grouper extends AbstractBreedableMarineFish {
             }
             double contact = (getBbWidth() + prey.getBbWidth()) / 2.0 + 0.25;
             if (distance <= contact * contact) {
-                prey.hurt(damageSources().mobAttack(Grouper.this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE));
+                if (prey.hurt(damageSources().mobAttack(Grouper.this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE))
+                        && prey.isDeadOrDying()) {
+                    nextHuntAt = level().getGameTime() + KILL_COOLDOWN;
+                }
                 finished = true;
                 getNavigation().stop();
             }
@@ -292,7 +296,7 @@ public final class Grouper extends AbstractBreedableMarineFish {
             getNavigation().stop();
             setMotion(Motion.SWIM);
             // An interrupted hunt can pick a different prey on its next scheduled search.
-            if (!interruptedByInk) {
+            if (!interruptedByInk && nextHuntAt <= level().getGameTime()) {
                 scheduleHuntCooldown(level().getGameTime());
             }
         }

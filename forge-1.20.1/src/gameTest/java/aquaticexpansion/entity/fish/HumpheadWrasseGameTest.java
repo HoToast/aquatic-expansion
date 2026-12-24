@@ -62,7 +62,7 @@ public final class HumpheadWrasseGameTest {
         test.succeed();
     }
 
-    @GameTest(template = TANK, timeoutTicks = 730)
+    @GameTest(template = TANK, timeoutTicks = 1330)
     public static void wrasseApproachesUrchinAndBitesOnceWithNormalLoot(GameTestHelper test) {
         fillTank(test);
         var level = test.getLevel();
@@ -109,10 +109,10 @@ public final class HumpheadWrasseGameTest {
             next.setPos(fish.position().add(-1.4, 0, 0));
             level.addFreshEntity(next);
         });
-        test.runAtTickTime(707, () -> test.assertTrue(!hunt.canUse(), "Cooldown must still block hunting at 599 ticks"));
-        test.runAtTickTime(708, () -> {
+        test.runAtTickTime(1307, () -> test.assertTrue(!hunt.canUse(), "Cooldown must still block hunting at 1199 ticks"));
+        test.runAtTickTime(1308, () -> {
             next.setPos(fish.position().add(-1.4, 0, 0));
-            test.assertTrue(hunt.canUse(), "Cooldown must end at 600 ticks");
+            test.assertTrue(hunt.canUse(), "Cooldown must end at 1200 ticks");
             hunt.start();
             test.assertTrue(fish.getTarget() == next, "Wrasse should acquire a new urchin once cooled down");
             hunt.stop();

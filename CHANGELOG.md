@@ -2,6 +2,12 @@
 
 [简体中文版本历史](CHANGELOG_cn.md) · [Full version history in English](CHANGELOG_en.md)
 
+## [v2.3.1 · 巡游与捕食 / Patrols and Predation](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.3.1)
+
+修复骷髅鱼在开阔水域静止、在高低不同的目标点附近绕圈的问题。青花鱼群绕过障碍时能更快跟上领鱼。七种捕食者成功捕猎后会等待更久，成年马鞍神仙的体型、尾鳍和鞍状花纹也有调整。
+
+Skeleton Fish now patrol open water and swim up or down to reach their destinations without circling in place. Mackerel now catch up with their school more quickly after swimming around obstacles. Seven predators wait longer after a successful hunt, and adult Majestic Angelfish have a larger body, a broader tail and a redrawn saddle pattern.
+
 ## [v2.3.0 · 深海探索与工业作业 / Deep-sea Exploration and Industry](https://github.com/HoToast/aquatic-expansion/releases/tag/v2.3.0)
 
 **12 月 23 日同版本补丁**　创造栏新增满载燃料罐（10,000 FU）和满载氧气罐（12,000 OU），分别排在对应空罐旁。重制南极犬牙鱼模型与贴图，修正搁浅时的贴地姿态。已安装首发包的玩家请替换原 JAR。

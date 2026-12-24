@@ -42,6 +42,7 @@ public final class Anglerfish extends AbstractBucketableMarineFish {
     private static final double LAUNCH_RANGE = 3.0;
     private static final double BITE_REACH = 0.85;
     private static final int SEARCH_INTERVAL = 10;
+    private static final int KILL_COOLDOWN = 30 * 20;
     private static final int MAX_WAIT_TICKS = 180;
     private static final int BITE_TICK = 5;
     private static final int RECOVERY_TICKS = 7;
@@ -331,7 +332,9 @@ public final class Anglerfish extends AbstractBucketableMarineFish {
             if (elapsed >= BITE_TICK && !attemptedBite) {
                 attemptedBite = true;
                 if (eligible(prey, BITE_REACH) && getSensing().hasLineOfSight(prey)) {
-                    doHurtTarget(prey);
+                    if (doHurtTarget(prey) && prey.isDeadOrDying()) {
+                        attackReadyAt = now + KILL_COOLDOWN;
+                    }
                 }
             }
         }
